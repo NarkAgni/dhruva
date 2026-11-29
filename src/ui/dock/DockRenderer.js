@@ -25,6 +25,8 @@ import Shell from 'gi://Shell';
 import { MusicPill } from '../modules/MusicPill.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
+import { getWindowMonitorIndex } from '../../core/WindowMonitor.js';
 import { buildModules } from '../modules/DockModules.js';
 import WorkspaceFilter from '../../core/WorkspaceFilter.js';
 import { applyDynamicStyles } from './DockThemeResolver.js';
@@ -100,7 +102,8 @@ export function filterActiveWindows(dockUI, windows) {
     let filtered = WorkspaceFilter.filterWindows(taskbarWindows);
     if (Settings.isolateMonitors) {
         const currentMonitorIndex = dockUI.monitorManager.getCurrentMonitor().index;
-        filtered = filtered.filter(w => w.get_monitor() === currentMonitorIndex);
+        const tilingSpaces = getPaperWMSpaces();
+        filtered = filtered.filter(w => getWindowMonitorIndex(w, tilingSpaces) === currentMonitorIndex);
     }
     return filtered;
 }

@@ -34,6 +34,8 @@ import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout, isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { destroyExternalDrop } from '../ExternalDrop.js';
 import MonitorManager from '../../core/MonitorManager.js';
+import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
+import { getWindowMonitorIndex, moveWindowToMonitor } from '../../core/WindowMonitor.js';
 import PanelIntegrator from '../../core/PanelIntegrator.js';
 import { applyDynamicStyles, refreshChameleonColor, cancelChameleonColor } from './DockThemeResolver.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -397,7 +399,8 @@ export default class DockUI {
 
         if (Settings.isolateMonitors) {
             const targetMonitor = this.monitorManager.getCurrentMonitor().index;
-            if (win.get_monitor() !== targetMonitor) win.move_to_monitor(targetMonitor);
+            const tilingSpaces = getPaperWMSpaces();
+            if (getWindowMonitorIndex(win, tilingSpaces) !== targetMonitor) moveWindowToMonitor(win, targetMonitor, tilingSpaces);
         }
 
         animateLaunch(win, launch.btn, this.dockPosition, launch.iconRect || captureActorRect(launch.btn, win));
