@@ -57,7 +57,9 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     }
 
     const gridIconSize = Math.floor(iconSize * scaleMultiplier);
-    const gridRenderSize = Math.ceil(gridIconSize * actualMaxZoom);
+    // Twice the largest on-screen size, so the zoomed copy is always downscaled
+    // from a larger texture (see buildAppButton in DockItemBuilder.js).
+    const gridRenderSize = Math.ceil(gridIconSize * actualMaxZoom * 2.0);
     const gridColor = Settings.gridIconColor || '#ffffff';
 
     let gridIcon;
