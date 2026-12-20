@@ -564,9 +564,41 @@ export const MusicPlayerService = GObject.registerClass({
         }
 
         changeVolume(step) {
-            const current = this._cachedProperty('Volume');
-            const currentVol = current ? current.unpack() : 0.5;
-            this._setPlayerProperty('Volume', new GLib.Variant('d', Math.max(0.0, Math.min(1.0, currentVol + step))));
+            if (!this._playerProxy || !this._cancellable) return;
+
+            // Some players (Firefox) never emit PropertiesChanged for Volume,
+            // so the proxy cache goes stale. Read the live value before each
+            // step, and batch notches that arrive while a read is in flight.
+            this._pendingVolumeStep = (this._pendingVolumeStep || 0) + step;
+            if (this._volumeQueryInFlight) return;
+            this._volumeQueryInFlight = true;
+
+            const busName = this._activePlayerBus;
+            this._playerProxy.call(
+                'org.freedesktop.DBus.Properties.Get',
+                new GLib.Variant('(ss)', [MPRIS_INTERFACE, 'Volume']),
+                Gio.DBusCallFlags.NONE,
+                1000,
+                this._cancellable,
+                (proxy, res) => {
+                    this._volumeQueryInFlight = false;
+                    const totalStep = this._pendingVolumeStep || 0;
+                    this._pendingVolumeStep = 0;
+
+                    let currentVol;
+                    try {
+                        [currentVol] = proxy.call_finish(res).recursiveUnpack();
+                    } catch (_e) {
+                        const cached = this._cachedProperty('Volume');
+                        currentVol = cached ? cached.unpack() : 0.5;
+                    }
+                    if (this._isStale(busName) || !this._playerProxy) return;
+
+                    const value = new GLib.Variant('d', Math.max(0.0, Math.min(1.0, currentVol + totalStep)));
+                    this._setPlayerProperty('Volume', value);
+                    this._playerProxy.set_cached_property('Volume', value);
+                }
+            );
         }
 
         toggleShuffle() {
