@@ -188,7 +188,10 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     appBox.set_pivot_point(0.5, 0.5);
 
     const actualMaxZoom = hoverZoom ? (1.0 + (zoomFactor - 1.0) * 2.0) : 1.0;
-    const renderSize = Math.ceil(iconSize * actualMaxZoom);
+    // Load the zoomed copy at twice its largest on-screen size. A texture of exactly
+    // that size is resampled at a near 1:1 ratio on every frame of the zoom, which
+    // smears icons the theme can scale to any size (256px, SVG or a single pixmap).
+    const renderSize = Math.ceil(iconSize * actualMaxZoom * 2.0);
     const icon = app.create_icon_texture(iconSize);
     icon.set_size(iconSize, iconSize);
 
