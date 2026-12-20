@@ -166,7 +166,9 @@ export function buildModules(dockUI, iconSize) {
         const isCustomFile = isString && !isEmoji && (iconOrName.startsWith('/') || iconOrName.startsWith('file://'));
 
         const modIconSize = (isString && iconOrName.startsWith('user-trash')) ? Math.floor(iconSize * 0.95) : iconSize;
-        const renderSize = Math.ceil(modIconSize * actualMaxZoom);
+        // Twice the largest on-screen size, so the zoomed copy is always downscaled
+        // from a larger texture (see buildAppButton in DockItemBuilder.js).
+        const renderSize = Math.ceil(modIconSize * actualMaxZoom * 2.0);
 
         let iconActor;
 
