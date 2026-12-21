@@ -178,6 +178,13 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
         } else {
             dw = len;
         }
+    } else if (indStyle === 'dot' && isFocused) {
+        // Focused app: stretch each dot into a pill, still one per window.
+        if (isVerticalDock) {
+            dh = Math.round(dh * 2.5);
+        } else {
+            dw = Math.round(dw * 2.5);
+        }
     }
 
     const dotSize = isVerticalDock ? dh : dw;
