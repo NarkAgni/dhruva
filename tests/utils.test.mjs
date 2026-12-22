@@ -1,6 +1,11 @@
+import { register } from 'node:module';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { hexToRgba } from '../src/core/Utils.js';
+
+// Stub the GJS `gi://GLib` import (see gi-stub-loader.mjs) before loading
+// Utils.js, then import it dynamically so the hook is registered first.
+register('./gi-stub-loader.mjs', import.meta.url);
+const { hexToRgba } = await import('../src/core/Utils.js');
 
 describe('hexToRgba', () => {
     it('keeps zero channels as zero for #000000 (the default background-color)', () => {
