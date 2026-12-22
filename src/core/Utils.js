@@ -51,9 +51,15 @@ export function hexToRgba(colorStr, alpha) {
         let hex = colorStr.replace('#', '');
         if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
 
-        r = parseInt(hex.substring(0, 2), 16) || 20;
-        g = parseInt(hex.substring(2, 4), 16) || 20;
-        b = parseInt(hex.substring(4, 6), 16) || 20;
+        // `|| 20` would also replace legitimate zero channels (e.g. #000000,
+        // the default background-color); only fall back on NaN.
+        const channel = (start) => {
+            const value = parseInt(hex.substring(start, start + 2), 16);
+            return Number.isNaN(value) ? 20 : value;
+        };
+        r = channel(0);
+        g = channel(2);
+        b = channel(4);
 
     } else if (colorStr.startsWith('rgb')) {
         const parts = colorStr.match(/[\d.]+/g);
