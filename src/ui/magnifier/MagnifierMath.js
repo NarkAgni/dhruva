@@ -73,6 +73,23 @@ export function isStaticItem(actor) {
     return STATIC_STYLE_CLASSES.some(name => sClass.includes(name));
 }
 
+// Order index of the icon under the pointer, or -1. Between two icons, the one with the closest edge wins.
+export function findHoveredSlot(cursor, orderedSlots, orderedBtns, isVertical, maxDistance) {
+    let hovered = -1;
+    let nearest = maxDistance;
+
+    orderedBtns.forEach((btn, orderIndex) => {
+        if (isStaticItem(btn)) return;
+        const half = (isVertical ? btn.height : btn.width) / 2;
+        const edgeDistance = Math.abs(cursor - orderedSlots[orderIndex]) - half;
+        if (edgeDistance < nearest) {
+            nearest = edgeDistance;
+            hovered = orderIndex;
+        }
+    });
+    return hovered;
+}
+
 export function axisSpan(actor, isVertical) {
     const [x, y] = actor.get_transformed_position();
     const [w, h] = actor.get_transformed_size();
@@ -215,7 +232,7 @@ export function isPointerWithinDockBounds(dockActor, px, py, isVertical, setting
         const [bx, by] = dockActor.boxActor.get_transformed_position();
         const [bw, bh] = dockActor.boxActor.get_transformed_size();
         const iconSize = Settings.iconSize || 48;
-        const extraReach = iconSize * (Settings.hoverZoomRadius || 3.0);
+        const extraReach = iconSize * Math.max(1, Settings.hoverZoomRadius ?? 3.0);
 
         boundsLeft = isVertical ? bx : bx - extraReach;
         boundsRight = isVertical ? bx + bw : bx + bw + extraReach;
