@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 
 import { Settings } from './SettingsManager.js';
+import { mergeDockOrder, sortFavorites } from './DockOrder.js';
 
 
 const DEFAULT_PINNED_APPS = [
@@ -54,6 +55,9 @@ export default class AppManager {
         this.orderPath = GLib.build_filenamev([this.extConfigDir, 'dhruva-dock-order.json']);
 
         this.favManager = AppFavorites.getAppFavorites();
+        this.favManager.connectObject('changed', () => {
+            if (!this.isIndependent()) this.queueRender('incremental');
+        }, this);
 
         this._loadState();
         this.settings.connectObject('changed::independent-dock', () => {
@@ -290,17 +294,7 @@ export default class AppManager {
         const currentFolderKeys = this.getFolders().map(f => `folder:${f.id}`);
         const existingOrder = [...this.dockOrder];
 
-        const finalOrder = [];
-        existingOrder.forEach(key => {
-            if (finalOrder.includes(key)) return;
-            if (key.startsWith('folder:') ? currentFolderKeys.includes(key) : currentPinned.includes(key)) {
-                finalOrder.push(key);
-            }
-        });
-
-        [...currentPinned, ...currentFolderKeys].forEach(key => {
-            if (!finalOrder.includes(key)) finalOrder.push(key);
-        });
+        const finalOrder = mergeDockOrder(existingOrder, currentPinned, currentFolderKeys, !this.isIndependent());
 
         const orderChanged = existingOrder.length !== finalOrder.length ||
             existingOrder.some((k, idx) => k !== finalOrder[idx]);
@@ -330,6 +324,14 @@ export default class AppManager {
 
         this.dockOrder = nextOrder;
         this._saveOrder();
+        if (!this.isIndependent()) this._saveFavoritesOrder();
+    }
+
+    _saveFavoritesOrder() {
+        const shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
+        const favorites = shellSettings.get_strv('favorite-apps');
+        const sorted = sortFavorites(favorites, this.dockOrder);
+        if (sorted.some((id, index) => id !== favorites[index])) shellSettings.set_strv('favorite-apps', sorted);
     }
 
     getFolders() {
@@ -465,6 +467,7 @@ export default class AppManager {
             this._cancellable = null;
         }
         this.settings.disconnectObject(this);
+        this.favManager.disconnectObject(this);
         this._docks.clear();
         this._stateListeners.clear();
         this.pinnedApps = [];
