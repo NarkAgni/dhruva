@@ -32,7 +32,7 @@ import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
 import { isDynamicPanelLayout, isFullBarLayout } from '../../core/LayoutMode.js';
 import { setEdgePivot, counterScaleIndicator, setCrispIconHiRes } from '../dock/DockButtonBase.js';
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
-import { getDockButtons, getFixedSlots, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
+import { getDockButtons, getFixedSlots, findHoveredSlot, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
 import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
 
@@ -255,7 +255,8 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
     const maxRisePx = Settings.hoverZoomRise;
     const widthPushEnabled = Settings.hoverZoomWidth;
-    const radiusMultiplier = Settings.hoverZoomRadius || 3.5;
+    const radiusMultiplier = Settings.hoverZoomRadius ?? 3.5;
+    const onlyHovered = radiusMultiplier < 1;
     const gapFactorSetting = Settings.hoverZoomGapFactor || 2.0;
     const smoothnessSetting = Settings.hoverZoomSmoothness || 0.26;
 
@@ -266,7 +267,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
     const jellySquishSetting = Settings.hoverZoomJellySquish || 0.50;
     const coverflowAngle = Settings.hoverZoomCoverflowAngle || 38;
 
-    const RADIUS = iconSize * radiusMultiplier;
+    const RADIUS = iconSize * Math.max(1, radiusMultiplier);
     const zoomRange = actualMaxZoom - 1.0;
     const zoomEnabled = actualMaxZoom > 1.0;
 
@@ -405,6 +406,9 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
     const magOffsets = dockActor._magOffsetsCache;
 
     const effectiveCursor = localCursor - (dockActor._clusterShift || 0);
+    const hoveredIndex = onlyHovered
+        ? findHoveredSlot(effectiveCursor, orderedSlots, orderToBtn.map(i => btns[i]), isVertical, iconSize / 2)
+        : -1;
 
     for (let orderIndex = 0; orderIndex < n; orderIndex++) {
         const btnIndex = orderToBtn[orderIndex];
@@ -416,7 +420,9 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
         }
 
         const dist = Math.abs(effectiveCursor - orderedSlots[orderIndex]);
-        const calculatedScale = calculateScaleCurve(dist, RADIUS, zoomRange, zoomStyle);
+        const calculatedScale = onlyHovered
+            ? (orderIndex === hoveredIndex ? actualMaxZoom : 1.0)
+            : calculateScaleCurve(dist, RADIUS, zoomRange, zoomStyle);
         orderedScales[orderIndex] = 1.0 + (calculatedScale - 1.0) * zoomEnvelope;
     }
 
@@ -472,7 +478,8 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
         anglesX[i] = 0;
         magOffsets[i] = 0;
 
-        if (zoomEnabled && !pointerOnClock && !isStaticItem(btns[i])) {
+        const canReact = !onlyHovered || orderIndex === hoveredIndex;
+        if (zoomEnabled && canReact && !pointerOnClock && !isStaticItem(btns[i])) {
             const delta = effectiveCursor - orderedSlots[orderIndex];
             const dist = Math.abs(delta);
             const ratio = dist / RADIUS;

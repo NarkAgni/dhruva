@@ -25,6 +25,7 @@ import {
     axisSpan,
     isStaticItem,
     getFixedSlots,
+    findHoveredSlot,
     getPanelSideActors,
     isPointerInIconCorridor,
     isPointerWithinDockBounds,
@@ -101,6 +102,32 @@ test('getFixedSlots: reuses the cache until a button moves more than 2px', () =>
     assertFalse(getFixedSlots(dock, false, btns) === first, 'cache rebuilt:');
 });
 
+test('findHoveredSlot: picks the icon under the pointer, up to its edges', () => {
+    const slots = [20, 62, 104];
+    const btns = slots.map(() => new FakeActor({ width: 36 }));
+    assertEqual(findHoveredSlot(62, slots, btns, false, 16), 1);
+    assertEqual(findHoveredSlot(45, slots, btns, false, 16), 1);
+    assertEqual(findHoveredSlot(79, slots, btns, false, 16), 1);
+    assertEqual(findHoveredSlot(87, slots, btns, false, 16), 2);
+});
+
+test('findHoveredSlot: separators never win, and far pointers hit nothing', () => {
+    const slots = [20, 42, 64];
+    const btns = [
+        new FakeActor({ width: 36 }),
+        new FakeActor({ width: 2, styleClass: 'dock-separator' }),
+        new FakeActor({ width: 36 }),
+    ];
+    assertEqual(findHoveredSlot(41, slots, btns, false, 16), 0);
+    assertEqual(findHoveredSlot(43, slots, btns, false, 16), 2);
+    assertEqual(findHoveredSlot(120, slots, btns, false, 16), -1);
+});
+
+test('findHoveredSlot: vertical docks use the button height', () => {
+    const btns = [new FakeActor({ width: 90, height: 36 }), new FakeActor({ width: 90, height: 36 })];
+    assertEqual(findHoveredSlot(44, [20, 62], btns, true, 16), 1);
+});
+
 test('getPanelSideActors: empty outside panel mode', () => withSettings({}, () => {
     assertDeepEqual(getPanelSideActors(new FakeActor()), { start: [], end: [] });
 }));
@@ -132,6 +159,12 @@ test('isPointerWithinDockBounds: panel mode reaches past the icon box by the zoo
     assertFalse(isPointerWithinDockBounds(dock, 685, 1050, false, true));
     assertTrue(isPointerWithinDockBounds(dock, 1234, 1050, false, true));
     assertFalse(isPointerWithinDockBounds(dock, 1235, 1050, false, true));
+}));
+
+test('isPointerWithinDockBounds: panel mode still reaches one icon past the box with zero spread', () => withSettings({ 'full-width': true, 'hover-zoom-radius': 0 }, () => {
+    const dock = { boxActor: new FakeActor({ x: 800, y: 1020, width: 320, height: 60 }) };
+    assertTrue(isPointerWithinDockBounds(dock, 734, 1050, false, true));
+    assertFalse(isPointerWithinDockBounds(dock, 733, 1050, false, true));
 }));
 
 test('isPointerInIconCorridor: floating docks have no corridor limit', () => withSettings({}, () => {

@@ -169,7 +169,7 @@ export function buildBehaviorPage(window, settings) {
         addSliderRow(zoomGroup, settings, 'hover-zoom-smoothness', _('Smoothness'), _('How softly icons follow the pointer'),
             { lower: 0.1, upper: 0.5, step: 0.02 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-radius', _('Spread'), _('How many neighbours react'),
-            { lower: 2, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
+            { lower: 0, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-rise', _('Lift'), _('How far icons rise towards the pointer'),
             { lower: 0, upper: 45, step: 2 }, fmt.px),
         addSwitchRow(zoomGroup, settings, 'hover-zoom-width', _('Make Room'), _('Neighbours slide apart for the zoomed icon')),
