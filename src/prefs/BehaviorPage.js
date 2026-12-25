@@ -214,6 +214,9 @@ export function buildBehaviorPage(window, settings) {
         { name: _('Middle Click'), value: 'middle-click' },
         { name: _('Both'), value: 'both' },
     ]);
+    const middleCloseRow = addSwitchRow(utilGroup, settings, 'middle-click-close', _('Middle Click to Close'),
+        _('Close the app’s windows that the dock shows'));
+    showWhen(middleCloseRow, settings, ['new-window-action'], () => settings.get_string('new-window-action') === 'ctrl-click');
     addSwitchRow(utilGroup, settings, 'enable-context-menu', _('Right-Click Context Menu'),
         _('Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu'));
     addSwitchRow(utilGroup, settings, 'scroll-action-dock', _('Scroll on Dock'), _('Switch workspaces'));

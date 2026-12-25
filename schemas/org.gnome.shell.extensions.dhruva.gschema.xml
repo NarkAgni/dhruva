@@ -630,6 +630,12 @@
       <description>Choose how to open a new window for a running app.</description>
     </key>
 
+    <key name="middle-click-close" type="b">
+      <default>false</default>
+      <summary>Middle Click to Close</summary>
+      <description>Close the windows of an app by middle-clicking its icon. Only used when middle click does not open a new window.</description>
+    </key>
+
     <key name="hide-mode" type="s">
       <choices>
         <choice value='always'/>

@@ -361,6 +361,8 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
                     createdAt: Date.now(),
                 });
             }
+        } else if (buttonNum === 2 && Settings.middleClickClose) {
+            filterActiveWindows(dockUI, app.get_windows()).forEach(w => w.delete(global.get_current_time()));
         } else if (buttonNum === 3) {
             new AppContextMenu(dockUI, app, btn, isCtrl, dockUI.openPrefsCallback).show(dockUI.dockPosition);
         }
