@@ -117,6 +117,7 @@ const KEYS = {
     clickWindowPicker: [BOOLEAN, 'click-window-picker'],
     showUnpinnedApps: [BOOLEAN, 'show-unpinned-apps'],
     newWindowAction: [STRING, 'new-window-action'],
+    middleClickClose: [BOOLEAN, 'middle-click-close'],
     enableContextMenu: [BOOLEAN, 'enable-context-menu'],
     hoverZoom: [BOOLEAN, 'hover-zoom'],
     hoverAnimation: [BOOLEAN, 'hover-animation'],
