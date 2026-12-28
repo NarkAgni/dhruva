@@ -1,3 +1,22 @@
+## [5.3.0] - 28-12-2026
+
+### New
+* **Start Menu Outside Panel Mode (#135):** The App Grid button can now open the Dhruva start menu in normal dock mode too. Turn on Dhruva Start Menu under Panel → Start Menu, and choose whether it opens at the Start, Center or End of the dock.
+* **Touchscreen Support (#13):** Dock icons now respond to touch. Tap to open an app, hold for its menu, and touch the screen edge to bring back a hidden dock.
+* **Drag Files to a Window (#172):** Hold a dragged file over an open app in the dock and its window comes to the front, even from another workspace, so you can drop the file there.
+* **One Indicator per App (#156):** A new switch shows a single indicator no matter how many windows an app has open.
+* **Highlight on Hover Only (#165):** Turn off Highlight Open Apps to show the box behind an icon only under the pointer. It is available when hover zoom is off.
+* **Cycle Windows on Click (#179):** Clicking the app you are using can switch to its next window instead of minimizing it.
+* **Wrap Around Workspaces (#160):** Scrolling past the last workspace on the dock can return to the first one, and the other way around.
+* **Zoom Out Speed (#143):** Choose how long icons take to shrink when the pointer leaves the dock.
+* **Dark Text over Maximized Windows (#163):** The clock and panel text can turn dark while the dock covers a maximized window. Best with a see-through dock.
+
+### Improved
+* **Dock on Fullscreen Windows (#181):** The In Fullscreen option now works with every hide mode, so the dock can be brought up over a fullscreen window.
+* **Scroll in the Edge Gap (#161):** Scrolling in the empty strip between the dock and the screen edge now switches workspaces, just like scrolling on the dock.
+* **Edge Gap for Floating Island (#152):** Floating Island now has the Edge Gap setting.
+* **Square Icon Boxes (#166):** The boxes behind icons are now as wide as they are tall, and the same size for every app.
+
 ## [5.2.7] - 28-12-2026
 
 ### Improved
