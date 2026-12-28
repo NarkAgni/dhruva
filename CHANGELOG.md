@@ -1,3 +1,21 @@
+## [5.2.3] - 28-12-2026
+
+### New
+* **Launch on the Discrete Graphics Card (#145):** On computers with two graphics cards, the right-click menu of an app can now start it on the other card.
+* **Tray Icons on the Panel (#121):** Show Tray Icons Inline under Panel → Tray shows every tray icon directly on the panel instead of behind the arrow.
+
+### Improved
+* **macOS Preset (#139):** The macOS Dock preset now colours the running indicator to match each app icon.
+* **Code Cleanup:** Parts of the code were tidied up to follow the GNOME extension guidelines. The emoji button in folders now uses a regular icon.
+
+### Fixed
+* **Screen Recording Indicator (#125, #164):** Panel mode now shows the screen recording and screen sharing indicators while they are active.
+* **Hidden Dock Between Monitors (#132):** On an edge shared by two monitors, a hidden dock could appear before the pointer reached the edge and block clicks on the windows below it. It now stays out of the way.
+* **Blur While Hiding (#147):** The blur behind the dock switched off while the dock was hiding. It now follows the dock all the way.
+* **New Files Window (#137):** New Window in the right-click menu of Files now opens a new window.
+* **Settings Cards Cut Off (#136):** Choice cards in the settings now wrap onto a second row instead of being cut off.
+* **Icon Removed While Dragging:** The dock now recovers cleanly if an icon disappears while you are dragging it.
+
 ## [5.2.2] - 09-11-2026
 
 ### New
