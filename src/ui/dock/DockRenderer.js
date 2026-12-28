@@ -19,14 +19,13 @@
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 
 import { MusicPill } from '../modules/MusicPill.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
-import WorkspaceFilter from '../../core/WorkspaceFilter.js';
+import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { applyDynamicStyles } from './DockThemeResolver.js';
 import { minimizeOrder } from '../effects/WindowEffects.js';
 import { setupMagnification } from '../magnifier/Magnifier.js';
@@ -59,13 +58,6 @@ const SYSTEM_MODULES = [
     ['music', 'folder-music'],
 ];
 
-const TASKBAR_WINDOW_TYPES = [
-    Meta.WindowType.NORMAL,
-    Meta.WindowType.DIALOG,
-    Meta.WindowType.MODAL_DIALOG,
-    Meta.WindowType.UTILITY,
-];
-
 
 function _isVerticalDock(dockUI) {
     return dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
@@ -96,8 +88,7 @@ function _minimizedWindowItems(dockUI) {
 }
 
 export function filterActiveWindows(dockUI, windows) {
-    const taskbarWindows = windows.filter(w => TASKBAR_WINDOW_TYPES.includes(w.get_window_type()));
-    let filtered = WorkspaceFilter.filterWindows(taskbarWindows);
+    let filtered = WorkspaceFilter.filterWindows(filterTaskbarWindows(windows));
     if (Settings.isolateMonitors) {
         const currentMonitorIndex = dockUI.monitorManager.getCurrentMonitor().index;
         filtered = filtered.filter(w => w.get_monitor() === currentMonitorIndex);

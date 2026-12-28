@@ -28,6 +28,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import PeekManager from '../../core/PeekManager.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
+import { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { attachTrashActions } from './TrashActionsHandler.js';
 import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
@@ -226,7 +227,7 @@ export default class AppContextMenu {
         this.panel.add_child(titleBox);
         addSeparator(this.panel);
 
-        const windows = this._pickerWindows || this.app.get_windows();
+        const windows = this._pickerWindows || filterTaskbarWindows(this.app.get_windows());
         if (windows.length > 0) {
             const customSize = Settings.contextMenuSize;
             this._dynamicPanelWidth = Math.max(200, (windows.length === 1 ? customSize : (customSize * 2) + 12) + 24 + 16);
