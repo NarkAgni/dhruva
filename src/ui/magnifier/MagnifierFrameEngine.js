@@ -33,7 +33,7 @@ import { isDynamicPanelLayout, isFullBarLayout } from '../../core/LayoutMode.js'
 import { setEdgePivot, counterScaleIndicator, setCrispIconHiRes } from '../dock/DockButtonBase.js';
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
 import { getDockButtons, getFixedSlots, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
-import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { TOOLTIP_GAP, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
 
 const FLIP_DURATION = 300;
@@ -882,12 +882,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
         if (appName) {
             if (dockActor._tooltipHoveredIndex !== closestIndex) {
-                clearTooltipDelay(dockActor);
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
-                }
+                hideTooltip(dockActor);
                 dockActor._tooltipHoveredIndex = closestIndex;
                 dockActor._magTooltipAppId = null;
 
@@ -1004,6 +999,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 dockActor._magTooltip.set_size(tw, th);
                 dockActor._magTooltip.set_position(tx, ty);
                 dockActor._magTooltip.show();
+                dockActor._tooltipJustShown = true;
 
                 const parent = dockActor._magTooltip.get_parent();
                 if (parent && dockActor._dockUI && dockActor._dockUI.actor) {

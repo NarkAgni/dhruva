@@ -52,6 +52,7 @@ export function createTooltipActor(dockActor, settings) {
     const tooltip = new St.Widget({
         layout_manager: new Clutter.BinLayout(),
         visible: false,
+        opacity: 0,
         reactive: true,
         track_hover: true,
         style: 'background-color: transparent;'
@@ -483,7 +484,13 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             ? Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)))
             : Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
 
-        dockActor._magTooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        if (dockActor._tooltipJustShown) {
+            dockActor._tooltipJustShown = false;
+            dockActor._magTooltip.set_position(tx, ty);
+            dockActor._magTooltip.set_size(tw, th);
+        } else {
+            dockActor._magTooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        }
         if (dockActor._magTooltipBg._arrowCenter !== arrowCenter) {
             dockActor._magTooltipBg._arrowCenter = arrowCenter;
             dockActor._magTooltipBg.queue_repaint();

@@ -72,7 +72,6 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
         const b = btns[i];
         if (!isActorAlive(b)) continue;
 
-        b.remove_all_transitions();
         b._flipOffset = 0;
         b._flipStartTime = null;
 

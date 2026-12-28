@@ -37,6 +37,11 @@ export function clearTooltipDelay(dockActor) {
     dockActor._tooltipReady = false;
 }
 
+function isFadingOut(tooltip) {
+    const fade = tooltip.get_transition('opacity');
+    return Boolean(fade) && fade.get_interval().peek_final_value() === 0;
+}
+
 export function hideTooltip(dockActor) {
     clearTooltipDelay(dockActor);
     if (!dockActor) return;
@@ -55,7 +60,7 @@ export function hideTooltip(dockActor) {
         dockActor._magTooltipBlur.blurActor.hide();
     }
 
-    if (dockActor._magTooltip && dockActor._magTooltip.visible) {
+    if (dockActor._magTooltip && dockActor._magTooltip.visible && !isFadingOut(dockActor._magTooltip)) {
         dockActor._magTooltip.remove_all_transitions();
         dockActor._magTooltip.ease({
             opacity: 0,

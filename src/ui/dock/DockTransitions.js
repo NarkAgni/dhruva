@@ -78,9 +78,28 @@ function dockLocalRect(actor, dockActor) {
     return { x, y, w: actor.width, h: actor.height };
 }
 
+function visualSlot(actor, dockActor) {
+    const slot = dockLocalRect(actor, dockActor);
+    if (slot && !dockActor._isZoomActive) {
+        slot.x += actor.translation_x;
+        slot.y += actor.translation_y;
+    }
+    return slot;
+}
+
+function visualPose(actor) {
+    return { opacity: actor.opacity, scale_x: actor.scale_x, scale_y: actor.scale_y };
+}
+
 function baseBackgroundRect(bg) {
     if (bg._baseW === undefined) return null;
     return { x: bg._baseX, y: bg._baseY, w: bg._baseW, h: bg._baseH };
+}
+
+function visualBackgroundRect(dockUI) {
+    const bg = dockUI.bgActor;
+    if (dockUI.actor._isZoomActive) return baseBackgroundRect(bg);
+    return { x: bg.x, y: bg.y, w: bg.width, h: bg.height };
 }
 
 function resumeMagnifier(dockUI) {
@@ -108,9 +127,9 @@ export function captureDockTransition(dockUI) {
         const rect = transformedRect(entry.actor);
         if (!rect) continue;
         rects.set(key, rect);
-        actors.set(key, { actor: entry.actor, type: entry.type, isRunning: entry.isRunning });
+        actors.set(key, { actor: entry.actor, type: entry.type, isRunning: entry.isRunning, pose: visualPose(entry.actor) });
 
-        const slot = dockLocalRect(entry.actor, dockUI.actor);
+        const slot = visualSlot(entry.actor, dockUI.actor);
         if (slot) slots.set(key, slot);
     }
 
@@ -120,7 +139,7 @@ export function captureDockTransition(dockUI) {
         slots,
         actors,
         origin: dockUI.actor.get_transformed_position(),
-        bgRect: baseBackgroundRect(dockUI.bgActor),
+        bgRect: visualBackgroundRect(dockUI),
     };
 }
 
@@ -192,6 +211,7 @@ export function playDockTransition(dockUI, transition) {
         if (transition.rects.has(key)) {
             const oldSlot = transition.slots.get(key);
             if (canSlide && oldSlot && playSlide(entry.actor, dockUI.actor, oldSlot, shiftX, shiftY)) isAnimating = true;
+            if (canSlide && !dockUI.actor._isZoomActive) resumePose(entry.actor, transition.actors.get(key).pose, dockUI.dockPosition);
             if (entry.isRunning && !transition.actors.get(key).isRunning) playIndicatorPop(entry.actor, dockUI);
         } else if (!transition.keys.has(key) && ENTER_TYPES.includes(entry.type)) {
             playEnter(entry.actor, dockUI.dockPosition);
@@ -217,8 +237,8 @@ function playSlide(actor, dockActor, oldSlot, shiftX, shiftY) {
 
     actor.remove_transition('translation-x');
     actor.remove_transition('translation-y');
-    actor.translation_x += dx;
-    actor.translation_y += dy;
+    actor.translation_x = dx;
+    actor.translation_y = dy;
     actor.ease({
         translation_x: 0,
         translation_y: 0,
@@ -226,6 +246,21 @@ function playSlide(actor, dockActor, oldSlot, shiftX, shiftY) {
         mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
     });
     return true;
+}
+
+function resumePose(actor, pose, dockPos) {
+    if (pose.opacity === 255 && pose.scale_x === 1 && pose.scale_y === 1) return;
+
+    setEdgePivot(actor, dockPos);
+    actor.opacity = pose.opacity;
+    actor.set_scale(pose.scale_x, pose.scale_y);
+    actor.ease({
+        opacity: 255,
+        scale_x: 1.0,
+        scale_y: 1.0,
+        duration: ENTER_FADE_MS,
+        mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+    });
 }
 
 function playEnter(actor, dockPos) {
@@ -283,6 +318,9 @@ function playBackgroundResize(dockUI, oldRect, shiftX, shiftY) {
 
     const hasChanged = Object.keys(to).some(prop => Math.abs(to[prop] - from[prop]) >= MIN_MOVE_PX);
     if (!hasChanged) return false;
+
+    const isAlreadyResizing = Object.keys(from).every(prop => Math.abs(bg[prop] - from[prop]) < MIN_MOVE_PX);
+    if (isAlreadyResizing) return true;
 
     bg.remove_all_transitions();
     bg.set_position(from.x, from.y);

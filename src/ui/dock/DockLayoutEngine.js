@@ -113,6 +113,20 @@ function _settleBackgroundAfterReset(dockUI, x, y, width, height) {
     bg._isMagResetting = true;
 }
 
+function _isHeadingTo(actor, prop, value) {
+    const transition = actor.get_transition(prop);
+    const target = transition ? transition.get_interval().peek_final_value() : actor[prop];
+    return Math.abs(target - value) < 0.01;
+}
+
+function _placeBackground(bg, rect) {
+    if (Object.keys(rect).every(prop => _isHeadingTo(bg, prop, rect[prop]))) return;
+
+    bg.remove_all_transitions();
+    bg.set_position(rect.x, rect.y);
+    bg.set_size(rect.width, rect.height);
+}
+
 export function updateLayout(dockUI) {
     if (!isActorAlive(dockUI.actor) || !isActorAlive(dockUI.boxActor) || !dockUI.actor.is_mapped()) return;
 
@@ -558,9 +572,7 @@ export function updateLayout(dockUI) {
     if (!isFullWidth && dockUI.bgActor._isMagResetting) {
         _settleBackgroundAfterReset(dockUI, bgX, bgY, bgW, bgH);
     } else if (!dockUI.actor._isZoomActive || isFullWidth) {
-        dockUI.bgActor.remove_all_transitions();
-        dockUI.bgActor.set_position(bgX, bgY);
-        dockUI.bgActor.set_size(bgW, bgH);
+        _placeBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     }
 
     if (dockUI._syncBlurGeometry) {
