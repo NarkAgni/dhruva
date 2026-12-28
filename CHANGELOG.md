@@ -1,3 +1,14 @@
+## [5.2.5] - 28-12-2026
+
+### Improved
+* **Start Menu:** The menu opens from its button with a short animation, and search shows a description for each app without repeating the best match.
+* **Genie Effect:** The window now follows a curved path into the dock and its near edge goes first.
+* **Lower Idle CPU Use:** Tooltips, previews, menus and the music timer no longer keep working when nothing changes.
+* **Close with Escape:** Escape now closes the app menu, folders and the music popup.
+
+### Fixed
+* **Window Effects on GNOME 51:** Genie, snake, vortex and other window effects were not drawn on GNOME 51.
+
 ## [5.2.4] - 28-12-2026
 
 ### New
