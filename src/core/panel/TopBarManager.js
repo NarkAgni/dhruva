@@ -47,8 +47,18 @@ export default class TopBarManager {
             translation_y: OFFSCREEN_Y,
         });
         this._state.setSize(panelBox, -1, 0);
+        this._state.connect(panelBox, 'notify::allocation', () => this._keepHotCorners());
+        this._state.connect(Main.layoutManager, 'hot-corners-changed', () => this._keepHotCorners());
+        this._keepHotCorners();
 
         queueLayoutRegionsUpdate();
+    }
+
+    _keepHotCorners() {
+        const [, height] = Main.panel.get_preferred_height(-1);
+        for (const corner of Main.layoutManager.hotCorners) {
+            if (corner) corner.setBarrierSize(height);
+        }
     }
 
     restore() {
