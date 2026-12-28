@@ -24,6 +24,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
+import { SlotKind } from '../core/DropZone.js';
 import { isPanelOrFullWidth } from '../core/LayoutMode.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
@@ -35,6 +36,8 @@ const DOCK_EDGE_MARGIN = 10;
 const DEFAULT_ICON_SPACING = 6;
 const GAP_SLOTS = 1.0;
 const GAP_SLIDE_MS = 180;
+
+export const RUNNING_SEPARATOR_KEY = 'dhruva-sep-running';
 
 export function sourceDelegate(source) {
     return (source && source._delegate) || source || {};
@@ -64,6 +67,20 @@ function buttonKey(btn) {
 
 export function dockOrderKeys(boxActor) {
     return boxActor.get_children().map(buttonKey).filter(key => key !== null);
+}
+
+export function dockSlots(dockUI) {
+    const slots = [];
+    dockUI.boxActor.get_children().forEach(btn => {
+        const key = buttonKey(btn);
+        if (btn._sepId === RUNNING_SEPARATOR_KEY) {
+            slots.push({ key, kind: SlotKind.SEPARATOR });
+        } else if (key !== null) {
+            const isPinned = key.startsWith('folder:') || dockUI.appManager.hasApp(key);
+            slots.push({ key, kind: isPinned ? SlotKind.PINNED : SlotKind.RUNNING });
+        }
+    });
+    return slots;
 }
 
 function mergeHiddenKeys(fullOrder, visibleKeys, movedKey) {

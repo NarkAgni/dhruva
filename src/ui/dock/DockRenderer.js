@@ -27,6 +27,7 @@ import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { applyDynamicStyles } from './DockThemeResolver.js';
+import { RUNNING_SEPARATOR_KEY } from '../ExternalDrop.js';
 import { minimizeOrder } from '../effects/WindowEffects.js';
 import { setupMagnification } from '../magnifier/Magnifier.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
@@ -310,7 +311,7 @@ function _computeDesiredState(dockUI) {
     for (let i = 0; i < orderedPinned.length; i++) desiredState.push(orderedPinned[i]);
 
     if (orderedPinned.length > 0 && unpinnedItems.length > 0 && Settings.showAppSeparator) {
-        desiredState.push({ key: 'dhruva-sep-running', type: 'separator', sepKind: 'running' });
+        desiredState.push({ key: RUNNING_SEPARATOR_KEY, type: 'separator', sepKind: 'running' });
     }
 
     for (let i = 0; i < unpinnedItems.length; i++) desiredState.push(unpinnedItems[i]);
