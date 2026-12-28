@@ -1,3 +1,11 @@
+## [5.2.7] - 28-12-2026
+
+### Improved
+* **Rounder Tooltips (#155):** The pointer on tooltips and menus has a soft tip that blends into the box, and it stays centred on docks at the side of the screen.
+
+### Fixed
+* **Menu and Popup Scaling (#150):** Window previews, menus, the start menu and the music popup now keep the right size on scaled displays.
+
 ## [5.2.6] - 28-12-2026
 
 ### Improved
