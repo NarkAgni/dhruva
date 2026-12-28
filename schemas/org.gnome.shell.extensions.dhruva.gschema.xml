@@ -871,6 +871,17 @@
       <summary>Enable Blur</summary>
     </key>
 
+    <key name="overview-background" type="s">
+      <default>'default'</default>
+      <choices>
+        <choice value="default"/>
+        <choice value="no-blur"/>
+        <choice value="transparent"/>
+      </choices>
+      <summary>Dock background in overview</summary>
+      <description>Keep all effects, disable blur, or make the dock background transparent while the overview is open.</description>
+    </key>
+
     <key name="blur-intensity" type="d">
       <default>40.0</default>
       <summary>Blur intensity</summary>

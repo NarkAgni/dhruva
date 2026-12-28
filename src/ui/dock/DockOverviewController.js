@@ -130,6 +130,9 @@ export default class DockOverviewController {
         const dockUI = this.dockUI;
         const actor = dockUI.actor;
 
+        dockUI._applyDynamicStyles();
+        dockUI.dockBlur.syncGeometry();
+
         if (isActorAlive(actor)) {
             actor.remove_all_transitions();
             actor.translation_x = 0;
@@ -177,6 +180,8 @@ export default class DockOverviewController {
         } else if (this.hidesGnomeDash()) {
             applyOverviewDockMargin(this.dockUI);
         }
+        this.dockUI._applyDynamicStyles();
+        this.dockUI.dockBlur.syncGeometry();
     }
 
     _onStateChanged() {
@@ -208,6 +213,8 @@ export default class DockOverviewController {
             actor.show();
         }
 
+        dockUI._applyDynamicStyles();
+        dockUI.dockBlur.syncGeometry();
         if (dockUI.autoHideManager) dockUI.autoHideManager.checkVisibility();
         this._queueStrutRestore();
     }

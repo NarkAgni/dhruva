@@ -82,7 +82,10 @@ export function queueLayoutRegionsUpdate() {
     Main.layoutManager._queueUpdateRegions();
 }
 
-export function getBackgroundGroup() {
+export function getBackgroundGroup(excludedActor = null) {
+    const overviewGroup = Main.layoutManager.overviewGroup;
+    if (overviewGroup && overviewGroup.visible &&
+        (!excludedActor || !overviewGroup.contains(excludedActor))) return overviewGroup;
     return Main.layoutManager._backgroundGroup;
 }
 

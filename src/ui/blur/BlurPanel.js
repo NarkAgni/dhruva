@@ -103,6 +103,8 @@ export class BlurPanel {
         this._winClone = new Clutter.Clone();
 
         this.blurActor = new Clutter.Actor({ reactive: false, clip_to_allocation: true, visible: false });
+        this._clipActor = new Clutter.Actor({ reactive: false, clip_to_allocation: true, visible: true });
+        this._clipActor.add_child(this.blurActor);
         this.blurActor.set_position(0, 0);
         this._bgClone.set_position(0, 0);
         this._winClone.set_position(0, 0);
@@ -128,9 +130,14 @@ export class BlurPanel {
 
     _syncCloneSources() {
         if (!this.blurActor) return;
-        const isLive = this.blurActor.visible && !this._isStaticMode() && global.window_group.visible;
-        this._bgClone.source = isLive ? getBackgroundGroup() : null;
-        this._winClone.source = isLive ? global.window_group : null;
+        const isLive = this.blurActor.visible && !this._isStaticMode();
+        const background = isLive ? getBackgroundGroup(this.blurActor) : null;
+        const isOverview = background === Main.layoutManager.overviewGroup;
+        this._bgClone.source = background;
+        this._bgClone.set_size(isOverview ? global.stage.width : -1, isOverview ? global.stage.height : -1);
+        this._winClone.source = isLive && global.window_group.visible && !Main.layoutManager.overviewGroup.visible
+            ? global.window_group
+            : null;
     }
 
     _isStaticMode() {
@@ -145,6 +152,8 @@ export class BlurPanel {
 
     _isShowable() {
         if (!this.blurActor || !Settings.blurEnabled || this._isLocked()) return false;
+        if (this.rootContainer && this.rootContainer._dockUI && Main.layoutManager.overviewGroup.visible &&
+            Settings.overviewBackground !== 'default') return false;
         if (!isActorAlive(this.targetActor) || !isActorAlive(this.rootContainer)) return false;
         if (!this.targetActor.get_stage() || !this.targetActor.mapped || !this.targetActor.visible) return false;
         if (!this.rootContainer.get_stage() || !this.rootContainer.visible || this.rootContainer.opacity === 0) return false;
@@ -152,19 +161,19 @@ export class BlurPanel {
     }
 
     _ensureHierarchy() {
-        if (!this.blurActor || !this.rootContainer) return false;
+        if (!this.blurActor || !this._clipActor || !this.rootContainer) return false;
         const parent = this.rootContainer.get_parent();
         if (!parent) return false;
 
-        const current = this.blurActor.get_parent();
+        const current = this._clipActor.get_parent();
         if (current !== parent) {
-            if (current) current.remove_child(this.blurActor);
-            parent.insert_child_below(this.blurActor, this.rootContainer);
+            if (current) current.remove_child(this._clipActor);
+            parent.insert_child_below(this._clipActor, this.rootContainer);
             this._canvasW = 0;
             this._canvasH = 0;
             this._lastKey = '';
-        } else if (this.rootContainer.get_previous_sibling() !== this.blurActor) {
-            parent.set_child_below_sibling(this.blurActor, this.rootContainer);
+        } else if (this.rootContainer.get_previous_sibling() !== this._clipActor) {
+            parent.set_child_below_sibling(this._clipActor, this.rootContainer);
         }
         return true;
     }
@@ -222,6 +231,15 @@ export class BlurPanel {
 
         global.window_group.connectObject('notify::visible', () => this._syncCloneSources(), this);
 
+        const syncOverview = () => {
+            this._syncCloneSources();
+            if (this._isShowable()) this.syncGeometry();
+            else this.hideBlur();
+        };
+        Main.layoutManager.overviewGroup.connectObject(
+            'notify::visible', syncOverview,
+            this);
+
         Main.sessionMode.connectObject('updated', onLockChanged, this);
         if (Main.screenShield) Main.screenShield.connectObject('locked-changed', onLockChanged, this);
     }
@@ -234,8 +252,8 @@ export class BlurPanel {
         }
 
         this.hideBlur();
-        const current = this.blurActor.get_parent();
-        if (current) current.remove_child(this.blurActor);
+        const current = this._clipActor.get_parent();
+        if (current) current.remove_child(this._clipActor);
     }
 
     hideBlur() {
@@ -363,20 +381,22 @@ export class BlurPanel {
         const areaW = w + pad * 2;
         const areaH = h + pad * 2;
 
-        const parent = this.blurActor.get_parent();
+        const parent = this._clipActor.get_parent();
         const [, left, top] = parent.transform_stage_point(areaX, areaY);
+        const [, clipLeft, clipTop] = parent.transform_stage_point(x, y);
+        const [, clipRight, clipBottom] = parent.transform_stage_point(x + w, y + h);
+        this._clipActor.set_position(clipLeft, clipTop);
+        this._clipActor.set_size(clipRight - clipLeft, clipBottom - clipTop);
 
         const canvasW = fitCanvas(this._canvasW, areaW);
         const canvasH = fitCanvas(this._canvasH, areaH);
-        if (canvasW !== this._canvasW || canvasH !== this._canvasH) {
-            this._canvasW = canvasW;
-            this._canvasH = canvasH;
-            const [, right, bottom] = parent.transform_stage_point(areaX + canvasW, areaY + canvasH);
-            this.blurActor.set_size(Math.round(right - left), Math.round(bottom - top));
-        }
+        this._canvasW = canvasW;
+        this._canvasH = canvasH;
+        const [, right, bottom] = parent.transform_stage_point(areaX + canvasW, areaY + canvasH);
+        this.blurActor.set_size(right - left, bottom - top);
 
-        this.blurActor.translation_x = Math.round(left);
-        this.blurActor.translation_y = Math.round(top);
+        this.blurActor.translation_x = left - clipLeft;
+        this.blurActor.translation_y = top - clipTop;
         this._bgClone.translation_x = -areaX;
         this._bgClone.translation_y = -areaY;
         this._winClone.translation_x = -areaX;
@@ -387,7 +407,10 @@ export class BlurPanel {
     }
 
     syncGeometry() {
-        if (!this._isShowable()) return;
+        if (!this._isShowable()) {
+            this.hideBlur();
+            return;
+        }
 
         this.blurActor.opacity = this.rootContainer === this.targetActor
             ? this.targetActor.opacity
@@ -486,6 +509,7 @@ export class BlurPanel {
         if (this.blurActor) {
             Main.sessionMode.disconnectObject(this);
             global.window_group.disconnectObject(this);
+            Main.layoutManager.overviewGroup.disconnectObject(this);
             if (Main.screenShield) Main.screenShield.disconnectObject(this);
             if (this._loaderActor) {
                 this._loaderActor.disconnectObject(this);
@@ -520,6 +544,12 @@ export class BlurPanel {
                 blur.destroy();
                 markActorDisposed(blur);
             }
+
+            if (isActorAlive(this._clipActor)) {
+                this._clipActor.destroy();
+                markActorDisposed(this._clipActor);
+            }
+            this._clipActor = null;
 
             this._effect = null;
             this._bgClone = null;

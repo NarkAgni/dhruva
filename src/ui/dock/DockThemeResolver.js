@@ -18,6 +18,7 @@
 
 
 import Gio from 'gi://Gio';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout } from '../../core/LayoutMode.js';
@@ -110,14 +111,17 @@ export function applyDynamicStyles(dockUI) {
 
     const isFullWidth = isFullBarLayout();
     const radius = isFullWidth ? 0 : (dockUI.settings ? dockUI.settings.get_int('border-radius') : 20);
-    const isBlurEnabled = dockUI.settings ? dockUI.settings.get_boolean('blur-enabled') : false;
+    const overviewMode = Main.layoutManager.overviewGroup.visible ? Settings.overviewBackground : 'default';
+    const isTransparent = overviewMode === 'transparent';
+    const isBlurEnabled = Settings.blurEnabled && overviewMode === 'default';
 
-    if (isBlurEnabled) {
+    if (isBlurEnabled || isTransparent) {
         dockUI.bgActor.add_style_class_name('dhruva-blur-active');
         dockUI.bgActor.set_style(
             'border-radius: ' + radius + 'px !important; ' +
             'background-color: transparent !important; ' +
             'background-image: none !important; ' +
+            'background-gradient-direction: none !important; ' +
             'border: none !important; ' +
             'box-shadow: none !important;'
         );
@@ -144,7 +148,7 @@ export function applyDynamicStyles(dockUI) {
         dockUI._chameleonAccent = null;
     }
 
-    if (!isBlurEnabled) {
+    if (!isBlurEnabled && !isTransparent) {
         const customConfig = {
             opacity,
             color1: hexToRgba(Settings.backgroundColor, opacity),

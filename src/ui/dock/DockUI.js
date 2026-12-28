@@ -66,6 +66,7 @@ const DOCK_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu'];
 const CURSOR_BURST_DELAYS = [50, 150, 300, 600, 1000, 1500, 2000];
 
 const BLUR_SETTING_KEYS = [
+    'overview-background',
     'blur-enabled',
     'blur-mode',
     'blur-static-source',

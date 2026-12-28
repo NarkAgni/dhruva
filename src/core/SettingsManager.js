@@ -168,6 +168,7 @@ const KEYS = {
     showHome: [BOOLEAN, 'show-home'],
     showMounts: [BOOLEAN, 'show-mounts'],
     blurEnabled: [BOOLEAN, 'blur-enabled'],
+    overviewBackground: [STRING, 'overview-background'],
     blurMode: [STRING, 'blur-mode'],
     blurIntensity: [DOUBLE, 'blur-intensity'],
     blurVibrancy: [DOUBLE, 'blur-vibrancy'],
