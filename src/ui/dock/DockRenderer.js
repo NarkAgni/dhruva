@@ -138,7 +138,7 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
         dh = isVert ? len : thick;
     }
 
-    const offset = Math.max(1, safeHeightPad - 4);
+    const offset = Math.max(1, safeHeightPad - 4) * Settings.uiScale;
     let tx = 0;
     let ty = 0;
     if (dockUI.dockPosition === 'BOTTOM') ty = offset;
@@ -529,7 +529,7 @@ function _partitionForOverflow(dockUI, desiredState) {
     }
 
     const isVertical = _isVerticalDock(dockUI);
-    const spacing = Settings.iconSpacing;
+    const spacing = Settings.iconSpacing * Settings.uiScale;
     const appSlot = _measureAppSlot(dockUI);
     const hysteresis = dockUI._overflowKeys ? appSlot / 2 : 0;
     const capacity = _measureFreeCorridor(dockUI, isVertical) - DOCK_BOX_EDGE_PADDING - hysteresis;

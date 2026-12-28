@@ -59,7 +59,7 @@ export class NativeActorState {
             for (const prop of [`min_${dim}_set`, `natural_${dim}_set`, `min_${dim}`, `natural_${dim}`])
                 this.track(actor, prop, () => actor[prop], original => { actor[prop] = original; });
         }
-        actor.set_size(width, height);
+        actor.set_size(...[width, height].map(size => (size > 0 ? size * Settings.uiScale : size)));
     }
 
     setVertical(box, isVertical) {
@@ -112,7 +112,7 @@ export class NativeActorState {
 
 
 export function panelItemMetrics() {
-    const iconSize = Settings.iconSize;
+    const iconSize = Settings.iconSize / Settings.uiScale;
     return {
         height: iconSize + 4,
         radius: Math.max(6, Math.min(10, Math.round(iconSize * 0.18))),

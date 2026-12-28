@@ -29,6 +29,11 @@ const INT = {
     empty: () => 0,
 };
 
+const PIXELS = {
+    ...INT,
+    read: (settings, key) => settings.get_int(key) * Settings.uiScale,
+};
+
 const DOUBLE = {
     read: (settings, key) => settings.get_double(key),
     write: (settings, key, value) => settings.set_double(key, value),
@@ -73,8 +78,8 @@ const KEYS = {
     panelWorkspaceIndicator: [BOOLEAN, 'panel-workspace-indicator'],
     panelIconAlignment: [STRING, 'panel-icon-alignment'],
     iconAlignment: [STRING, 'icon-alignment'],
-    dockMargin: [INT, 'dock-margin'],
-    iconSize: [INT, 'icon-size'],
+    dockMargin: [PIXELS, 'dock-margin'],
+    iconSize: [PIXELS, 'icon-size'],
     iconSpacing: [INT, 'icon-spacing'],
     dockPadding: [INT, 'dock-padding'],
     dockHeight: [INT, 'dock-height'],
@@ -94,7 +99,7 @@ const KEYS = {
     indicatorStyle: [STRING, 'indicator-style'],
     indicatorColorMode: [STRING, 'indicator-color-mode'],
     indicatorColor: [STRING, 'indicator-color'],
-    indicatorSize: [INT, 'indicator-size'],
+    indicatorSize: [PIXELS, 'indicator-size'],
     indicatorGlow: [BOOLEAN, 'indicator-glow'],
     showModuleSeparator: [BOOLEAN, 'show-module-separator'],
     showAppSeparator: [BOOLEAN, 'show-app-separator'],
@@ -122,7 +127,7 @@ const KEYS = {
     hoverAnimation: [BOOLEAN, 'hover-animation'],
     hoverZoomFactor: [DOUBLE, 'hover-zoom-factor'],
     hoverZoomStyle: [STRING, 'hover-zoom-style'],
-    hoverZoomRise: [INT, 'hover-zoom-rise'],
+    hoverZoomRise: [PIXELS, 'hover-zoom-rise'],
     hoverZoomWidth: [BOOLEAN, 'hover-zoom-width'],
     hoverZoomSmoothness: [DOUBLE, 'hover-zoom-smoothness'],
     hoverZoomRadius: [DOUBLE, 'hover-zoom-radius'],
@@ -155,7 +160,7 @@ const KEYS = {
     musicPillDoubleClickAction: [STRING, 'music-pill-double-click-action'],
     showTrash: [BOOLEAN, 'show-trash'],
     showDesktopButton: [BOOLEAN, 'show-desktop-button'],
-    desktopBtnWidth: [INT, 'desktop-btn-width'],
+    desktopBtnWidth: [PIXELS, 'desktop-btn-width'],
     showGridButton: [BOOLEAN, 'show-grid-button'],
     gridButtonPosition: [STRING, 'grid-button-position'],
     useOldGridIcon: [BOOLEAN, 'use-old-grid-icon'],
@@ -181,6 +186,7 @@ const KEYS = {
 
 export const Settings = {
     _settings: null,
+    uiScale: 1,
 
     init(settings) {
         this._settings = settings;
@@ -188,6 +194,7 @@ export const Settings = {
 
     destroy() {
         this._settings = null;
+        this.uiScale = 1;
     },
 };
 

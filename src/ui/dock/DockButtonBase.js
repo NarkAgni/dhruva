@@ -50,7 +50,7 @@ export function scaleHoverBg(hoverBg) {
 }
 
 export function getHoverBgRadius(iconSize) {
-    return Math.max(6, Math.min(10, Math.round(iconSize * 0.18)));
+    return Math.max(6, Math.min(10, Math.round(iconSize / Settings.uiScale * 0.18)));
 }
 
 export function getPreviewBoxOpacity() {

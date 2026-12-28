@@ -444,7 +444,7 @@ export function buildFolderButton(dockUI, folder) {
         });
     } else if (isEmojiText) {
         const actualEmoji = iconName.replace('emoji:', '');
-        const emojiFontSize = Math.max(18, Math.floor(iconSize * 0.76));
+        const emojiFontSize = Math.max(18, Math.floor(iconSize / scaleFactor * 0.76));
         const emojiLabel = new St.Label({
             text: actualEmoji,
             style: `font-size: ${emojiFontSize}px; padding: 0; margin: 0; text-align: center;`,
@@ -517,7 +517,7 @@ export function buildFolderButton(dockUI, folder) {
         const activeLetterScale = Math.max(0.28, Math.min(0.54, rawScale));
         const activeLetterColor = folder.letterColor || '#ffffff';
 
-        const baseFontSize = Math.max(14, Math.round(iconSize * activeLetterScale));
+        const baseFontSize = Math.max(14, Math.round(iconSize / scaleFactor * activeLetterScale));
         const renderFontSize = baseFontSize * 2;
 
         const letterLabel = new St.Label({
@@ -610,7 +610,7 @@ export function buildFolderButton(dockUI, folder) {
             }
         } else if (appCount === 2) {
             const itemSize = Math.round(iconSize * 0.36);
-            const spacing = Math.max(3, Math.round(iconSize * 0.08));
+            const spacing = Math.max(3, Math.round(iconSize / scaleFactor * 0.08));
 
             const hBox = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
@@ -630,7 +630,7 @@ export function buildFolderButton(dockUI, folder) {
             folderStack.add_child(hBox);
         } else if (appCount === 3) {
             const subSize = Math.round(iconSize * 0.32);
-            const spacing = Math.max(2, Math.round(iconSize * 0.06));
+            const spacing = Math.max(2, Math.round(iconSize / scaleFactor * 0.06));
 
             const pyramidStack = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
@@ -669,7 +669,7 @@ export function buildFolderButton(dockUI, folder) {
             folderStack.add_child(pyramidStack);
         } else {
             const subSize = Math.round(iconSize * 0.32);
-            const spacing = Math.max(2, Math.round(iconSize * 0.06));
+            const spacing = Math.max(2, Math.round(iconSize / scaleFactor * 0.06));
 
             const gridBox = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
