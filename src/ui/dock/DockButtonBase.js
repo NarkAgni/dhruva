@@ -27,6 +27,7 @@ import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
 const DEFAULT_HOVER_DURATION_MS = 200;
 const INDICATOR_EASE_MS = 160;
 const HOVER_BG_SCALE = 1.12;
+const HOVER_BG_GROWTH = 4;
 const INDICATOR_SIZE_RE = /width:\s*\d+px;\s*height:\s*\d+px;\s*/i;
 
 export function hoverBgStyle(color, radius) {
@@ -34,14 +35,11 @@ export function hoverBgStyle(color, radius) {
     return 'background-color: ' + color + '; border-radius: ' + radius + 'px; transition-duration: ' + duration + 'ms;';
 }
 
-export function setHoverBgLength(hoverBg, isVerticalDock, length) {
-    const prop = isVerticalDock ? 'height' : 'width';
-    hoverBg.remove_transition(prop);
-    if (Settings.hoverAnimation) {
-        hoverBg.ease({ [prop]: length, duration: DEFAULT_HOVER_DURATION_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
-    } else {
-        hoverBg[prop] = length;
-    }
+export function setHoverBgExpanded(hoverBg, isExpanded) {
+    const growth = HOVER_BG_GROWTH * Settings.uiScale;
+    const scale = isExpanded ? HOVER_BG_SCALE * (hoverBg.width + growth) / hoverBg.width : HOVER_BG_SCALE;
+    const duration = Settings.hoverAnimation ? DEFAULT_HOVER_DURATION_MS : 0;
+    hoverBg.ease({ scale_x: scale, scale_y: scale, duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
 }
 
 export function scaleHoverBg(hoverBg) {
@@ -51,7 +49,7 @@ export function scaleHoverBg(hoverBg) {
 }
 
 export function getHoverBgRadius(iconSize) {
-    return Math.max(6, Math.min(10, Math.round(iconSize * 0.18)));
+    return Math.max(6, Math.min(10, Math.round(iconSize / Settings.uiScale * 0.18)));
 }
 
 export function getPreviewBoxOpacity() {
@@ -65,6 +63,11 @@ export function previewBoxColor(color, alpha) {
 
 function getPreviewBoxBaseAlpha() {
     return Math.min(0.80, getPreviewBoxOpacity());
+}
+
+function restingBoxColor(indProps, isIndicatorActive) {
+    if (!isIndicatorActive || Settings.hoverZoom || !Settings.highlightRunningApps) return 'transparent';
+    return previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
 }
 
 export function stripIndicatorSize(style) {
@@ -159,7 +162,7 @@ export function counterScaleButtonIndicators(btn, dockPosition) {
     }
 }
 
-export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, expandedDim, isFocused = false) {
+export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, iconSize, isFocused = false) {
     let dotX = Clutter.ActorAlign.CENTER;
     let dotY = Clutter.ActorAlign.CENTER;
     if (dockPosition === 'BOTTOM') dotY = Clutter.ActorAlign.END;
@@ -181,8 +184,8 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     }
 
     const dotSize = isVerticalDock ? dh : dw;
-    const maxDots = Math.max(1, Math.floor((expandedDim + 4) / (dotSize + 4)));
-    const numDots = Math.max(1, Math.min(count, maxDots));
+    const maxDots = Math.max(1, Math.floor((iconSize + 4) / (dotSize + 4)));
+    const numDots = Settings.indicatorSingle ? 1 : Math.max(1, Math.min(count, maxDots));
 
     const dotBox = new St.BoxLayout({
         x_align: dotX,
@@ -212,25 +215,10 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
 }
 
 export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, indProps, dims) {
-    const { iconSize, isVerticalDock } = dims;
-
-    const compactExpanded = iconSize + 4;
-    const compactCollapsed = iconSize;
-    const tightCross = iconSize + 4;
-
-    const hoverZoom = Boolean(Settings.hoverZoom);
+    const { iconSize } = dims;
     const radius = getHoverBgRadius(iconSize);
 
-    let baseBg = 'transparent';
-    if (isIndicatorActive && !hoverZoom) {
-        baseBg = previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
-    }
-
-    const isExpanded = isIndicatorActive && !hoverZoom;
-    const currentDim = isExpanded ? compactExpanded : compactCollapsed;
-
-    const targetW = isVerticalDock ? tightCross : currentDim;
-    const targetH = isVerticalDock ? currentDim : tightCross;
+    const baseBg = restingBoxColor(indProps, isIndicatorActive);
 
     const hoverBg = new St.Widget({
         style_class: 'dock-hover-bg',
@@ -241,7 +229,7 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
     hoverBg._isHoverBg = true;
     hoverBg.set_pivot_point(0.5, 0.5);
     scaleHoverBg(hoverBg);
-    hoverBg.set_size(targetW, targetH);
+    hoverBg.set_size(iconSize, iconSize);
     hoverBg.set_x_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_y_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_style(hoverBgStyle(baseBg, radius));
@@ -251,9 +239,6 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
     btn._baseBg = baseBg;
     btn._hoverBg = hoverBg;
     btn._indProps = indProps;
-    btn._compactExpanded = compactExpanded;
-    btn._compactCollapsed = compactCollapsed;
-    btn._tightCross = tightCross;
 
     btn.connectObject('notify::hover', () => {
         if (btn.hover) dockUI.hoveredAppButton = btn;
@@ -261,9 +246,7 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
 
         if (Settings.hoverZoom) return;
 
-        if (Settings.hoverAnimation) {
-            setHoverBgLength(hoverBg, isVerticalDock, (btn._hasRunningIndicator || btn.hover) ? btn._compactExpanded : btn._compactCollapsed);
-        }
+        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, btn.hover);
 
         const activeIndProps = btn._indProps || indProps;
         const curRadius = getHoverBgRadius(iconSize);
@@ -295,21 +278,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     const appBox = btn._appBox || btn.get_child();
     if (!appBox || !isActorAlive(appBox)) return;
 
-    const dims = btn._dims || {
-        iconSize: Settings.iconSize,
-        pad: Math.max(Settings.dockHeight || 6, 4),
-        expandedDim: (Settings.iconSize || 48) + 4,
-        collapsedDim: Settings.iconSize || 48,
-        isVerticalDock
-    };
-
-    const compactExpanded = dims.iconSize + 4;
-    const compactCollapsed = dims.iconSize;
-    const tightCross = dims.iconSize + 4;
-
-    btn._compactExpanded = compactExpanded;
-    btn._compactCollapsed = compactCollapsed;
-    btn._tightCross = tightCross;
+    const { iconSize } = btn._dims;
 
     if (isIndicatorActive && indStyle === 'windows' && btn._indicatorActor && isActorAlive(btn._indicatorActor)) {
         syncDynamicIndicator(btn._indicatorActor, indProps, isVerticalDock, isFocused);
@@ -322,33 +291,21 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
 
         if (isIndicatorActive) {
             const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
-            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, compactExpanded, isFocused);
+            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused);
             appBox.add_child(dotBox);
             btn._indicatorActor = dotBox;
         }
     }
 
-    let baseBg = 'transparent';
-    if (isIndicatorActive && !hoverZoom) {
-        baseBg = previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
-    }
+    const baseBg = restingBoxColor(indProps, isIndicatorActive);
     btn._baseBg = baseBg;
 
     if (btn._hoverBg && isActorAlive(btn._hoverBg)) {
-        const curRadius = getHoverBgRadius(dims.iconSize);
-
-        if (isVerticalDock) {
-            btn._hoverBg.width = tightCross;
-        } else {
-            btn._hoverBg.height = tightCross;
-        }
+        const curRadius = getHoverBgRadius(iconSize);
 
         if (!btn.hover) {
             btn._hoverBg.set_style(hoverBgStyle(baseBg, curRadius));
         }
-        if (!hoverZoom) {
-            const isHoverExpanded = btn.hover && Settings.hoverAnimation;
-            setHoverBgLength(btn._hoverBg, isVerticalDock, (isIndicatorActive || isHoverExpanded) ? compactExpanded : compactCollapsed);
-        }
+        if (!hoverZoom) setHoverBgExpanded(btn._hoverBg, btn.hover && Settings.hoverAnimation);
     }
 };

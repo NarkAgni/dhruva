@@ -32,6 +32,8 @@ import { updateLayout } from './DockLayoutEngine.js';
 import ScrollManager from '../../core/ScrollManager.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout, isStartMenuEnabled } from '../../core/LayoutMode.js';
+import { FileDragFocus } from '../FileDragFocus.js';
+import { TapDetector } from '../shared/Touch.js';
 import { destroyExternalDrop } from '../ExternalDrop.js';
 import MonitorManager from '../../core/MonitorManager.js';
 import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
@@ -68,6 +70,7 @@ const DOCK_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu'];
 const CURSOR_BURST_DELAYS = [50, 150, 300, 600, 1000, 1500, 2000];
 
 const BLUR_SETTING_KEYS = [
+    'overview-background',
     'blur-enabled',
     'blur-mode',
     'blur-static-source',
@@ -87,7 +90,7 @@ const WATCHED_SETTINGS = [
     'lock-icons', 'show-apps-preview', 'click-effect', 'show-clock', 'use-24h-clock',
     'clock-position', 'clock-font-size', 'show-desktop-button', 'context-menu-size',
     'big-preview-size', 'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
-    'indicator-size', 'indicator-glow', 'isolate-workspaces',
+    'indicator-size', 'indicator-single', 'highlight-running-apps', 'indicator-glow', 'isolate-workspaces',
     'isolate-monitors', 'show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color', 'show-app-separator', 'separator-width',
     'show-module-separator', 'separator-height', 'dock-padding', 'dock-height', 'tooltip-opacity',
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
@@ -97,6 +100,8 @@ const WATCHED_SETTINGS = [
     'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color', 'show-independent-in-overview',
     'indicator-color-mode', 'autohide-animation-speed', 'window-effect-speed'
 ];
+
+const DARK_TEXT_CLASS = 'dhruva-dark-text';
 
 const STYLE_SETTINGS = [
     'background-color', 'background-opacity', 'context-menu-opacity', 'border-radius', 'stroke-color', 'stroke-opacity',
@@ -253,6 +258,37 @@ export default class DockUI {
         };
 
         ScrollManager.setupDockScroll(this);
+        this.isDarkText = false;
+        this._tapDetector = new TapDetector(this.actor, (button, target) => this._onTap(button, target),
+            () => !this.autoHideManager.isConcealed());
+        this._fileDragFocus = new FileDragFocus(this);
+    }
+
+    setDarkText(isDark) {
+        if (this.isDarkText === isDark) return;
+        this.isDarkText = isDark;
+
+        if (this.panelIntegrator) {
+            const { leftContainer, container } = this.panelIntegrator;
+            [leftContainer, container].filter(box => isActorAlive(box)).forEach(box => {
+                if (isDark) box.add_style_class_name(DARK_TEXT_CLASS);
+                else box.remove_style_class_name(DARK_TEXT_CLASS);
+            });
+        }
+        applyDynamicStyles(this);
+    }
+
+    _onTap(button, target) {
+        let actor = target;
+        while (actor !== this.actor && !actor._activateCallback) actor = actor.get_parent();
+        if (actor === this.actor || (actor._isOverflowBtn && !Settings.hoverZoom)) return;
+
+        if (this.activeContextMenu) {
+            this.activeContextMenu.hide();
+            return;
+        }
+        this.actor._lastIconClickTime = Date.now();
+        actor._activateCallback(button, 0);
     }
 
     hasActivePopupOrDrag() {
@@ -488,7 +524,7 @@ export default class DockUI {
             }
         });
 
-        this._connectSettings(['show-music-pill', 'music-pill-position'], () => {
+        const rebuildMusicPill = () => {
             if (this.musicPill) {
                 this.musicPill.destroy();
                 this.musicPill = null;
@@ -502,6 +538,10 @@ export default class DockUI {
                 this.dockManager.updatePosition();
                 return GLib.SOURCE_REMOVE;
             });
+        };
+        this._connectSettings(['show-music-pill', 'music-pill-position'], () => {
+            if (this.musicPill && !Settings.showMusicPill) this.musicPill.conceal(rebuildMusicPill);
+            else rebuildMusicPill();
         });
     }
 
@@ -939,10 +979,6 @@ export default class DockUI {
         if (this.boxActor) this.boxActor.disconnectObject(this);
         if (this.bgActor) this.bgActor.disconnectObject(this);
         if (this.actor) {
-            if (this.actor._launchTimeoutId) {
-                this.registry.remove(this.actor._launchTimeoutId);
-                this.actor._launchTimeoutId = null;
-            }
             this.actor.disconnectObject(this);
         }
         if (DockUI._instances) {
@@ -1000,6 +1036,8 @@ export default class DockUI {
         if (this.dockManager) this.dockManager.destroy();
         if (this.notificationManager) this.notificationManager.destroy();
 
+        this._tapDetector.destroy();
+        this._fileDragFocus.destroy();
         destroyExternalDrop(this);
         cleanupTrashEffects();
         teardownWindowEffects(this);

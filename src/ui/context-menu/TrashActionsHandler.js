@@ -20,6 +20,7 @@
 import St from 'gi://St';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -79,6 +80,7 @@ function confirmEmptyTrash() {
         style: 'font-size: 11.25pt; color: rgba(255, 255, 255, 0.75); text-align: center; margin-top: 4px;'
     });
     descLabel.clutter_text.line_wrap = true;
+    descLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
     descLabel.clutter_text.justify = true;
     content.add_child(descLabel);
 

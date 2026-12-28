@@ -72,7 +72,6 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
         const b = btns[i];
         if (!isActorAlive(b)) continue;
 
-        b.remove_all_transitions();
         b._flipOffset = 0;
         b._flipStartTime = null;
 
@@ -149,13 +148,16 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
         const baseW = dockActor.bgActor._baseW || dockActor.bgActor.width;
         const baseH = dockActor.bgActor._baseH || dockActor.bgActor.height;
 
+        const bg = dockActor.bgActor;
+        const isAtBase = bg.x === baseX && bg.y === baseY && bg.width === baseW && bg.height === baseH;
+
         if (duration === 0) {
             dockActor.bgActor.set_position(baseX, baseY);
             dockActor.bgActor.set_size(baseW, baseH);
             if (dockActor._dockUI && dockActor._dockUI.dockBlur) {
                 dockActor._dockUI.dockBlur.syncGeometry();
             }
-        } else {
+        } else if (!isAtBase) {
             dockActor.bgActor.ease({
                 x: baseX,
                 y: baseY,

@@ -19,6 +19,7 @@
 
 import Clutter from 'gi://Clutter';
 
+import { isActorAlive } from '../../core/Utils.js';
 import { Settings } from '../../core/SettingsManager.js';
 
 
@@ -35,6 +36,11 @@ export function clearTooltipDelay(dockActor) {
         dockActor._tooltipDelayId = 0;
     }
     dockActor._tooltipReady = false;
+}
+
+function isFadingOut(tooltip) {
+    const fade = tooltip.get_transition('opacity');
+    return Boolean(fade) && fade.get_interval().peek_final_value() === 0;
 }
 
 export function hideTooltip(dockActor) {
@@ -55,7 +61,7 @@ export function hideTooltip(dockActor) {
         dockActor._magTooltipBlur.blurActor.hide();
     }
 
-    if (dockActor._magTooltip && dockActor._magTooltip.visible) {
+    if (isActorAlive(dockActor._magTooltip) && dockActor._magTooltip.visible && !isFadingOut(dockActor._magTooltip)) {
         dockActor._magTooltip.remove_all_transitions();
         dockActor._magTooltip.ease({
             opacity: 0,
@@ -85,6 +91,8 @@ export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
     const lateralPad = Math.max(14, Math.min(26, Math.round(iconSize * 0.28)));
     const bridgePad = Math.max(8, Math.min(18, Math.round(iconSize * 0.18)));
 
+    const reach = (TOOLTIP_GAP + ICON_REACH_PX) * Settings.uiScale;
+
     const dockPos = Settings.dockPosition || 'BOTTOM';
     const [dax, day] = dockActor.get_transformed_position();
     const [daw, dah] = dockActor.get_transformed_size();
@@ -101,20 +109,20 @@ export function isPointerInDockTooltipBridge(dockActor, px, py, settings) {
         left = tx - lateralPad;
         right = tx + tw + lateralPad;
         top = ty + th - bridgePad;
-        bottom = Math.max(day - 2, ty + th + TOOLTIP_GAP + ICON_REACH_PX);
+        bottom = Math.max(day - 2, ty + th + reach);
     } else if (dockPos === 'TOP') {
         left = tx - lateralPad;
         right = tx + tw + lateralPad;
-        top = Math.min(day + dah + 2, ty - TOOLTIP_GAP - ICON_REACH_PX);
+        top = Math.min(day + dah + 2, ty - reach);
         bottom = ty + bridgePad;
     } else if (dockPos === 'LEFT') {
-        left = Math.min(dax + daw - bridgePad, tx - TOOLTIP_GAP - ICON_REACH_PX);
+        left = Math.min(dax + daw - bridgePad, tx - reach);
         right = tx + bridgePad;
         top = ty - lateralPad;
         bottom = ty + th + lateralPad;
     } else {
         left = tx + tw - bridgePad;
-        right = Math.max(dax + bridgePad, tx + tw + TOOLTIP_GAP + ICON_REACH_PX);
+        right = Math.max(dax + bridgePad, tx + tw + reach);
         top = ty - lateralPad;
         bottom = ty + th + lateralPad;
     }

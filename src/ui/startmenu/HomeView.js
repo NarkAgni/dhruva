@@ -32,8 +32,9 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import {
     vbox, hbox, label, button, iconButton, pillButton, sectionHeader,
     appIcon, folderIcon, thumbnail, relativeTime, fitWidth, isKeyboardEvent,
-    onSecondaryClick, horizontalScroller, revealOnFocus, rowContent, CONTENT_WIDTH, EDGE_PADDING,
+    onSecondaryClick, horizontalScroller, revealOnFocus, rowContent, animateIcon, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const COLUMNS = 6;
@@ -41,7 +42,8 @@ const PINNED_SPACING = 2;
 const CARD_SPACING = 10;
 const PINNED_ROWS = 2;
 const PAGE_SIZE = COLUMNS * PINNED_ROWS;
-const PAGE_MS = 250;
+const PAGE_MS = 320;
+const SESSION_MS = 220;
 const PAGE_EDGE = 24;
 const PAGE_DWELL_MS = 450;
 const WHEEL_COOLDOWN_MS = 300;
@@ -72,6 +74,7 @@ export class HomeView {
         this._wheelDelta = 0;
         this._dwellId = 0;
         this._dwellStep = 0;
+        this._isSessionOpen = false;
         this._timers = new TimeoutTracker();
         this._reorder = new GridReorder({
             order: () => this._order,
@@ -106,7 +109,7 @@ export class HomeView {
         this._content.add_child(this._recentAppsSection);
         this._content.add_child(this._continueSection);
 
-        this._sessionRow = hbox(`spacing: 8px; margin-right: ${EDGE_PADDING}px;`, { visible: false, x_align: Clutter.ActorAlign.END });
+        this._sessionRow = hbox(`spacing: 8px; margin-right: ${EDGE_PADDING}px;`, { visible: false, opacity: 0, clip_to_allocation: true, x_align: Clutter.ActorAlign.END });
         this.actor.add_child(this._sessionRow);
         this.actor.add_child(this._buildFooter());
 
@@ -133,7 +136,7 @@ export class HomeView {
             layout_manager: new Clutter.BinLayout(),
             clip_to_allocation: true,
             reactive: true,
-            width: CONTENT_WIDTH,
+            width: contentWidth(),
         });
         this._pager.add_child(this._pages);
         this._pager._revealChild = actor => this._showPageOf(actor);
@@ -151,7 +154,7 @@ export class HomeView {
         this._pageBoxes = [];
         const pageCount = Math.max(1, Math.ceil(this._order.length / PAGE_SIZE));
         for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
-            const page = vbox(`spacing: ${PINNED_SPACING}px;`, { width: CONTENT_WIDTH });
+            const page = vbox(`spacing: ${PINNED_SPACING}px;`, { width: contentWidth() });
             const keys = this._order.slice(pageIndex * PAGE_SIZE, (pageIndex + 1) * PAGE_SIZE);
             for (let start = 0; start < keys.length; start += COLUMNS) {
                 const row = hbox(`spacing: ${PINNED_SPACING}px;`);
@@ -163,7 +166,7 @@ export class HomeView {
         }
 
         this._page = Math.min(this._page, pageCount - 1);
-        this._pages.translation_x = -this._page * CONTENT_WIDTH;
+        this._pages.translation_x = -this._page * contentWidth();
         this._buildDots();
     }
 
@@ -194,10 +197,10 @@ export class HomeView {
         const page = Math.max(0, Math.min(this._pageBoxes.length - 1, index));
         if (page === this._page) return false;
 
-        const shift = (page - this._page) * CONTENT_WIDTH;
+        const shift = (page - this._page) * contentWidth();
         this._page = page;
         this._pages.remove_transition('translation-x');
-        this._pages.ease({ translation_x: -page * CONTENT_WIDTH, duration: PAGE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+        this._pages.ease({ translation_x: -page * contentWidth(), duration: PAGE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
         this._syncDots();
         this._reorder.shiftSlots(-shift, 0);
         return true;
@@ -295,7 +298,7 @@ export class HomeView {
         iconBox.add_child(this._runningDot('dhruva-start-dot', isRunning));
         content.add_child(iconBox);
         content.add_child(label(name, 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-        return button('dhruva-start-item', content, onClick, this, { width: CELL_WIDTH });
+        return animateIcon(button('dhruva-start-item', content, onClick, this, { width: CELL_WIDTH * Settings.uiScale }), icon, this);
     }
 
     _appCell(item) {
@@ -357,7 +360,7 @@ export class HomeView {
         const status = hbox('spacing: 6px;');
         if (isRunning) status.add_child(this._runningDot('dhruva-start-run-dot', true));
         status.add_child(label(
-            isRunning ? ngettext('%d window', '%d windows', windows).format(windows) : _('Recently used'),
+            isRunning ? ngettext('%d window', '%d windows', windows).format(windows) : app.get_description() || _('Recently used'),
             'dhruva-start-meta',
             { y_align: Clutter.ActorAlign.CENTER }
         ));
@@ -371,7 +374,7 @@ export class HomeView {
         icon.y_align = Clutter.ActorAlign.CENTER;
         content.add_child(icon);
         content.add_child(text);
-        const card = button('dhruva-start-card', content, () => this._menu.launchApp(app), this, { width: RECENT_CARD_WIDTH });
+        const card = animateIcon(button('dhruva-start-card', content, () => this._menu.launchApp(app), this, { width: RECENT_CARD_WIDTH * Settings.uiScale }), icon, this);
         onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.appMenuItems(app), x, y), this);
         return card;
     }
@@ -416,7 +419,7 @@ export class HomeView {
         const content = vbox('spacing: 8px;');
         content.add_child(thumbnail(entry, FILE_CARD_WIDTH - FILE_CARD_INSET, THUMB_HEIGHT, THUMB_RADIUS));
         content.add_child(caption);
-        const card = button('dhruva-start-card dhruva-start-file-card', content, () => this._menu.openFile(entry), this, { width: FILE_CARD_WIDTH });
+        const card = button('dhruva-start-card dhruva-start-file-card', content, () => this._menu.openFile(entry), this, { width: FILE_CARD_WIDTH * Settings.uiScale });
         onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.fileMenuItems(entry), x, y), this);
         return card;
     }
@@ -464,10 +467,26 @@ export class HomeView {
         if (this._sessionRow.get_n_children() === 0) {
             this._sessionActions().forEach(([, text, icon, run]) => this._sessionRow.add_child(pillButton(text, icon, () => this._runAction(run), this)));
         }
-        const isOpening = !this._sessionRow.visible;
-        this.actor.set_height(isOpening ? this.actor.height : -1);
-        this._sessionRow.visible = isOpening;
-        if (this._sessionRow.visible && isKeyboardEvent()) this._sessionRow.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
+        this._isSessionOpen = !this._isSessionOpen;
+        const isOpening = this._isSessionOpen;
+        const row = this._sessionRow;
+        row.remove_all_transitions();
+        if (!row.visible) {
+            this.actor.set_height(this.actor.height);
+            row.set({ visible: true, height: 0 });
+        }
+        row.ease({
+            height: isOpening ? row.get_first_child().get_preferred_height(-1)[1] : 0,
+            opacity: isOpening ? 255 : 0,
+            duration: SESSION_MS,
+            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            onComplete: () => {
+                if (isOpening) return;
+                row.hide();
+                this.actor.set_height(-1);
+            },
+        });
+        if (isOpening && isKeyboardEvent()) row.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
     }
 
     _runAction(run) {

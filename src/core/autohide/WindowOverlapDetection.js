@@ -84,6 +84,12 @@ export class WindowOverlapDetection {
         });
     }
 
+    isOverMaximizedWindow() {
+        const dockRect = this.getDockRect();
+        return dockRect !== null && getVisibleMonitorWindows(this.dockUI).some(win =>
+            isWindowMaximized(win) && rectsIntersect(this.dockUI.dockPosition, dockRect, win.get_frame_rect(), 0));
+    }
+
     shouldHide(mode) {
         if (mode === 'none') return false;
         if (mode === 'always') return true;

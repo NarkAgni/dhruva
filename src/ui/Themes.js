@@ -29,6 +29,10 @@ const DEFAULT_THEME_RAW = { r: 90, g: 100, b: 130 };
 const SLIDESHOW_IMAGE_RE = /<(?:file|from)>([\s\S]*?)<\/(?:file|from)>/;
 const SLIDESHOW_SIZE_RE = /<size[^>]*>([^<]+)<\/size>/;
 
+const gradientCss = (direction, start, end) => cfg =>
+    `background-color: rgba(0, 0, 0, 0); background-gradient-direction: ${direction}; ` +
+    `background-gradient-start: rgba(${start}, ${cfg.opacity}); background-gradient-end: rgba(${end}, ${cfg.opacity});`;
+
 export const DockThemes = {
     default: {
         name: 'Custom (From Settings)',
@@ -71,27 +75,27 @@ export const DockThemes = {
 
     dracula: {
         name: 'Dracula',
-        css: (cfg) => `background-color: rgba(0, 0, 0, 0); background-gradient-direction: horizontal; background-gradient-start: rgba(40, 42, 54, ${cfg.opacity}); background-gradient-end: rgba(68, 71, 90, ${cfg.opacity});`
+        css: gradientCss('horizontal', '40, 42, 54', '68, 71, 90')
     },
 
     'tokyo-night': {
         name: 'Tokyo Night',
-        css: (cfg) => `background-color: rgba(0, 0, 0, 0); background-gradient-direction: horizontal; background-gradient-start: rgba(26, 27, 38, ${cfg.opacity}); background-gradient-end: rgba(36, 40, 59, ${cfg.opacity});`
+        css: gradientCss('horizontal', '26, 27, 38', '36, 40, 59')
     },
 
     aurora: {
         name: 'Aurora',
-        css: (cfg) => `background-color: rgba(0, 0, 0, 0); background-gradient-direction: horizontal; background-gradient-start: rgba(11, 52, 58, ${cfg.opacity}); background-gradient-end: rgba(14, 90, 75, ${cfg.opacity});`
+        css: gradientCss('horizontal', '11, 52, 58', '14, 90, 75')
     },
 
     sunset: {
         name: 'Sunset',
-        css: (cfg) => `background-color: rgba(0, 0, 0, 0); background-gradient-direction: horizontal; background-gradient-start: rgba(30, 15, 40, ${cfg.opacity}); background-gradient-end: rgba(150, 50, 30, ${cfg.opacity});`
+        css: gradientCss('horizontal', '30, 15, 40', '150, 50, 30')
     },
 
     'slate-ocean': {
         name: 'Slate Ocean',
-        css: (cfg) => `background-color: rgba(0, 0, 0, 0); background-gradient-direction: vertical; background-gradient-start: rgba(15, 32, 56, ${cfg.opacity}); background-gradient-end: rgba(28, 58, 90, ${cfg.opacity});`
+        css: gradientCss('vertical', '15, 32, 56', '28, 58, 90')
     },
 
     chameleon: {

@@ -114,7 +114,10 @@ function buildAboutAuthor(prefs, page) {
 
     group.add(new Adw.ActionRow({
         title: _('Features'),
-        subtitle: _('Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder'),
+        subtitle: _('Per-app running indicators · Hover zoom magnification · Window minimize effects (Magic Lamp, Snake, Vortex &amp; more) · ' +
+            'Icon click animations (Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge pressure reveal · ' +
+            'Chameleon theme (wallpaper colour matching) · Full-width dock mode · Multi-monitor support · Custom folders, Trash, Desktop button &amp; App Grid · ' +
+            'Workspace isolation · Aero Peek window previews · Lock icons to prevent accidental reorder'),
         icon_name: 'starred-symbolic'
     }));
 
@@ -128,7 +131,7 @@ function buildAboutAuthor(prefs, page) {
 function buildAboutDonations(page, window) {
     const group = new Adw.PreferencesGroup({
         title: _('Support Development'),
-        description: _('If you enjoy Dhruva, consider buying me a coffee ☕ or sending crypto!')
+        description: _('If you enjoy Dhruva, consider buying me a coffee or sending crypto!')
     });
     page.add(group);
 

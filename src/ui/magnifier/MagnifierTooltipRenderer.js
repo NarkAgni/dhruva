@@ -27,12 +27,13 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
 import { Settings } from '../../core/SettingsManager.js';
-import WorkspaceFilter from '../../core/WorkspaceFilter.js';
+import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
 import { getWindowMonitorIndex } from '../../core/WindowMonitor.js';
-import { FrameTicker } from '../../core/FrameTicker.js';
+import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
+import { createWindowControl } from '../context-menu/ContextMenuItems.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { isActorAlive, setBoxVertical, getBoxVertical, hexToRgba } from '../../core/Utils.js';
@@ -49,36 +50,11 @@ function parseRgba(str) {
     return m ? m.map(Number) : [0, 0, 0, 0];
 }
 
-export function createWindowControl(iconName, rgbColor, onClick, bindObj) {
-    const btn = new St.Button({
-        child: new St.Icon({ icon_name: iconName, icon_size: 13, style: 'color: rgba(255,255,255,1.0);' }),
-        style_class: 'context-menu-win-control-btn',
-        style: `background-color: rgba(${rgbColor}, 0.40);`,
-        reactive: true,
-        x_align: Clutter.ActorAlign.CENTER,
-        y_align: Clutter.ActorAlign.CENTER
-    });
-    const target = bindObj || btn;
-    if (onClick) btn.connectObject('clicked', onClick, target);
-
-    btn.connectObject('enter-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.75); border-radius: 999px; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 4px 10px rgba(0,0,0,0.45); transition-duration: 150ms;`);
-        btn.ease({ scale_x: 1.1, scale_y: 1.1, duration: 120 });
-        return Clutter.EVENT_PROPAGATE;
-    }, target);
-
-    btn.connectObject('leave-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.40); border-radius: 999px; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 5px rgba(0,0,0,0.25); transition-duration: 150ms;`);
-        btn.ease({ scale_x: 1.0, scale_y: 1.0, duration: 120 });
-        return Clutter.EVENT_PROPAGATE;
-    }, target);
-    return btn;
-}
-
 export function createTooltipActor(dockActor, settings) {
     const tooltip = new St.Widget({
         layout_manager: new Clutter.BinLayout(),
         visible: false,
+        opacity: 0,
         reactive: true,
         track_hover: true,
         style: 'background-color: transparent;'
@@ -222,7 +198,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
     dockActor._magTooltipBg._bgRgba = bgRgba;
     dockActor._magTooltipBg._strokeRgba = strokeRgba;
-    dockActor._magTooltipBg._sWidth = sWidth;
+    dockActor._magTooltipBg._sWidth = sWidth * Settings.uiScale;
     applyTooltipCairoDrawing(dockActor._magTooltipBg, settings);
 
     let padBottom = 12;
@@ -240,7 +216,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
     let windows = [];
     if (btn._delegate && btn._delegate.app && btn._delegate.app.get_windows) {
-        windows = btn._delegate.app.get_windows() || [];
+        windows = filterTaskbarWindows(btn._delegate.app.get_windows() || []);
 
         if (windows.length > 0) {
             if (Settings.isolateMonitors && dockActor._dockUI) {
@@ -279,10 +255,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                     thumbH = customSize * 0.8;
                     thumbW = (w / h) * thumbH;
                 }
-                clone.set_size(thumbW, thumbH);
+                clone.set_size(thumbW * Settings.uiScale, thumbH * Settings.uiScale);
                 thumbBtn.set_child(new St.Bin({ child: clone, style: 'border-radius: 6px; overflow: hidden;' }));
             } else {
-                thumbBtn.set_size(customSize, customSize * 0.6);
+                thumbBtn.set_size(customSize * Settings.uiScale, customSize * 0.6 * Settings.uiScale);
             }
 
             let winTitleText = win.get_title() || _('Window');
@@ -356,7 +332,8 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             thumbContainer.add_child(controlsBin);
 
             thumbContainer.connectObject('enter-event', () => {
-                thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); transition-duration: 150ms; box-shadow: 0 4px 12px rgba(0,0,0,0.4);');
+                thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); ' +
+                    'transition-duration: 150ms; box-shadow: 0 4px 12px rgba(0,0,0,0.4);');
                 controlsBox.ease({ opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK });
                 winTitleLbl.ease({ opacity: 0, duration: 150 });
                 if (dockActor._magPeekManager) dockActor._magPeekManager.startPeek(win);
@@ -489,7 +466,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
         const dockPosStr = Settings.dockPosition || 'BOTTOM';
         const btnClassStr = btn.get_style_class_name ? btn.get_style_class_name() : (btn.style_class || '');
-        const gapAmt = (btnClassStr.includes('clock-module') || appName === 'Date & Time') ? 24 : 22;
+        const gapAmt = (btnClassStr.includes('clock-module') || appName === 'Date & Time' ? 24 : 22) * Settings.uiScale;
 
         let tx = 0;
         let ty = 0;
@@ -506,11 +483,18 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         if (ty < 10) ty = 10;
         if (ty + th > global.stage.height - 10) ty = global.stage.height - th - 10;
 
+        const arrowPadding = MIN_ARROW_PADDING * Settings.uiScale;
         const arrowCenter = (dockPosStr === 'BOTTOM' || dockPosStr === 'TOP')
-            ? Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)))
-            : Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
+            ? Math.round(Math.max(arrowPadding, Math.min(iconCenterX - tx, tw - arrowPadding)))
+            : Math.round(Math.max(arrowPadding, Math.min(iconCenterY - ty, th - arrowPadding)));
 
-        dockActor._magTooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        if (dockActor._tooltipJustShown) {
+            dockActor._tooltipJustShown = false;
+            dockActor._magTooltip.set_position(tx, ty);
+            dockActor._magTooltip.set_size(tw, th);
+        } else {
+            dockActor._magTooltip.ease({ x: tx, y: ty, width: tw, height: th, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        }
         if (dockActor._magTooltipBg._arrowCenter !== arrowCenter) {
             dockActor._magTooltipBg._arrowCenter = arrowCenter;
             dockActor._magTooltipBg.queue_repaint();
@@ -528,7 +512,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     };
 
     if (dockActor._tooltipTicker) dockActor._tooltipTicker.setCallback(trackPos);
-    else dockActor._tooltipTicker = new FrameTicker(dockActor, trackPos);
+    else dockActor._tooltipTicker = new StageFrameWatcher(trackPos);
     dockActor._tooltipTicker.start();
 }
 

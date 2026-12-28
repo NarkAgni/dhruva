@@ -35,7 +35,7 @@ import MultiMonitorController from './src/core/MultiMonitorController.js';
 const SHORTCUT_KEY = 'toggle-independent-dock-shortcut';
 const MONITORS_SETTLE_MS = 500;
 
-const RELOAD_KEYS = ['dock-position', 'independent-dock', 'full-width', 'hybrid-panel-mode', 'start-menu'];
+const RELOAD_KEYS = ['dock-position', 'independent-dock', 'full-width', 'hybrid-panel-mode', 'start-menu', 'start-menu-in-dock'];
 
 export default class DhruvaExtension extends Extension {
     enable() {
@@ -70,21 +70,6 @@ export default class DhruvaExtension extends Extension {
         this._quickLaunchManager = new QuickLaunchManager(this._settings, () => this._monitorController.getQuickLaunchDock());
     }
 
-    _syncShortcut() {
-        if (this._isShortcutRegistered) {
-            Main.wm.removeKeybinding(SHORTCUT_KEY);
-            this._isShortcutRegistered = false;
-        }
-
-        const [accelerator] = this._settings.get_strv(SHORTCUT_KEY);
-        if (!accelerator || !accelerator.trim()) return;
-
-        Main.wm.addKeybinding(SHORTCUT_KEY, this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
-            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
-            () => { Settings.independentDock = !Settings.independentDock; });
-        this._isShortcutRegistered = true;
-    }
-
     disable() {
         if (this._isShortcutRegistered) Main.wm.removeKeybinding(SHORTCUT_KEY);
         this._isShortcutRegistered = false;
@@ -102,5 +87,20 @@ export default class DhruvaExtension extends Extension {
         destroyUtils();
         Settings.destroy();
         this._settings = null;
+    }
+
+    _syncShortcut() {
+        if (this._isShortcutRegistered) {
+            Main.wm.removeKeybinding(SHORTCUT_KEY);
+            this._isShortcutRegistered = false;
+        }
+
+        const [accelerator] = this._settings.get_strv(SHORTCUT_KEY);
+        if (!accelerator || !accelerator.trim()) return;
+
+        Main.wm.addKeybinding(SHORTCUT_KEY, this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
+            () => { Settings.independentDock = !Settings.independentDock; });
+        this._isShortcutRegistered = true;
     }
 }

@@ -25,7 +25,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import FolderMenu from '../folder-menu/FolderMenu.js';
-import ScrollManager from '../../core/ScrollManager.js';
+import ScrollManager, { cycleAppWindows } from '../../core/ScrollManager.js';
 import { Settings } from '../../core/SettingsManager.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
@@ -228,10 +228,6 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
         }
     }
 
-    const dockHeightPad = Settings.dockHeight || 6;
-    const pad = Math.max(dockHeightPad, 4);
-    const expandedDim = iconSize + pad * 2;
-    const collapsedDim = iconSize + 2;
     const isIndicatorActive = isRunning && showIndicators;
 
     appBox.add_child(iconWrapper);
@@ -240,7 +236,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     if (isIndicatorActive) {
         const indStyle = Settings.indicatorStyle || 'dot';
         const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : finalActiveWindows.length;
-        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, expandedDim, isFocused);
+        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused);
         appBox.add_child(dotBox);
     }
 
@@ -253,7 +249,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     btn._hasRunningIndicator = isIndicatorActive;
     attachCrispIcon(btn, icon, iconSize, renderSize);
 
-    const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock };
+    const dims = { iconSize, isVerticalDock };
     btn._dims = dims;
 
     attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, indProps, dims);
@@ -263,7 +259,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     };
     btn._delegate = {
         app,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
         updateRunningState: btn._updateRunningState,
     };
 
@@ -287,13 +283,13 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
         if (shouldPauseMagnifier) {
             setMagnifierPauseState(dockUI.actor, 'app-launch', true);
 
-            if (dockUI.actor._launchTimeoutId) {
-                dockUI.registry.remove(dockUI.actor._launchTimeoutId);
-                dockUI.actor._launchTimeoutId = 0;
+            if (dockUI._launchTimeoutId) {
+                dockUI.registry.remove(dockUI._launchTimeoutId);
+                dockUI._launchTimeoutId = 0;
             }
 
-            dockUI.actor._launchTimeoutId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, LAUNCH_PAUSE_TIMEOUT_MS, () => {
-                dockUI.actor._launchTimeoutId = 0;
+            dockUI._launchTimeoutId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, LAUNCH_PAUSE_TIMEOUT_MS, () => {
+                dockUI._launchTimeoutId = 0;
                 if (!isActorAlive(dockUI.actor)) return GLib.SOURCE_REMOVE;
 
                 const owner = dockUI._launchUnpause;
@@ -339,7 +335,9 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
             const activeWin = windows.find(w => w === focusWin);
             const firstUnminimized = windows.find(w => !w.minimized);
 
-            if (activeWin && !activeWin.minimized) {
+            if (Settings.clickCycleWindows && activeWin && windows.length > 1) {
+                cycleAppWindows(windows, 1);
+            } else if (activeWin && !activeWin.minimized) {
                 animateMinimize(activeWin, btn, dockUI.dockPosition);
             } else if (firstUnminimized) {
                 animateRestore(firstUnminimized, btn, dockUI.dockPosition);
@@ -448,7 +446,7 @@ export function buildFolderButton(dockUI, folder) {
         });
     } else if (isEmojiText) {
         const actualEmoji = iconName.replace('emoji:', '');
-        const emojiFontSize = Math.max(18, Math.floor(iconSize * 0.76));
+        const emojiFontSize = Math.max(18, Math.floor(iconSize / scaleFactor * 0.76));
         const emojiLabel = new St.Label({
             text: actualEmoji,
             style: `font-size: ${emojiFontSize}px; padding: 0; margin: 0; text-align: center;`,
@@ -521,7 +519,7 @@ export function buildFolderButton(dockUI, folder) {
         const activeLetterScale = Math.max(0.28, Math.min(0.54, rawScale));
         const activeLetterColor = folder.letterColor || '#ffffff';
 
-        const baseFontSize = Math.max(14, Math.round(iconSize * activeLetterScale));
+        const baseFontSize = Math.max(14, Math.round(iconSize / scaleFactor * activeLetterScale));
         const renderFontSize = baseFontSize * 2;
 
         const letterLabel = new St.Label({
@@ -614,7 +612,7 @@ export function buildFolderButton(dockUI, folder) {
             }
         } else if (appCount === 2) {
             const itemSize = Math.round(iconSize * 0.36);
-            const spacing = Math.max(3, Math.round(iconSize * 0.08));
+            const spacing = Math.max(3, Math.round(iconSize / scaleFactor * 0.08));
 
             const hBox = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
@@ -634,7 +632,7 @@ export function buildFolderButton(dockUI, folder) {
             folderStack.add_child(hBox);
         } else if (appCount === 3) {
             const subSize = Math.round(iconSize * 0.32);
-            const spacing = Math.max(2, Math.round(iconSize * 0.06));
+            const spacing = Math.max(2, Math.round(iconSize / scaleFactor * 0.06));
 
             const pyramidStack = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
@@ -673,7 +671,7 @@ export function buildFolderButton(dockUI, folder) {
             folderStack.add_child(pyramidStack);
         } else {
             const subSize = Math.round(iconSize * 0.32);
-            const spacing = Math.max(2, Math.round(iconSize * 0.06));
+            const spacing = Math.max(2, Math.round(iconSize / scaleFactor * 0.06));
 
             const gridBox = new St.BoxLayout({
                 x_align: Clutter.ActorAlign.CENTER,
@@ -788,10 +786,6 @@ export function buildFolderButton(dockUI, folder) {
     iconWrapper._baseTy = indProps.iconTy;
     iconWrapper.add_child(iconBin);
 
-    const dockHeightPad = Settings.dockHeight || 6;
-    const pad = Math.max(dockHeightPad, 4);
-    const expandedDim = iconSize + pad * 2;
-    const collapsedDim = iconSize + 2;
     const isIndicatorActive = runningAppsCount > 0 && showIndicators;
 
     appBox.add_child(iconWrapper);
@@ -801,7 +795,7 @@ export function buildFolderButton(dockUI, folder) {
 
     if (isIndicatorActive) {
         const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.min(runningAppsCount, 3);
-        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, expandedDim, isAnyFolderAppFocused);
+        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isAnyFolderAppFocused);
 
         if (!isAnyFolderAppFocused && indStyle !== 'line' && indStyle !== 'windows' && folderRunningApps.length > 1) {
             const dots = dotBox.get_children();
@@ -824,7 +818,7 @@ export function buildFolderButton(dockUI, folder) {
     btn._isFolder = true;
     btn._folderData = folder;
 
-    const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock };
+    const dims = { iconSize, isVerticalDock };
     btn._dims = dims;
 
     if (hasCustomIcon) {
@@ -841,7 +835,7 @@ export function buildFolderButton(dockUI, folder) {
         isFolder: true,
         folderData: folder,
         button: btn,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
         updateRunningState: () => {
             const currentFocusWin = global.display.get_focus_window();
             const appsList = [];

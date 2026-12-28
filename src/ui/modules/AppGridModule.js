@@ -30,7 +30,7 @@ import { isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { getOverviewStateAdjustment, resetOverviewSearch } from '../../core/Compat.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
-import { getHoverBgRadius, hoverBgStyle, setHoverBgLength, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
+import { getHoverBgRadius, hoverBgStyle, setHoverBgExpanded, scaleHoverBg, getPreviewBoxOpacity, previewBoxColor, attachCrispIcon } from '../dock/DockButtonBase.js';
 
 
 const OVERVIEW_APPS_EASE_DURATION_MS = 250;
@@ -122,14 +122,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     });
     appBox.set_pivot_point(0.5, 0.5);
 
-    const isVerticalDock = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
-    const compactExpanded = iconSize + 4;
-    const compactCollapsed = iconSize;
-    const tightCross = iconSize + 4;
     const radius = getHoverBgRadius(iconSize);
-
-    const targetW = isVerticalDock ? tightCross : compactCollapsed;
-    const targetH = isVerticalDock ? compactCollapsed : tightCross;
 
     const hoverBg = new St.Widget({
         style_class: 'dock-hover-bg',
@@ -140,7 +133,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     hoverBg._isHoverBg = true;
     hoverBg.set_pivot_point(0.5, 0.5);
     scaleHoverBg(hoverBg);
-    hoverBg.set_size(targetW, targetH);
+    hoverBg.set_size(iconSize, iconSize);
     hoverBg.set_x_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_y_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_style(hoverBgStyle('transparent', radius));
@@ -167,9 +160,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     gridModule.connectObject('notify::hover', () => {
         if (Settings.hoverZoom) return;
 
-        if (Settings.hoverAnimation) {
-            setHoverBgLength(hoverBg, isVerticalDock, gridModule.hover ? compactExpanded : compactCollapsed);
-        }
+        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, gridModule.hover);
 
         const curRadius = getHoverBgRadius(iconSize);
         if (gridModule.hover) {
@@ -184,11 +175,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     const resetGridHoverBg = () => {
         const curRadius = getHoverBgRadius(iconSize);
         hoverBg.remove_all_transitions();
-        if (isVerticalDock) {
-            hoverBg.set_height(compactCollapsed);
-        } else {
-            hoverBg.set_width(compactCollapsed);
-        }
+        scaleHoverBg(hoverBg);
         hoverBg.set_style(
             'background-color: transparent; ' +
             'border-radius: ' + curRadius + 'px; ' +

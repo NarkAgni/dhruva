@@ -27,11 +27,13 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import PeekManager from '../../core/PeekManager.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
+import { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { attachTrashActions } from './TrashActionsHandler.js';
 import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
-import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
+import { setBoxVertical, isActorAlive, connectEscape } from '../../core/Utils.js';
 import { createThumbnailScroll } from './WindowThumbnailBuilder.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
@@ -40,7 +42,6 @@ import { createIconMenuItem, createMenuItem, addSeparator } from './ContextMenuI
 
 
 const DEFAULT_PANEL_WIDTH = 280;
-const POS_TRACKER_INTERVAL_MS = 16;
 const ARROW_HEIGHT = 12;
 const ARROW_WIDTH = 24;
 
@@ -100,6 +101,7 @@ export default class AppContextMenu {
             'destroy', () => this._cleanup(),
             this
         );
+        connectEscape(this.actor, () => this.hide(), this);
 
         Main.sessionMode.connectObject('updated', () => {
             this.hide();
@@ -144,9 +146,9 @@ export default class AppContextMenu {
             this.timers.remove(this._showDelayId);
             this._showDelayId = null;
         }
-        if (this._posTrackerId) {
-            this.timers.remove(this._posTrackerId);
-            this._posTrackerId = null;
+        if (this._posTracker) {
+            this._posTracker.destroy();
+            this._posTracker = null;
         }
         this.timers.destroy();
 
@@ -226,7 +228,7 @@ export default class AppContextMenu {
         this.panel.add_child(titleBox);
         addSeparator(this.panel);
 
-        const windows = this._pickerWindows || this.app.get_windows();
+        const windows = this._pickerWindows || filterTaskbarWindows(this.app.get_windows());
         if (windows.length > 0) {
             const customSize = Settings.contextMenuSize;
             this._dynamicPanelWidth = Math.max(200, (windows.length === 1 ? customSize : (customSize * 2) + 12) + 24 + 16);
@@ -324,7 +326,7 @@ export default class AppContextMenu {
             addSeparator(this.panel);
         }
 
-        if ((this.app.get_id ? this.app.get_id() : '') === 'dhruva-module-recycle-bin') {
+        if (this.buttonActor._isTrash) {
             attachTrashActions(this);
         }
 
@@ -388,7 +390,7 @@ export default class AppContextMenu {
                         mode: Clutter.AnimationMode.EASE_IN_CUBIC,
                         onComplete: () => {
                             if (isActorAlive(targetBtn)) {
-                                const parent = targetBtn.get_parent ? targetBtn.get_parent() : null;
+                                const parent = targetBtn.get_parent();
                                 if (parent) parent.remove_child(targetBtn);
                                 targetBtn.destroy();
                             }
@@ -543,6 +545,7 @@ export default class AppContextMenu {
         let gap = DOCK_ICON_GAP;
         if (isInsidePopup) gap = POPUP_ICON_GAP;
         else if (isInsideFolder || isAppGrid) gap = FOLDER_ICON_GAP;
+        gap *= Settings.uiScale;
 
         let posX = btnX + (btnW / 2) - (panelW / 2);
         let posY = btnY;
@@ -567,6 +570,7 @@ export default class AppContextMenu {
         if (posX < monitor.x + gap) posX = monitor.x + gap;
         if (posX + panelW > monitor.x + monitor.width - gap) posX = monitor.x + monitor.width - panelW - gap;
         if (dockPos !== 'BOTTOM' && posY + panelH > monitor.y + monitor.height - gap) posY = monitor.y + monitor.height - panelH - gap;
+        if (dockPos !== 'BOTTOM' && posY < monitor.y + gap) posY = monitor.y + gap;
 
         posX = Math.round(posX);
         posY = Math.round(posY);
@@ -629,8 +633,7 @@ export default class AppContextMenu {
                     if (parent) parent.set_child_above_sibling(this.actor, null);
                 } else {
                     const sibling = this.dockUI.actor;
-                    const siblingParent = sibling && sibling.get_parent ? sibling.get_parent() : null;
-                    if (parent && sibling && parent === siblingParent) parent.set_child_below_sibling(this.actor, sibling);
+                    if (parent && parent === sibling.get_parent()) parent.set_child_below_sibling(this.actor, sibling);
                 }
 
                 this.dockUI.actor.connectObject('button-press-event', (_a, event) => {
@@ -663,18 +666,15 @@ export default class AppContextMenu {
 
             this.menuContainer.ease({ opacity: 255, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
-            this._posTrackerId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, POS_TRACKER_INTERVAL_MS, () => {
-                if (this._isHiding || !this.actor || !isActorAlive(this.actor)) {
-                    this._posTrackerId = null;
-                    return GLib.SOURCE_REMOVE;
-                }
+            this._posTracker = new StageFrameWatcher(() => {
                 this._updatePosition();
-                return GLib.SOURCE_CONTINUE;
+                return !this._isHiding;
             });
+            this._posTracker.start();
 
             return GLib.SOURCE_REMOVE;
         };
@@ -691,9 +691,9 @@ export default class AppContextMenu {
                 this._showDelayId = 0;
             }
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
 
             if (this.dockUI && isActorAlive(this.dockUI.actor)) {

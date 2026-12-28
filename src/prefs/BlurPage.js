@@ -31,7 +31,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 import { onSettingChanged } from './SettingsSignals.js';
 import { userDataDir } from '../core/DataPaths.js';
 import {
-    fmt, addGroup, addGroupReset, showWhen, bindChoice, addChoiceCards, addSliderRow, addColorRow,
+    fmt, addGroup, addGroupReset, showWhen, bindChoice, addComboRow, addSliderRow, addColorRow,
     parseColor, roundedRect, paintBackdrop, MOCK_ICON_COLORS,
 } from './PrefsWidgets.js';
 
@@ -82,6 +82,7 @@ class BlurPreview {
         this._bgSettings = bgSettings;
         this._ifaceSettings = ifaceSettings;
         this._source = null;
+        this._overviewActive = false;
         this._sourceDirty = true;
         this._cacheKey = '';
         this._sharp = null;
@@ -101,6 +102,11 @@ class BlurPreview {
 
     redraw() {
         this.widget.queue_draw();
+    }
+
+    setOverview(active) {
+        this._overviewActive = active;
+        this.redraw();
     }
 
     _wallpaperPath() {
@@ -153,7 +159,9 @@ class BlurPreview {
 
     _draw(cr, w, h) {
         const s = this._settings;
-        const isEnabled = s.get_boolean('blur-enabled');
+        const overviewMode = this._overviewActive ? s.get_string('overview-background') : 'default';
+        const isTransparent = overviewMode === 'transparent';
+        const isEnabled = s.get_boolean('blur-enabled') && overviewMode === 'default';
         this._ensureImages(w, h);
 
         roundedRect(cr, 0, 0, w, h, PREVIEW_RADIUS);
@@ -188,14 +196,15 @@ class BlurPreview {
             const tint = parseColor(s.get_string('blur-tint-color'));
             cr.setSourceRGBA(tint.red, tint.green, tint.blue, s.get_double('blur-tint-opacity') * 0.7);
             cr.paint();
-        } else {
-            cr.setSourceRGBA(0.12, 0.12, 0.15, 0.88);
+        } else if (!isTransparent) {
+            const color = parseColor(s.get_string('background-color'));
+            cr.setSourceRGBA(color.red, color.green, color.blue, s.get_int('background-opacity') / 100);
             cr.paint();
         }
         cr.restore();
 
         this._drawIcons(cr, dockX, dockY, dockW, dockH);
-        if (!isPanel) this._drawEdge(cr, dockX, dockY, dockW, dockH, dockR, isEnabled);
+        if (!isPanel && !isTransparent) this._drawEdge(cr, dockX, dockY, dockW, dockH, dockR, isEnabled);
         this._drawBadge(cr, isEnabled);
     }
 
@@ -244,6 +253,10 @@ class BlurPreview {
     _drawBadge(cr, isEnabled) {
         let text = _('Blur off');
         if (isEnabled) text = this._settings.get_string('blur-mode') === 'static' ? _('Static blur') : _('Dynamic blur');
+        if (this._overviewActive) {
+            if (this._settings.get_string('overview-background') === 'transparent') text = _('Transparent');
+            text = `${_('Overview')} · ${text}`;
+        }
 
         const layout = PangoCairo.create_layout(cr);
         layout.set_text(text, -1);
@@ -279,29 +292,66 @@ export function buildBlurPage(window, settings) {
     const ifaceSettings = new Gio.Settings({ schema: 'org.gnome.desktop.interface' });
     const preview = new BlurPreview(settings, bgSettings, ifaceSettings);
 
-    const heroGroup = addGroup(page, _('Blur Material'), _('Frosted glass behind the dock, menus and panels'));
+    const heroGroup = addGroup(page, _('Blur Material'), _('Preview changes as you adjust the settings'));
+    const heroControls = new Gtk.Box({ spacing: 12, valign: Gtk.Align.CENTER });
+    const overviewPreview = new Gtk.ToggleButton({
+        label: _('Overview'),
+        tooltip_text: _('Preview the overview appearance'),
+    });
+    overviewPreview.connect('toggled', () => preview.setOverview(overviewPreview.get_active()));
     const enableSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
     settings.bind('blur-enabled', enableSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
-    heroGroup.set_header_suffix(enableSwitch);
+    heroControls.append(overviewPreview);
+    heroControls.append(enableSwitch);
+    heroGroup.set_header_suffix(heroControls);
     heroGroup.add(preview.widget);
 
     const isBlurOn = () => settings.get_boolean('blur-enabled');
 
+    const overviewGroup = addGroup(page, _('Overview'));
+    addComboRow(overviewGroup, settings, 'overview-background', _('Background'),
+        _('Dock appearance while the overview is open'), [
+            { value: 'default', name: _('All Effects') },
+            { value: 'no-blur', name: _('Blur Disabled') },
+            { value: 'transparent', name: _('Transparent') },
+        ]);
+    addGroupReset(overviewGroup, settings, ['overview-background']);
+
     const modeGroup = addGroup(page, _('Mode'));
-    addChoiceCards(modeGroup, settings, 'blur-mode', [
-        {
-            value: 'dynamic',
-            icon: 'view-refresh-symbolic',
-            title: _('Dynamic'),
-            description: _('Follows windows and wallpaper behind the dock in real time'),
-        },
-        {
-            value: 'static',
-            icon: 'image-x-generic-symbolic',
-            title: _('Static'),
-            description: _('Blurs a fixed image once. Lightest on battery and GPU'),
-        },
-    ]);
+    const modeBox = new Gtk.Box({ spacing: 8, homogeneous: true });
+    const modeButtons = new Map();
+    let firstModeButton = null;
+    for (const mode of [
+        { value: 'dynamic', title: _('Dynamic'), icon: 'view-refresh-symbolic', description: _('Follows windows and wallpaper behind the dock in real time') },
+        { value: 'static', title: _('Static'), icon: 'image-x-generic-symbolic', description: _('Blurs a fixed image once. Lightest on battery and GPU') },
+    ]) {
+        const modeContent = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            spacing: 6,
+            margin_top: 10,
+            margin_bottom: 10,
+            margin_start: 8,
+            margin_end: 8,
+        });
+        const modeHeading = new Gtk.Box({ spacing: 8 });
+        modeHeading.append(new Gtk.Image({ icon_name: mode.icon, pixel_size: 20 }));
+        modeHeading.append(new Gtk.Label({ label: mode.title, css_classes: ['heading'] }));
+        modeContent.append(modeHeading);
+        modeContent.append(new Gtk.Label({
+            label: mode.description,
+            xalign: 0,
+            wrap: true,
+            width_chars: 1,
+            css_classes: ['dim-label', 'caption'],
+        }));
+        const button = new Gtk.ToggleButton({ child: modeContent, hexpand: true, tooltip_text: mode.description });
+        if (firstModeButton) button.set_group(firstModeButton);
+        else firstModeButton = button;
+        modeButtons.set(mode.value, button);
+        modeBox.append(button);
+    }
+    bindChoice(settings, 'blur-mode', modeButtons);
+    modeGroup.add(modeBox);
     showWhen(modeGroup, settings, ['blur-enabled'], isBlurOn);
 
     const sourceGroup = addGroup(page, _('Background'), _('The image that static blur is made from'));
@@ -408,9 +458,13 @@ export function buildBlurPage(window, settings) {
     const materialGroup = addGroup(page, _('Glass'), _('Start from a look, then fine-tune'));
     addGroupReset(materialGroup, settings, MATERIAL_KEYS);
 
-    const looksBox = new Gtk.Box({
-        spacing: 8,
+    const looksBox = new Gtk.FlowBox({
+        selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
+        min_children_per_line: 1,
+        max_children_per_line: 3,
+        column_spacing: 8,
+        row_spacing: 8,
         margin_top: 10,
         margin_bottom: 10,
         margin_start: 10,
@@ -492,6 +546,12 @@ export function buildBlurPage(window, settings) {
         onSettingChanged(bgSettings, key, () => preview.sourceChanged());
     onSettingChanged(ifaceSettings, 'color-scheme', () => preview.sourceChanged());
     for (const key of ['blur-enabled', 'hybrid-panel-mode', ...MATERIAL_KEYS, ...LIGHT_KEYS])
+        onSettingChanged(settings, key, () => preview.redraw());
+    onSettingChanged(settings, 'overview-background', () => {
+        overviewPreview.set_active(true);
+        preview.redraw();
+    });
+    for (const key of ['background-color', 'background-opacity'])
         onSettingChanged(settings, key, () => preview.redraw());
 
     window.add(page);

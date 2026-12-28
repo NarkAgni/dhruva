@@ -17,6 +17,7 @@
 */
 
 
+import St from 'gi://St';
 import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -27,6 +28,10 @@ import DockUI from '../ui/dock/DockUI.js';
 import { Settings } from './SettingsManager.js';
 import { TimeoutTracker } from './TimeoutTracker.js';
 
+
+function currentUiScale() {
+    return St.ThemeContext.get_for_stage(global.stage).scale_factor;
+}
 
 export default class MultiMonitorController {
     constructor(settings, openPrefsCallback, uuid) {
@@ -51,7 +56,8 @@ export default class MultiMonitorController {
 
         const expectedCount = Settings.showOnAllMonitors ? monitorCount : 1;
         const primaryChanged = this._primaryIndex !== Main.layoutManager.primaryIndex;
-        if (this.docks.length !== expectedCount || primaryChanged) {
+        const scaleChanged = Settings.uiScale !== currentUiScale();
+        if (this.docks.length !== expectedCount || primaryChanged || scaleChanged) {
             this.reloadDocks();
             return;
         }
@@ -77,6 +83,7 @@ export default class MultiMonitorController {
         this.destroyDocks();
 
         if (!this.settings) return;
+        Settings.uiScale = currentUiScale();
         this._syncGnomeDash();
 
         if (this._reloadIdleId) {

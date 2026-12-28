@@ -43,7 +43,6 @@ const LAUNCH_MAX_DURATION_MS = 250;
 let _pendingActor = null;
 let _pendingButton = null;
 let _pendingDockPos = null;
-let _pendingLaunchActor = null;
 let _settings = null;
 let _dockUI = null;
 const _docks = [];
@@ -237,19 +236,24 @@ function _makeRestore(iconPos, dockPos, type, duration = _getEffectDuration()) {
     return _applyEffectDuration(effect, duration);
 }
 
+function _getEffectType() {
+    return (_settings && Settings.minimizeEffect) || 'magic-lamp';
+}
+
+function _releasePending(actor) {
+    if (actor !== _pendingActor) return;
+    _addEffectIdle(() => {
+        if (_pendingActor === actor) _pendingActor = _pendingButton = _pendingDockPos = null;
+    });
+}
+
 function _resolveEffectTarget(actor) {
     const win = actor.meta_window;
     const isPending = actor === _pendingActor;
     const pendingButton = isPending ? _pendingButton : null;
     const dockPos = isPending ? _pendingDockPos : (_dockUI && _dockUI.dockPosition);
 
-    if (isPending) {
-        _addEffectIdle(() => {
-            if (_pendingActor === actor) {
-                _pendingActor = _pendingButton = _pendingDockPos = null;
-            }
-        });
-    }
+    _releasePending(actor);
 
     const thumbnail = win ? _findThumbnailButton(win) : null;
     const btn = thumbnail || pendingButton || (_dockUI && _dockUI.boxActor && win ? _findDockButtonForWindow(win) : null);
@@ -276,9 +280,9 @@ function _patchWm() {
 
     _origShouldAnimate = getWindowAnimationFilter();
     setWindowAnimationFilter(function (actor, types) {
-        if (actor === _pendingActor || actor === _pendingLaunchActor || _animatingActors.includes(actor)) return false;
+        if (actor === _pendingActor || _animatingActors.includes(actor)) return false;
 
-        if (actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
+        if (_getEffectType() !== 'none' && actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
             const identity = getWindowIdentity(actor.meta_window, Shell.WindowTracker.get_default());
             if (hasPendingLaunchFor(_dockUI.pendingLaunches, identity)) return false;
         }
@@ -345,20 +349,17 @@ export function setupWindowEffects(settings, dockUI) {
 
     global.window_manager.connectObject(
         'minimize', (_wm, actor) => {
-            const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
+            const type = _getEffectType();
             const isFade = actor === _pendingActor && global._dhruvaIsFade;
             _prepareThumbnail(actor, isFade || type !== 'none');
 
             if (isFade) {
                 global._dhruvaIsFade = false;
 
-                const capturedActor = _pendingActor;
-                _addEffectIdle(() => {
-                    if (_pendingActor === capturedActor) _pendingActor = null;
-                });
+                _releasePending(actor);
 
                 _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
 
                 const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
                 actor.set_pivot_point(0.5, 0.5);
@@ -384,6 +385,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             if (type === 'none') {
+                _releasePending(actor);
                 if (isActorAlive(actor)) _completeMinimize(actor);
                 return;
             }
@@ -396,7 +398,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
+            actor.remove_all_transitions();
 
             const old = actor.get_effect(MIN_EFFECT_NAME);
             if (old) actor.remove_effect(old);
@@ -404,7 +406,7 @@ export function setupWindowEffects(settings, dockUI) {
             _startEffect(actor, MIN_EFFECT_NAME, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker);
         },
         'unminimize', (_wm, actor) => {
-            const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
+            const type = _getEffectType();
 
             if (actor.meta_window) _syncActorToWindow(actor);
 
@@ -412,13 +414,10 @@ export function setupWindowEffects(settings, dockUI) {
                 global._dhruvaIsFade = false;
                 _dropThumbnail(actor);
 
-                const capturedActor = _pendingActor;
-                _addEffectIdle(() => {
-                    if (_pendingActor === capturedActor) _pendingActor = null;
-                });
+                _releasePending(actor);
 
                 _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
 
                 const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
                 actor.show();
@@ -446,6 +445,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             if (type === 'none') {
+                _releasePending(actor);
                 _dropThumbnail(actor);
                 if (isActorAlive(actor)) _completeUnminimize(actor);
                 return;
@@ -459,7 +459,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
+            actor.remove_all_transitions();
 
             const old = actor.get_effect(UNMIN_EFFECT_NAME);
             if (old) actor.remove_effect(old);
@@ -488,7 +488,6 @@ export function teardownWindowEffects(dockUI) {
         _pendingActor = null;
         _pendingButton = null;
         _pendingDockPos = null;
-        _pendingLaunchActor = null;
         _settings = null;
         _dockUI = null;
 
@@ -510,7 +509,8 @@ export function animateMinimize(win, btn, dockPosition) {
 
 export function animateRestore(win, btn, dockPosition) {
     const wa = win.get_compositor_private();
-    if (!wa) {
+    const isOnScreen = win.located_on_workspace(global.workspace_manager.get_active_workspace());
+    if (!wa || !win.minimized || !isOnScreen) {
         win.unminimize();
         win.activate(global.get_current_time());
         return;
@@ -526,12 +526,12 @@ export function animateLaunch(win, btn, _dockPosition, iconRect = null) {
     const actor = win.get_compositor_private();
     if (!isActorAlive(actor)) return;
 
-    const type = (_settings && Settings.minimizeEffect) || 'magic-lamp';
+    const type = _getEffectType();
     if (type === 'none') return;
 
     _addAnimatingActor(actor);
     actor._isDhruvaLaunching = true;
-    if (actor.remove_all_transitions) actor.remove_all_transitions();
+    actor.remove_all_transitions();
 
     const old = actor.get_effect(UNMIN_EFFECT_NAME);
     if (old) actor.remove_effect(old);

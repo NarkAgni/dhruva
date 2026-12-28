@@ -24,8 +24,9 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { isActorAlive } from '../../core/Utils.js';
 import {
     vbox, hbox, label, button, iconButton, appIcon, rowContent, onSecondaryClick, scrollAdjustment, edgeScrollView, AutoHideScrollbar,
-    CONTENT_WIDTH, EDGE_PADDING,
+    CONTENT_WIDTH, EDGE_PADDING, animateIcon,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const ROW_ICON_SIZE = 32;
@@ -170,9 +171,11 @@ export class AllAppsView {
                 this._list.add_child(row);
             }
             const content = vbox('spacing: 8px;', { x_expand: true });
-            content.add_child(appIcon(app, GRID_ICON_SIZE));
+            const icon = appIcon(app, GRID_ICON_SIZE);
+            content.add_child(icon);
             content.add_child(label(app.get_name(), 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-            row.add_child(this._withMenu(button('dhruva-start-item', content, () => this._menu.launchApp(app), this, { width: GRID_CELL_WIDTH }), app));
+            const cell = button('dhruva-start-item', content, () => this._menu.launchApp(app), this, { width: GRID_CELL_WIDTH * Settings.uiScale });
+            row.add_child(this._withMenu(animateIcon(cell, icon, this), app));
         });
     }
 

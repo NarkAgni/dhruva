@@ -28,7 +28,7 @@ export function animateIconClick(actor, effectName) {
     if (!actor || !isActorAlive(actor) || effectName === 'none') return;
 
     actor.set_pivot_point(0.5, 0.5);
-    if (actor.remove_all_transitions) actor.remove_all_transitions();
+    actor.remove_all_transitions();
 
     const restore = () => {
         if (!isActorAlive(actor)) return;

@@ -37,7 +37,7 @@ export function buildClockModule(dockUI) {
         return null;
     }
 
-    const fontSize = Settings.clockFontSize || 15;
+    const fontSize = (Settings.clockFontSize || 15) * Settings.uiScale;
     const is24h = Settings.use24hClock;
     
     const timeFormat = is24h ? '%a %d | %H:%M' : '%a %d | %I:%M %p';
@@ -67,11 +67,15 @@ export function buildClockModule(dockUI) {
         const x = (width - textWidth) / 2;
         const y = (height - textHeight) / 2;
 
-        cr.setSourceRGBA(0, 0, 0, 0.7);
-        cr.moveTo(x, y + 1);
-        PangoCairo.show_layout(cr, layout);
+        const shade = dockUI.isDarkText ? 0 : 1;
 
-        cr.setSourceRGBA(1, 1, 1, 0.9);
+        if (!dockUI.isDarkText) {
+            cr.setSourceRGBA(0, 0, 0, 0.7);
+            cr.moveTo(x, y + 1);
+            PangoCairo.show_layout(cr, layout);
+        }
+
+        cr.setSourceRGBA(shade, shade, shade, 0.9);
         cr.moveTo(x, y);
         PangoCairo.show_layout(cr, layout);
 

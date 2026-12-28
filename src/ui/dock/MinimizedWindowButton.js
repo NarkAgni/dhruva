@@ -105,14 +105,13 @@ export function buildMinimizedWindowButton(dockUI, win) {
     appBox.set_pivot_point(0.5, 0.5);
     appBox.add_child(iconWrapper);
 
-    const pad = Math.max(Settings.dockHeight || 6, 4);
     const btn = createBaseButtonContainer(appBox);
     btn._appBox = appBox;
     btn._iconWrapper = iconWrapper;
     btn._indicatorActor = null;
     btn._hasRunningIndicator = false;
     btn._minimizedWindow = win;
-    btn._dims = { iconSize, pad, expandedDim: iconSize + pad * 2, collapsedDim: iconSize + 2, isVerticalDock };
+    btn._dims = { iconSize, isVerticalDock };
 
     attachHoverBackground(dockUI, btn, appBox, false, getIndicatorProps(dockUI, app), btn._dims);
 

@@ -46,7 +46,7 @@ const THEMES = () => [
 
 const BACKGROUND_KEYS = ['background-color', 'use-gradient', 'background-gradient-color', 'gradient-direction', 'background-opacity', 'context-menu-opacity'];
 const SHAPE_KEYS = ['border-radius', 'stroke-width', 'stroke-color', 'stroke-opacity'];
-const INDICATOR_KEYS = ['indicator-style', 'indicator-color-mode', 'indicator-color', 'indicator-size', 'indicator-glow'];
+const INDICATOR_KEYS = ['indicator-style', 'indicator-color-mode', 'indicator-color', 'indicator-size', 'indicator-single', 'indicator-glow'];
 const BADGE_KEYS = ['notification-badge-color-mode', 'notification-badge-color'];
 const DEFAULT_BADGE_COLOR = '#e62d42';
 
@@ -317,6 +317,9 @@ export function buildAppearancePage(window, settings) {
     ]);
     const indicatorColorRow = addColorRow(indicatorExpander, settings, 'indicator-color', _('Custom Colour'));
     addSliderRow(indicatorExpander, settings, 'indicator-size', _('Size'), null, { lower: 2, upper: 12, step: 1 }, fmt.px);
+    const singleRow = addSwitchRow(indicatorExpander, settings, 'indicator-single', _('One per App'),
+        _('Show a single indicator no matter how many windows are open'));
+    showWhen(singleRow, settings, ['indicator-style'], () => !['line', 'windows'].includes(settings.get_string('indicator-style')));
     addSwitchRow(indicatorExpander, settings, 'indicator-glow', _('Glow'), _('A soft light around the indicator'));
 
     const isChameleon = () => settings.get_string('dock-theme') === 'chameleon' && !isBlur();
@@ -337,6 +340,15 @@ export function buildAppearancePage(window, settings) {
         _('Background of the hover preview and app highlight'), { lower: 0, upper: 100, step: 5 }, fmt.percent);
     showWhen(hoverRow, settings, ['hover-zoom', 'hybrid-panel-mode'],
         () => !settings.get_boolean('hover-zoom') || settings.get_boolean('hybrid-panel-mode'));
+
+    const highlightRow = addSwitchRow(indicatorGroup, settings, 'highlight-running-apps', _('Highlight Open Apps'),
+        _('Box behind the icons of open apps. Turn off to show it only under the pointer'));
+    showWhen(highlightRow, settings, ['hover-zoom', 'show-running-indicators'],
+        () => !settings.get_boolean('hover-zoom') && settings.get_boolean('show-running-indicators'));
+
+    const textGroup = addGroup(page, _('Text'));
+    addSwitchRow(textGroup, settings, 'dark-text-over-windows', _('Dark Text over Maximized Windows'),
+        _('The clock and panel text turn dark while the dock covers a maximized window. Best with a see-through dock'));
 
     const separatorGroup = addGroup(page, _('Separators'));
     const addSeparatorRows = (expander, prefix) => {

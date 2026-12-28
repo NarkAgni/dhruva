@@ -40,6 +40,7 @@ const FAST_CHECK_MS = 10;
 const MIN_HIDE_DELAY_MS = 20;
 const WINDOW_GEOMETRY_CHECK_MS = 32;
 const MENU_BUTTON_RECHECK_MS = 50;
+const TOUCH_REVEAL_MS = 3000;
 const SHARED_EDGE_MAX_DWELL_MS = 100;
 const POINTER_BUTTONS_MASK = Clutter.ModifierType.BUTTON1_MASK |
     Clutter.ModifierType.BUTTON2_MASK |
@@ -60,6 +61,8 @@ export default class AutoHideManager {
         this._isPointerCaptured = false;
         this._isUnredirectBlocked = false;
         this._isHiddenForMenu = false;
+        this._isTouchHeld = false;
+        this._touchHoldId = 0;
         this._cursorTracker = getCursorTracker();
 
         this._hideTimeoutId = 0;
@@ -74,7 +77,8 @@ export default class AutoHideManager {
             () => this._onPointerEnter(),
             () => this._onPointerLeave(),
             () => this._getEdgeDwellDelay(),
-            () => !this.isHidden
+            () => !this.isHidden,
+            () => this._onEdgeTouch()
         );
 
         this._bindEvents();
@@ -82,9 +86,11 @@ export default class AutoHideManager {
 
         this.settings.connectObject(
             'changed::hide-mode', () => this.syncMode(),
+            'changed::dark-text-over-windows', () => this.scheduleCheck(0),
             'changed::fullscreen-mode', () => this.scheduleCheck(0),
             'changed::fullscreen-reveal-delay', () => this.scheduleCheck(0),
             'changed::edge-dwell-delay', () => this.scheduleCheck(0),
+            'changed::scroll-action-dock', () => this.edgeDetection.syncGap(),
             'changed::autohide-peek', () => this._applyHiddenPosition(),
             this
         );
@@ -115,6 +121,18 @@ export default class AutoHideManager {
         this.showWithDelay();
     }
 
+    _onEdgeTouch() {
+        this._isTouchHeld = true;
+        this.timers.remove(this._touchHoldId);
+        this._touchHoldId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, TOUCH_REVEAL_MS, () => {
+            this._touchHoldId = 0;
+            this._isTouchHeld = false;
+            this.scheduleCheck(0);
+            return GLib.SOURCE_REMOVE;
+        });
+        this.showWithDelay();
+    }
+
     _onPointerLeave() {
         this._isHovered = false;
         this.scheduleCheck(DEFAULT_CHECK_DEBOUNCE_MS);
@@ -129,6 +147,10 @@ export default class AutoHideManager {
                 },
                 'leave-event', () => {
                     this._onPointerLeave();
+                    return Clutter.EVENT_PROPAGATE;
+                },
+                'touch-event', (_actor, event) => {
+                    if (event.type() === Clutter.EventType.TOUCH_BEGIN && this.isConcealed()) this._onEdgeTouch();
                     return Clutter.EVENT_PROPAGATE;
                 },
                 this
@@ -166,7 +188,10 @@ export default class AutoHideManager {
         );
 
         Main.overview.connectObject(
-            'showing', () => this.show(),
+            'showing', () => {
+                this._syncDarkText();
+                this.show();
+            },
             'hiding', () => this.scheduleCheck(DEFAULT_CHECK_DEBOUNCE_MS),
             'hidden', () => this.scheduleCheck(FAST_CHECK_MS),
             this
@@ -241,6 +266,14 @@ export default class AutoHideManager {
 
     setHovered(isHovered) {
         this._isHovered = Boolean(isHovered);
+    }
+
+    isConcealed() {
+        return this.isHidden || this.isAnimating;
+    }
+
+    ownsActor(actor) {
+        return this.dockUI.actor.contains(actor) || this.edgeDetection.triggerActor === actor;
     }
 
     setTrayDragging(isDragging) {
@@ -344,7 +377,7 @@ export default class AutoHideManager {
     }
 
     _getFullscreenMode() {
-        return Settings.hideMode === 'intelligent' ? Settings.fullscreenMode : 'hidden';
+        return Settings.hideMode === 'none' ? 'hidden' : Settings.fullscreenMode;
     }
 
     _canShowInFullscreen() {
@@ -371,7 +404,7 @@ export default class AutoHideManager {
     }
 
     _isPopupOrDragActive() {
-        return this._isTrayDragging || this.dockUI.hasActivePopupOrDrag();
+        return this._isTrayDragging || this._isTouchHeld || this.dockUI.hasActivePopupOrDrag();
     }
 
     _revealIfEngaged() {
@@ -401,10 +434,15 @@ export default class AutoHideManager {
         this._applyHiddenPosition();
     }
 
+    _syncDarkText() {
+        this.dockUI.setDarkText(Settings.darkTextOverWindows && !this._isOverviewOpen() && this.overlapDetection.isOverMaximizedWindow());
+    }
+
     checkVisibility() {
         if (!this._isDockAlive() || !isActorAlive(this.dockUI.boxActor) || this._isGrabPassThrough) return;
 
         this._cancelHide();
+        this._syncDarkText();
 
         if (this._isOverviewOpen()) {
             this._reveal();
@@ -457,6 +495,11 @@ export default class AutoHideManager {
         });
     }
 
+    _setHidden(isHidden) {
+        this.isHidden = isHidden;
+        this.edgeDetection.syncGap();
+    }
+
     _slideOut() {
         this._cancelHide();
         this._cancelShow();
@@ -464,7 +507,7 @@ export default class AutoHideManager {
 
         if (this.isHidden || !this._isDockAlive()) return;
 
-        this.isHidden = true;
+        this._setHidden(true);
         this._animateToHidden();
     }
 
@@ -526,7 +569,7 @@ export default class AutoHideManager {
             actor.opacity === 255 && actor.translation_x === 0 && actor.translation_y === 0;
         if (isFullyShown) return;
 
-        this.isHidden = false;
+        this._setHidden(false);
         this.isAnimating = true;
         animateShow(this.dockUI, () => {
             this.isAnimating = false;
@@ -550,7 +593,7 @@ export default class AutoHideManager {
             return;
         }
 
-        this.isHidden = true;
+        this._setHidden(true);
         this._animateToHidden();
     }
 

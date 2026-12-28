@@ -25,6 +25,7 @@ import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensio
 import { addGroup } from './PrefsWidgets.js';
 import { PresetPreview } from './PresetPreview.js';
 import { onSettingChanged } from './SettingsSignals.js';
+import { TimeoutTracker } from '../core/TimeoutTracker.js';
 import {
     PRESETS, PRESET_KEYS, presetValues, applyValues, savedPreset, isCustomized,
 } from './Presets.js';
@@ -88,6 +89,7 @@ export function buildPresetsPage(window, settings) {
     styleGroup.add(flow);
 
     let selected = null;
+    const timers = new TimeoutTracker();
     let syncId = 0;
 
     const syncStatus = () => {
@@ -127,7 +129,7 @@ export function buildPresetsPage(window, settings) {
 
     const queueSync = () => {
         if (syncId) return;
-        syncId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+        syncId = timers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
             syncId = 0;
             sync();
             return GLib.SOURCE_REMOVE;
@@ -138,7 +140,7 @@ export function buildPresetsPage(window, settings) {
         if (settings.settings_schema.has_key(key)) onSettingChanged(settings, key, queueSync);
     }
     page.connect('unrealize', () => {
-        if (syncId) GLib.source_remove(syncId);
+        timers.remove(syncId);
         syncId = 0;
     });
 

@@ -17,6 +17,8 @@
 */
 
 
+import { sourceActor } from '../ExternalDrop.js';
+
 export { applyMenuThemeStyle as applyThemeStyle } from '../shared/MenuThemeStyle.js';
 
 
@@ -35,7 +37,7 @@ export function dropButton(source) {
         (source && source.button) ||
         (source && source.sourceActor) ||
         (source && source.actor) ||
-        (source && source.get_parent ? source : null);
+        sourceActor(source);
 }
 
 export function dropAppId(source) {

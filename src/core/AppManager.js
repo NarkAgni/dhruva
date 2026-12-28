@@ -44,6 +44,7 @@ export default class AppManager {
         this.independentFolders = [];
         this.nonIndependentFolders = [];
         this._unpinnedOrder = [];
+        this._dragPinnedIds = new Set();
         this._isLoaded = false;
         this._cancellable = new Gio.Cancellable();
         this._docks = new Set();
@@ -76,6 +77,7 @@ export default class AppManager {
     _loadState() {
         this.dockOrder = [];
         this._unpinnedOrder = [];
+        this._dragPinnedIds = new Set();
 
         if (this.isIndependent()) {
             this.loadDockState();
@@ -393,6 +395,7 @@ export default class AppManager {
         const id = app.get_id ? app.get_id() : app;
 
         this.dockOrder = this.dockOrder.filter(itemId => itemId !== id);
+        this._dragPinnedIds.delete(id);
 
         if (this.isIndependent()) {
             if (!this.pinnedApps.includes(id)) return false;
@@ -413,6 +416,20 @@ export default class AppManager {
         this._writeJson(this.orderPath, this.dockOrder);
         this.queueRender('incremental');
         return true;
+    }
+
+    pinByDrag(app) {
+        this._dragPinnedIds.add(app.get_id());
+        this.addApp(app);
+    }
+
+    isPinnedByDrag(app) {
+        return this._dragPinnedIds.has(app.get_id());
+    }
+
+    moveToRunningArea(app, runningOrder) {
+        if (this.hasApp(app)) this.removeApp(app);
+        this._unpinnedOrder = runningOrder;
     }
 
     _collectUnpinned(activeRunningAppMap, excluded, folderApps, displayApps) {
@@ -437,6 +454,10 @@ export default class AppManager {
             if (app.get_windows().some(w => !w.is_skip_taskbar())) {
                 activeRunningAppMap.set(app.get_id(), app);
             }
+        });
+
+        this._dragPinnedIds.forEach(id => {
+            if (!activeRunningAppMap.has(id)) this._dragPinnedIds.delete(id);
         });
 
         let displayApps;
@@ -470,6 +491,7 @@ export default class AppManager {
         this.pinnedApps = [];
         this.dockOrder = [];
         this._unpinnedOrder = [];
+        this._dragPinnedIds = new Set();
         this.independentFolders = [];
         this.nonIndependentFolders = [];
         this.appSystem = null;

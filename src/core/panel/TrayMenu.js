@@ -25,6 +25,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { connectTouchDismiss } from '../../ui/shared/Touch.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { BlurPanel } from '../../ui/blur/BlurPanel.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
@@ -34,6 +35,7 @@ import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { paintMenuBubble } from '../../ui/shared/MenuShape.js';
 import { resolvePopupBubbleColors } from '../../ui/dock/DockThemeResolver.js';
+import { Settings } from '../SettingsManager.js';
 
 
 const BUBBLE_RADIUS = 16;
@@ -114,6 +116,8 @@ export default class TrayMenu {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
         }, this);
+
+        connectTouchDismiss(this.overlay, () => this.hide(), this);
 
         this.menuContainer = new St.Widget({
             layout_manager: new Clutter.BinLayout(),
@@ -653,7 +657,7 @@ export default class TrayMenu {
         const [btnW, btnH] = this.sourceBtn.get_transformed_size();
         const [dockX, dockY] = this.dockUI.bgActor.get_transformed_position();
         const [dockW, dockH] = this.dockUI.bgActor.get_transformed_size();
-        const gap = HYBRID_PANEL_CONFIG.POPUP_DOCK_GAP;
+        const gap = HYBRID_PANEL_CONFIG.POPUP_DOCK_GAP * Settings.uiScale;
         const isVertical = this._dockPos === 'LEFT' || this._dockPos === 'RIGHT';
 
         let x = btnX + (btnW - popupW) / 2;

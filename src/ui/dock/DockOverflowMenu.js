@@ -27,6 +27,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { getIndicatorProps } from './DockRenderer.js';
+import { connectTouchDismiss } from '../shared/Touch.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { paintMenuBubble } from '../shared/MenuShape.js';
 import { createIndicatorBox } from './DockButtonBase.js';
@@ -295,6 +296,8 @@ export class DockOverflowMenu {
             this
         );
 
+        connectTouchDismiss(this._overlay, () => this.close(), this);
+
         this._container = new St.Widget({
             name: 'DhruvaOverflowContainer',
             layout_manager: new Clutter.BinLayout(),
@@ -511,7 +514,7 @@ export class DockOverflowMenu {
         const [btnW, btnH] = this.button.get_transformed_size();
         const [dockX, dockY] = this._dockUI.bgActor.get_transformed_position();
         const [dockW, dockH] = this._dockUI.bgActor.get_transformed_size();
-        const gap = CFG.POPUP_DOCK_GAP;
+        const gap = CFG.POPUP_DOCK_GAP * Settings.uiScale;
 
         let x = btnX + (btnW - popupW) / 2;
         let y = btnY + (btnH - popupH) / 2;

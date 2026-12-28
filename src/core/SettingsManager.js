@@ -29,6 +29,11 @@ const INT = {
     empty: () => 0,
 };
 
+const PIXELS = {
+    ...INT,
+    read: (settings, key) => settings.get_int(key) * Settings.uiScale,
+};
+
 const DOUBLE = {
     read: (settings, key) => settings.get_double(key),
     write: (settings, key, value) => settings.set_double(key, value),
@@ -73,8 +78,8 @@ const KEYS = {
     panelWorkspaceIndicator: [BOOLEAN, 'panel-workspace-indicator'],
     panelIconAlignment: [STRING, 'panel-icon-alignment'],
     iconAlignment: [STRING, 'icon-alignment'],
-    dockMargin: [INT, 'dock-margin'],
-    iconSize: [INT, 'icon-size'],
+    dockMargin: [PIXELS, 'dock-margin'],
+    iconSize: [PIXELS, 'icon-size'],
     iconSpacing: [INT, 'icon-spacing'],
     dockPadding: [INT, 'dock-padding'],
     dockHeight: [INT, 'dock-height'],
@@ -94,7 +99,10 @@ const KEYS = {
     indicatorStyle: [STRING, 'indicator-style'],
     indicatorColorMode: [STRING, 'indicator-color-mode'],
     indicatorColor: [STRING, 'indicator-color'],
-    indicatorSize: [INT, 'indicator-size'],
+    indicatorSize: [PIXELS, 'indicator-size'],
+    indicatorSingle: [BOOLEAN, 'indicator-single'],
+    highlightRunningApps: [BOOLEAN, 'highlight-running-apps'],
+    darkTextOverWindows: [BOOLEAN, 'dark-text-over-windows'],
     indicatorGlow: [BOOLEAN, 'indicator-glow'],
     showModuleSeparator: [BOOLEAN, 'show-module-separator'],
     showAppSeparator: [BOOLEAN, 'show-app-separator'],
@@ -114,6 +122,8 @@ const KEYS = {
     isolateWorkspaces: [BOOLEAN, 'isolate-workspaces'],
     scrollActionDock: [BOOLEAN, 'scroll-action-dock'],
     scrollActionApp: [BOOLEAN, 'scroll-action-app'],
+    scrollWrapWorkspaces: [BOOLEAN, 'scroll-wrap-workspaces'],
+    clickCycleWindows: [BOOLEAN, 'click-cycle-windows'],
     clickWindowPicker: [BOOLEAN, 'click-window-picker'],
     showUnpinnedApps: [BOOLEAN, 'show-unpinned-apps'],
     newWindowAction: [STRING, 'new-window-action'],
@@ -122,9 +132,10 @@ const KEYS = {
     hoverAnimation: [BOOLEAN, 'hover-animation'],
     hoverZoomFactor: [DOUBLE, 'hover-zoom-factor'],
     hoverZoomStyle: [STRING, 'hover-zoom-style'],
-    hoverZoomRise: [INT, 'hover-zoom-rise'],
+    hoverZoomRise: [PIXELS, 'hover-zoom-rise'],
     hoverZoomWidth: [BOOLEAN, 'hover-zoom-width'],
     hoverZoomSmoothness: [DOUBLE, 'hover-zoom-smoothness'],
+    hoverZoomOutDuration: [INT, 'hover-zoom-out-duration'],
     hoverZoomRadius: [DOUBLE, 'hover-zoom-radius'],
     hoverZoomGapFactor: [DOUBLE, 'hover-zoom-gap-factor'],
     hoverZoomDominoTilt: [INT, 'hover-zoom-domino-tilt'],
@@ -147,6 +158,8 @@ const KEYS = {
     musicPillShowNext: [BOOLEAN, 'music-pill-show-next'],
     musicPillProgress: [STRING, 'music-pill-progress'],
     musicPillScrollAction: [STRING, 'music-pill-scroll-action'],
+    startMenuInDock: [BOOLEAN, 'start-menu-in-dock'],
+    startMenuPosition: [STRING, 'start-menu-position'],
     startMenu: [BOOLEAN, 'start-menu'],
     musicPillLyrics: [BOOLEAN, 'music-pill-lyrics'],
     musicPillClickAction: [STRING, 'music-pill-click-action'],
@@ -155,7 +168,7 @@ const KEYS = {
     musicPillDoubleClickAction: [STRING, 'music-pill-double-click-action'],
     showTrash: [BOOLEAN, 'show-trash'],
     showDesktopButton: [BOOLEAN, 'show-desktop-button'],
-    desktopBtnWidth: [INT, 'desktop-btn-width'],
+    desktopBtnWidth: [PIXELS, 'desktop-btn-width'],
     showGridButton: [BOOLEAN, 'show-grid-button'],
     gridButtonPosition: [STRING, 'grid-button-position'],
     useOldGridIcon: [BOOLEAN, 'use-old-grid-icon'],
@@ -168,6 +181,7 @@ const KEYS = {
     showHome: [BOOLEAN, 'show-home'],
     showMounts: [BOOLEAN, 'show-mounts'],
     blurEnabled: [BOOLEAN, 'blur-enabled'],
+    overviewBackground: [STRING, 'overview-background'],
     blurMode: [STRING, 'blur-mode'],
     blurIntensity: [DOUBLE, 'blur-intensity'],
     blurVibrancy: [DOUBLE, 'blur-vibrancy'],
@@ -180,6 +194,7 @@ const KEYS = {
 
 export const Settings = {
     _settings: null,
+    uiScale: 1,
 
     init(settings) {
         this._settings = settings;
@@ -187,6 +202,7 @@ export const Settings = {
 
     destroy() {
         this._settings = null;
+        this.uiScale = 1;
     },
 };
 

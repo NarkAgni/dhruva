@@ -186,12 +186,7 @@ export class FolderMenuBuilder {
             () => this._openLetterStyle());
         this._imageBtn = this._makeHeaderButton(symbolicIcon('insert-image-symbolic'), _('Custom image'),
             () => this._pickImageIcon());
-        this._emojiBtn = this._makeHeaderButton(new St.Label({
-            text: '😀',
-            x_align: Clutter.ActorAlign.CENTER,
-            y_align: Clutter.ActorAlign.CENTER,
-            style: 'font-size: 15px;'
-        }), _('Emoji icon'),
+        this._emojiBtn = this._makeHeaderButton(symbolicIcon('face-smile-symbolic'), _('Emoji icon'),
             () => this._pickEmojiIcon());
         this._resetBtn = this._makeHeaderButton(symbolicIcon('edit-undo-symbolic'), _('Reset style'),
             () => this._resetStyle());
@@ -320,7 +315,7 @@ export class FolderMenuBuilder {
     _endRename() {
         this._renameRow.visible = false;
         this._displayRow.visible = true;
-        global.stage.set_key_focus(null);
+        global.stage.set_key_focus(this.folderMenu.actor);
     }
 
     _commitRename() {
@@ -800,7 +795,7 @@ export class FolderMenuBuilder {
                 button: btn,
                 getDragActor: () => {
                     const clone = new Clutter.Clone({ source: iconWrapper });
-                    clone.set_size(iconSize, iconSize);
+                    clone.set_size(iconSize * Settings.uiScale, iconSize * Settings.uiScale);
                     clone.reactive = false;
                     return clone;
                 },

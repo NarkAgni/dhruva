@@ -18,6 +18,7 @@
 
 
 import Gio from 'gi://Gio';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout } from '../../core/LayoutMode.js';
@@ -105,19 +106,24 @@ export function resolvePopupBubbleColors(dockUI) {
     };
 }
 
+const DARK_TEXT_COLOR = 'rgba(0,0,0,0.85)';
+
 export function applyDynamicStyles(dockUI) {
     if (!isActorAlive(dockUI.actor) || !dockUI.actor.is_mapped()) return;
 
     const isFullWidth = isFullBarLayout();
     const radius = isFullWidth ? 0 : (dockUI.settings ? dockUI.settings.get_int('border-radius') : 20);
-    const isBlurEnabled = dockUI.settings ? dockUI.settings.get_boolean('blur-enabled') : false;
+    const overviewMode = Main.layoutManager.overviewGroup.visible ? Settings.overviewBackground : 'default';
+    const isTransparent = overviewMode === 'transparent';
+    const isBlurEnabled = Settings.blurEnabled && overviewMode === 'default';
 
-    if (isBlurEnabled) {
+    if (isBlurEnabled || isTransparent) {
         dockUI.bgActor.add_style_class_name('dhruva-blur-active');
         dockUI.bgActor.set_style(
             'border-radius: ' + radius + 'px !important; ' +
             'background-color: transparent !important; ' +
             'background-image: none !important; ' +
+            'background-gradient-direction: none !important; ' +
             'border: none !important; ' +
             'box-shadow: none !important;'
         );
@@ -144,7 +150,7 @@ export function applyDynamicStyles(dockUI) {
         dockUI._chameleonAccent = null;
     }
 
-    if (!isBlurEnabled) {
+    if (!isBlurEnabled && !isTransparent) {
         const customConfig = {
             opacity,
             color1: hexToRgba(Settings.backgroundColor, opacity),
@@ -173,7 +179,8 @@ export function applyDynamicStyles(dockUI) {
     const tooltipColors = resolveTooltipColors(dockUI, currentTheme);
     dockUI.actor._tooltipBg = tooltipColors.css;
     dockUI.actor._tooltipFg = tooltipColors.fg;
-    dockUI.actor._clockFg = tooltipColors.fg;
+    dockUI.actor._clockFg = dockUI.isDarkText ? DARK_TEXT_COLOR : tooltipColors.fg;
+    const clockShadow = dockUI.isDarkText ? 'none' : '0px 1px 3px rgba(0,0,0,0.7)';
 
     if (isActorAlive(dockUI.boxActor)) {
         dockUI.boxActor.get_children().forEach(c => {
@@ -182,7 +189,7 @@ export function applyDynamicStyles(dockUI) {
                 const label = c.get_child ? c.get_child() : null;
                 if (isActorAlive(label)) {
                     const fontSize = Settings.clockFontSize || 15;
-                    label.set_style(`color: ${dockUI.actor._clockFg}; font-size: ${fontSize}px; font-weight: 700; text-shadow: 0px 1px 3px rgba(0,0,0,0.7); padding: 0 2px;`);
+                    label.set_style(`color: ${dockUI.actor._clockFg}; font-size: ${fontSize}px; font-weight: 700; text-shadow: ${clockShadow}; padding: 0 2px;`);
                 }
             }
         });

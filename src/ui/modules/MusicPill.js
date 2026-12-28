@@ -30,8 +30,9 @@ import { Settings } from '../../core/SettingsManager.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
 import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
+import { TapDetector } from '../shared/Touch.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
-import { MusicPlayerService } from './music/MusicPlayerService.js';
+import { MusicPlayerService, monotonicMs } from './music/MusicPlayerService.js';
 import { LyricsClient, USER_AGENT } from './music/LyricsClient.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { KaraokeLyricsWidget } from './music/KaraokeLyricsWidget.js';
@@ -44,6 +45,11 @@ Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_fin
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
 Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_contents_finish');
 
+const HOVER_MS = 240;
+const REVEAL_MS = 340;
+const CONCEAL_CUTOFF = 0.02;
+const SIDE_BUTTON_WIDTH = 24;
+const SIDE_BUTTON_MIN_SCALE = 0.3;
 const MARQUEE_PAUSE_MS = 1200;
 const MARQUEE_MIN_DURATION_MS = 3500;
 const MARQUEE_MS_PER_PX = 42;
@@ -57,6 +63,12 @@ const COLOR_SAMPLE_PX = 64;
 const MAX_ART_CACHE_FILES = 100;
 const LYRICS_OFFSET_LIMIT_MS = 10000;
 const LYRIC_WHITE_MIX = 0.35;
+
+function channelValue({ from, to, start, duration }, now) {
+    if (!start) return from;
+    const t = Math.min(1, (now - start) / duration);
+    return t === 1 ? to : from + (to - from) * (1 - Math.pow(1 - t, 3));
+}
 
 async function fileExists(file, cancellable) {
     try {
@@ -92,6 +104,11 @@ export const MusicPill = GObject.registerClass(
             this._lastExtractedColors = null;
             this._hasValidTrack = false;
             this._isPlaying = false;
+            this._isResizing = false;
+            this._onConcealed = null;
+            this._hoverChannel = { from: 0, to: 0, start: 0, duration: HOVER_MS };
+            this._revealChannel = { from: 0, to: 0, start: 0, duration: REVEAL_MS };
+            this._layoutTicker = new FrameTicker(dockUI.actor, () => this._onLayoutFrame());
 
             this._lyrics = [];
             this._lyricsSynced = false;
@@ -128,9 +145,7 @@ export const MusicPill = GObject.registerClass(
             this._lyricsClient = new LyricsClient();
             this.connectObject('destroy', () => this._onDestroy(), this);
             this.connectObject('notify::allocation', () => {
-                if (this._cancellable && this._dockUI && this._dockUI.syncPanelSpace) {
-                    this._dockUI.syncPanelSpace();
-                }
+                if (!this._isResizing) this._dockUI.syncPanelSpace();
             }, this);
 
             this._buildUI();
@@ -175,6 +190,7 @@ export const MusicPill = GObject.registerClass(
             this._popup = new MusicPillPopup(this, dockUI);
 
             this.connectObject('button-press-event', (_actor, event) => this._onButtonPress(event), this);
+            this._tapDetector = new TapDetector(this, (button, target) => this._onPress(button, target));
 
             if (this._settings) {
                 this._settings.connectObject(
@@ -281,7 +297,7 @@ export const MusicPill = GObject.registerClass(
             const titleRow = makeMarqueeRow(
                 'dhruva-music-title',
                 Clutter.ActorAlign.START,
-                'Sans Bold 11px',
+                `Sans Bold ${11 * Settings.uiScale}px`,
                 'rgba(255,255,255,1.0)'
             );
             this._titleViewport = titleRow.viewport;
@@ -291,7 +307,7 @@ export const MusicPill = GObject.registerClass(
             const artistRow = makeMarqueeRow(
                 'dhruva-music-artist',
                 Clutter.ActorAlign.START,
-                'Sans 10px',
+                `Sans ${10 * Settings.uiScale}px`,
                 'rgba(255,255,255,0.75)'
             );
             this._artistViewport = artistRow.viewport;
@@ -314,14 +330,14 @@ export const MusicPill = GObject.registerClass(
             const miniRow = makeMarqueeRow(
                 'dhruva-music-mini-title',
                 Clutter.ActorAlign.CENTER,
-                'Sans Bold 10.5px',
+                `Sans Bold ${10.5 * Settings.uiScale}px`,
                 'rgba(255,255,255,1.0)'
             );
             this._miniViewport = miniRow.viewport;
             this._miniScroll = miniRow.scrollBin;
             this._lyricsHeaderTitle = miniRow.label;
 
-            this._karaokeWidget = new KaraokeLyricsWidget(160, 24);
+            this._karaokeWidget = new KaraokeLyricsWidget(160 * Settings.uiScale, 24 * Settings.uiScale);
 
             this._lyricsBox.add_child(this._miniViewport);
             this._lyricsBox.add_child(this._karaokeWidget);
@@ -454,8 +470,10 @@ export const MusicPill = GObject.registerClass(
         }
 
         _onButtonPress(event) {
-            const button = event.get_button();
+            return this._onPress(event.get_button(), global.stage.get_event_actor(event));
+        }
 
+        _onPress(button, target) {
             if (button === Clutter.BUTTON_SECONDARY) {
                 this._runAction(Settings.musicPillRightClickAction);
                 return Clutter.EVENT_STOP;
@@ -466,7 +484,6 @@ export const MusicPill = GObject.registerClass(
             }
             if (button !== Clutter.BUTTON_PRIMARY) return Clutter.EVENT_PROPAGATE;
 
-            const target = global.stage.get_event_actor(event);
             if (target && [this._prevBtn, this._playBtn, this._nextBtn].some(btn => btn.contains(target))) {
                 return Clutter.EVENT_PROPAGATE;
             }
@@ -671,23 +688,13 @@ export const MusicPill = GObject.registerClass(
             const isAllowed = Settings.showMusicPill;
 
             if (!hasPlayer || !isAllowed || !title) {
-                const hadTrack = this._hasValidTrack;
                 this._hasValidTrack = false;
                 this._stopLyricsSyncLoop();
-                if (this.visible) {
-                    this.hide();
-                    if (this._dockUI) {
-                        if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
-                        if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
-                    }
-                } else if (hadTrack && this._dockUI) {
-                    if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
-                    if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
-                }
+                if (!hasPlayer || !isAllowed) this._popup.hide();
+                this.conceal();
                 return;
             }
 
-            const wasNotValid = !this._hasValidTrack;
             this._hasValidTrack = true;
 
             const safeTitle = title ? title.trim() : '';
@@ -735,13 +742,7 @@ export const MusicPill = GObject.registerClass(
 
             this._loadArtwork(artUrl);
 
-            if (!this.visible || wasNotValid) {
-                this.show();
-                if (this._dockUI) {
-                    if (this._dockUI.queueRender) this._dockUI.queueRender('full', true);
-                    if (this._dockUI.syncPanelSpace) this._dockUI.syncPanelSpace();
-                }
-            }
+            this._reveal();
 
             this._setSideButtonsVisible(this._isHovered);
 
@@ -926,26 +927,101 @@ export const MusicPill = GObject.registerClass(
             }
         }
 
+        _sideButtons() {
+            return [[this._prevBtn, Settings.musicPillShowPrev], [this._nextBtn, Settings.musicPillShowNext]];
+        }
+
         _setSideButtonsVisible(visible) {
-            if (!this._cancellable || !isActorAlive(this)) return;
+            for (const [btn, isEnabled] of this._sideButtons()) btn.reactive = visible && isEnabled;
+            this._retarget(this._hoverChannel, visible ? 1 : 0);
+        }
 
-            const buttons = [[this._prevBtn, Settings.musicPillShowPrev], [this._nextBtn, Settings.musicPillShowNext]];
-            for (const [btn, isEnabled] of buttons) {
-                if (!isActorAlive(btn)) continue;
-                const isShown = visible && isEnabled;
-
-                btn.remove_all_transitions();
-                btn.reactive = isShown;
-
-                btn.ease({
-                    opacity: isShown ? 255 : 0,
-                    width: isShown ? 24 : 0,
-                    scale_x: isShown ? 1.0 : 0.3,
-                    scale_y: isShown ? 1.0 : 0.3,
-                    duration: 160,
-                    mode: isShown ? Clutter.AnimationMode.EASE_OUT_QUAD : Clutter.AnimationMode.EASE_IN_QUAD,
-                });
+        _reveal() {
+            if (!this.visible) {
+                this.show();
+                this.ensure_style();
+                this._applyReveal(0);
             }
+            this._retarget(this._revealChannel, 1);
+        }
+
+        conceal(onConcealed = null) {
+            if (onConcealed) this._onConcealed = onConcealed;
+            if (this.visible) this._retarget(this._revealChannel, 0);
+            else this._finishConceal();
+        }
+
+        get isConcealing() {
+            return this._onConcealed !== null;
+        }
+
+        get reservedSpan() {
+            const node = this.get_theme_node();
+            let span = this._mainBox.get_preferred_width(-1)[1] + node.get_margin(St.Side.LEFT) + node.get_margin(St.Side.RIGHT);
+            for (const [btn, isEnabled] of this._sideButtons()) span += (isEnabled ? SIDE_BUTTON_WIDTH * Settings.uiScale : 0) - btn.width;
+            return span;
+        }
+
+        _retarget(channel, to) {
+            if (channel.to === to) return;
+
+            const canAnimate = this.is_mapped() && St.Settings.get().enable_animations;
+            channel.from = canAnimate ? channelValue(channel, monotonicMs()) : to;
+            channel.to = to;
+            channel.start = 0;
+            this._isResizing = true;
+
+            if (canAnimate) this._layoutTicker.start();
+            else this._onLayoutFrame();
+        }
+
+        _onLayoutFrame() {
+            const channels = [this._hoverChannel, this._revealChannel];
+            const now = monotonicMs();
+            for (const channel of channels) {
+                if (!channel.start) channel.start = now;
+            }
+
+            const [hover, reveal] = channels.map(channel => channelValue(channel, now));
+            const isConcealed = this._revealChannel.to === 0 && reveal < CONCEAL_CUTOFF;
+            this._applyHover(hover);
+            this._applyReveal(reveal);
+            this._dockUI.updateLayout();
+
+            if (!isConcealed && (hover !== this._hoverChannel.to || reveal !== this._revealChannel.to)) return true;
+
+            this._isResizing = false;
+            this._dockUI.syncPanelSpace();
+            if (isConcealed) this._finishConceal();
+            return false;
+        }
+
+        _applyHover(amount) {
+            for (const [btn, isEnabled] of this._sideButtons()) {
+                const shown = isEnabled ? amount : 0;
+                const scale = SIDE_BUTTON_MIN_SCALE + (1 - SIDE_BUTTON_MIN_SCALE) * shown;
+                btn.width = Math.round(SIDE_BUTTON_WIDTH * Settings.uiScale * shown);
+                btn.opacity = Math.round(255 * shown);
+                btn.set_scale(scale, scale);
+            }
+        }
+
+        _applyReveal(amount) {
+            const node = this.get_theme_node();
+            const isFull = amount === 1;
+
+            this.clip_to_allocation = !isFull;
+            this.width = isFull ? -1 : Math.round(this._mainBox.get_preferred_width(-1)[1] * amount);
+            this.margin_left = Math.round(node.get_margin(St.Side.LEFT) * amount);
+            this.margin_right = Math.round(node.get_margin(St.Side.RIGHT) * amount);
+            for (const actor of [this._pillBg, this._mainBox, this._slider]) actor.opacity = Math.round(255 * amount);
+        }
+
+        _finishConceal() {
+            this.hide();
+            const onConcealed = this._onConcealed;
+            this._onConcealed = null;
+            if (onConcealed) onConcealed();
         }
 
         async _loadArtwork(artUrl) {
@@ -1165,10 +1241,12 @@ export const MusicPill = GObject.registerClass(
                 this._settings.disconnectObject(this);
             }
 
+            this._tapDetector.destroy();
             [this._prevBtn, this._playBtn, this._nextBtn].forEach(btn => {
                 if (btn) btn.disconnectObject(this);
             });
             this.disconnectObject(this);
+            this._layoutTicker.destroy();
 
             if (this._popup) {
                 this._popup.destroy();

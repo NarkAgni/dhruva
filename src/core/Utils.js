@@ -332,3 +332,11 @@ export function extractIconDominantColor(iconSource, fallbackColor, onReady) {
 
     return fallbackColor;
 }
+
+export function connectEscape(actor, onEscape, owner) {
+    actor.connectObject('key-press-event', (_actor, event) => {
+        if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
+        onEscape();
+        return Clutter.EVENT_STOP;
+    }, owner);
+}

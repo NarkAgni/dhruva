@@ -19,7 +19,6 @@
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 
 import { MusicPill } from '../modules/MusicPill.js';
@@ -28,8 +27,9 @@ import { Settings } from '../../core/SettingsManager.js';
 import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
 import { getWindowMonitorIndex } from '../../core/WindowMonitor.js';
 import { buildModules } from '../modules/DockModules.js';
-import WorkspaceFilter from '../../core/WorkspaceFilter.js';
+import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { applyDynamicStyles } from './DockThemeResolver.js';
+import { RUNNING_SEPARATOR_KEY } from '../ExternalDrop.js';
 import { minimizeOrder } from '../effects/WindowEffects.js';
 import { setupMagnification } from '../magnifier/Magnifier.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
@@ -59,13 +59,6 @@ const SYSTEM_MODULES = [
     ['pictures', 'folder-pictures'],
     ['videos', 'folder-videos'],
     ['music', 'folder-music'],
-];
-
-const TASKBAR_WINDOW_TYPES = [
-    Meta.WindowType.NORMAL,
-    Meta.WindowType.DIALOG,
-    Meta.WindowType.MODAL_DIALOG,
-    Meta.WindowType.UTILITY,
 ];
 
 
@@ -98,8 +91,7 @@ function _minimizedWindowItems(dockUI) {
 }
 
 export function filterActiveWindows(dockUI, windows) {
-    const taskbarWindows = windows.filter(w => TASKBAR_WINDOW_TYPES.includes(w.get_window_type()));
-    let filtered = WorkspaceFilter.filterWindows(taskbarWindows);
+    let filtered = WorkspaceFilter.filterWindows(filterTaskbarWindows(windows));
     if (Settings.isolateMonitors) {
         const currentMonitorIndex = dockUI.monitorManager.getCurrentMonitor().index;
         const tilingSpaces = getPaperWMSpaces();
@@ -137,8 +129,7 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
     if (indStyle === 'square') {
         br = '2px';
     } else if (indStyle === 'dash' || indStyle === 'line' || indStyle === 'windows') {
-        const squareSize = hoverZoom ? iconSize : (iconSize + safeHeightPad * 2);
-        let len = indStyle === 'line' ? squareSize : Math.max(12, indSize * 2.5);
+        let len = indStyle === 'line' ? iconSize : Math.min(iconSize, Math.max(12, indSize * 2.5));
         if (indStyle === 'windows') {
             len = Math.max(12, Math.floor(indSize * 2.0));
             br = '4px';
@@ -150,7 +141,7 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
         dh = isVert ? len : thick;
     }
 
-    const offset = Math.max(1, safeHeightPad - 4);
+    const offset = Math.max(1, safeHeightPad - 4) * Settings.uiScale;
     let tx = 0;
     let ty = 0;
     if (dockUI.dockPosition === 'BOTTOM') ty = offset;
@@ -203,7 +194,7 @@ function _computeDesiredState(dockUI) {
 
     const extractClock = isPanelOrFull && clockPos === 'RIGHT_END';
 
-    const showMusicPill = Settings.showMusicPill;
+    const showMusicPill = Settings.showMusicPill || Boolean(dockUI.musicPill && dockUI.musicPill.isConcealing);
     const musicPillPos = Settings.musicPillPosition || 'START';
 
     const desiredState = [];
@@ -322,7 +313,7 @@ function _computeDesiredState(dockUI) {
     for (let i = 0; i < orderedPinned.length; i++) desiredState.push(orderedPinned[i]);
 
     if (orderedPinned.length > 0 && unpinnedItems.length > 0 && Settings.showAppSeparator) {
-        desiredState.push({ key: 'dhruva-sep-running', type: 'separator', sepKind: 'running' });
+        desiredState.push({ key: RUNNING_SEPARATOR_KEY, type: 'separator', sepKind: 'running' });
     }
 
     for (let i = 0; i < unpinnedItems.length; i++) desiredState.push(unpinnedItems[i]);
@@ -418,7 +409,7 @@ function _measureAppSlot(_dockUI) {
 function _itemSpan(dockUI, item, appSlot) {
     if (item.type === 'music-pill') {
         const pill = dockUI.musicPill;
-        return pill && pill.visible ? _naturalSpan(pill, _isVerticalDock(dockUI)) : 0;
+        return pill && pill.visible ? pill.reservedSpan : 0;
     }
     if (item.type === 'app' || item.type === 'folder' || item.type === 'grid' || item.type === 'module' || item.type === 'minimized') {
         return appSlot;
@@ -429,9 +420,9 @@ function _itemSpan(dockUI, item, appSlot) {
 
     switch (item.type) {
         case 'separator':
-            return dockUI.settings.get_int(`${separatorPrefix(item.sepKind)}-width`) + SEPARATOR_MARGIN;
-        case 'clock': return CLOCK_FALLBACK_SPAN;
-        case 'desktop': return Settings.desktopBtnWidth + SEPARATOR_MARGIN;
+            return (dockUI.settings.get_int(`${separatorPrefix(item.sepKind)}-width`) + SEPARATOR_MARGIN) * Settings.uiScale;
+        case 'clock': return CLOCK_FALLBACK_SPAN * Settings.uiScale;
+        case 'desktop': return Settings.desktopBtnWidth + SEPARATOR_MARGIN * Settings.uiScale;
         default: return appSlot;
     }
 }
@@ -488,7 +479,7 @@ function _measureFreeCorridor(dockUI, isVertical) {
 
     const bg = dockUI.bgActor;
     const leftStart = hasStartItems ? (isVertical ? leftBox.y : leftBox.x) : (isVertical ? bg.y : bg.x);
-    const leftSize = hasStartItems ? (isVertical ? leftBox.height : leftBox.width) : DOCK_BOX_EDGE_PADDING;
+    const leftSize = hasStartItems ? (isVertical ? leftBox.height : leftBox.width) : DOCK_BOX_EDGE_PADDING * Settings.uiScale;
     const rightStart = isVertical ? rightBox.y : rightBox.x;
 
     if (leftSize > 0 && rightStart > 0) {
@@ -541,10 +532,10 @@ function _partitionForOverflow(dockUI, desiredState) {
     }
 
     const isVertical = _isVerticalDock(dockUI);
-    const spacing = Settings.iconSpacing;
+    const spacing = Settings.iconSpacing * Settings.uiScale;
     const appSlot = _measureAppSlot(dockUI);
     const hysteresis = dockUI._overflowKeys ? appSlot / 2 : 0;
-    const capacity = _measureFreeCorridor(dockUI, isVertical) - DOCK_BOX_EDGE_PADDING - hysteresis;
+    const capacity = _measureFreeCorridor(dockUI, isVertical) - DOCK_BOX_EDGE_PADDING * Settings.uiScale - hysteresis;
 
     const spanOf = item => {
         const span = _itemSpan(dockUI, item, appSlot);
@@ -1029,9 +1020,9 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
 
 export function cleanupDockRenderer(dockUI) {
     if (dockUI && dockUI.registry) {
-        if (dockUI.actor && dockUI.actor._launchTimeoutId) {
-            dockUI.registry.remove(dockUI.actor._launchTimeoutId);
-            dockUI.actor._launchTimeoutId = 0;
+        if (dockUI._launchTimeoutId) {
+            dockUI.registry.remove(dockUI._launchTimeoutId);
+            dockUI._launchTimeoutId = 0;
         }
         if (dockUI._magnifierSetupIdleId) {
             dockUI.registry.remove(dockUI._magnifierSetupIdleId);

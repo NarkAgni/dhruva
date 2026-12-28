@@ -33,14 +33,16 @@ import { AllAppsView } from './AllAppsView.js';
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { StartMenuData } from './StartMenuData.js';
 import { isActorAlive } from '../../core/Utils.js';
+import { disableChildLayout } from '../../core/Compat.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
 import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { resolvePopupBubbleColors } from '../dock/DockThemeResolver.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import {
-    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, CONTENT_WIDTH, EDGE_PADDING,
+    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, animateIcon, rowContent, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const PAUSE_KEY = 'start-menu';
@@ -60,14 +62,21 @@ const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Tab, St.DirectionType.TAB_FORWARD],
     [Clutter.KEY_ISO_Left_Tab, St.DirectionType.TAB_BACKWARD],
 ]);
-const OPEN_MS = 200;
-const OPEN_SLIDE = 12;
-const OPEN_OFFSETS = { BOTTOM: [0, OPEN_SLIDE], TOP: [0, -OPEN_SLIDE], LEFT: [-OPEN_SLIDE, 0], RIGHT: [OPEN_SLIDE, 0] };
-const FADE_OUT_MS = 160;
-const FADE_IN_MS = 280;
-const FADE_DELAY_MS = 60;
-const PUSH_MS = 520;
-const PREWARM_DELAY_MS = OPEN_MS + 100;
+const OPEN_MS = 260;
+const OPEN_FADE_MS = 180;
+const CLOSE_MS = 150;
+const CLOSED_SCALE = 0.93;
+const FIRST_PAINT_OPACITY = 1;
+const POPUP_OPEN_MS = 180;
+const POPUP_CLOSE_MS = 110;
+const POPUP_SCALE = 0.92;
+const BACK_MS = 220;
+const SEARCH_SPACING = 10;
+const FADE_OUT_MS = 120;
+const FADE_IN_MS = 220;
+const FADE_DELAY_MS = 40;
+const PUSH_MS = 380;
+const PREWARM_DELAY_MS = 100;
 const CALCULATOR_PROGRAM = 'gnome-calculator';
 const TERMINAL_SCHEMA = 'org.gnome.desktop.default-applications.terminal';
 const TERMINALS = [
@@ -107,6 +116,11 @@ function containsActor(parent, actor) {
 }
 
 
+function clampUnit(value) {
+    return Math.max(0, Math.min(1, value));
+}
+
+
 function navDirection(event) {
     const symbol = event.get_key_symbol();
     const isShift = (event.get_state() & Clutter.ModifierType.SHIFT_MASK) !== 0;
@@ -114,6 +128,12 @@ function navDirection(event) {
     return NAV_DIRECTIONS.get(symbol);
 }
 
+
+function alignAlongDock(start, length, size) {
+    if (Settings.startMenuPosition === 'START') return start;
+    if (Settings.startMenuPosition === 'END') return start + length - size;
+    return start + (length - size) / 2;
+}
 
 export class StartMenu {
     constructor(dockUI) {
@@ -125,11 +145,14 @@ export class StartMenu {
         this._repositionIdleId = 0;
         this._prewarmId = 0;
         this._switchTracker = {};
+        this._openTracker = {};
+        this._popupTracker = {};
         this._recoverIdleId = 0;
         this._contextReturnFocus = null;
         this._folderReturnFocus = null;
         this._terminal = undefined;
         this._folderKey = null;
+        this._isContextOpen = false;
         this._folderReorder = null;
         this._isOpen = false;
         this._grab = null;
@@ -141,6 +164,7 @@ export class StartMenu {
         this.data.ensureIndex();
 
         this._overlay = new St.Widget({ style_class: 'dhruva-start-overlay', reactive: true, visible: false });
+        disableChildLayout(this._overlay);
         this._box = new St.Bin({ style_class: 'dhruva-start-menu-box', reactive: true });
         this._overlay.add_child(this._box);
         Main.uiGroup.add_child(this._overlay);
@@ -198,7 +222,7 @@ export class StartMenu {
 
         const target = global.stage.get_event_actor(event);
 
-        if (this._contextLayer.visible) {
+        if (this._isContextOpen) {
             if (!containsActor(this._contextBox, target)) {
                 if (isPress) {
                     this._dismissedOnPress = true;
@@ -209,7 +233,7 @@ export class StartMenu {
             return Clutter.EVENT_PROPAGATE;
         }
 
-        if (this._folderLayer.visible) {
+        if (this._folderKey) {
             if (!containsActor(this._folderBox, target)) {
                 if (isPress) {
                     this._dismissedOnPress = true;
@@ -230,10 +254,19 @@ export class StartMenu {
 
     _onOverlayKeyPress(event) {
         if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
-        if (this._contextLayer.visible) this.hideContextMenu();
-        else if (this._folderLayer.visible) this.hideFolder();
+        if (this._isContextOpen) this.hideContextMenu();
+        else if (this._folderKey) this.hideFolder();
         else this.close();
         return Clutter.EVENT_STOP;
+    }
+
+    _maxContentHeight(strokeWidth) {
+        const { bgActor, dockPosition } = this._dockUI;
+        const monitor = Main.layoutManager.findMonitorForActor(bgActor) || Main.layoutManager.primaryMonitor;
+        const isVertical = dockPosition === 'LEFT' || dockPosition === 'RIGHT';
+        const dockDepth = bgActor.height / Settings.uiScale + HYBRID_PANEL_CONFIG.POPUP_BOX_GAP;
+        const reserved = SCREEN_EDGE_MARGIN + (isVertical ? SCREEN_EDGE_MARGIN : dockDepth) + (EDGE_PADDING + strokeWidth) * 2;
+        return Math.floor(monitor.height / Settings.uiScale - reserved);
     }
 
     _reposition() {
@@ -249,8 +282,8 @@ export class StartMenu {
         const margin = SCREEN_EDGE_MARGIN * scale;
         const monitor = Main.layoutManager.findMonitorForActor(bgActor) || Main.layoutManager.primaryMonitor;
 
-        let x = dx + dw / 2 - bw / 2;
-        let y = dy + dh / 2 - bh / 2;
+        let x = alignAlongDock(dx, dw, bw);
+        let y = alignAlongDock(dy, dh, bh);
         switch (this._dockUI.dockPosition) {
             case 'TOP': y = dy + dh + gap; break;
             case 'LEFT': x = dx + dw + gap; break;
@@ -289,7 +322,8 @@ export class StartMenu {
         const strokeWidth = Math.max(1, colors.strokeWidth);
         const background = this._dockUI.settings.get_boolean('blur-enabled') ? '' : `background-color: ${colors.fill};`;
         this._box.set_style(`${background} border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
-            `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
+            `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px; ` +
+            `max-height: ${this._maxContentHeight(colors.strokeWidth)}px;`);
         this._entry.set_style(`background-color: ${colors.fill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._folderBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
@@ -389,7 +423,7 @@ export class StartMenu {
     showContextMenu(items, stageX, stageY) {
         this._contextBox.destroy_all_children();
         for (const item of items) {
-            const content = hbox('spacing: 10px;');
+            const content = rowContent({ style: 'spacing: 10px;' });
             content.add_child(new St.Icon({ icon_name: item.icon, icon_size: 16, y_align: Clutter.ActorAlign.CENTER }));
             content.add_child(new St.Label({ text: item.text, y_align: Clutter.ActorAlign.CENTER }));
             this._contextBox.add_child(button('dhruva-start-context-item', content, () => {
@@ -399,12 +433,17 @@ export class StartMenu {
         }
 
         this._contextLayer.show();
+        this._isContextOpen = true;
         const [, localX, localY] = this._root.transform_stage_point(stageX, stageY);
         const [, width] = this._contextBox.get_preferred_width(-1);
         const [, height] = this._contextBox.get_preferred_height(width);
         const x = Math.min(localX, this._root.width - width - CONTEXT_MARGIN);
         const y = Math.min(localY, this._root.height - height - CONTEXT_MARGIN);
-        this._contextBox.set_position(Math.max(CONTEXT_MARGIN, Math.round(x)), Math.max(CONTEXT_MARGIN, Math.round(y)));
+        const boxX = Math.max(CONTEXT_MARGIN, Math.round(x));
+        const boxY = Math.max(CONTEXT_MARGIN, Math.round(y));
+        this._contextBox.set_position(boxX, boxY);
+        this._contextBox.set_pivot_point(clampUnit((localX - boxX) / width), clampUnit((localY - boxY) / height));
+        this._showPopup(this._contextLayer, this._contextBox);
 
         if (isKeyboardEvent()) {
             this._contextReturnFocus = global.stage.key_focus;
@@ -421,7 +460,7 @@ export class StartMenu {
 
         const focus = global.stage.key_focus;
         const hadFocus = Boolean(focus) && this._folderBox.contains(focus);
-        const isFirstShow = !this._folderLayer.visible;
+        const isFirstShow = !this._folderKey;
         if (isFirstShow && isKeyboardEvent()) this._folderReturnFocus = focus;
 
         this._folderKey = key;
@@ -429,12 +468,12 @@ export class StartMenu {
         this._folderBox.destroy_all_children();
 
         const header = hbox('spacing: 8px;', { x_expand: true });
-        header.add_child(new St.Widget({ width: 36 }));
+        header.add_child(new St.Widget({ width: 36 * Settings.uiScale }));
         this._folderTitle = label(item.folder.name, 'dhruva-start-folder-title', { x_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
         header.add_child(this._folderTitle);
         header.add_child(item.isStartFolder
             ? iconButton('document-edit-symbolic', _('Rename'), () => this._startRename(item, header), this)
-            : new St.Widget({ width: 36 }));
+            : new St.Widget({ width: 36 * Settings.uiScale }));
         this._folderBox.add_child(header);
 
         const order = item.apps.map(app => app.get_id());
@@ -460,7 +499,7 @@ export class StartMenu {
         });
         if (this._folderReorder) grid._delegate = this._folderReorder.areaDelegate;
         this._folderBox.add_child(grid);
-        this._folderLayer.show();
+        if (isFirstShow) this._showPopup(this._folderLayer, this._folderBox);
 
         if (hadFocus || (isFirstShow && this._folderReturnFocus)) grid.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
     }
@@ -475,7 +514,7 @@ export class StartMenu {
         const content = vbox('spacing: 8px;', { x_expand: true });
         content.add_child(icon);
         content.add_child(label(app.get_name(), 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-        const cell = button('dhruva-start-item', content, () => this.launchApp(app), this, { width: FOLDER_CELL_WIDTH });
+        const cell = animateIcon(button('dhruva-start-item', content, () => this.launchApp(app), this, { width: FOLDER_CELL_WIDTH * Settings.uiScale }), icon, this);
         onSecondaryClick(cell, (x, y) => {
             const items = this.appMenuItems(app);
             if (item.isStartFolder) {
@@ -520,17 +559,43 @@ export class StartMenu {
     hideFolder() {
         this._folderKey = null;
         this._destroyFolderReorder();
-        this._folderLayer.hide();
-        this._folderBox.destroy_all_children();
+        this._hidePopup(this._folderLayer, this._folderBox);
         this._restoreFocus(this._folderReturnFocus);
         this._folderReturnFocus = null;
     }
 
     hideContextMenu() {
-        this._contextLayer.hide();
-        this._contextBox.destroy_all_children();
+        this._isContextOpen = false;
+        this._hidePopup(this._contextLayer, this._contextBox);
         this._restoreFocus(this._contextReturnFocus);
         this._contextReturnFocus = null;
+    }
+
+    _showPopup(layer, box) {
+        layer.remove_all_transitions();
+        box.remove_all_transitions();
+        Shell.util_set_hidden_from_pick(layer, false);
+        layer.opacity = FIRST_PAINT_OPACITY;
+        layer.show();
+        box.set_scale(POPUP_SCALE, POPUP_SCALE);
+        this._afterPaint(this._popupTracker, () => {
+            layer.ease({ opacity: 255, duration: POPUP_OPEN_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+            box.ease({ scale_x: 1, scale_y: 1, duration: POPUP_OPEN_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+        });
+    }
+
+    _hidePopup(layer, box) {
+        global.stage.disconnectObject(this._popupTracker);
+        Shell.util_set_hidden_from_pick(layer, true);
+        layer.ease({
+            opacity: 0,
+            duration: POPUP_CLOSE_MS,
+            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            onComplete: () => {
+                layer.hide();
+                box.destroy_all_children();
+            },
+        });
     }
 
     _restoreFocus(actor) {
@@ -543,8 +608,8 @@ export class StartMenu {
     }
 
     _overlayBox() {
-        if (this._contextLayer.visible) return this._contextBox;
-        if (this._folderLayer.visible) return this._folderBox;
+        if (this._isContextOpen) return this._contextBox;
+        if (this._folderKey) return this._folderBox;
         return null;
     }
 
@@ -584,19 +649,72 @@ export class StartMenu {
         return Clutter.EVENT_STOP;
     }
 
-    _animateOpen() {
-        const [dx, dy] = OPEN_OFFSETS[this._dockUI.dockPosition];
-        this._root.remove_all_transitions();
-        this._root.set({ opacity: 0, translation_x: dx, translation_y: dy });
-        this._root.ease({ opacity: 255, translation_x: 0, translation_y: 0, duration: OPEN_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+    _pivotAtStartButton() {
+        const button = this._dockUI.gridBtn;
+        const origin = isActorAlive(button) && button.is_mapped() ? button : this._dockUI.bgActor;
+        const [x, y] = origin.get_transformed_position();
+        const [width, height] = origin.get_transformed_size();
+        this._overlay.set_pivot_point((x + width / 2) / this._overlay.width, (y + height / 2) / this._overlay.height);
+    }
+
+    _animateOpen(isResuming) {
+        this._box.get_allocation_box();
+        if (this._blur) this._blur.syncGeometry();
+        if (!isResuming) {
+            this._pivotAtStartButton();
+            this._overlay.opacity = FIRST_PAINT_OPACITY;
+            this._overlay.set_scale(CLOSED_SCALE, CLOSED_SCALE);
+        }
+        this._afterPaint(this._openTracker, () => {
+            this._overlay.queue_redraw();
+            this._afterPaint(this._openTracker, () => this._easeOpen());
+        });
+    }
+
+    _easeOpen() {
+        this._overlay.ease({ opacity: 255, duration: OPEN_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        this._overlay.ease({
+            scale_x: 1,
+            scale_y: 1,
+            duration: OPEN_MS,
+            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            onComplete: () => {
+                if (this._blur) this._blur.syncGeometry();
+                this._queuePrewarm();
+            },
+        });
+    }
+
+    _animateClose() {
+        global.stage.disconnectObject(this._openTracker);
+        this._overlay.remove_all_transitions();
+        this._overlay.ease({
+            opacity: 0,
+            scale_x: CLOSED_SCALE,
+            scale_y: CLOSED_SCALE,
+            duration: CLOSE_MS,
+            mode: Clutter.AnimationMode.EASE_IN_QUAD,
+            onComplete: () => this._finishClose(),
+        });
+    }
+
+    _finishClose() {
+        this._overlay.hide();
+        this.hideContextMenu();
+        this.hideFolder();
+        this._destroyViews();
+        this._preloadRecent();
     }
 
     _fadeView(from, to) {
         const incoming = this._views[to].actor;
         const outgoing = this._views[from].actor;
-        incoming.opacity = 0;
+        if (!incoming.visible) incoming.opacity = FIRST_PAINT_OPACITY;
+        incoming.set({ visible: true, translation_x: 0 });
+        outgoing.translation_x = 0;
 
-        this._startSwitch(() => {
+        this._afterPaint(this._switchTracker, () => {
+            this._syncBackButton(to !== 'home', BACK_MS);
             outgoing.ease({ opacity: 0, duration: FADE_OUT_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
             incoming.ease({
                 opacity: 255,
@@ -610,24 +728,41 @@ export class StartMenu {
 
     _pushView(from, to) {
         const isForward = to === 'all';
-        const width = CONTENT_WIDTH + EDGE_PADDING;
-        const allActor = this._views.all.actor;
-        const otherActor = this._views[isForward ? from : to].actor;
-        allActor.translation_x = isForward ? width : 0;
-        otherActor.translation_x = isForward ? 0 : -width;
+        const width = contentWidth() + EDGE_PADDING * Settings.uiScale;
+        const incoming = this._views[to].actor;
+        const outgoing = this._views[from].actor;
+        if (!incoming.visible) incoming.translation_x = isForward ? width : -width;
+        incoming.set({ visible: true, opacity: 255 });
+        outgoing.opacity = 255;
 
-        this._startSwitch(() => {
+        this._afterPaint(this._switchTracker, () => {
+            this._syncBackButton(to !== 'home', BACK_MS);
             const params = { duration: PUSH_MS, mode: Clutter.AnimationMode.EASE_OUT_QUINT };
-            allActor.ease({ ...params, translation_x: isForward ? 0 : width });
-            otherActor.ease({ ...params, translation_x: isForward ? -width : 0, onComplete: () => this._finishSwitch(from, to) });
+            incoming.ease({ ...params, translation_x: 0 });
+            outgoing.ease({ ...params, translation_x: isForward ? -width : width, onComplete: () => this._finishSwitch(from, to) });
         });
     }
 
-    _startSwitch(run) {
+    _syncBackButton(isShown, duration) {
+        const spacing = SEARCH_SPACING * St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        if (isShown) this._backButton.show();
+        this._backSlot.ease({
+            width: isShown ? this._backButton.get_preferred_width(-1)[1] + spacing : 0,
+            opacity: isShown ? 255 : 0,
+            duration,
+            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+            onComplete: () => {
+                this._backButton.visible = isShown;
+            },
+        });
+    }
+
+    _afterPaint(tracker, run) {
+        global.stage.disconnectObject(tracker);
         global.stage.connectObject('after-paint', () => {
-            this._cancelSwitch();
+            global.stage.disconnectObject(tracker);
             run();
-        }, this._switchTracker);
+        }, tracker);
     }
 
     _cancelSwitch() {
@@ -644,6 +779,12 @@ export class StartMenu {
     open() {
         if (this._isOpen || !isActorAlive(this._overlay)) return;
 
+        const isResuming = this._overlay.visible;
+        if (isResuming) {
+            this._overlay.remove_all_transitions();
+            this._destroyViews();
+        }
+        Shell.util_set_hidden_from_pick(this._overlay, false);
         this._overlay.set_position(0, 0);
         this._overlay.set_size(global.stage.width, global.stage.height);
         Main.uiGroup.set_child_above_sibling(this._overlay, null);
@@ -667,7 +808,7 @@ export class StartMenu {
             this
         );
 
-        this._animateOpen();
+        this._animateOpen(isResuming);
         this._onOpened();
     }
 
@@ -682,9 +823,9 @@ export class StartMenu {
             Main.popModal(this._grab);
             this._grab = null;
         }
-        this._root.remove_all_transitions();
-        this._overlay.hide();
+        Shell.util_set_hidden_from_pick(this._overlay, true);
         this._onClosed();
+        this._animateClose();
     }
 
     _preloadRecent() {
@@ -701,7 +842,9 @@ export class StartMenu {
             if (this._isOpen) this._entry.grab_key_focus();
             return GLib.SOURCE_REMOVE;
         });
+    }
 
+    _queuePrewarm() {
         if (this._prewarmId) this._timers.remove(this._prewarmId);
         this._prewarmId = this._timers.addTimeout(GLib.PRIORITY_LOW, PREWARM_DELAY_MS, () => {
             this._prewarmId = 0;
@@ -711,12 +854,8 @@ export class StartMenu {
     }
 
     _onClosed() {
-        this.hideContextMenu();
-        this.hideFolder();
         setMagnifierPauseState(this._dockUI.actor, PAUSE_KEY, false);
         if (this._dockUI.autoHideManager) this._dockUI.autoHideManager.scheduleCheck(100);
-        this._destroyViews();
-        this._preloadRecent();
     }
 
     showHome() {
@@ -742,22 +881,23 @@ export class StartMenu {
     }
 
     _setView(name) {
+        const previous = this._activeView;
+        if (previous === name) return;
+
         this._cancelSwitch();
         this._ensureView(name);
-        const previous = this._activeView;
-        const isSwitch = Boolean(previous) && previous !== name;
-        if (previous === 'home' && name !== 'home') this._viewArea.set_height(this._views.home.actor.height);
-        else if (name === 'home' && !isSwitch) this._viewArea.set_height(-1);
+        if (previous === 'home') this._viewArea.set_height(this._views.home.actor.height);
+        else if (!previous) this._viewArea.set_height(-1);
 
         for (const [key, view] of Object.entries(this._views)) {
             view.actor.remove_all_transitions();
-            view.actor.set({ translation_x: 0, opacity: 255 });
-            view.actor.visible = key === name || (isSwitch && key === previous);
+            if (key !== name && key !== previous) view.actor.set({ visible: false, translation_x: 0, opacity: 255 });
         }
         this._activeView = name;
-        this._backButton.visible = name !== 'home';
-        if (!isSwitch) return;
-        if (name === 'all' || previous === 'all') this._pushView(previous, name);
+        if (!previous) {
+            this._syncBackButton(name !== 'home', 0);
+            this._views[name].actor.show();
+        } else if (name === 'all' || previous === 'all') this._pushView(previous, name);
         else this._fadeView(previous, name);
     }
 
@@ -887,8 +1027,8 @@ export class StartMenu {
                     return Clutter.EVENT_STOP;
                 }
                 if (symbol !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
-                if (this._contextLayer.visible) this.hideContextMenu();
-                else if (this._folderLayer.visible) this.hideFolder();
+                if (this._isContextOpen) this.hideContextMenu();
+                else if (this._folderKey) this.hideFolder();
                 else if (this._entry.text) this._entry.text = '';
                 else this.close();
                 return Clutter.EVENT_STOP;
@@ -902,13 +1042,15 @@ export class StartMenu {
         }, this);
         this._backButton.add_style_class_name('dhruva-start-back');
 
-        const searchRow = hbox(`spacing: 10px; margin-right: ${EDGE_PADDING}px;`, { x_expand: true });
-        searchRow.add_child(this._backButton);
+        const searchRow = hbox(`margin-right: ${EDGE_PADDING}px;`, { x_expand: true });
+        this._backSlot = new St.Widget({ clip_to_allocation: true });
+        this._backSlot.add_child(this._backButton);
+        searchRow.add_child(this._backSlot);
         searchRow.add_child(this._entry);
 
         this._viewArea = new St.Widget({ layout_manager: new Clutter.BinLayout(), x_expand: true, clip_to_allocation: true });
 
-        this._content = vbox('spacing: 14px;', { x_expand: true, width: CONTENT_WIDTH + EDGE_PADDING });
+        this._content = vbox('spacing: 14px;', { x_expand: true, width: contentWidth() + EDGE_PADDING * Settings.uiScale });
         this._content.add_child(searchRow);
         this._content.add_child(this._viewArea);
 
@@ -934,6 +1076,7 @@ export class StartMenu {
             x_align: Clutter.ActorAlign.FILL,
             y_align: Clutter.ActorAlign.FILL,
         });
+        this._folderBox.set_pivot_point(0.5, 0.5);
         this._folderLayer.add_child(this._folderBox);
 
         this._root = new St.Widget({ layout_manager: new Clutter.BinLayout(), x_expand: true });
@@ -946,6 +1089,10 @@ export class StartMenu {
     destroy() {
         global.stage.disconnectObject(this);
         this.close();
+        if (this._overlay.visible) {
+            this._overlay.remove_all_transitions();
+            this._finishClose();
+        }
         this._timers.destroy();
         this._timers = null;
         this._destroyViews();
@@ -961,6 +1108,7 @@ export class StartMenu {
         global.focus_manager.remove_group(this._box);
         this._box.disconnectObject(this);
         this._overlay.disconnectObject(this);
+        this._box.get_allocation_box();
         this._overlay.destroy();
         this._overlay = null;
         this._box = null;

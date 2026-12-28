@@ -36,6 +36,7 @@ const WORKSPACES_W = 40;
 const STATUS_ICONS_W = 94;
 const ITEM_GAP = 16;
 const DYN_PAD = 12;
+const START_MENU_KEYS = ['start-menu', 'start-menu-in-dock', 'independent-dock', 'hybrid-panel-mode'];
 const DATE_FORMAT_KEY = 'panel-date-format';
 const DEFAULT_DATE_FORMAT = '%d/%m/%Y';
 const WEB_SEARCH_URL_KEY = 'start-menu-web-search-url';
@@ -375,7 +376,7 @@ function addWebSearchRows(group, settings) {
         if (urlRow.get_text() !== currentUrl)
             urlRow.set_text(currentUrl);
 
-        const isWebOn = (settings.get_boolean('independent-dock') || settings.get_boolean('start-menu')) && settings.get_boolean('start-menu-web-search');
+        const isWebOn = isStartMenuOn(settings) && settings.get_boolean('start-menu-web-search');
         urlRow.set_visible(isWebOn && targetIndex === customIndex);
         isUpdating = false;
     };
@@ -388,7 +389,7 @@ function addWebSearchRows(group, settings) {
                 settings.set_string(WEB_SEARCH_URL_KEY, selected.url);
             urlRow.set_visible(false);
         } else {
-            const isWebOn = (settings.get_boolean('independent-dock') || settings.get_boolean('start-menu')) && settings.get_boolean('start-menu-web-search');
+            const isWebOn = isStartMenuOn(settings) && settings.get_boolean('start-menu-web-search');
             urlRow.set_visible(isWebOn);
         }
     });
@@ -401,7 +402,7 @@ function addWebSearchRows(group, settings) {
     });
 
     onSettingChanged(settings, WEB_SEARCH_URL_KEY, syncFromSettings);
-    onSettingChanged(settings, 'start-menu', syncFromSettings);
+    for (const key of START_MENU_KEYS) onSettingChanged(settings, key, syncFromSettings);
     onSettingChanged(settings, 'independent-dock', syncFromSettings);
     onSettingChanged(settings, 'start-menu-web-search', syncFromSettings);
 
@@ -418,6 +419,11 @@ function addClockSwitch(group, clockSettings, key, title, subtitle = '') {
     group.add(row);
 }
 
+
+function isStartMenuOn(settings) {
+    const key = settings.get_boolean('hybrid-panel-mode') ? 'start-menu' : 'start-menu-in-dock';
+    return settings.get_boolean('independent-dock') || settings.get_boolean(key);
+}
 
 export function buildPanelPage(window, settings) {
     const page = new Adw.PreferencesPage({
@@ -499,12 +505,19 @@ export function buildPanelPage(window, settings) {
     showWhen(layoutGroup, settings, ['hybrid-panel-mode'], isPanel);
     showWhen(alignmentRow, settings, ['dynamic-panel'], () => !settings.get_boolean('dynamic-panel'));
 
-    const startGroup = addGroup(page, _('Start Menu'), _('Opens from the App Grid button in Panel mode and always in Independent mode'));
+    const startGroup = addGroup(page, _('Start Menu'), _('Opens from the App Grid button'));
     const startMenuRow = addSwitchRow(startGroup, settings, 'start-menu', _('Dhruva Start Menu'),
         _('Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead'));
     const isIndependent = () => settings.get_boolean('independent-dock');
-    const isStartMenu = () => isIndependent() || settings.get_boolean('start-menu');
-    const START_KEYS = ['start-menu', 'independent-dock'];
+    const dockMenuRow = addSwitchRow(startGroup, settings, 'start-menu-in-dock', _('Dhruva Start Menu'),
+        _('Pinned apps, recent apps and files, search, Lock and Power. Turn off to open GNOME’s app grid instead'));
+    const isStartMenu = () => isStartMenuOn(settings);
+    const menuPositionRow = addSegmentedRow(startGroup, settings, 'start-menu-position', _('Position'),
+        _('Where the menu opens along the dock'), [
+            { name: _('Start'), value: 'START' },
+            { name: _('Center'), value: 'CENTER' },
+            { name: _('End'), value: 'END' },
+        ]);
     const recentAppsRow = addSwitchRow(startGroup, settings, 'start-menu-recent-apps', _('Recent Apps'),
         _('Show the apps you use most under Pinned'));
     const continueRow = addSwitchRow(startGroup, settings, 'start-menu-continue', _('Continue Where You Left Off'),
@@ -516,14 +529,15 @@ export function buildPanelPage(window, settings) {
     const webRow = addSwitchRow(startGroup, settings, 'start-menu-web-search', _('Web Search'),
         _('Offer to search the web for what you type'));
     const webProviderRow = addWebSearchRows(startGroup, settings);
-    showWhen(startMenuRow, settings, ['independent-dock'], () => !isIndependent());
-    showWhen(recentAppsRow, settings, START_KEYS, isStartMenu);
-    showWhen(continueRow, settings, START_KEYS, isStartMenu);
-    showWhen(recentRow, settings, [...START_KEYS, 'start-menu-continue'], () => isStartMenu() && settings.get_boolean('start-menu-continue'));
-    showWhen(providersRow, settings, START_KEYS, isStartMenu);
-    showWhen(webRow, settings, START_KEYS, isStartMenu);
-    showWhen(webProviderRow, settings, [...START_KEYS, 'start-menu-web-search'], () => isStartMenu() && settings.get_boolean('start-menu-web-search'));
-    showWhen(startGroup, settings, ['hybrid-panel-mode', 'independent-dock'], () => isPanel() || isIndependent());
+    showWhen(startMenuRow, settings, ['independent-dock', 'hybrid-panel-mode'], () => !isIndependent() && isPanel());
+    showWhen(dockMenuRow, settings, ['independent-dock', 'hybrid-panel-mode'], () => !isIndependent() && !isPanel());
+    showWhen(menuPositionRow, settings, START_MENU_KEYS, isStartMenu);
+    showWhen(recentAppsRow, settings, START_MENU_KEYS, isStartMenu);
+    showWhen(continueRow, settings, START_MENU_KEYS, isStartMenu);
+    showWhen(recentRow, settings, [...START_MENU_KEYS, 'start-menu-continue'], () => isStartMenu() && settings.get_boolean('start-menu-continue'));
+    showWhen(providersRow, settings, START_MENU_KEYS, isStartMenu);
+    showWhen(webRow, settings, START_MENU_KEYS, isStartMenu);
+    showWhen(webProviderRow, settings, [...START_MENU_KEYS, 'start-menu-web-search'], () => isStartMenu() && settings.get_boolean('start-menu-web-search'));
 
     const clockGroup = addGroup(page, _('Clock'), _('These are GNOME’s own clock settings, so the lock screen follows too'));
     addClockSwitch(clockGroup, clockSettings, 'clock-show-date', _('Date'), _('Second line under the time'));
@@ -563,7 +577,11 @@ export function buildPanelPage(window, settings) {
     showWhen(pinHintRow, settings, ['tray-inline'], isCollapsedTray);
     showWhen(trayGroup, settings, ['hybrid-panel-mode'], isPanel);
 
-    for (const key of ['hybrid-panel-mode', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-workspace-indicator', 'panel-icon-alignment', 'tray-inline', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY])
+    const previewKeys = [
+        'hybrid-panel-mode', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-workspace-indicator',
+        'panel-icon-alignment', 'tray-inline', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY,
+    ];
+    for (const key of previewKeys)
         onSettingChanged(settings, key, () => preview.redraw());
     for (const key of ['clock-show-date', 'clock-show-seconds', 'clock-format'])
         onSettingChanged(clockSettings, key, () => preview.redraw());

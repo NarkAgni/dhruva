@@ -82,7 +82,7 @@ export function applyMenuThemeStyle(menu, panel) {
 
     menu.bgDrawingArea._bgRgba = bgRgba;
     menu.bgDrawingArea._strokeRgba = sWidth > 0 ? hexToRgba(sColor, sOpacity) : 'rgba(255, 255, 255, 0.22)';
-    menu.bgDrawingArea._sWidth = sWidth;
+    menu.bgDrawingArea._sWidth = sWidth * Settings.uiScale;
 
     if (menu.bgDrawingArea._repaintConnected) return;
     menu.bgDrawingArea._repaintConnected = true;

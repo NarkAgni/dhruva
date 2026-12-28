@@ -25,9 +25,10 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Layout from 'resource:///org/gnome/shell/ui/layout.js';
 
 import { isActorAlive } from '../Utils.js';
-import { hasPointerBarriers } from '../Compat.js';
+import ScrollManager from '../ScrollManager.js';
+import { createVirtualPointer, hasPointerBarriers, sendVirtualClick } from '../Compat.js';
 import { isFullBarLayout } from '../LayoutMode.js';
-import { clampSpan, getTriggerRect } from './AutoHideGeometry.js';
+import { clampSpan, getGapRect, getTriggerRect } from './AutoHideGeometry.js';
 import { Settings } from '../SettingsManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 
@@ -36,14 +37,20 @@ const TRIGGER_DEPTH_PX = 4;
 const SHARED_EDGE_TRIGGER_DEPTH_PX = 10;
 const DEFAULT_BARRIER_DWELL_MS = 150;
 const PRESSURE_BARRIER_TIMEOUT_MS = 1000;
+const CLICK_FORWARD_DELAY_MS = 40;
+const FORWARDED_BUTTONS = [Clutter.BUTTON_PRIMARY, Clutter.BUTTON_MIDDLE, Clutter.BUTTON_SECONDARY];
 
 export class EdgeDetection {
-    constructor(dockUI, onEdgeTrigger, onEdgeLeave, getDwellDelay, isDockRevealed) {
+    constructor(dockUI, onEdgeTrigger, onEdgeLeave, getDwellDelay, isDockRevealed, onEdgeTouch) {
         this.dockUI = dockUI;
         this.onEdgeTrigger = onEdgeTrigger;
         this.onEdgeLeave = onEdgeLeave;
         this.getDwellDelay = getDwellDelay;
         this.isDockRevealed = isDockRevealed;
+        this.onEdgeTouch = onEdgeTouch;
+        this._gapActor = null;
+        this._forwardTimeoutId = 0;
+        this._virtualPointer = null;
         this.timers = new TimeoutTracker();
         this._dwellTimeoutId = 0;
         this._geometryLaterId = 0;
@@ -57,6 +64,7 @@ export class EdgeDetection {
         this._hasBarrierSupport = hasPointerBarriers();
 
         this._createTrigger();
+        this._createGap();
         this._setupBarriers();
 
         if (this.dockUI && isActorAlive(this.dockUI.actor)) {
@@ -85,7 +93,12 @@ export class EdgeDetection {
         if (dockParent === this.triggerActor.get_parent())
             dockParent.set_child_below_sibling(this.triggerActor, this.dockUI.actor);
 
+        ScrollManager.setupDockScroll(this.dockUI, this.triggerActor);
         this.triggerActor.connectObject(
+            'touch-event', (_actor, event) => {
+                if (event.type() === Clutter.EventType.TOUCH_BEGIN) this.onEdgeTouch();
+                return Clutter.EVENT_STOP;
+            },
             'enter-event', () => {
                 this._startDwell();
                 return Clutter.EVENT_PROPAGATE;
@@ -97,6 +110,62 @@ export class EdgeDetection {
             },
             this
         );
+    }
+
+    _createGap() {
+        this._gapActor = new Clutter.Actor({
+            name: 'DhruvaEdgeGap',
+            reactive: true,
+            visible: false,
+            opacity: 0,
+        });
+        Main.layoutManager.addChrome(this._gapActor, { affectsStruts: false, trackFullscreen: true });
+
+        const parent = this.triggerActor.get_parent();
+        if (parent === this._gapActor.get_parent()) parent.set_child_below_sibling(this._gapActor, this.triggerActor);
+
+        ScrollManager.setupDockScroll(this.dockUI, this._gapActor);
+        this._gapActor.connectObject(
+            'enter-event', () => {
+                this.onEdgeTrigger();
+                return Clutter.EVENT_PROPAGATE;
+            },
+            'leave-event', () => {
+                this.onEdgeLeave();
+                return Clutter.EVENT_PROPAGATE;
+            },
+            'button-release-event', (_actor, event) => {
+                this._forwardClick(event.get_button());
+                return Clutter.EVENT_STOP;
+            },
+            this
+        );
+    }
+
+    syncGap() {
+        const isUsable = Settings.scrollActionDock && Settings.dockMargin > 0 && this._isActive && !this._isPassThrough;
+        this._gapActor.visible = isUsable && this.isDockRevealed();
+        if (!this._gapActor.visible) return;
+
+        const rect = getGapRect(this.dockUI.dockPosition, this.dockUI.actor, Settings.dockMargin);
+        this._gapActor.set_position(rect.x, rect.y);
+        this._gapActor.set_size(rect.width, rect.height);
+    }
+
+    _forwardClick(button) {
+        if (this._forwardTimeoutId || !FORWARDED_BUTTONS.includes(button)) return;
+        if (!this._virtualPointer) this._virtualPointer = createVirtualPointer();
+
+        this._gapActor.reactive = false;
+        this._forwardTimeoutId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, CLICK_FORWARD_DELAY_MS, () => {
+            sendVirtualClick(this._virtualPointer, button);
+            this._forwardTimeoutId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, CLICK_FORWARD_DELAY_MS, () => {
+                this._forwardTimeoutId = 0;
+                this._gapActor.reactive = true;
+                return GLib.SOURCE_REMOVE;
+            });
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _startDwell() {
@@ -181,6 +250,7 @@ export class EdgeDetection {
         const rect = getTriggerRect(this.dockUI.dockPosition, monitor, source, depth);
         this.triggerActor.set_position(rect.x, rect.y);
         this.triggerActor.set_size(rect.width, rect.height);
+        this.syncGap();
 
         this._setupBarriers();
     }
@@ -236,6 +306,7 @@ export class EdgeDetection {
     }
 
     _setTriggerEnabled(enabled) {
+        this.syncGap();
         if (!isActorAlive(this.triggerActor)) return;
         this.triggerActor.reactive = enabled;
         if (enabled) this.triggerActor.show();
@@ -279,6 +350,11 @@ export class EdgeDetection {
         this._cancelDwell();
         this.timers.destroy();
 
+        this._gapActor.disconnectObject(this);
+        Main.layoutManager.removeChrome(this._gapActor);
+        this._gapActor.destroy();
+        this._gapActor = null;
+
         if (this.triggerActor) {
             this.triggerActor.disconnectObject(this);
             Main.layoutManager.removeChrome(this.triggerActor);
@@ -290,5 +366,7 @@ export class EdgeDetection {
         this.onEdgeLeave = null;
         this.getDwellDelay = null;
         this.isDockRevealed = null;
+        this.onEdgeTouch = null;
+        this._virtualPointer = null;
     }
 }

@@ -165,6 +165,7 @@ export class EmojiPicker {
     close() {
         if (this._isClosing || !this.overlay) return;
         this._isClosing = true;
+        global.stage.set_key_focus(this.folderMenu.actor);
 
         if (this._blur) {
             this._blur.destroy();

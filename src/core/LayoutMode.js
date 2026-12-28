@@ -33,5 +33,5 @@ export function isPanelOrFullWidth() {
 }
 
 export function isStartMenuEnabled() {
-    return Settings.independentDock || (Settings.hybridPanelMode && Settings.startMenu);
+    return Settings.independentDock || (Settings.hybridPanelMode ? Settings.startMenu : Settings.startMenuInDock);
 }

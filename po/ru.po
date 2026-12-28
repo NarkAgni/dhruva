@@ -80,8 +80,8 @@ msgid "Support Development"
 msgstr "Поддержка разработки"
 
 #: src/prefs/AboutPage.js:131
-msgid "If you enjoy Dhruva, consider buying me a coffee ☕ or sending crypto!"
-msgstr "Если вам нравится Dhruva, вы можете угостить разработчика кофе ☕ или отправить криптовалюту!"
+msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
+msgstr "Если вам нравится Dhruva, вы можете угостить разработчика кофе или отправить криптовалюту!"
 
 #: src/prefs/AboutPage.js:136
 msgid "Buy Me a Coffee"

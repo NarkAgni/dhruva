@@ -27,7 +27,7 @@ import { isActorAlive, getBoxVertical } from '../../core/Utils.js';
 import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
 import { getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground } from './MagnifierMath.js';
 import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
-import { clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
 
 const TOOLTIP_EXIT_PAD = 4;
@@ -60,7 +60,7 @@ function _watchTooltipPointer(dockActor, settings) {
         hideTooltip(dockActor);
         if (!dockActor._isResetting) {
             dockActor._isResetting = true;
-            resetMagnification(dockActor, 180);
+            resetMagnification(dockActor, Settings.hoverZoomOutDuration);
         }
         return GLib.SOURCE_REMOVE;
     });
@@ -85,7 +85,7 @@ function _checkPointerLeave(dockActor, settings) {
 
     if (!onDock && !insideTooltip && !insideBridge) {
         dockActor._isResetting = true;
-        resetMagnification(dockActor, 180);
+        resetMagnification(dockActor, Settings.hoverZoomOutDuration);
         return;
     }
 
@@ -112,7 +112,7 @@ function _checkPointerLeave(dockActor, settings) {
             dockActor._leaveCheckId = null;
             if (!dockActor._isResetting) {
                 dockActor._isResetting = true;
-                resetMagnification(dockActor, 180);
+                resetMagnification(dockActor, Settings.hoverZoomOutDuration);
             }
             return GLib.SOURCE_REMOVE;
         }
@@ -211,12 +211,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             dockActor._tooltipBridgeActive = false;
 
             if (isContextMenuOpen() || isStartMenuOpen()) {
-                clearTooltipDelay(dockActor);
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
-                }
+                hideTooltip(dockActor);
                 return Clutter.EVENT_PROPAGATE;
             }
 
@@ -244,13 +239,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             dockActor._pressStartedOnDock = isPointerWithinDockBounds(dockActor, px, py, getBoxVertical(dockActor.boxActor), settings);
 
             if (!isInsideTooltip(dockActor, px, py, 20)) {
-                clearTooltipDelay(dockActor);
-                dockActor._tooltipHoveredIndex = -1;
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
-                }
+                hideTooltip(dockActor);
             }
             return Clutter.EVENT_PROPAGATE;
         }
@@ -305,12 +294,7 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
             }
 
             dockActor._lastIconClickTime = Date.now();
-            clearTooltipDelay(dockActor);
-            if (dockActor._magTooltip) {
-                dockActor._magTooltip.remove_all_transitions();
-                dockActor._magTooltip.opacity = 0;
-                dockActor._magTooltip.hide();
-            }
+            hideTooltip(dockActor);
 
             targetBtn._activateCallback(buttonNum, event.get_state());
 

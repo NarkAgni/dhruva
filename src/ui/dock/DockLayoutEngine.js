@@ -18,7 +18,6 @@
 
 
 import St from 'gi://St';
-import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from '../../core/SettingsManager.js';
@@ -29,7 +28,6 @@ import { calculateScale, calculatePivot, calculateBackgroundBounds } from './Doc
 
 
 const DEFAULT_BOX_SIZE = 10;
-const BG_SETTLE_MS = 200;
 const LEADING_CONTENT_DEPTH = 4;
 
 function _hasVisibleContent(actor) {
@@ -53,7 +51,7 @@ function _leadingContentOffset(container, isVertical) {
 function _syncPanelSeparator(dockUI, isVertical, boxX, boxY, boxW, boxH) {
     const settings = dockUI.settings;
     const rightBox = dockUI.panelIntegrator ? dockUI.panelIntegrator.container : null;
-    const thickness = settings.get_int('panel-separator-width');
+    const thickness = settings.get_int('panel-separator-width') * Settings.uiScale;
     const shouldShow = isDynamicPanelLayout() &&
         settings.get_boolean('show-panel-separator') && thickness > 0 &&
         isActorAlive(rightBox) && rightBox.visible && rightBox.get_children().some(_hasVisibleContent);
@@ -91,26 +89,26 @@ function _syncPanelSeparator(dockUI, isVertical, boxX, boxY, boxW, boxH) {
     sep.show();
 }
 
-function _settleBackgroundAfterReset(dockUI, x, y, width, height) {
-    const bg = dockUI.bgActor;
-    const syncBlur = () => {
-        if (dockUI._syncBlurGeometry) dockUI._syncBlurGeometry();
-    };
+function _retargetBackground(bg, rect) {
+    for (const [prop, value] of Object.entries(rect)) {
+        const transition = bg.get_transition(prop);
+        if (transition) transition.set_to(value);
+        else bg[prop] = value;
+    }
+}
 
-    bg.ease({
-        x,
-        y,
-        width,
-        height,
-        duration: BG_SETTLE_MS,
-        mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-        onUpdate: syncBlur,
-        onStopped: () => {
-            if (isActorAlive(bg)) bg._isMagResetting = false;
-            syncBlur();
-        },
-    });
-    bg._isMagResetting = true;
+function _isHeadingTo(actor, prop, value) {
+    const transition = actor.get_transition(prop);
+    const target = transition ? transition.get_interval().peek_final_value() : actor[prop];
+    return Math.abs(target - value) < 0.01;
+}
+
+function _placeBackground(bg, rect) {
+    if (Object.keys(rect).every(prop => _isHeadingTo(bg, prop, rect[prop]))) return;
+
+    bg.remove_all_transitions();
+    bg.set_position(rect.x, rect.y);
+    bg.set_size(rect.width, rect.height);
 }
 
 export function updateLayout(dockUI) {
@@ -165,7 +163,7 @@ export function updateLayout(dockUI) {
         clockH = cpH[1] || 0;
     }
 
-    const sWidth = !isFullWidth ? Settings.strokeWidth : 0;
+    const sWidth = !isFullWidth ? Settings.strokeWidth * Settings.uiScale : 0;
     const hoverZoom = Settings.hoverZoom;
     const iconSize = Settings.iconSize;
     const zoomFactor = hoverZoom ? (Settings.hoverZoomFactor || 1.8) : 1.0;
@@ -209,7 +207,7 @@ export function updateLayout(dockUI) {
                 itemsW += Math.round(cwP[1] || 0);
                 itemsH += Math.round(chP[1] || 0);
             }
-            const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8);
+            const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8 * Settings.uiScale);
             dynRightW = isVertical ? Math.max(boxW, 30) : Math.max(itemsW + spacingSum, 30);
             dynRightH = isVertical ? Math.max(itemsH + spacingSum, 32) : Math.max(Math.round(rhP[1] || 0), 32);
         }
@@ -396,7 +394,7 @@ export function updateLayout(dockUI) {
             totalItemsW += Math.round(childWPref[1] || 0);
         }
 
-        const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8);
+        const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8 * Settings.uiScale);
         const rw = Math.max(totalItemsW + spacingSum, 30);
         const rh = Math.max(Math.round(naturalH || 0), 32);
 
@@ -556,11 +554,9 @@ export function updateLayout(dockUI) {
     dockUI.bgActor._baseH = bgH;
 
     if (!isFullWidth && dockUI.bgActor._isMagResetting) {
-        _settleBackgroundAfterReset(dockUI, bgX, bgY, bgW, bgH);
+        _retargetBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     } else if (!dockUI.actor._isZoomActive || isFullWidth) {
-        dockUI.bgActor.remove_all_transitions();
-        dockUI.bgActor.set_position(bgX, bgY);
-        dockUI.bgActor.set_size(bgW, bgH);
+        _placeBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     }
 
     if (dockUI._syncBlurGeometry) {

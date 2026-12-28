@@ -79,6 +79,19 @@ export function getTriggerRect(pos, monitor, source, depth) {
     }
 }
 
+export function getGapRect(pos, dock, margin) {
+    switch (pos) {
+    case 'TOP':
+        return { x: dock.x, y: dock.y - margin, width: dock.width, height: margin };
+    case 'LEFT':
+        return { x: dock.x - margin, y: dock.y, width: margin, height: dock.height };
+    case 'RIGHT':
+        return { x: dock.x + dock.width, y: dock.y, width: margin, height: dock.height };
+    default:
+        return { x: dock.x, y: dock.y + dock.height, width: dock.width, height: margin };
+    }
+}
+
 export function rectsIntersect(pos, r1, r2, tolerance = DEFAULT_INTERSECT_TOLERANCE) {
     let left = r1.x;
     let right = r1.x + r1.width;

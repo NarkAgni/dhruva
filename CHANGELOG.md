@@ -1,3 +1,86 @@
+## [5.3.0] - 28-12-2026
+
+### New
+* **Start Menu Outside Panel Mode (#135):** The App Grid button can now open the Dhruva start menu in normal dock mode too. Turn on Dhruva Start Menu under Panel → Start Menu, and choose whether it opens at the Start, Center or End of the dock.
+* **Touchscreen Support (#13):** Dock icons now respond to touch. Tap to open an app, hold for its menu, and touch the screen edge to bring back a hidden dock.
+* **Drag Files to a Window (#172):** Hold a dragged file over an open app in the dock and its window comes to the front, even from another workspace, so you can drop the file there.
+* **One Indicator per App (#156):** A new switch shows a single indicator no matter how many windows an app has open.
+* **Highlight on Hover Only (#165):** Turn off Highlight Open Apps to show the box behind an icon only under the pointer. It is available when hover zoom is off.
+* **Cycle Windows on Click (#179):** Clicking the app you are using can switch to its next window instead of minimizing it.
+* **Wrap Around Workspaces (#160):** Scrolling past the last workspace on the dock can return to the first one, and the other way around.
+* **Zoom Out Speed (#143):** Choose how long icons take to shrink when the pointer leaves the dock.
+* **Dark Text over Maximized Windows (#163):** The clock and panel text can turn dark while the dock covers a maximized window. Best with a see-through dock.
+
+### Improved
+* **Dock on Fullscreen Windows (#181):** The In Fullscreen option now works with every hide mode, so the dock can be brought up over a fullscreen window.
+* **Scroll in the Edge Gap (#161):** Scrolling in the empty strip between the dock and the screen edge now switches workspaces, just like scrolling on the dock.
+* **Edge Gap for Floating Island (#152):** Floating Island now has the Edge Gap setting.
+* **Square Icon Boxes (#166):** The boxes behind icons are now as wide as they are tall, and the same size for every app.
+
+## [5.2.7] - 28-12-2026
+
+### Improved
+* **Rounder Tooltips (#155):** The pointer on tooltips and menus has a soft tip that blends into the box, and it stays centred on docks at the side of the screen.
+
+### Fixed
+* **Menu and Popup Scaling (#150):** Window previews, menus, the start menu and the music popup now keep the right size on scaled displays.
+
+## [5.2.6] - 28-12-2026
+
+### Improved
+* **Music Popup and Pill:** The popup has clean rounded corners and a placeholder when there is no album art. The pill resizes together with the dock and animates when it appears or disappears.
+
+### Fixed
+* **Dock Scaling (#150):** The dock could look tiny on a scaled display. Its icons, indicators and margins now follow the scale.
+* **Dock Size Changing When Apps Open (#167):** The dock grew a little each time an app opened. Every app now takes the same space.
+* **Window Animations from Other Extensions (#153):** Dhruva could block animations from extensions like Burn My Windows even with its own effect set to None. They now play normally.
+* **Notification Banner Position (#158):** In panel mode, a banner moved by another extension now stays where it was put.
+* **Hot Corner in Panel Mode (#170):** The GNOME hot corner stopped working in panel mode, most often after unlocking the screen. It now stays active.
+* **Empty Trash (#153):** The option was missing from the Recycle Bin menu and is back.
+
+## [5.2.5] - 28-12-2026
+
+### Improved
+* **Start Menu:** The menu opens from its button with a short animation, and search shows a description for each app without repeating the best match.
+* **Genie Effect:** The window now follows a curved path into the dock and its near edge goes first.
+* **Lower Idle CPU Use:** Tooltips, previews, menus and the music timer no longer keep working when nothing changes.
+* **Close with Escape:** Escape now closes the app menu, folders and the music popup.
+
+### Fixed
+* **Window Effects on GNOME 51:** Genie, snake, vortex and other window effects were not drawn on GNOME 51.
+
+## [5.2.4] - 28-12-2026
+
+### New
+* **Overview Background (#149):** A new option under Blur → Overview sets how the dock looks while the overview is open.
+
+### Improved
+* **Smoother Dock Animations:** Icons, the dock background and tooltips now move together without jumps when apps open, close or get zoomed.
+
+### Fixed
+* **Crash When Closing Browser Menus (#177):** Browser menus were listed as windows, and closing one from the dock could crash GNOME Shell. Only real windows are listed now.
+* **Black Dock in the Overview (#149):** With dynamic blur on, the dock turned black in the overview. It now stays blurred.
+* **Running Apps Stuck as Pinned (#159):** A running app dragged onto the pinned icons can now be dragged back out.
+* **Settings Window Cut Off:** The settings window no longer opens too narrow for its pages when blur is on.
+
+## [5.2.3] - 28-12-2026
+
+### New
+* **Launch on the Discrete Graphics Card (#145):** On computers with two graphics cards, the right-click menu of an app can now start it on the other card.
+* **Tray Icons on the Panel (#121):** Show Tray Icons Inline under Panel → Tray shows every tray icon directly on the panel instead of behind the arrow.
+
+### Improved
+* **macOS Preset (#139):** The macOS Dock preset now colours the running indicator to match each app icon.
+* **Code Cleanup:** Parts of the code were tidied up to follow the GNOME extension guidelines. The emoji button in folders now uses a regular icon.
+
+### Fixed
+* **Screen Recording Indicator (#125, #164):** Panel mode now shows the screen recording and screen sharing indicators while they are active.
+* **Hidden Dock Between Monitors (#132):** On an edge shared by two monitors, a hidden dock could appear before the pointer reached the edge and block clicks on the windows below it. It now stays out of the way.
+* **Blur While Hiding (#147):** The blur behind the dock switched off while the dock was hiding. It now follows the dock all the way.
+* **New Files Window (#137):** New Window in the right-click menu of Files now opens a new window.
+* **Settings Cards Cut Off (#136):** Choice cards in the settings now wrap onto a second row instead of being cut off.
+* **Icon Removed While Dragging:** The dock now recovers cleanly if an icon disappears while you are dragging it.
+
 ## [5.2.2] - 09-11-2026
 
 ### New

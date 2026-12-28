@@ -33,7 +33,7 @@ import { isDynamicPanelLayout, isFullBarLayout } from '../../core/LayoutMode.js'
 import { setEdgePivot, counterScaleIndicator, setCrispIconHiRes } from '../dock/DockButtonBase.js';
 import { createTooltipActor, populateTooltipContent, resumeTooltipTracking } from './MagnifierTooltipRenderer.js';
 import { getDockButtons, getFixedSlots, easeOutCirc, isStaticItem, axisSpan, getPanelSideActors } from './MagnifierMath.js';
-import { TOOLTIP_GAP, clearTooltipDelay, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
+import { TOOLTIP_GAP, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
 
 const FLIP_DURATION = 300;
@@ -46,6 +46,11 @@ const REFERENCE_FRAME_MS = 1000 / 60;
 const PANEL_CORRIDOR_GAP = 8;
 const DOCK_BG_BUFFER = 16;
 const CRISP_HIRES_SCALE = 1.01;
+
+function clampArrow(center, size) {
+    const padding = MIN_ARROW_PADDING * Settings.uiScale;
+    return Math.max(padding, Math.min(center, size - padding));
+}
 
 function smoothstep(edge0, edge1, x) {
     const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
@@ -882,12 +887,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
         if (appName) {
             if (dockActor._tooltipHoveredIndex !== closestIndex) {
-                clearTooltipDelay(dockActor);
-                if (dockActor._magTooltip) {
-                    dockActor._magTooltip.remove_all_transitions();
-                    dockActor._magTooltip.opacity = 0;
-                    dockActor._magTooltip.hide();
-                }
+                hideTooltip(dockActor);
                 dockActor._tooltipHoveredIndex = closestIndex;
                 dockActor._magTooltipAppId = null;
 
@@ -964,7 +964,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
                 let tx = 0;
                 let ty = 0;
-                const gap = TOOLTIP_GAP;
+                const gap = TOOLTIP_GAP * Settings.uiScale;
                 const iconCenterX = bx + bw / 2;
                 const iconCenterY = by + bh / 2;
 
@@ -994,9 +994,9 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
                 if (isActorAlive(dockActor._magTooltipBg)) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING));
+                        dockActor._magTooltipBg._arrowCenter = clampArrow(iconCenterX - tx, tw);
                     } else {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING));
+                        dockActor._magTooltipBg._arrowCenter = clampArrow(iconCenterY - ty, th);
                     }
                     dockActor._magTooltipBg.queue_repaint();
                 }
@@ -1004,11 +1004,12 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 dockActor._magTooltip.set_size(tw, th);
                 dockActor._magTooltip.set_position(tx, ty);
                 dockActor._magTooltip.show();
+                dockActor._tooltipJustShown = true;
 
                 const parent = dockActor._magTooltip.get_parent();
                 if (parent && dockActor._dockUI && dockActor._dockUI.actor) {
                     const sibling = dockActor._dockUI.actor;
-                    if (sibling && sibling.get_parent && sibling.get_parent() === parent) {
+                    if (sibling.get_parent() === parent) {
                         parent.set_child_below_sibling(dockActor._magTooltip, sibling);
                     }
                 }
@@ -1038,10 +1039,10 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 if (tw > 0 && th > 0) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
                         const iconCenterX = bx + bw / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)));
+                        updateArrowCenter(dockActor._magTooltipBg, clampArrow(iconCenterX - tx, tw));
                     } else {
                         const iconCenterY = by + bh / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
+                        updateArrowCenter(dockActor._magTooltipBg, clampArrow(iconCenterY - ty, th));
                     }
                 }
                 resumeTooltipTracking(dockActor);

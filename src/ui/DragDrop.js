@@ -24,12 +24,13 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
+import { SlotKind, isRunningAreaDrop } from '../core/DropZone.js';
 import { playTrashEffect } from './effects/TrashEffect.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { applyRealtimeFrame } from './magnifier/MagnifierFrameEngine.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { stopDragLoop, startDragLoop } from './magnifier/MagnifierDragLoop.js';
-import { ensureExternalDrop, dockOrderKeys, isSlotButton, saveDockLayout, sourceDelegate } from './ExternalDrop.js';
+import { ensureExternalDrop, dockOrderKeys, dockSlots, isSlotButton, saveDockLayout, sourceActor, sourceDelegate } from './ExternalDrop.js';
 
 
 const DRAG_SWAP_THROTTLE_MS = 60;
@@ -93,7 +94,7 @@ export function moveWithSlide(box, moved, index, isVertical) {
 
 function _sourceButton(source) {
     const delegate = sourceDelegate(source);
-    return delegate.button || (source && source.button) || (source && source.get_parent ? source : null);
+    return delegate.button || (source && source.button) || sourceActor(source);
 }
 
 function _sourceId(source) {
@@ -145,6 +146,23 @@ function _clearMergeHint(btn, dockUI) {
     }
 }
 
+function _keepInRunningArea(app, btn, dockUI) {
+    if (btn._isFolder || app.get_state() !== Shell.AppState.RUNNING) return false;
+
+    const { appManager } = dockUI;
+    const appId = app.get_id();
+    const slots = dockSlots(dockUI);
+    const movedIndex = slots.findIndex(slot => slot.key === appId);
+    const kinds = slots.map(slot => slot.kind);
+    if (!isRunningAreaDrop(kinds, movedIndex, appManager.hasApp(app), appManager.isPinnedByDrag(app))) return false;
+
+    const runningOrder = slots
+        .filter(slot => slot.key === appId || slot.kind === SlotKind.RUNNING)
+        .map(slot => slot.key);
+    appManager.moveToRunningArea(app, runningOrder);
+    return true;
+}
+
 export function applyIconFilter(actor) {
     if (!actor || !isActorAlive(actor)) return;
 
@@ -176,7 +194,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         isFolder: btn._isFolder || false,
         folderData: btn._folderData || null,
         button: btn,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
 
         getDragActor: () => {
             const icon = btn.get_child();
@@ -289,12 +307,12 @@ export function setupDragAndDrop(btn, app, dockUI) {
 
     let dragFinished = true;
 
-    draggable.connect('drag-cancelled', () => {
+    const onDragCancelled = () => {
         if (draggable._dragActor) draggable._dragActor.opacity = 0;
         finishDrag();
-    });
+    };
 
-    draggable.connect('drag-begin', () => {
+    const onDragBegin = () => {
         dragFinished = false;
         btn._wasDragged = true;
         btn.opacity = 0;
@@ -314,20 +332,30 @@ export function setupDragAndDrop(btn, app, dockUI) {
         getFixedSlots(mainActor, isVertical, allBtns);
 
         allBtns.forEach(b => {
-            if (b.remove_all_transitions) b.remove_all_transitions();
+            b.remove_all_transitions();
             b._flipOffset = 0;
             b._flipStartTime = null;
         });
         if (Settings.hoverZoom) startDragLoop(mainActor, isVertical, dockUI.settings);
-    });
+    };
 
-    draggable.connect('drag-end', () => {
+    const onDragEnd = () => {
         if (draggable._dragActor && isActorAlive(draggable._dragActor)) {
             draggable._dragActor.opacity = 0;
             draggable._dragActor.destroy();
         }
         finishDrag();
-    });
+        if (!isActorAlive(btn)) draggable.disconnectObject(dockUI);
+    };
+
+    draggable.connectObject(
+        'drag-begin', onDragBegin,
+        'drag-cancelled', onDragCancelled,
+        'drag-end', onDragEnd,
+        dockUI);
+    btn.connectObject('destroy', () => {
+        if (dragFinished) draggable.disconnectObject(dockUI);
+    }, btn);
 
     function finishDrag() {
         if (dragFinished) return;
@@ -342,6 +370,13 @@ export function setupDragAndDrop(btn, app, dockUI) {
         }
 
         stopDragLoop(mainActor);
+
+        if (!isActorAlive(btn)) {
+            mainActor._fixedSlots = null;
+            resetMagnification(mainActor, 180, false);
+            dockUI.queueRender('incremental');
+            return;
+        }
 
         const [px, py] = global.get_pointer();
         const [bx, by] = dockUI.boxActor.get_transformed_position();
@@ -411,11 +446,12 @@ export function setupDragAndDrop(btn, app, dockUI) {
         btn.rotation_angle_x = 0;
         btn._wasDragged = false;
 
-        if (isInsideMain && entityId && !btn._isFolder && !dockUI.appManager.hasApp(app)) {
-            dockUI.appManager.addApp(app);
+        if (!_keepInRunningArea(app, btn, dockUI)) {
+            if (isInsideMain && entityId && !btn._isFolder && !dockUI.appManager.hasApp(app)) {
+                dockUI.appManager.pinByDrag(app);
+            }
+            saveDockLayout(dockUI, dockOrderKeys(dockUI.boxActor), entityKey);
         }
-
-        saveDockLayout(dockUI, dockOrderKeys(dockUI.boxActor), entityKey);
 
         mainActor._fixedSlots = null;
         mainActor._structureChanged = true;
