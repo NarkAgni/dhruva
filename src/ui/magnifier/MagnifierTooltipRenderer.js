@@ -31,6 +31,7 @@ import WorkspaceFilter from '../../core/WorkspaceFilter.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
+import { createWindowControl } from '../context-menu/ContextMenuItems.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { isActorAlive, setBoxVertical, getBoxVertical, hexToRgba } from '../../core/Utils.js';
@@ -45,32 +46,6 @@ const MIN_ARROW_PADDING = 18;
 function parseRgba(str) {
     const m = (str || '').match(/[\d.]+/g);
     return m ? m.map(Number) : [0, 0, 0, 0];
-}
-
-export function createWindowControl(iconName, rgbColor, onClick, bindObj) {
-    const btn = new St.Button({
-        child: new St.Icon({ icon_name: iconName, icon_size: 13, style: 'color: rgba(255,255,255,1.0);' }),
-        style_class: 'context-menu-win-control-btn',
-        style: `background-color: rgba(${rgbColor}, 0.40);`,
-        reactive: true,
-        x_align: Clutter.ActorAlign.CENTER,
-        y_align: Clutter.ActorAlign.CENTER
-    });
-    const target = bindObj || btn;
-    if (onClick) btn.connectObject('clicked', onClick, target);
-
-    btn.connectObject('enter-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.75); border-radius: 999px; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 4px 10px rgba(0,0,0,0.45); transition-duration: 150ms;`);
-        btn.ease({ scale_x: 1.1, scale_y: 1.1, duration: 120 });
-        return Clutter.EVENT_PROPAGATE;
-    }, target);
-
-    btn.connectObject('leave-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.40); border-radius: 999px; width: 20px; height: 20px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 5px rgba(0,0,0,0.25); transition-duration: 150ms;`);
-        btn.ease({ scale_x: 1.0, scale_y: 1.0, duration: 120 });
-        return Clutter.EVENT_PROPAGATE;
-    }, target);
-    return btn;
 }
 
 export function createTooltipActor(dockActor, settings) {
@@ -353,7 +328,8 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             thumbContainer.add_child(controlsBin);
 
             thumbContainer.connectObject('enter-event', () => {
-                thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); transition-duration: 150ms; box-shadow: 0 4px 12px rgba(0,0,0,0.4);');
+                thumbBtn.set_style('border-radius: 10px; background-color: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.6); ' +
+                    'transition-duration: 150ms; box-shadow: 0 4px 12px rgba(0,0,0,0.4);');
                 controlsBox.ease({ opacity: 255, duration: 200, mode: Clutter.AnimationMode.EASE_OUT_BACK });
                 winTitleLbl.ease({ opacity: 0, duration: 150 });
                 if (dockActor._magPeekManager) dockActor._magPeekManager.startPeek(win);

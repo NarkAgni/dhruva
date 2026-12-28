@@ -936,10 +936,6 @@ export default class DockUI {
         if (this.boxActor) this.boxActor.disconnectObject(this);
         if (this.bgActor) this.bgActor.disconnectObject(this);
         if (this.actor) {
-            if (this.actor._launchTimeoutId) {
-                this.registry.remove(this.actor._launchTimeoutId);
-                this.actor._launchTimeoutId = null;
-            }
             this.actor.disconnectObject(this);
         }
         if (DockUI._instances) {

@@ -263,7 +263,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     };
     btn._delegate = {
         app,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
         updateRunningState: btn._updateRunningState,
     };
 
@@ -287,13 +287,13 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
         if (shouldPauseMagnifier) {
             setMagnifierPauseState(dockUI.actor, 'app-launch', true);
 
-            if (dockUI.actor._launchTimeoutId) {
-                dockUI.registry.remove(dockUI.actor._launchTimeoutId);
-                dockUI.actor._launchTimeoutId = 0;
+            if (dockUI._launchTimeoutId) {
+                dockUI.registry.remove(dockUI._launchTimeoutId);
+                dockUI._launchTimeoutId = 0;
             }
 
-            dockUI.actor._launchTimeoutId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, LAUNCH_PAUSE_TIMEOUT_MS, () => {
-                dockUI.actor._launchTimeoutId = 0;
+            dockUI._launchTimeoutId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, LAUNCH_PAUSE_TIMEOUT_MS, () => {
+                dockUI._launchTimeoutId = 0;
                 if (!isActorAlive(dockUI.actor)) return GLib.SOURCE_REMOVE;
 
                 const owner = dockUI._launchUnpause;
@@ -841,7 +841,7 @@ export function buildFolderButton(dockUI, folder) {
         isFolder: true,
         folderData: folder,
         button: btn,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
         updateRunningState: () => {
             const currentFocusWin = global.display.get_focus_window();
             const appsList = [];

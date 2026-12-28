@@ -358,7 +358,7 @@ export function setupWindowEffects(settings, dockUI) {
                 });
 
                 _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
 
                 const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
                 actor.set_pivot_point(0.5, 0.5);
@@ -396,7 +396,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
+            actor.remove_all_transitions();
 
             const old = actor.get_effect(MIN_EFFECT_NAME);
             if (old) actor.remove_effect(old);
@@ -418,7 +418,7 @@ export function setupWindowEffects(settings, dockUI) {
                 });
 
                 _addAnimatingActor(actor);
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
 
                 const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
                 actor.show();
@@ -459,7 +459,7 @@ export function setupWindowEffects(settings, dockUI) {
             }
 
             _addAnimatingActor(actor);
-            if (actor.remove_all_transitions) actor.remove_all_transitions();
+            actor.remove_all_transitions();
 
             const old = actor.get_effect(UNMIN_EFFECT_NAME);
             if (old) actor.remove_effect(old);
@@ -531,7 +531,7 @@ export function animateLaunch(win, btn, _dockPosition, iconRect = null) {
 
     _addAnimatingActor(actor);
     actor._isDhruvaLaunching = true;
-    if (actor.remove_all_transitions) actor.remove_all_transitions();
+    actor.remove_all_transitions();
 
     const old = actor.get_effect(UNMIN_EFFECT_NAME);
     if (old) actor.remove_effect(old);

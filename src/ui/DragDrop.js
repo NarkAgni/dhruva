@@ -29,7 +29,7 @@ import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { applyRealtimeFrame } from './magnifier/MagnifierFrameEngine.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { stopDragLoop, startDragLoop } from './magnifier/MagnifierDragLoop.js';
-import { ensureExternalDrop, dockOrderKeys, isSlotButton, saveDockLayout, sourceDelegate } from './ExternalDrop.js';
+import { ensureExternalDrop, dockOrderKeys, isSlotButton, saveDockLayout, sourceActor, sourceDelegate } from './ExternalDrop.js';
 
 
 const DRAG_SWAP_THROTTLE_MS = 60;
@@ -93,7 +93,7 @@ export function moveWithSlide(box, moved, index, isVertical) {
 
 function _sourceButton(source) {
     const delegate = sourceDelegate(source);
-    return delegate.button || (source && source.button) || (source && source.get_parent ? source : null);
+    return delegate.button || (source && source.button) || sourceActor(source);
 }
 
 function _sourceId(source) {
@@ -176,7 +176,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         isFolder: btn._isFolder || false,
         folderData: btn._folderData || null,
         button: btn,
-        get_parent: () => (btn.get_parent ? btn.get_parent() : null),
+        get_parent: () => btn.get_parent(),
 
         getDragActor: () => {
             const icon = btn.get_child();
@@ -289,12 +289,12 @@ export function setupDragAndDrop(btn, app, dockUI) {
 
     let dragFinished = true;
 
-    draggable.connect('drag-cancelled', () => {
+    const onDragCancelled = () => {
         if (draggable._dragActor) draggable._dragActor.opacity = 0;
         finishDrag();
-    });
+    };
 
-    draggable.connect('drag-begin', () => {
+    const onDragBegin = () => {
         dragFinished = false;
         btn._wasDragged = true;
         btn.opacity = 0;
@@ -314,20 +314,30 @@ export function setupDragAndDrop(btn, app, dockUI) {
         getFixedSlots(mainActor, isVertical, allBtns);
 
         allBtns.forEach(b => {
-            if (b.remove_all_transitions) b.remove_all_transitions();
+            b.remove_all_transitions();
             b._flipOffset = 0;
             b._flipStartTime = null;
         });
         if (Settings.hoverZoom) startDragLoop(mainActor, isVertical, dockUI.settings);
-    });
+    };
 
-    draggable.connect('drag-end', () => {
+    const onDragEnd = () => {
         if (draggable._dragActor && isActorAlive(draggable._dragActor)) {
             draggable._dragActor.opacity = 0;
             draggable._dragActor.destroy();
         }
         finishDrag();
-    });
+        if (!isActorAlive(btn)) draggable.disconnectObject(dockUI);
+    };
+
+    draggable.connectObject(
+        'drag-begin', onDragBegin,
+        'drag-cancelled', onDragCancelled,
+        'drag-end', onDragEnd,
+        dockUI);
+    btn.connectObject('destroy', () => {
+        if (dragFinished) draggable.disconnectObject(dockUI);
+    }, btn);
 
     function finishDrag() {
         if (dragFinished) return;
@@ -342,6 +352,13 @@ export function setupDragAndDrop(btn, app, dockUI) {
         }
 
         stopDragLoop(mainActor);
+
+        if (!isActorAlive(btn)) {
+            mainActor._fixedSlots = null;
+            resetMagnification(mainActor, 180, false);
+            dockUI.queueRender('incremental');
+            return;
+        }
 
         const [px, py] = global.get_pointer();
         const [bx, by] = dockUI.boxActor.get_transformed_position();

@@ -65,6 +65,11 @@ export function createMenuItem(text, onClick, isDestructive = false, bindObject 
     return btn;
 }
 
+function controlStyle(rgbColor, opacity, borderOpacity, shadow) {
+    return `background-color: rgba(${rgbColor}, ${opacity}); border-radius: 999px; width: ${CONTROL_BTN_SIZE}px; height: ${CONTROL_BTN_SIZE}px; ` +
+        `border: 1px solid rgba(255,255,255,${borderOpacity}); box-shadow: ${shadow}; transition-duration: 150ms;`;
+}
+
 export function createWindowControl(iconName, rgbColor, onClick, bindObject = null) {
     const btn = new St.Button({
         child: new St.Icon({
@@ -84,13 +89,13 @@ export function createWindowControl(iconName, rgbColor, onClick, bindObject = nu
     if (onClick) btn.connectObject('clicked', onClick, target);
 
     btn.connectObject('enter-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.75); border-radius: 999px; width: ${CONTROL_BTN_SIZE}px; height: ${CONTROL_BTN_SIZE}px; border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 4px 10px rgba(0,0,0,0.45); transition-duration: 150ms;`);
+        btn.set_style(controlStyle(rgbColor, 0.75, 0.25, '0 4px 10px rgba(0,0,0,0.45)'));
         btn.ease({ scale_x: 1.1, scale_y: 1.1, duration: 120 });
         return Clutter.EVENT_PROPAGATE;
     }, target);
 
     btn.connectObject('leave-event', () => {
-        btn.set_style(`background-color: rgba(${rgbColor}, 0.40); border-radius: 999px; width: ${CONTROL_BTN_SIZE}px; height: ${CONTROL_BTN_SIZE}px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 2px 5px rgba(0,0,0,0.25); transition-duration: 150ms;`);
+        btn.set_style(controlStyle(rgbColor, 0.40, 0.12, '0 2px 5px rgba(0,0,0,0.25)'));
         btn.ease({ scale_x: 1.0, scale_y: 1.0, duration: 120 });
         return Clutter.EVENT_PROPAGATE;
     }, target);

@@ -1008,7 +1008,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 const parent = dockActor._magTooltip.get_parent();
                 if (parent && dockActor._dockUI && dockActor._dockUI.actor) {
                     const sibling = dockActor._dockUI.actor;
-                    if (sibling && sibling.get_parent && sibling.get_parent() === parent) {
+                    if (sibling.get_parent() === parent) {
                         parent.set_child_below_sibling(dockActor._magTooltip, sibling);
                     }
                 }

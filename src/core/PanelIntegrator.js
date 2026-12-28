@@ -408,10 +408,7 @@ export default class PanelIntegrator {
             this.extensionApplets.destroy();
             this.extensionApplets = null;
         }
-        if (this.trayManager) {
-            if (this.trayManager.destroy) this.trayManager.destroy();
-            this.trayManager = null;
-        }
+        this.trayManager = null;
         if (this.topBar) {
             this.topBar.destroy();
             this.topBar = null;

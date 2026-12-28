@@ -166,11 +166,11 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
         if (actor) {
             if (this._isRestore) {
                 actor.show();
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
                 finishRestoreEffect(actor);
             } else {
                 actor.hide();
-                if (actor.remove_all_transitions) actor.remove_all_transitions();
+                actor.remove_all_transitions();
                 finishMinimizeEffect(actor);
             }
         }

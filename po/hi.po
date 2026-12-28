@@ -77,8 +77,8 @@ msgid "Support Development"
 msgstr "विकास में सहयोग करें"
 
 #: src/prefs/AboutPage.js:131
-msgid "If you enjoy Dhruva, consider buying me a coffee ☕ or sending crypto!"
-msgstr "यदि आपको ध्रुव पसंद है, तो एक कॉफ़ी ☕ भेंट करें या क्रिप्टो भेजें!"
+msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
+msgstr "यदि आपको ध्रुव पसंद है, तो एक कॉफ़ी भेंट करें या क्रिप्टो भेजें!"
 
 #: src/prefs/AboutPage.js:136
 msgid "Buy Me a Coffee"

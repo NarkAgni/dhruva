@@ -85,9 +85,7 @@ export default class FolderMenu {
                 this.timers.remove(this._posTrackerId);
                 this._posTrackerId = 0;
             }
-            if (this.builder && this.builder.destroy) {
-                this.builder.destroy();
-            }
+            if (this.builder) this.builder.destroy();
             this.timers.destroy();
             if (this._blurPanel) {
                 this._blurPanel.destroy();
@@ -343,8 +341,7 @@ export default class FolderMenu {
             if (this.dockUI && isActorAlive(this.dockUI.actor)) {
                 const parent = this.actor.get_parent();
                 const sibling = this.dockUI.actor;
-                const siblingParent = sibling && sibling.get_parent ? sibling.get_parent() : null;
-                if (parent && sibling && parent === siblingParent) {
+                if (parent && parent === sibling.get_parent()) {
                     parent.set_child_below_sibling(this.actor, sibling);
                 }
 

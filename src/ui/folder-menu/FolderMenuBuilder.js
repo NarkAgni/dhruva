@@ -186,12 +186,7 @@ export class FolderMenuBuilder {
             () => this._openLetterStyle());
         this._imageBtn = this._makeHeaderButton(symbolicIcon('insert-image-symbolic'), _('Custom image'),
             () => this._pickImageIcon());
-        this._emojiBtn = this._makeHeaderButton(new St.Label({
-            text: '😀',
-            x_align: Clutter.ActorAlign.CENTER,
-            y_align: Clutter.ActorAlign.CENTER,
-            style: 'font-size: 15px;'
-        }), _('Emoji icon'),
+        this._emojiBtn = this._makeHeaderButton(symbolicIcon('face-smile-symbolic'), _('Emoji icon'),
             () => this._pickEmojiIcon());
         this._resetBtn = this._makeHeaderButton(symbolicIcon('edit-undo-symbolic'), _('Reset style'),
             () => this._resetStyle());

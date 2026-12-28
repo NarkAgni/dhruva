@@ -388,7 +388,7 @@ export default class AppContextMenu {
                         mode: Clutter.AnimationMode.EASE_IN_CUBIC,
                         onComplete: () => {
                             if (isActorAlive(targetBtn)) {
-                                const parent = targetBtn.get_parent ? targetBtn.get_parent() : null;
+                                const parent = targetBtn.get_parent();
                                 if (parent) parent.remove_child(targetBtn);
                                 targetBtn.destroy();
                             }
@@ -629,8 +629,7 @@ export default class AppContextMenu {
                     if (parent) parent.set_child_above_sibling(this.actor, null);
                 } else {
                     const sibling = this.dockUI.actor;
-                    const siblingParent = sibling && sibling.get_parent ? sibling.get_parent() : null;
-                    if (parent && sibling && parent === siblingParent) parent.set_child_below_sibling(this.actor, sibling);
+                    if (parent && parent === sibling.get_parent()) parent.set_child_below_sibling(this.actor, sibling);
                 }
 
                 this.dockUI.actor.connectObject('button-press-event', (_a, event) => {

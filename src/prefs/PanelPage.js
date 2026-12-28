@@ -563,7 +563,11 @@ export function buildPanelPage(window, settings) {
     showWhen(pinHintRow, settings, ['tray-inline'], isCollapsedTray);
     showWhen(trayGroup, settings, ['hybrid-panel-mode'], isPanel);
 
-    for (const key of ['hybrid-panel-mode', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-workspace-indicator', 'panel-icon-alignment', 'tray-inline', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY])
+    const previewKeys = [
+        'hybrid-panel-mode', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-workspace-indicator',
+        'panel-icon-alignment', 'tray-inline', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY,
+    ];
+    for (const key of previewKeys)
         onSettingChanged(settings, key, () => preview.redraw());
     for (const key of ['clock-show-date', 'clock-show-seconds', 'clock-format'])
         onSettingChanged(clockSettings, key, () => preview.redraw());

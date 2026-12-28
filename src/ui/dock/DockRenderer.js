@@ -1026,9 +1026,9 @@ export function renderDock(dockUI, mode = 'incremental', forceRender = false) {
 
 export function cleanupDockRenderer(dockUI) {
     if (dockUI && dockUI.registry) {
-        if (dockUI.actor && dockUI.actor._launchTimeoutId) {
-            dockUI.registry.remove(dockUI.actor._launchTimeoutId);
-            dockUI.actor._launchTimeoutId = 0;
+        if (dockUI._launchTimeoutId) {
+            dockUI.registry.remove(dockUI._launchTimeoutId);
+            dockUI._launchTimeoutId = 0;
         }
         if (dockUI._magnifierSetupIdleId) {
             dockUI.registry.remove(dockUI._magnifierSetupIdleId);

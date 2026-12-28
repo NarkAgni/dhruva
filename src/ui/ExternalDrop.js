@@ -40,6 +40,10 @@ export function sourceDelegate(source) {
     return (source && source._delegate) || source || {};
 }
 
+export function sourceActor(source) {
+    return source && 'get_parent' in source ? source : null;
+}
+
 export function isSlotButton(btn) {
     const styleClass = btn.style_class || '';
     return !btn._isStatic &&
