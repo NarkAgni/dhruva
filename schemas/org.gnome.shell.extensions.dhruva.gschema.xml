@@ -188,6 +188,24 @@
       <summary>Indicator Size</summary>
     </key>
 
+    <key name="indicator-single" type="b">
+      <default>false</default>
+      <summary>One indicator per app</summary>
+      <description>Shows a single indicator no matter how many windows the app has open.</description>
+    </key>
+
+    <key name="highlight-running-apps" type="b">
+      <default>true</default>
+      <summary>Highlight open apps</summary>
+      <description>Draws a box behind the icons of open apps. When off, the box only appears under the pointer.</description>
+    </key>
+
+    <key name="dark-text-over-windows" type="b">
+      <default>false</default>
+      <summary>Dark text over maximized windows</summary>
+      <description>The clock and panel text turn dark while the dock covers a maximized window. Meant for a see-through or blurred dock.</description>
+    </key>
+
     <key name="indicator-glow" type="b">
       <default>false</default>
       <summary>Indicator Glow</summary>
@@ -312,6 +330,12 @@
       <summary>Hover Zoom Motion Smoothness Factor</summary>
     </key>
 
+    <key name="hover-zoom-out-duration" type="i">
+      <default>180</default>
+      <summary>Hover zoom out duration</summary>
+      <description>How long icons take to shrink back after the pointer leaves the dock, in milliseconds.</description>
+    </key>
+
     <key name="hover-zoom-radius" type="d">
       <default>3.5</default>
       <summary>Hover Zoom Spread Radius Multiplier</summary>
@@ -390,6 +414,34 @@
     <key name="scroll-action-dock" type="b">
       <default>false</default>
       <summary>Switch workspace on dock scroll</summary>
+    </key>
+
+    <key name="scroll-wrap-workspaces" type="b">
+      <default>false</default>
+      <summary>Wrap around workspaces on dock scroll</summary>
+      <description>Scrolling past the last workspace goes to the first one, and scrolling back from the first goes to the last.</description>
+    </key>
+
+    <key name="click-cycle-windows" type="b">
+      <default>false</default>
+      <summary>Cycle windows on click</summary>
+      <description>Clicking the app you are using switches to its next window instead of minimizing it.</description>
+    </key>
+
+    <key name="start-menu-in-dock" type="b">
+      <default>false</default>
+      <summary>Start menu in dock mode</summary>
+      <description>The App Grid button opens the Dhruva start menu when panel mode is off.</description>
+    </key>
+
+    <key name="start-menu-position" type="s">
+      <choices>
+        <choice value='START'/>
+        <choice value='CENTER'/>
+        <choice value='END'/>
+      </choices>
+      <default>'CENTER'</default>
+      <summary>Start menu position along the dock</summary>
     </key>
 
     <key name="click-window-picker" type="b">

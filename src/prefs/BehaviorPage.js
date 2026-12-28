@@ -27,7 +27,7 @@ import {
 
 
 const HIDE_TIMING_KEYS = ['hide-delay', 'unhide-delay', 'edge-dwell-delay', 'autohide-animation-speed'];
-const ZOOM_KEYS = ['hover-zoom-factor', 'hover-zoom-smoothness', 'hover-zoom-radius', 'hover-zoom-rise', 'hover-zoom-gap-factor'];
+const ZOOM_KEYS = ['hover-zoom-factor', 'hover-zoom-smoothness', 'hover-zoom-out-duration', 'hover-zoom-radius', 'hover-zoom-rise', 'hover-zoom-gap-factor'];
 const TWEAK_KEYS = [
     'hover-zoom-domino-tilt', 'hover-zoom-cylinder-angle', 'hover-zoom-magnetic-strength',
     'hover-zoom-jelly-stretch', 'hover-zoom-jelly-squish', 'hover-zoom-coverflow-angle',
@@ -89,8 +89,6 @@ export function buildBehaviorPage(window, settings) {
         onSettingChanged(settings, key, syncHint);
     };
 
-    const isSmartHide = () => settings.get_string('hide-mode') === 'intelligent';
-
     const hideGroup = addGroup(page, _('Auto-Hide'), _('When the dock steps out of the way'));
     const hideRow = addComboRow(hideGroup, settings, 'hide-mode', _('Hide'), null, HIDE_MODES());
     bindModeHint(hideRow, 'hide-mode', HIDE_MODES);
@@ -103,12 +101,12 @@ export function buildBehaviorPage(window, settings) {
 
     const fullscreenRow = addComboRow(hideGroup, settings, 'fullscreen-mode', _('In Fullscreen'), null, FULLSCREEN_MODES());
     bindModeHint(fullscreenRow, 'fullscreen-mode', FULLSCREEN_MODES);
-    showWhen(fullscreenRow, settings, ['hide-mode'], isSmartHide);
+    showWhen(fullscreenRow, settings, ['hide-mode'], isAutoHide);
 
     const fullscreenDelayRow = addSliderRow(hideGroup, settings, 'fullscreen-reveal-delay', _('Fullscreen Edge Push'),
         _('Never shorter than the normal edge push'), { lower: 300, upper: 1500, step: 50 }, fmt.ms);
     showWhen(fullscreenDelayRow, settings, ['hide-mode', 'fullscreen-mode'],
-        () => isSmartHide() && settings.get_string('fullscreen-mode') === 'delayed');
+        () => isAutoHide() && settings.get_string('fullscreen-mode') === 'delayed');
 
     const pointerRow = new Adw.ActionRow({
         title: _('Games and Hidden Pointers'),
@@ -168,6 +166,8 @@ export function buildBehaviorPage(window, settings) {
             { lower: 1.1, upper: 3, step: 0.1 }, fmt.times),
         addSliderRow(zoomGroup, settings, 'hover-zoom-smoothness', _('Smoothness'), _('How softly icons follow the pointer'),
             { lower: 0.1, upper: 0.5, step: 0.02 }, value => value.toFixed(2)),
+        addSliderRow(zoomGroup, settings, 'hover-zoom-out-duration', _('Zoom Out'), _('How long icons take to shrink when the pointer leaves'),
+            { lower: 100, upper: 800, step: 20 }, fmt.ms),
         addSliderRow(zoomGroup, settings, 'hover-zoom-radius', _('Spread'), _('How many neighbours react'),
             { lower: 2, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-rise', _('Lift'), _('How far icons rise towards the pointer'),
@@ -200,6 +200,9 @@ export function buildBehaviorPage(window, settings) {
     addSwitchRow(previewGroup, settings, 'show-apps-preview', _('Preview on Hover'), _('Window thumbnails above the icon'));
     addSwitchRow(previewGroup, settings, 'click-window-picker', _('Pick Window on Click'),
         _('Clicking an app with several windows shows their previews to choose from'));
+    const cycleRow = addSwitchRow(previewGroup, settings, 'click-cycle-windows', _('Cycle Windows on Click'),
+        _('Clicking the app you are using switches to its next window instead of minimizing it'));
+    showWhen(cycleRow, settings, ['click-window-picker'], () => !settings.get_boolean('click-window-picker'));
     addSliderRow(previewGroup, settings, 'context-menu-size', _('Thumbnail Width'), null, { lower: 100, upper: 500, step: 10 }, fmt.px);
     addSliderRow(previewGroup, settings, 'big-preview-size', _('Large Preview'), _('Share of the screen for the big preview'),
         { lower: 40, upper: 95, step: 5 }, fmt.percent);
@@ -217,6 +220,9 @@ export function buildBehaviorPage(window, settings) {
     addSwitchRow(utilGroup, settings, 'enable-context-menu', _('Right-Click Context Menu'),
         _('Show the context menu when right-clicking dock icons. The App Grid button always keeps its menu'));
     addSwitchRow(utilGroup, settings, 'scroll-action-dock', _('Scroll on Dock'), _('Switch workspaces'));
+    const wrapRow = addSwitchRow(utilGroup, settings, 'scroll-wrap-workspaces', _('Wrap Around Workspaces'),
+        _('Scrolling past the last workspace returns to the first'));
+    showWhen(wrapRow, settings, ['scroll-action-dock'], () => settings.get_boolean('scroll-action-dock'));
     addSwitchRow(utilGroup, settings, 'scroll-action-app', _('Scroll on Icon'), _('Cycle through that app’s windows'));
     addSwitchRow(utilGroup, settings, 'quick-launch-enabled', _('Quick Launch'),
         _('Super + 1–9 opens the first nine dock apps. Turn off to use these keys for GNOME shortcuts'));

@@ -129,6 +129,12 @@ function navDirection(event) {
 }
 
 
+function alignAlongDock(start, length, size) {
+    if (Settings.startMenuPosition === 'START') return start;
+    if (Settings.startMenuPosition === 'END') return start + length - size;
+    return start + (length - size) / 2;
+}
+
 export class StartMenu {
     constructor(dockUI) {
         this._dockUI = dockUI;
@@ -276,8 +282,8 @@ export class StartMenu {
         const margin = SCREEN_EDGE_MARGIN * scale;
         const monitor = Main.layoutManager.findMonitorForActor(bgActor) || Main.layoutManager.primaryMonitor;
 
-        let x = dx + dw / 2 - bw / 2;
-        let y = dy + dh / 2 - bh / 2;
+        let x = alignAlongDock(dx, dw, bw);
+        let y = alignAlongDock(dy, dh, bh);
         switch (this._dockUI.dockPosition) {
             case 'TOP': y = dy + dh + gap; break;
             case 'LEFT': x = dx + dw + gap; break;

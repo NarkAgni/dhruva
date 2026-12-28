@@ -25,6 +25,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { connectTouchDismiss } from '../../ui/shared/Touch.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { BlurPanel } from '../../ui/blur/BlurPanel.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
@@ -115,6 +116,8 @@ export default class TrayMenu {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
         }, this);
+
+        connectTouchDismiss(this.overlay, () => this.hide(), this);
 
         this.menuContainer = new St.Widget({
             layout_manager: new Clutter.BinLayout(),

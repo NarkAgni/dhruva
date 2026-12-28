@@ -230,7 +230,7 @@ export function buildLayoutPage(window, settings) {
     const marginRow = addSliderRow(sizeGroup, settings, 'dock-margin', _('Edge Gap'),
         _('Distance from the screen edge'), { lower: 0, upper: 50, step: 1 }, fmt.px);
     showWhen(paddingRow, settings, ['full-width', 'hybrid-panel-mode'], () => !isFullBar());
-    showWhen(marginRow, settings, ['hybrid-panel-mode'], () => !isPanel());
+    showWhen(marginRow, settings, ['hybrid-panel-mode', 'dynamic-panel'], () => !isPanel() || settings.get_boolean('dynamic-panel'));
 
     const indepGroup = addGroup(page, _('Independent Dock'),
         _('Its own pinned apps and launcher, separate from GNOME favourites'));

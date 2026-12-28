@@ -28,6 +28,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { BlurEffect } from '../../blur/BlurEffect.js';
 import { PopupLyricsWidget } from './PopupLyricsWidget.js';
+import { connectTouchDismiss } from '../../shared/Touch.js';
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { extractColorsFromPixbuf } from './MusicColorExtractor.js';
 import { isActorAlive, setBoxVertical } from '../../../core/Utils.js';
@@ -142,6 +143,8 @@ export class MusicPillPopup {
             }
             return Clutter.EVENT_PROPAGATE;
         }, this);
+
+        connectTouchDismiss(this._overlay, () => this.hide(), this);
 
         this._box = new St.Widget({
             name: 'DhruvaMusicPopup',

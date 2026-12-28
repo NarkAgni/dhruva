@@ -106,6 +106,8 @@ export function resolvePopupBubbleColors(dockUI) {
     };
 }
 
+const DARK_TEXT_COLOR = 'rgba(0,0,0,0.85)';
+
 export function applyDynamicStyles(dockUI) {
     if (!isActorAlive(dockUI.actor) || !dockUI.actor.is_mapped()) return;
 
@@ -177,7 +179,8 @@ export function applyDynamicStyles(dockUI) {
     const tooltipColors = resolveTooltipColors(dockUI, currentTheme);
     dockUI.actor._tooltipBg = tooltipColors.css;
     dockUI.actor._tooltipFg = tooltipColors.fg;
-    dockUI.actor._clockFg = tooltipColors.fg;
+    dockUI.actor._clockFg = dockUI.isDarkText ? DARK_TEXT_COLOR : tooltipColors.fg;
+    const clockShadow = dockUI.isDarkText ? 'none' : '0px 1px 3px rgba(0,0,0,0.7)';
 
     if (isActorAlive(dockUI.boxActor)) {
         dockUI.boxActor.get_children().forEach(c => {
@@ -186,7 +189,7 @@ export function applyDynamicStyles(dockUI) {
                 const label = c.get_child ? c.get_child() : null;
                 if (isActorAlive(label)) {
                     const fontSize = Settings.clockFontSize || 15;
-                    label.set_style(`color: ${dockUI.actor._clockFg}; font-size: ${fontSize}px; font-weight: 700; text-shadow: 0px 1px 3px rgba(0,0,0,0.7); padding: 0 2px;`);
+                    label.set_style(`color: ${dockUI.actor._clockFg}; font-size: ${fontSize}px; font-weight: 700; text-shadow: ${clockShadow}; padding: 0 2px;`);
                 }
             }
         });

@@ -27,6 +27,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { getIndicatorProps } from './DockRenderer.js';
+import { connectTouchDismiss } from '../shared/Touch.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { paintMenuBubble } from '../shared/MenuShape.js';
 import { createIndicatorBox } from './DockButtonBase.js';
@@ -294,6 +295,8 @@ export class DockOverflowMenu {
             },
             this
         );
+
+        connectTouchDismiss(this._overlay, () => this.close(), this);
 
         this._container = new St.Widget({
             name: 'DhruvaOverflowContainer',

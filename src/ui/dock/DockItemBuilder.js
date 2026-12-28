@@ -25,7 +25,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import FolderMenu from '../folder-menu/FolderMenu.js';
-import ScrollManager from '../../core/ScrollManager.js';
+import ScrollManager, { cycleAppWindows } from '../../core/ScrollManager.js';
 import { Settings } from '../../core/SettingsManager.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { animateIconClick } from '../effects/IconClickEffect.js';
@@ -335,7 +335,9 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
             const activeWin = windows.find(w => w === focusWin);
             const firstUnminimized = windows.find(w => !w.minimized);
 
-            if (activeWin && !activeWin.minimized) {
+            if (Settings.clickCycleWindows && activeWin && windows.length > 1) {
+                cycleAppWindows(windows, 1);
+            } else if (activeWin && !activeWin.minimized) {
                 animateMinimize(activeWin, btn, dockUI.dockPosition);
             } else if (firstUnminimized) {
                 animateRestore(firstUnminimized, btn, dockUI.dockPosition);

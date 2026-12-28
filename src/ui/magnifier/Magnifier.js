@@ -60,7 +60,7 @@ function _watchTooltipPointer(dockActor, settings) {
         hideTooltip(dockActor);
         if (!dockActor._isResetting) {
             dockActor._isResetting = true;
-            resetMagnification(dockActor, 180);
+            resetMagnification(dockActor, Settings.hoverZoomOutDuration);
         }
         return GLib.SOURCE_REMOVE;
     });
@@ -85,7 +85,7 @@ function _checkPointerLeave(dockActor, settings) {
 
     if (!onDock && !insideTooltip && !insideBridge) {
         dockActor._isResetting = true;
-        resetMagnification(dockActor, 180);
+        resetMagnification(dockActor, Settings.hoverZoomOutDuration);
         return;
     }
 
@@ -112,7 +112,7 @@ function _checkPointerLeave(dockActor, settings) {
             dockActor._leaveCheckId = null;
             if (!dockActor._isResetting) {
                 dockActor._isResetting = true;
-                resetMagnification(dockActor, 180);
+                resetMagnification(dockActor, Settings.hoverZoomOutDuration);
             }
             return GLib.SOURCE_REMOVE;
         }

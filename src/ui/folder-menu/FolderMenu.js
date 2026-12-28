@@ -25,6 +25,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { FolderMenuBuilder } from './FolderMenuBuilder.js';
 import { StageFrameWatcher } from '../../core/FrameTicker.js';
+import { connectTouchDismiss } from '../shared/Touch.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { connectEscape, isActorAlive, setBoxVertical } from '../../core/Utils.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
@@ -60,6 +61,7 @@ export default class FolderMenu {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
         }, this);
+        connectTouchDismiss(this.actor, () => this.hide(), this);
         connectEscape(this.actor, () => this.hide(), this);
 
         Main.sessionMode.connectObject('updated', () => {

@@ -122,12 +122,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     });
     appBox.set_pivot_point(0.5, 0.5);
 
-    const isVerticalDock = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
-    const tightCross = iconSize + 4;
     const radius = getHoverBgRadius(iconSize);
-
-    const targetW = isVerticalDock ? tightCross : iconSize;
-    const targetH = isVerticalDock ? iconSize : tightCross;
 
     const hoverBg = new St.Widget({
         style_class: 'dock-hover-bg',
@@ -138,7 +133,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     hoverBg._isHoverBg = true;
     hoverBg.set_pivot_point(0.5, 0.5);
     scaleHoverBg(hoverBg);
-    hoverBg.set_size(targetW, targetH);
+    hoverBg.set_size(iconSize, iconSize);
     hoverBg.set_x_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_y_align(Clutter.ActorAlign.CENTER);
     hoverBg.set_style(hoverBgStyle('transparent', radius));
@@ -165,7 +160,7 @@ export function buildAppGridModule(dockUI, iconSize, actualMaxZoom) {
     gridModule.connectObject('notify::hover', () => {
         if (Settings.hoverZoom) return;
 
-        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, isVerticalDock, gridModule.hover);
+        if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, gridModule.hover);
 
         const curRadius = getHoverBgRadius(iconSize);
         if (gridModule.hover) {

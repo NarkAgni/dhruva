@@ -30,6 +30,7 @@ import { Settings } from '../../core/SettingsManager.js';
 import { FrameTicker } from '../../core/FrameTicker.js';
 import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
+import { TapDetector } from '../shared/Touch.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { MusicPlayerService, monotonicMs } from './music/MusicPlayerService.js';
 import { LyricsClient, USER_AGENT } from './music/LyricsClient.js';
@@ -189,6 +190,7 @@ export const MusicPill = GObject.registerClass(
             this._popup = new MusicPillPopup(this, dockUI);
 
             this.connectObject('button-press-event', (_actor, event) => this._onButtonPress(event), this);
+            this._tapDetector = new TapDetector(this, (button, target) => this._onPress(button, target));
 
             if (this._settings) {
                 this._settings.connectObject(
@@ -468,8 +470,10 @@ export const MusicPill = GObject.registerClass(
         }
 
         _onButtonPress(event) {
-            const button = event.get_button();
+            return this._onPress(event.get_button(), global.stage.get_event_actor(event));
+        }
 
+        _onPress(button, target) {
             if (button === Clutter.BUTTON_SECONDARY) {
                 this._runAction(Settings.musicPillRightClickAction);
                 return Clutter.EVENT_STOP;
@@ -480,7 +484,6 @@ export const MusicPill = GObject.registerClass(
             }
             if (button !== Clutter.BUTTON_PRIMARY) return Clutter.EVENT_PROPAGATE;
 
-            const target = global.stage.get_event_actor(event);
             if (target && [this._prevBtn, this._playBtn, this._nextBtn].some(btn => btn.contains(target))) {
                 return Clutter.EVENT_PROPAGATE;
             }
@@ -1238,6 +1241,7 @@ export const MusicPill = GObject.registerClass(
                 this._settings.disconnectObject(this);
             }
 
+            this._tapDetector.destroy();
             [this._prevBtn, this._playBtn, this._nextBtn].forEach(btn => {
                 if (btn) btn.disconnectObject(this);
             });

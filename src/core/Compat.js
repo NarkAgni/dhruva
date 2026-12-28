@@ -19,6 +19,7 @@
 
 import Meta from 'gi://Meta';
 import GObject from 'gi://GObject';
+import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -47,6 +48,17 @@ export function setUnredirectEnabled(enabled) {
 export function disableChildLayout(actor) {
     if (actor.set_no_layout) actor.set_no_layout(true);
     else actor.set_flags(Clutter.ActorFlags.NO_LAYOUT);
+}
+
+export function createVirtualPointer() {
+    const backend = global.stage.context ? global.stage.context.get_backend() : Clutter.get_default_backend();
+    return backend.get_default_seat().create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+}
+
+export function sendVirtualClick(device, button) {
+    const time = GLib.get_monotonic_time();
+    device.notify_button(time, button, Clutter.ButtonState.PRESSED);
+    device.notify_button(time, button, Clutter.ButtonState.RELEASED);
 }
 
 export function hasPointerBarriers() {

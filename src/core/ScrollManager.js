@@ -30,27 +30,31 @@ function scrollStep(event) {
     return 0;
 }
 
-function cycleAppWindows(windows, step) {
+export function cycleAppWindows(windows, step) {
     if (windows.length === 0) return;
 
-    const idx = Math.max(0, windows.indexOf(global.display.get_focus_window()));
-    const target = windows.length < 2 ? windows[0] : windows[(idx + step + windows.length) % windows.length];
+    const ordered = windows.toSorted((a, b) => a.get_stable_sequence() - b.get_stable_sequence());
+    const idx = Math.max(0, ordered.indexOf(global.display.get_focus_window()));
+    const target = ordered[(idx + step + ordered.length) % ordered.length];
 
     target.unminimize();
     Main.activateWindow(target);
 }
 
 export default class ScrollManager {
-    static setupDockScroll(dockUI) {
-        dockUI.actor.connectObject('scroll-event', (actor, event) => {
-            actor._lastIconClickTime = Date.now();
+    static setupDockScroll(dockUI, scrollActor = dockUI.actor) {
+        scrollActor.connectObject('scroll-event', (_actor, event) => {
+            dockUI.actor._lastIconClickTime = Date.now();
 
             const step = scrollStep(event);
             if (!Settings.scrollActionDock || step === 0) return Clutter.EVENT_PROPAGATE;
 
             const wm = global.workspace_manager;
             const activeIdx = wm.get_active_workspace_index();
-            const nextIdx = Math.max(0, Math.min(wm.get_n_workspaces() - 1, activeIdx + step));
+            const count = wm.get_n_workspaces();
+            const nextIdx = Settings.scrollWrapWorkspaces
+                ? (activeIdx + step + count) % count
+                : Math.max(0, Math.min(count - 1, activeIdx + step));
 
             if (nextIdx === activeIdx) return Clutter.EVENT_PROPAGATE;
 
