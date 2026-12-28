@@ -24,14 +24,14 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { FolderMenuBuilder } from './FolderMenuBuilder.js';
+import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
-import { isActorAlive, setBoxVertical } from '../../core/Utils.js';
+import { connectEscape, isActorAlive, setBoxVertical } from '../../core/Utils.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { dropDelegate, dropButton, dropAppId, applyThemeStyle } from './FolderMenuStyle.js';
 
 
 const POSITION_GAP = 20;
-const POSITION_TRACKER_INTERVAL_MS = 16;
 const SHOW_MENU_DELAY_MS = 120;
 const ARROW_WIDTH = 24;
 const ARROW_HEIGHT = 12;
@@ -59,6 +59,7 @@ export default class FolderMenu {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
         }, this);
+        connectEscape(this.actor, () => this.hide(), this);
 
         Main.sessionMode.connectObject('updated', () => {
             this.hide();
@@ -81,9 +82,9 @@ export default class FolderMenu {
                 this.timers.remove(this._showDelayId);
                 this._showDelayId = 0;
             }
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
             if (this.builder) this.builder.destroy();
             this.timers.destroy();
@@ -338,6 +339,7 @@ export default class FolderMenu {
             if (!this.actor) return GLib.SOURCE_REMOVE;
 
             Main.layoutManager.addChrome(this.actor, { affectsStruts: false });
+            global.stage.set_key_focus(this.actor);
             if (this.dockUI && isActorAlive(this.dockUI.actor)) {
                 const parent = this.actor.get_parent();
                 const sibling = this.dockUI.actor;
@@ -376,19 +378,15 @@ export default class FolderMenu {
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD
             });
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
-            this._posTrackerId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, POSITION_TRACKER_INTERVAL_MS, () => {
-                if (!this.actor || !isActorAlive(this.actor) || !this.actor.get_stage()) {
-                    this._posTrackerId = null;
-                    return GLib.SOURCE_REMOVE;
-                }
-                
+            this._posTracker = new StageFrameWatcher(() => {
                 this._updatePosition();
-                return GLib.SOURCE_CONTINUE; 
+                return Boolean(this.actor);
             });
+            this._posTracker.start();
             
             return GLib.SOURCE_REMOVE;
         });
@@ -401,9 +399,9 @@ export default class FolderMenu {
                 this._showDelayId = 0;
             }
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
             
             if (this._emojiPicker) {

@@ -27,12 +27,13 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import PeekManager from '../../core/PeekManager.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { attachTrashActions } from './TrashActionsHandler.js';
 import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
-import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
+import { setBoxVertical, isActorAlive, connectEscape } from '../../core/Utils.js';
 import { createThumbnailScroll } from './WindowThumbnailBuilder.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
@@ -41,7 +42,6 @@ import { createIconMenuItem, createMenuItem, addSeparator } from './ContextMenuI
 
 
 const DEFAULT_PANEL_WIDTH = 280;
-const POS_TRACKER_INTERVAL_MS = 16;
 const ARROW_HEIGHT = 12;
 const ARROW_WIDTH = 24;
 
@@ -101,6 +101,7 @@ export default class AppContextMenu {
             'destroy', () => this._cleanup(),
             this
         );
+        connectEscape(this.actor, () => this.hide(), this);
 
         Main.sessionMode.connectObject('updated', () => {
             this.hide();
@@ -145,9 +146,9 @@ export default class AppContextMenu {
             this.timers.remove(this._showDelayId);
             this._showDelayId = null;
         }
-        if (this._posTrackerId) {
-            this.timers.remove(this._posTrackerId);
-            this._posTrackerId = null;
+        if (this._posTracker) {
+            this._posTracker.destroy();
+            this._posTracker = null;
         }
         this.timers.destroy();
 
@@ -663,18 +664,15 @@ export default class AppContextMenu {
 
             this.menuContainer.ease({ opacity: 255, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
-            this._posTrackerId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, POS_TRACKER_INTERVAL_MS, () => {
-                if (this._isHiding || !this.actor || !isActorAlive(this.actor)) {
-                    this._posTrackerId = null;
-                    return GLib.SOURCE_REMOVE;
-                }
+            this._posTracker = new StageFrameWatcher(() => {
                 this._updatePosition();
-                return GLib.SOURCE_CONTINUE;
+                return !this._isHiding;
             });
+            this._posTracker.start();
 
             return GLib.SOURCE_REMOVE;
         };
@@ -691,9 +689,9 @@ export default class AppContextMenu {
                 this._showDelayId = 0;
             }
 
-            if (this._posTrackerId) {
-                this.timers.remove(this._posTrackerId);
-                this._posTrackerId = 0;
+            if (this._posTracker) {
+                this._posTracker.destroy();
+                this._posTracker = null;
             }
 
             if (this.dockUI && isActorAlive(this.dockUI.actor)) {

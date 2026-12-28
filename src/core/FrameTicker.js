@@ -50,3 +50,33 @@ export class FrameTicker {
         this._callback = null;
     }
 }
+
+
+export class StageFrameWatcher {
+    constructor(callback) {
+        this._callback = callback;
+        this._isWatching = false;
+    }
+
+    setCallback(callback) {
+        this._callback = callback;
+    }
+
+    start() {
+        if (this._isWatching) return;
+        this._isWatching = true;
+        global.stage.connectObject('after-update', () => {
+            if (!this._callback()) this.stop();
+        }, this);
+    }
+
+    stop() {
+        this._isWatching = false;
+        global.stage.disconnectObject(this);
+    }
+
+    destroy() {
+        this.stop();
+        this._callback = null;
+    }
+}

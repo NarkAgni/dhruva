@@ -315,7 +315,7 @@ export class FolderMenuBuilder {
     _endRename() {
         this._renameRow.visible = false;
         this._displayRow.visible = true;
-        global.stage.set_key_focus(null);
+        global.stage.set_key_focus(this.folderMenu.actor);
     }
 
     _commitRename() {

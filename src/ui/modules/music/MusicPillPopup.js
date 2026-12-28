@@ -28,7 +28,6 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { BlurEffect } from '../../blur/BlurEffect.js';
 import { PopupLyricsWidget } from './PopupLyricsWidget.js';
-import { FrameTicker } from '../../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { extractColorsFromPixbuf } from './MusicColorExtractor.js';
 import { isActorAlive, setBoxVertical } from '../../../core/Utils.js';
@@ -39,6 +38,7 @@ let POPUP_ART_BLUR_INTENSITY = 4.0;
 const WAVE_AMPLITUDE = 3.5;
 const WAVE_FREQUENCY = 0.08;
 const WAVE_PHASE_PER_MS = 0.04 / 33;
+const WAVE_FRAME_MS = 33;
 const STATE_SYNC_MS = 100;
 const SLIDER_HEIGHT = 26;
 const POPUP_GAP_PX = 20;
@@ -88,6 +88,7 @@ export class MusicPillPopup {
         this._durationSec = 1;
         this._phase = 0;
         this._lastFrameTime = 0;
+        this._waveId = 0;
 
         this._cachedArtPath = null;
         this._accentColor = { r: 1.0, g: 1.0, b: 1.0 };
@@ -98,7 +99,6 @@ export class MusicPillPopup {
         this._lyricsVersion = -1;
 
         this._buildUI();
-        this._waveTicker = new FrameTicker(this._sliderCanvas, () => this._onWaveFrame());
         this._rebuildPlayers();
         this._service.connectObject('players-changed', () => this._rebuildPlayers(), this);
     }
@@ -773,7 +773,7 @@ export class MusicPillPopup {
             setLabelText(this._timeTotalLabel, this._pill.hasDuration ? formatTime(this._durationSec) : '--:--');
 
             if (isActorAlive(this._sliderCanvas)) {
-                if (isPlaying) this._waveTicker.start();
+                if (isPlaying) this._startWave();
                 else this._sliderCanvas.queue_repaint();
             }
         }
@@ -782,6 +782,15 @@ export class MusicPillPopup {
     _syncPosition(nowMs, isPlaying) {
         const elapsed = isPlaying ? Math.max(0, nowMs - this._pill._lastPositionTimeMs) : 0;
         this._positionSec = (this._pill._lastBasePositionMs + elapsed) / 1000;
+    }
+
+    _startWave() {
+        if (this._waveId) return;
+        this._waveId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, WAVE_FRAME_MS, () => {
+            if (this._onWaveFrame()) return GLib.SOURCE_CONTINUE;
+            this._waveId = 0;
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _onWaveFrame() {
@@ -918,17 +927,17 @@ export class MusicPillPopup {
             return Clutter.EVENT_PROPAGATE;
         }, this);
 
+        global.stage.set_key_focus(this._box);
         global.display.connectObject('notify::focus-window', () => {
-            if (this._isOpen) {
-                this.hide();
-            }
+            if (global.display.focus_window) this.hide();
         }, this);
     }
 
     _disconnectOpenState() {
         this._endSliderDrag();
 
-        if (this._waveTicker) this._waveTicker.stop();
+        if (this._waveId) this._tracker.remove(this._waveId);
+        this._waveId = 0;
         this._lastFrameTime = 0;
 
         if (this._loopId && this._tracker) {
@@ -944,6 +953,8 @@ export class MusicPillPopup {
         this._disconnectOpenState();
         if (this._isOpen) {
             this._isOpen = false;
+            const focus = global.stage.get_key_focus();
+            if (focus && this._box.contains(focus)) global.stage.set_key_focus(null);
 
             this._box.ease({
                 opacity: 0,
@@ -975,11 +986,6 @@ export class MusicPillPopup {
         if (this._tracker) {
             this._tracker.destroy();
             this._tracker = null;
-        }
-
-        if (this._waveTicker) {
-            this._waveTicker.destroy();
-            this._waveTicker = null;
         }
 
         [this._overlay, this._artBackground, this._sliderCanvas, this._prevBtn, this._playBtn, this._nextBtn,

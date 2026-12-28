@@ -88,7 +88,6 @@ export const MusicPlayerService = GObject.registerClass({
             this._hasSeekedSignal = false;
 
             this._initDBus();
-            this._startPositionTracker();
         }
 
         _initDBus() {
@@ -227,6 +226,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._playerProxy = entry ? entry.proxy : null;
             this._hasPlayer = Boolean(entry);
             this._isPlaying = false;
+            this._syncPositionTracker();
             this._hasSeekedSignal = false;
             this._currentMeta = { ...EMPTY_META };
             this._resetPosition();
@@ -261,9 +261,13 @@ export const MusicPlayerService = GObject.registerClass({
             this._chooseActive();
         }
 
-        _startPositionTracker() {
+        _syncPositionTracker() {
+            if (this._posTrackerId) this._tracker.remove(this._posTrackerId);
+            this._posTrackerId = 0;
+            if (!this._isPlaying) return;
+
             this._posTrackerId = this._tracker.addTimeout(GLib.PRIORITY_DEFAULT, 250, () => {
-                if (this._isPlaying) this._queryPosition();
+                this._queryPosition();
                 return GLib.SOURCE_CONTINUE;
             });
         }
@@ -335,6 +339,7 @@ export const MusicPlayerService = GObject.registerClass({
             const positionMs = this._currentPositionMs();
             this._isPlaying = isPlaying;
             this._setPosition(positionMs);
+            this._syncPositionTracker();
         }
 
         _queryPosition() {

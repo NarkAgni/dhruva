@@ -674,6 +674,7 @@ export const MusicPill = GObject.registerClass(
                 const hadTrack = this._hasValidTrack;
                 this._hasValidTrack = false;
                 this._stopLyricsSyncLoop();
+                if (!hasPlayer || !isAllowed) this._popup.hide();
                 if (this.visible) {
                     this.hide();
                     if (this._dockUI) {
