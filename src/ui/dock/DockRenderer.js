@@ -192,7 +192,7 @@ function _computeDesiredState(dockUI) {
 
     const extractClock = isPanelOrFull && clockPos === 'RIGHT_END';
 
-    const showMusicPill = Settings.showMusicPill;
+    const showMusicPill = Settings.showMusicPill || Boolean(dockUI.musicPill && dockUI.musicPill.isConcealing);
     const musicPillPos = Settings.musicPillPosition || 'START';
 
     const desiredState = [];
@@ -407,7 +407,7 @@ function _measureAppSlot(_dockUI) {
 function _itemSpan(dockUI, item, appSlot) {
     if (item.type === 'music-pill') {
         const pill = dockUI.musicPill;
-        return pill && pill.visible ? _naturalSpan(pill, _isVerticalDock(dockUI)) : 0;
+        return pill && pill.visible ? pill.reservedSpan : 0;
     }
     if (item.type === 'app' || item.type === 'folder' || item.type === 'grid' || item.type === 'module' || item.type === 'minimized') {
         return appSlot;

@@ -18,7 +18,6 @@
 
 
 import St from 'gi://St';
-import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from '../../core/SettingsManager.js';
@@ -29,7 +28,6 @@ import { calculateScale, calculatePivot, calculateBackgroundBounds } from './Doc
 
 
 const DEFAULT_BOX_SIZE = 10;
-const BG_SETTLE_MS = 200;
 const LEADING_CONTENT_DEPTH = 4;
 
 function _hasVisibleContent(actor) {
@@ -91,26 +89,12 @@ function _syncPanelSeparator(dockUI, isVertical, boxX, boxY, boxW, boxH) {
     sep.show();
 }
 
-function _settleBackgroundAfterReset(dockUI, x, y, width, height) {
-    const bg = dockUI.bgActor;
-    const syncBlur = () => {
-        if (dockUI._syncBlurGeometry) dockUI._syncBlurGeometry();
-    };
-
-    bg.ease({
-        x,
-        y,
-        width,
-        height,
-        duration: BG_SETTLE_MS,
-        mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-        onUpdate: syncBlur,
-        onStopped: () => {
-            if (isActorAlive(bg)) bg._isMagResetting = false;
-            syncBlur();
-        },
-    });
-    bg._isMagResetting = true;
+function _retargetBackground(bg, rect) {
+    for (const [prop, value] of Object.entries(rect)) {
+        const transition = bg.get_transition(prop);
+        if (transition) transition.set_to(value);
+        else bg[prop] = value;
+    }
 }
 
 function _isHeadingTo(actor, prop, value) {
@@ -570,7 +554,7 @@ export function updateLayout(dockUI) {
     dockUI.bgActor._baseH = bgH;
 
     if (!isFullWidth && dockUI.bgActor._isMagResetting) {
-        _settleBackgroundAfterReset(dockUI, bgX, bgY, bgW, bgH);
+        _retargetBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     } else if (!dockUI.actor._isZoomActive || isFullWidth) {
         _placeBackground(dockUI.bgActor, { x: bgX, y: bgY, width: bgW, height: bgH });
     }

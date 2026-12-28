@@ -39,7 +39,7 @@ const DEFAULT_TRACK_ID = '/org/mpris/MediaPlayer2/CurrentTrack';
 const SEEK_GUARD_MS = 3000;
 const POSITION_TOLERANCE_MS = 1500;
 
-function monotonicMs() {
+export function monotonicMs() {
     return GLib.get_monotonic_time() / 1000;
 }
 

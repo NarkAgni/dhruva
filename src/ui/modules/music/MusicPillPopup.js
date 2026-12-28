@@ -51,12 +51,29 @@ const CONTROL_HOVER_BG = 'rgba(255, 255, 255, 0.26)';
 const CONTROL_ACTIVE_BG = 'rgba(255, 255, 255, 0.32)';
 const PILL_BAR_STYLE = `background-color: ${CONTROL_BG}; border: none; border-radius: 999px; padding: 4px 18px; spacing: 20px;`;
 const SCRIM_TOP = 'rgba(0, 0, 0, 0.5)';
+const POPUP_RADIUS = 28;
+const INNER_RADIUS = POPUP_RADIUS - 1;
+const BOX_STYLE = `width: 300px; height: 395px; border-radius: ${POPUP_RADIUS}px; background-color: #121214;`;
+const EFFECT_TARGET_OFFSET = 2;
+const EFFECT_TARGET_EXTRA = 3;
 const LYRICS_OFFSET_STEP_MS = 500;
 const META_FADE_MS = 180;
 
 function formatOffset(ms) {
     if (ms === 0) return '0.0s';
     return `${ms > 0 ? '+' : '−'}${(Math.abs(ms) / 1000).toFixed(1)}s`;
+}
+
+function strokeStyle(color) {
+    return `border-radius: ${POPUP_RADIUS}px; border: 1px solid ${color}; background-color: transparent;`;
+}
+
+function scrimStyle(end) {
+    return `margin: 1px; border-radius: ${INNER_RADIUS}px; background-gradient-direction: vertical; background-gradient-start: ${SCRIM_TOP}; background-gradient-end: ${end};`;
+}
+
+function artStyle(uri) {
+    return `margin: 1px; background-image: url("${uri}"); background-size: cover; background-position: center;`;
 }
 
 function setLabelText(label, text) {
@@ -92,7 +109,7 @@ export class MusicPillPopup {
 
         this._cachedArtPath = null;
         this._accentColor = { r: 1.0, g: 1.0, b: 1.0 };
-        this._accentRgba60 = 'rgba(255, 255, 255, 0.40)';
+        this._accentStroke = 'rgba(255, 255, 255, 0.22)';
         this._accentColorStr = '#ffffff';
         this._bgGradientEnd = 'rgba(14, 14, 18, 0.95)';
 
@@ -129,40 +146,27 @@ export class MusicPillPopup {
             name: 'DhruvaMusicPopup',
             layout_manager: new Clutter.BinLayout(),
             reactive: true,
-            clip_to_allocation: true,
-            style: `
-                width: 300px;
-                height: 395px;
-                border-radius: 28px;
-                background-color: #121214;
-            `,
+            style: BOX_STYLE,
         });
 
         this._borderStroke = new St.Widget({
             x_expand: true,
             y_expand: true,
             reactive: false,
-            style: `
-                border-radius: 28px;
-                border: 2px solid ${this._accentRgba60} !important;
-                background-color: transparent;
-            `,
+            style: strokeStyle(this._accentStroke),
         });
 
         this._artBackground = new St.Widget({
             x_expand: true,
             y_expand: true,
             reactive: false,
-            style: `
-                background-size: cover;
-                background-position: center;
-                border-radius: 26px;
-            `,
+            visible: false,
+            style: 'margin: 1px;',
         });
 
         this._artBlurEffect = new BlurEffect();
         this._artBlurEffect.setParams({
-            radius: 26.0,
+            radius: INNER_RADIUS,
             blurIntensity: POPUP_ART_BLUR_INTENSITY,
             vibrancy: 1.25,
             blurBrightness: 0.05,
@@ -173,7 +177,7 @@ export class MusicPillPopup {
         this._artBackground.connectObject('notify::allocation', () => {
             const [w, h] = this._artBackground.get_size();
             if (w > 1 && h > 1 && this._artBlurEffect) {
-                this._artBlurEffect.updateDimensions(w, h, w, h);
+                this._artBlurEffect.updateDimensions(w + EFFECT_TARGET_EXTRA, h + EFFECT_TARGET_EXTRA, w, h, EFFECT_TARGET_OFFSET, EFFECT_TARGET_OFFSET);
             }
         }, this);
 
@@ -183,14 +187,20 @@ export class MusicPillPopup {
             x_expand: true,
             y_expand: true,
             reactive: false,
-            style: `
-                background-gradient-direction: vertical;
-                background-gradient-start: ${SCRIM_TOP};
-                background-gradient-end: ${this._bgGradientEnd};
-                border-radius: 26px;
-            `,
+            style: scrimStyle(this._bgGradientEnd),
         });
         this._box.add_child(this._scrim);
+
+        this._emptyArtIcon = new St.Icon({
+            icon_name: 'audio-x-generic-symbolic',
+            icon_size: 72,
+            x_expand: true,
+            y_expand: true,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.START,
+            style: 'color: rgba(255, 255, 255, 0.14); margin-top: 92px;',
+        });
+        this._box.add_child(this._emptyArtIcon);
 
         this._contentBox = new St.BoxLayout({
             x_expand: true,
@@ -693,7 +703,7 @@ export class MusicPillPopup {
                 g: green / 255.0,
                 b: blue / 255.0,
             };
-            this._accentRgba60 = 'rgba(' + red + ', ' + green + ', ' + blue + ', 0.60)';
+            this._accentStroke = 'rgba(' + red + ', ' + green + ', ' + blue + ', 0.45)';
 
             const lum = (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0;
             if (lum > 0.55) {
@@ -701,18 +711,16 @@ export class MusicPillPopup {
             }
         } else {
             this._accentColor = { r: 1.0, g: 1.0, b: 1.0 };
-            this._accentRgba60 = 'rgba(255, 255, 255, 0.60)';
+            this._accentStroke = 'rgba(255, 255, 255, 0.22)';
         }
 
         this._bgGradientEnd = bg;
 
-        this._box.style = 'width: 300px; height: 395px; border-radius: 28px; background-color: #121214;';
-
         if (isActorAlive(this._borderStroke)) {
-            this._borderStroke.style = 'border-radius: 28px; border: 2px solid ' + this._accentRgba60 + ' !important; background-color: transparent;';
+            this._borderStroke.style = strokeStyle(this._accentStroke);
         }
 
-        this._scrim.style = 'background-gradient-direction: vertical; background-gradient-start: ' + SCRIM_TOP + '; background-gradient-end: ' + bg + '; border-radius: 26px;';
+        this._scrim.style = scrimStyle(bg);
 
         this._playBtn.style = 'padding: 8px 24px; border-radius: 999px; background-color: ' + accent + '; border: none; transition-duration: 150ms;';
 
@@ -754,18 +762,21 @@ export class MusicPillPopup {
 
             if (fileUri && cleanPath && GLib.file_test(cleanPath, GLib.FileTest.EXISTS)) {
                 this._cachedArtPath = localArtPath;
-                this._artBackground.style = 'background-image: url("' + fileUri + '"); background-size: cover; background-position: center; border-radius: 26px;';
+                this._artBackground.style = artStyle(fileUri);
+                this._artBackground.visible = true;
                 this._applyColors(cleanPath);
             }
         } else if (!localArtPath && this._cachedArtPath) {
             this._cachedArtPath = null;
-            this._artBackground.style = 'background-image: none; border-radius: 26px;';
+            this._artBackground.visible = false;
             if (isActorAlive(this._playIcon)) {
                 this._playIcon.style = 'color: #ffffff !important;';
             }
         } else if (this._pill && this._pill._lastExtractedColors && (!this._accentColorStr || this._accentColorStr === '#1db954')) {
             this._applyColors(localArtPath);
         }
+
+        this._emptyArtIcon.visible = !this._cachedArtPath && !this._lyricsArea.visible;
 
         if (!this._isDragging) {
             this._syncPosition(GLib.get_monotonic_time() / 1000, isPlaying);
@@ -853,10 +864,6 @@ export class MusicPillPopup {
         targetY = Math.max(monY + 12, Math.min(monY + monH - boxH - 12, targetY));
 
         this._box.set_position(Math.round(targetX), Math.round(targetY));
-
-        if (this._artBlurEffect) {
-            this._artBlurEffect.updateDimensions(boxW, boxH, boxW, boxH);
-        }
     }
 
     show() {

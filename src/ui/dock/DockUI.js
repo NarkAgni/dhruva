@@ -486,7 +486,7 @@ export default class DockUI {
             }
         });
 
-        this._connectSettings(['show-music-pill', 'music-pill-position'], () => {
+        const rebuildMusicPill = () => {
             if (this.musicPill) {
                 this.musicPill.destroy();
                 this.musicPill = null;
@@ -500,6 +500,10 @@ export default class DockUI {
                 this.dockManager.updatePosition();
                 return GLib.SOURCE_REMOVE;
             });
+        };
+        this._connectSettings(['show-music-pill', 'music-pill-position'], () => {
+            if (this.musicPill && !Settings.showMusicPill) this.musicPill.conceal(rebuildMusicPill);
+            else rebuildMusicPill();
         });
     }
 
