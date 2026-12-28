@@ -228,10 +228,6 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
         }
     }
 
-    const dockHeightPad = Settings.dockHeight || 6;
-    const pad = Math.max(dockHeightPad, 4);
-    const expandedDim = iconSize + pad * 2;
-    const collapsedDim = iconSize + 2;
     const isIndicatorActive = isRunning && showIndicators;
 
     appBox.add_child(iconWrapper);
@@ -240,7 +236,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     if (isIndicatorActive) {
         const indStyle = Settings.indicatorStyle || 'dot';
         const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : finalActiveWindows.length;
-        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, expandedDim, isFocused);
+        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused);
         appBox.add_child(dotBox);
     }
 
@@ -253,7 +249,7 @@ export function buildAppButton(dockUI, app, isRunning, finalActiveWindows, isFoc
     btn._hasRunningIndicator = isIndicatorActive;
     attachCrispIcon(btn, icon, iconSize, renderSize);
 
-    const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock };
+    const dims = { iconSize, isVerticalDock };
     btn._dims = dims;
 
     attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, indProps, dims);
@@ -788,10 +784,6 @@ export function buildFolderButton(dockUI, folder) {
     iconWrapper._baseTy = indProps.iconTy;
     iconWrapper.add_child(iconBin);
 
-    const dockHeightPad = Settings.dockHeight || 6;
-    const pad = Math.max(dockHeightPad, 4);
-    const expandedDim = iconSize + pad * 2;
-    const collapsedDim = iconSize + 2;
     const isIndicatorActive = runningAppsCount > 0 && showIndicators;
 
     appBox.add_child(iconWrapper);
@@ -801,7 +793,7 @@ export function buildFolderButton(dockUI, folder) {
 
     if (isIndicatorActive) {
         const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.min(runningAppsCount, 3);
-        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, expandedDim, isAnyFolderAppFocused);
+        dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isAnyFolderAppFocused);
 
         if (!isAnyFolderAppFocused && indStyle !== 'line' && indStyle !== 'windows' && folderRunningApps.length > 1) {
             const dots = dotBox.get_children();
@@ -824,7 +816,7 @@ export function buildFolderButton(dockUI, folder) {
     btn._isFolder = true;
     btn._folderData = folder;
 
-    const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock };
+    const dims = { iconSize, isVerticalDock };
     btn._dims = dims;
 
     if (hasCustomIcon) {

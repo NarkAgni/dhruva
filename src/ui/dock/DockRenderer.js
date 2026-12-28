@@ -126,8 +126,7 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
     if (indStyle === 'square') {
         br = '2px';
     } else if (indStyle === 'dash' || indStyle === 'line' || indStyle === 'windows') {
-        const squareSize = hoverZoom ? iconSize : (iconSize + safeHeightPad * 2);
-        let len = indStyle === 'line' ? squareSize : Math.max(12, indSize * 2.5);
+        let len = indStyle === 'line' ? iconSize : Math.min(iconSize, Math.max(12, indSize * 2.5));
         if (indStyle === 'windows') {
             len = Math.max(12, Math.floor(indSize * 2.0));
             br = '4px';

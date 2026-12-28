@@ -239,10 +239,6 @@ export function buildModules(dockUI, iconSize) {
             return filterActiveWindows(dockUI, wins.filter(w => isWindowForFolder(w, folderPath, tooltipName)));
         };
 
-        const dockHeightPad = Settings.dockHeight || 6;
-        const pad = Math.max(dockHeightPad, 4);
-        const expandedDim = iconSize + pad * 2;
-        const collapsedDim = iconSize + 2;
 
         const activeWins = getMatchingWindows();
         const isRunning = activeWins.length > 0;
@@ -262,7 +258,7 @@ export function buildModules(dockUI, iconSize) {
                 isVertical,
                 indProps,
                 count,
-                expandedDim,
+                iconSize,
                 isFocused
             );
             appBox.add_child(dotBox);
@@ -289,7 +285,7 @@ export function buildModules(dockUI, iconSize) {
         btn._indicatorActor = dotBox;
         attachCrispIcon(btn, iconActor, modIconSize, renderSize);
 
-        const dims = { iconSize, pad, expandedDim, collapsedDim, isVerticalDock: isVertical };
+        const dims = { iconSize, isVerticalDock: isVertical };
         btn._dims = dims;
 
         attachHoverBackground(dockUI, btn, appBox, isRunning && Settings.showRunningIndicators, indProps, dims);
