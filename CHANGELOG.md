@@ -1,3 +1,17 @@
+## [5.2.4] - 28-12-2026
+
+### New
+* **Overview Background (#149):** A new option under Blur → Overview sets how the dock looks while the overview is open.
+
+### Improved
+* **Smoother Dock Animations:** Icons, the dock background and tooltips now move together without jumps when apps open, close or get zoomed.
+
+### Fixed
+* **Crash When Closing Browser Menus (#177):** Browser menus were listed as windows, and closing one from the dock could crash GNOME Shell. Only real windows are listed now.
+* **Black Dock in the Overview (#149):** With dynamic blur on, the dock turned black in the overview. It now stays blurred.
+* **Running Apps Stuck as Pinned (#159):** A running app dragged onto the pinned icons can now be dragged back out.
+* **Settings Window Cut Off:** The settings window no longer opens too narrow for its pages when blur is on.
+
 ## [5.2.3] - 28-12-2026
 
 ### New
