@@ -306,8 +306,8 @@ export class BlurPanel {
         this._effect.setArrow(
             sideIndex,
             arrow.center - (isHorizontalEdge ? insets.left : insets.top),
-            arrow.width,
-            Math.max(0, arrow.height - edgeInset)
+            arrow.width * Settings.uiScale,
+            Math.max(0, arrow.height * Settings.uiScale - edgeInset)
         );
     }
 

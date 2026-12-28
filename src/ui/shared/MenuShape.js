@@ -16,8 +16,11 @@
 * along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { Settings } from '../../core/SettingsManager.js';
 
-export function traceMenuPath(ctx, width, height, radius, arrowHeight, arrowWidth, dockPos, arrowX, arrowY) {
+
+export function traceMenuPath(ctx, width, height, cornerRadius, tipHeight, tipWidth, dockPos, arrowX, arrowY) {
+    const [radius, arrowHeight, arrowWidth] = [cornerRadius, tipHeight, tipWidth].map(size => size * Settings.uiScale);
     const clampedArrowX = Math.max(radius + arrowWidth / 2, Math.min(arrowX, width - radius - arrowWidth / 2));
     const clampedArrowY = Math.max(radius + arrowWidth / 2, Math.min(arrowY, height - radius - arrowWidth / 2));
 
@@ -109,7 +112,7 @@ function parseCssColor(color) {
 export function paintMenuBubble(area, cairo, dockPos, colors, shape) {
     const cr = area.get_context();
     const [fullW, fullH] = area.get_surface_size();
-    const strokeWidth = colors.strokeWidth;
+    const strokeWidth = colors.strokeWidth * Settings.uiScale;
     const half = strokeWidth / 2;
     const arrowCenter = shape.arrowCenter - half;
 

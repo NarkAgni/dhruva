@@ -51,7 +51,7 @@ function _leadingContentOffset(container, isVertical) {
 function _syncPanelSeparator(dockUI, isVertical, boxX, boxY, boxW, boxH) {
     const settings = dockUI.settings;
     const rightBox = dockUI.panelIntegrator ? dockUI.panelIntegrator.container : null;
-    const thickness = settings.get_int('panel-separator-width');
+    const thickness = settings.get_int('panel-separator-width') * Settings.uiScale;
     const shouldShow = isDynamicPanelLayout() &&
         settings.get_boolean('show-panel-separator') && thickness > 0 &&
         isActorAlive(rightBox) && rightBox.visible && rightBox.get_children().some(_hasVisibleContent);
@@ -163,7 +163,7 @@ export function updateLayout(dockUI) {
         clockH = cpH[1] || 0;
     }
 
-    const sWidth = !isFullWidth ? Settings.strokeWidth : 0;
+    const sWidth = !isFullWidth ? Settings.strokeWidth * Settings.uiScale : 0;
     const hoverZoom = Settings.hoverZoom;
     const iconSize = Settings.iconSize;
     const zoomFactor = hoverZoom ? (Settings.hoverZoomFactor || 1.8) : 1.0;
@@ -207,7 +207,7 @@ export function updateLayout(dockUI) {
                 itemsW += Math.round(cwP[1] || 0);
                 itemsH += Math.round(chP[1] || 0);
             }
-            const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8);
+            const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8 * Settings.uiScale);
             dynRightW = isVertical ? Math.max(boxW, 30) : Math.max(itemsW + spacingSum, 30);
             dynRightH = isVertical ? Math.max(itemsH + spacingSum, 32) : Math.max(Math.round(rhP[1] || 0), 32);
         }
@@ -394,7 +394,7 @@ export function updateLayout(dockUI) {
             totalItemsW += Math.round(childWPref[1] || 0);
         }
 
-        const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8);
+        const spacingSum = Math.max(0, (visibleChildren.length - 1) * 8 * Settings.uiScale);
         const rw = Math.max(totalItemsW + spacingSum, 30);
         const rh = Math.max(Math.round(naturalH || 0), 32);
 

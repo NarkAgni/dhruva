@@ -545,6 +545,7 @@ export default class AppContextMenu {
         let gap = DOCK_ICON_GAP;
         if (isInsidePopup) gap = POPUP_ICON_GAP;
         else if (isInsideFolder || isAppGrid) gap = FOLDER_ICON_GAP;
+        gap *= Settings.uiScale;
 
         let posX = btnX + (btnW / 2) - (panelW / 2);
         let posY = btnY;
@@ -569,6 +570,7 @@ export default class AppContextMenu {
         if (posX < monitor.x + gap) posX = monitor.x + gap;
         if (posX + panelW > monitor.x + monitor.width - gap) posX = monitor.x + monitor.width - panelW - gap;
         if (dockPos !== 'BOTTOM' && posY + panelH > monitor.y + monitor.height - gap) posY = monitor.y + monitor.height - panelH - gap;
+        if (dockPos !== 'BOTTOM' && posY < monitor.y + gap) posY = monitor.y + gap;
 
         posX = Math.round(posX);
         posY = Math.round(posY);

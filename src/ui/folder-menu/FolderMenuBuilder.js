@@ -795,7 +795,7 @@ export class FolderMenuBuilder {
                 button: btn,
                 getDragActor: () => {
                     const clone = new Clutter.Clone({ source: iconWrapper });
-                    clone.set_size(iconSize, iconSize);
+                    clone.set_size(iconSize * Settings.uiScale, iconSize * Settings.uiScale);
                     clone.reactive = false;
                     return clone;
                 },

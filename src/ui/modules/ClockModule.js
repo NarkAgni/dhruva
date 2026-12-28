@@ -37,7 +37,7 @@ export function buildClockModule(dockUI) {
         return null;
     }
 
-    const fontSize = Settings.clockFontSize || 15;
+    const fontSize = (Settings.clockFontSize || 15) * Settings.uiScale;
     const is24h = Settings.use24hClock;
     
     const timeFormat = is24h ? '%a %d | %H:%M' : '%a %d | %I:%M %p';

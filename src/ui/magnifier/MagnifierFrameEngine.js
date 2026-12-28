@@ -47,6 +47,11 @@ const PANEL_CORRIDOR_GAP = 8;
 const DOCK_BG_BUFFER = 16;
 const CRISP_HIRES_SCALE = 1.01;
 
+function clampArrow(center, size) {
+    const padding = MIN_ARROW_PADDING * Settings.uiScale;
+    return Math.max(padding, Math.min(center, size - padding));
+}
+
 function smoothstep(edge0, edge1, x) {
     const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
     return t * t * (3 - 2 * t);
@@ -959,7 +964,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
                 let tx = 0;
                 let ty = 0;
-                const gap = TOOLTIP_GAP;
+                const gap = TOOLTIP_GAP * Settings.uiScale;
                 const iconCenterX = bx + bw / 2;
                 const iconCenterY = by + bh / 2;
 
@@ -989,9 +994,9 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
 
                 if (isActorAlive(dockActor._magTooltipBg)) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING));
+                        dockActor._magTooltipBg._arrowCenter = clampArrow(iconCenterX - tx, tw);
                     } else {
-                        dockActor._magTooltipBg._arrowCenter = Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING));
+                        dockActor._magTooltipBg._arrowCenter = clampArrow(iconCenterY - ty, th);
                     }
                     dockActor._magTooltipBg.queue_repaint();
                 }
@@ -1034,10 +1039,10 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 if (tw > 0 && th > 0) {
                     if (currentDockPos === 'BOTTOM' || currentDockPos === 'TOP') {
                         const iconCenterX = bx + bw / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)));
+                        updateArrowCenter(dockActor._magTooltipBg, clampArrow(iconCenterX - tx, tw));
                     } else {
                         const iconCenterY = by + bh / 2;
-                        updateArrowCenter(dockActor._magTooltipBg, Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
+                        updateArrowCenter(dockActor._magTooltipBg, clampArrow(iconCenterY - ty, th));
                     }
                 }
                 resumeTooltipTracking(dockActor);

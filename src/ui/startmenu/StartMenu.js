@@ -40,8 +40,9 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { resolvePopupBubbleColors } from '../dock/DockThemeResolver.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import {
-    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, animateIcon, rowContent, CONTENT_WIDTH, EDGE_PADDING,
+    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, animateIcon, rowContent, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const PAUSE_KEY = 'start-menu';
@@ -253,6 +254,15 @@ export class StartMenu {
         return Clutter.EVENT_STOP;
     }
 
+    _maxContentHeight(strokeWidth) {
+        const { bgActor, dockPosition } = this._dockUI;
+        const monitor = Main.layoutManager.findMonitorForActor(bgActor) || Main.layoutManager.primaryMonitor;
+        const isVertical = dockPosition === 'LEFT' || dockPosition === 'RIGHT';
+        const dockDepth = bgActor.height / Settings.uiScale + HYBRID_PANEL_CONFIG.POPUP_BOX_GAP;
+        const reserved = SCREEN_EDGE_MARGIN + (isVertical ? SCREEN_EDGE_MARGIN : dockDepth) + (EDGE_PADDING + strokeWidth) * 2;
+        return Math.floor(monitor.height / Settings.uiScale - reserved);
+    }
+
     _reposition() {
         const bgActor = this._dockUI.bgActor;
         if (!this._isOpen || !isActorAlive(bgActor) || !isActorAlive(this._box)) return;
@@ -306,7 +316,8 @@ export class StartMenu {
         const strokeWidth = Math.max(1, colors.strokeWidth);
         const background = this._dockUI.settings.get_boolean('blur-enabled') ? '' : `background-color: ${colors.fill};`;
         this._box.set_style(`${background} border: ${colors.strokeWidth}px solid ${colors.stroke}; color: #ffffff; ` +
-            `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px;`);
+            `border-radius: ${MENU_RADIUS}px; padding: ${EDGE_PADDING}px 0 ${EDGE_PADDING}px ${EDGE_PADDING}px; ` +
+            `max-height: ${this._maxContentHeight(colors.strokeWidth)}px;`);
         this._entry.set_style(`background-color: ${colors.fill}; border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._backButton.set_style(`border: 1px solid ${colors.stroke}; border-radius: 14px;`);
         this._folderBox.set_style(`background-color: ${colors.fill}; border: ${strokeWidth}px solid ${colors.stroke}; border-radius: ${MENU_RADIUS}px;`);
@@ -451,12 +462,12 @@ export class StartMenu {
         this._folderBox.destroy_all_children();
 
         const header = hbox('spacing: 8px;', { x_expand: true });
-        header.add_child(new St.Widget({ width: 36 }));
+        header.add_child(new St.Widget({ width: 36 * Settings.uiScale }));
         this._folderTitle = label(item.folder.name, 'dhruva-start-folder-title', { x_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
         header.add_child(this._folderTitle);
         header.add_child(item.isStartFolder
             ? iconButton('document-edit-symbolic', _('Rename'), () => this._startRename(item, header), this)
-            : new St.Widget({ width: 36 }));
+            : new St.Widget({ width: 36 * Settings.uiScale }));
         this._folderBox.add_child(header);
 
         const order = item.apps.map(app => app.get_id());
@@ -497,7 +508,7 @@ export class StartMenu {
         const content = vbox('spacing: 8px;', { x_expand: true });
         content.add_child(icon);
         content.add_child(label(app.get_name(), 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-        const cell = animateIcon(button('dhruva-start-item', content, () => this.launchApp(app), this, { width: FOLDER_CELL_WIDTH }), icon, this);
+        const cell = animateIcon(button('dhruva-start-item', content, () => this.launchApp(app), this, { width: FOLDER_CELL_WIDTH * Settings.uiScale }), icon, this);
         onSecondaryClick(cell, (x, y) => {
             const items = this.appMenuItems(app);
             if (item.isStartFolder) {
@@ -711,7 +722,7 @@ export class StartMenu {
 
     _pushView(from, to) {
         const isForward = to === 'all';
-        const width = CONTENT_WIDTH + EDGE_PADDING;
+        const width = contentWidth() + EDGE_PADDING * Settings.uiScale;
         const incoming = this._views[to].actor;
         const outgoing = this._views[from].actor;
         if (!incoming.visible) incoming.translation_x = isForward ? width : -width;
@@ -1033,7 +1044,7 @@ export class StartMenu {
 
         this._viewArea = new St.Widget({ layout_manager: new Clutter.BinLayout(), x_expand: true, clip_to_allocation: true });
 
-        this._content = vbox('spacing: 14px;', { x_expand: true, width: CONTENT_WIDTH + EDGE_PADDING });
+        this._content = vbox('spacing: 14px;', { x_expand: true, width: contentWidth() + EDGE_PADDING * Settings.uiScale });
         this._content.add_child(searchRow);
         this._content.add_child(this._viewArea);
 

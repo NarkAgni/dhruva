@@ -511,7 +511,7 @@ export class DockOverflowMenu {
         const [btnW, btnH] = this.button.get_transformed_size();
         const [dockX, dockY] = this._dockUI.bgActor.get_transformed_position();
         const [dockW, dockH] = this._dockUI.bgActor.get_transformed_size();
-        const gap = CFG.POPUP_DOCK_GAP;
+        const gap = CFG.POPUP_DOCK_GAP * Settings.uiScale;
 
         let x = btnX + (btnW - popupW) / 2;
         let y = btnY + (btnH - popupH) / 2;

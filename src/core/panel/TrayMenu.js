@@ -34,6 +34,7 @@ import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { paintMenuBubble } from '../../ui/shared/MenuShape.js';
 import { resolvePopupBubbleColors } from '../../ui/dock/DockThemeResolver.js';
+import { Settings } from '../SettingsManager.js';
 
 
 const BUBBLE_RADIUS = 16;
@@ -653,7 +654,7 @@ export default class TrayMenu {
         const [btnW, btnH] = this.sourceBtn.get_transformed_size();
         const [dockX, dockY] = this.dockUI.bgActor.get_transformed_position();
         const [dockW, dockH] = this.dockUI.bgActor.get_transformed_size();
-        const gap = HYBRID_PANEL_CONFIG.POPUP_DOCK_GAP;
+        const gap = HYBRID_PANEL_CONFIG.POPUP_DOCK_GAP * Settings.uiScale;
         const isVertical = this._dockPos === 'LEFT' || this._dockPos === 'RIGHT';
 
         let x = btnX + (btnW - popupW) / 2;

@@ -295,7 +295,7 @@ export const MusicPill = GObject.registerClass(
             const titleRow = makeMarqueeRow(
                 'dhruva-music-title',
                 Clutter.ActorAlign.START,
-                'Sans Bold 11px',
+                `Sans Bold ${11 * Settings.uiScale}px`,
                 'rgba(255,255,255,1.0)'
             );
             this._titleViewport = titleRow.viewport;
@@ -305,7 +305,7 @@ export const MusicPill = GObject.registerClass(
             const artistRow = makeMarqueeRow(
                 'dhruva-music-artist',
                 Clutter.ActorAlign.START,
-                'Sans 10px',
+                `Sans ${10 * Settings.uiScale}px`,
                 'rgba(255,255,255,0.75)'
             );
             this._artistViewport = artistRow.viewport;
@@ -328,14 +328,14 @@ export const MusicPill = GObject.registerClass(
             const miniRow = makeMarqueeRow(
                 'dhruva-music-mini-title',
                 Clutter.ActorAlign.CENTER,
-                'Sans Bold 10.5px',
+                `Sans Bold ${10.5 * Settings.uiScale}px`,
                 'rgba(255,255,255,1.0)'
             );
             this._miniViewport = miniRow.viewport;
             this._miniScroll = miniRow.scrollBin;
             this._lyricsHeaderTitle = miniRow.label;
 
-            this._karaokeWidget = new KaraokeLyricsWidget(160, 24);
+            this._karaokeWidget = new KaraokeLyricsWidget(160 * Settings.uiScale, 24 * Settings.uiScale);
 
             this._lyricsBox.add_child(this._miniViewport);
             this._lyricsBox.add_child(this._karaokeWidget);
@@ -955,7 +955,7 @@ export const MusicPill = GObject.registerClass(
         get reservedSpan() {
             const node = this.get_theme_node();
             let span = this._mainBox.get_preferred_width(-1)[1] + node.get_margin(St.Side.LEFT) + node.get_margin(St.Side.RIGHT);
-            for (const [btn, isEnabled] of this._sideButtons()) span += (isEnabled ? SIDE_BUTTON_WIDTH : 0) - btn.width;
+            for (const [btn, isEnabled] of this._sideButtons()) span += (isEnabled ? SIDE_BUTTON_WIDTH * Settings.uiScale : 0) - btn.width;
             return span;
         }
 
@@ -997,7 +997,7 @@ export const MusicPill = GObject.registerClass(
             for (const [btn, isEnabled] of this._sideButtons()) {
                 const shown = isEnabled ? amount : 0;
                 const scale = SIDE_BUTTON_MIN_SCALE + (1 - SIDE_BUTTON_MIN_SCALE) * shown;
-                btn.width = Math.round(SIDE_BUTTON_WIDTH * shown);
+                btn.width = Math.round(SIDE_BUTTON_WIDTH * Settings.uiScale * shown);
                 btn.opacity = Math.round(255 * shown);
                 btn.set_scale(scale, scale);
             }

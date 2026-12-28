@@ -52,7 +52,7 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
             thumbH = customSize * 0.8;
             thumbW = (w / h) * thumbH;
         }
-        clone.set_size(thumbW, thumbH);
+        clone.set_size(thumbW * Settings.uiScale, thumbH * Settings.uiScale);
         thumbBtn.set_child(new St.Bin({ child: clone, style: 'border-radius: 6px; overflow: hidden;' }));
     }
 
@@ -118,7 +118,7 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
                     }
 
                     const size = Settings.contextMenuSize || 200;
-                    const newWidth = Math.max(200, (remaining === 1 ? size : (size * 2) + 12) + 24 + 16);
+                    const newWidth = Math.max(200, (remaining === 1 ? size : (size * 2) + 12) + 24 + 16) * Settings.uiScale;
                     menu._dynamicPanelWidth = newWidth;
                     menu.panel.set_width(newWidth);
                     menu._lastStateStr = null;

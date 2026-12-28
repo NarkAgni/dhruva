@@ -29,6 +29,7 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { connectEscape, isActorAlive, setBoxVertical } from '../../core/Utils.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { dropDelegate, dropButton, dropAppId, applyThemeStyle } from './FolderMenuStyle.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const POSITION_GAP = 20;
@@ -249,31 +250,33 @@ export default class FolderMenu {
         if (this._lastStateStr === stateStr) return;
         this._lastStateStr = stateStr;
 
+        const gap = POSITION_GAP * Settings.uiScale;
         const dockPosition = this._dockPos || this.dockUI.dockPosition;
         let posX = btnX + (btnW / 2) - (panelW / 2);
         let posY = btnY;
 
         if (dockPosition === 'BOTTOM') {
-            posY = btnY - panelH - POSITION_GAP;
+            posY = btnY - panelH - gap;
             this.menuContainer.set_pivot_point(0.5, 1.0);
         } else if (dockPosition === 'TOP') {
-            posY = btnY + btnH + POSITION_GAP;
+            posY = btnY + btnH + gap;
             this.menuContainer.set_pivot_point(0.5, 0.0);
         } else if (dockPosition === 'LEFT') {
-            posX = btnX + btnW + POSITION_GAP;
+            posX = btnX + btnW + gap;
             posY = btnY + (btnH / 2) - (panelH / 2);
             this.menuContainer.set_pivot_point(0.0, 0.5);
         } else if (dockPosition === 'RIGHT') {
-            posX = btnX - panelW - POSITION_GAP;
+            posX = btnX - panelW - gap;
             posY = btnY + (btnH / 2) - (panelH / 2);
             this.menuContainer.set_pivot_point(1.0, 0.5);
         }
 
         if (posX < 10) posX = 10;
         if (posX + panelW > global.stage.width - 10) posX = global.stage.width - panelW - 10;
-        if (dockPosition !== 'BOTTOM' && posY + panelH > global.stage.height - POSITION_GAP) {
-            posY = global.stage.height - panelH - POSITION_GAP;
+        if (dockPosition !== 'BOTTOM' && posY + panelH > global.stage.height - gap) {
+            posY = global.stage.height - panelH - gap;
         }
+        if (dockPosition !== 'BOTTOM' && posY < 10) posY = 10;
 
         posX = Math.round(posX);
         posY = Math.round(posY);

@@ -417,9 +417,9 @@ function _itemSpan(dockUI, item, appSlot) {
 
     switch (item.type) {
         case 'separator':
-            return dockUI.settings.get_int(`${separatorPrefix(item.sepKind)}-width`) + SEPARATOR_MARGIN;
-        case 'clock': return CLOCK_FALLBACK_SPAN;
-        case 'desktop': return Settings.desktopBtnWidth + SEPARATOR_MARGIN;
+            return (dockUI.settings.get_int(`${separatorPrefix(item.sepKind)}-width`) + SEPARATOR_MARGIN) * Settings.uiScale;
+        case 'clock': return CLOCK_FALLBACK_SPAN * Settings.uiScale;
+        case 'desktop': return Settings.desktopBtnWidth + SEPARATOR_MARGIN * Settings.uiScale;
         default: return appSlot;
     }
 }
@@ -476,7 +476,7 @@ function _measureFreeCorridor(dockUI, isVertical) {
 
     const bg = dockUI.bgActor;
     const leftStart = hasStartItems ? (isVertical ? leftBox.y : leftBox.x) : (isVertical ? bg.y : bg.x);
-    const leftSize = hasStartItems ? (isVertical ? leftBox.height : leftBox.width) : DOCK_BOX_EDGE_PADDING;
+    const leftSize = hasStartItems ? (isVertical ? leftBox.height : leftBox.width) : DOCK_BOX_EDGE_PADDING * Settings.uiScale;
     const rightStart = isVertical ? rightBox.y : rightBox.x;
 
     if (leftSize > 0 && rightStart > 0) {
@@ -532,7 +532,7 @@ function _partitionForOverflow(dockUI, desiredState) {
     const spacing = Settings.iconSpacing * Settings.uiScale;
     const appSlot = _measureAppSlot(dockUI);
     const hysteresis = dockUI._overflowKeys ? appSlot / 2 : 0;
-    const capacity = _measureFreeCorridor(dockUI, isVertical) - DOCK_BOX_EDGE_PADDING - hysteresis;
+    const capacity = _measureFreeCorridor(dockUI, isVertical) - DOCK_BOX_EDGE_PADDING * Settings.uiScale - hysteresis;
 
     const spanOf = item => {
         const span = _itemSpan(dockUI, item, appSlot);

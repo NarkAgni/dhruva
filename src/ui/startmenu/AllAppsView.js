@@ -26,6 +26,7 @@ import {
     vbox, hbox, label, button, iconButton, appIcon, rowContent, onSecondaryClick, scrollAdjustment, edgeScrollView, AutoHideScrollbar,
     CONTENT_WIDTH, EDGE_PADDING, animateIcon,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const ROW_ICON_SIZE = 32;
@@ -173,7 +174,7 @@ export class AllAppsView {
             const icon = appIcon(app, GRID_ICON_SIZE);
             content.add_child(icon);
             content.add_child(label(app.get_name(), 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-            const cell = button('dhruva-start-item', content, () => this._menu.launchApp(app), this, { width: GRID_CELL_WIDTH });
+            const cell = button('dhruva-start-item', content, () => this._menu.launchApp(app), this, { width: GRID_CELL_WIDTH * Settings.uiScale });
             row.add_child(this._withMenu(animateIcon(cell, icon, this), app));
         });
     }

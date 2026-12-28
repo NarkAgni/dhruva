@@ -19,6 +19,7 @@
 
 import St from 'gi://St';
 import GObject from 'gi://GObject';
+import { Settings } from '../../../core/SettingsManager.js';
 
 
 export const MusicPillSlider = GObject.registerClass(
@@ -35,7 +36,7 @@ export const MusicPillSlider = GObject.registerClass(
             this._isCircle = isCircle;
             this._progressRatio = 0.0;
             this._accentColor = { r: 1.0, g: 1.0, b: 1.0 };
-            this._strokeWidth = 2.5;
+            this._strokeWidth = 2.5 * Settings.uiScale;
         }
 
         setProgress(ratio) {

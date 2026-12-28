@@ -196,7 +196,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
     dockActor._magTooltipBg._bgRgba = bgRgba;
     dockActor._magTooltipBg._strokeRgba = strokeRgba;
-    dockActor._magTooltipBg._sWidth = sWidth;
+    dockActor._magTooltipBg._sWidth = sWidth * Settings.uiScale;
     applyTooltipCairoDrawing(dockActor._magTooltipBg, settings);
 
     let padBottom = 12;
@@ -252,10 +252,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                     thumbH = customSize * 0.8;
                     thumbW = (w / h) * thumbH;
                 }
-                clone.set_size(thumbW, thumbH);
+                clone.set_size(thumbW * Settings.uiScale, thumbH * Settings.uiScale);
                 thumbBtn.set_child(new St.Bin({ child: clone, style: 'border-radius: 6px; overflow: hidden;' }));
             } else {
-                thumbBtn.set_size(customSize, customSize * 0.6);
+                thumbBtn.set_size(customSize * Settings.uiScale, customSize * 0.6 * Settings.uiScale);
             }
 
             let winTitleText = win.get_title() || _('Window');
@@ -463,7 +463,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
 
         const dockPosStr = Settings.dockPosition || 'BOTTOM';
         const btnClassStr = btn.get_style_class_name ? btn.get_style_class_name() : (btn.style_class || '');
-        const gapAmt = (btnClassStr.includes('clock-module') || appName === 'Date & Time') ? 24 : 22;
+        const gapAmt = (btnClassStr.includes('clock-module') || appName === 'Date & Time' ? 24 : 22) * Settings.uiScale;
 
         let tx = 0;
         let ty = 0;
@@ -480,9 +480,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         if (ty < 10) ty = 10;
         if (ty + th > global.stage.height - 10) ty = global.stage.height - th - 10;
 
+        const arrowPadding = MIN_ARROW_PADDING * Settings.uiScale;
         const arrowCenter = (dockPosStr === 'BOTTOM' || dockPosStr === 'TOP')
-            ? Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterX - tx, tw - MIN_ARROW_PADDING)))
-            : Math.round(Math.max(MIN_ARROW_PADDING, Math.min(iconCenterY - ty, th - MIN_ARROW_PADDING)));
+            ? Math.round(Math.max(arrowPadding, Math.min(iconCenterX - tx, tw - arrowPadding)))
+            : Math.round(Math.max(arrowPadding, Math.min(iconCenterY - ty, th - arrowPadding)));
 
         if (dockActor._tooltipJustShown) {
             dockActor._tooltipJustShown = false;

@@ -23,6 +23,7 @@ import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import PangoCairo from 'gi://PangoCairo';
+import { Settings } from '../../../core/SettingsManager.js';
 
 
 const ACTIVE_SIZE_PT = 18;
@@ -185,12 +186,13 @@ export const PopupLyricsWidget = GObject.registerClass({
 
     vfunc_repaint() {
         const cr = this.get_context();
-        const [width, height] = this.get_surface_size();
+        const [width, height] = this.get_surface_size().map(size => size / Settings.uiScale);
         if (width <= 0 || height <= 0 || this._lines.length === 0) {
             cr.$dispose();
             return;
         }
 
+        cr.scale(Settings.uiScale, Settings.uiScale);
         const layout = PangoCairo.create_layout(cr);
         layout.set_width((width - PADDING_X * 2) * Pango.SCALE);
         layout.set_wrap(Pango.WrapMode.WORD_CHAR);
@@ -217,7 +219,7 @@ export const PopupLyricsWidget = GObject.registerClass({
         if (!this._isSynced || event.get_button() !== Clutter.BUTTON_PRIMARY) return Clutter.EVENT_PROPAGATE;
 
         const [, , localY] = this.transform_stage_point(...event.get_coords());
-        const contentY = localY + this._scrollOffset;
+        const contentY = localY / Settings.uiScale + this._scrollOffset;
         const index = this._geometries.findIndex(geo => contentY >= geo.y - LINE_SPACING / 2 && contentY <= geo.y + geo.height + LINE_SPACING / 2);
         if (index === -1) return Clutter.EVENT_PROPAGATE;
 

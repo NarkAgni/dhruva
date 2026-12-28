@@ -22,6 +22,7 @@ import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import PangoCairo from 'gi://PangoCairo';
+import { Settings } from '../../../core/SettingsManager.js';
 
 
 const SLIDE_DURATION_MS = 220;
@@ -91,7 +92,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
 
         const font = this.get_theme_node().get_font().copy();
         font.set_weight(Pango.Weight.BOLD);
-        font.set_absolute_size(LYRIC_FONT_PX * Pango.SCALE);
+        font.set_absolute_size(LYRIC_FONT_PX * Settings.uiScale * Pango.SCALE);
         this._fontDesc = font;
         return font;
     }
@@ -219,7 +220,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         layout.set_alignment(Pango.Alignment.LEFT);
 
         const baseline = layout.get_baseline() / Pango.SCALE;
-        const yPos = Math.round((h + LYRIC_FONT_PX * CAP_HEIGHT_RATIO) / 2 - baseline) + yOffset;
+        const yPos = Math.round((h + LYRIC_FONT_PX * Settings.uiScale * CAP_HEIGHT_RATIO) / 2 - baseline) + yOffset;
 
         const { r, g, b } = this._color;
         cr.setSourceRGBA(r, g, b, Math.max(0.0, Math.min(1.0, opacity)));

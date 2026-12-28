@@ -27,6 +27,7 @@ import { gettext as _, ngettext } from 'resource:///org/gnome/shell/extensions/e
 
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const MINUTE = 60;
@@ -85,6 +86,10 @@ export function animateIcon(actor, icon, owner) {
     };
     actor.connectObject('notify::hover', sync, 'notify::pressed', sync, owner);
     return actor;
+}
+
+export function contentWidth() {
+    return CONTENT_WIDTH * Settings.uiScale;
 }
 
 export function fitWidth(count, spacing) {
@@ -333,9 +338,9 @@ export function appIcon(app, size) {
 export function folderIcon(apps, size) {
     const grid = new St.Widget({
         style_class: 'dhruva-start-folder',
-        layout_manager: new Clutter.GridLayout({ row_spacing: 4, column_spacing: 4 }),
-        width: size,
-        height: size,
+        layout_manager: new Clutter.GridLayout({ row_spacing: 4 * Settings.uiScale, column_spacing: 4 * Settings.uiScale }),
+        width: size * Settings.uiScale,
+        height: size * Settings.uiScale,
         x_align: Clutter.ActorAlign.CENTER,
     });
     apps.slice(0, 4).forEach((app, index) => {
@@ -435,8 +440,8 @@ function showImage(bin, file, width, height, isCover) {
 
 export function thumbnail(entry, width, height, radius) {
     const bin = new St.Bin({
-        width,
-        height,
+        width: width * Settings.uiScale,
+        height: height * Settings.uiScale,
         style_class: 'dhruva-start-thumb',
         style: `border-radius: ${radius}px;`,
         clip_to_allocation: true,

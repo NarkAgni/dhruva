@@ -32,8 +32,9 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import {
     vbox, hbox, label, button, iconButton, pillButton, sectionHeader,
     appIcon, folderIcon, thumbnail, relativeTime, fitWidth, isKeyboardEvent,
-    onSecondaryClick, horizontalScroller, revealOnFocus, rowContent, animateIcon, CONTENT_WIDTH, EDGE_PADDING,
+    onSecondaryClick, horizontalScroller, revealOnFocus, rowContent, animateIcon, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
+import { Settings } from '../../core/SettingsManager.js';
 
 
 const COLUMNS = 6;
@@ -135,7 +136,7 @@ export class HomeView {
             layout_manager: new Clutter.BinLayout(),
             clip_to_allocation: true,
             reactive: true,
-            width: CONTENT_WIDTH,
+            width: contentWidth(),
         });
         this._pager.add_child(this._pages);
         this._pager._revealChild = actor => this._showPageOf(actor);
@@ -153,7 +154,7 @@ export class HomeView {
         this._pageBoxes = [];
         const pageCount = Math.max(1, Math.ceil(this._order.length / PAGE_SIZE));
         for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
-            const page = vbox(`spacing: ${PINNED_SPACING}px;`, { width: CONTENT_WIDTH });
+            const page = vbox(`spacing: ${PINNED_SPACING}px;`, { width: contentWidth() });
             const keys = this._order.slice(pageIndex * PAGE_SIZE, (pageIndex + 1) * PAGE_SIZE);
             for (let start = 0; start < keys.length; start += COLUMNS) {
                 const row = hbox(`spacing: ${PINNED_SPACING}px;`);
@@ -165,7 +166,7 @@ export class HomeView {
         }
 
         this._page = Math.min(this._page, pageCount - 1);
-        this._pages.translation_x = -this._page * CONTENT_WIDTH;
+        this._pages.translation_x = -this._page * contentWidth();
         this._buildDots();
     }
 
@@ -196,10 +197,10 @@ export class HomeView {
         const page = Math.max(0, Math.min(this._pageBoxes.length - 1, index));
         if (page === this._page) return false;
 
-        const shift = (page - this._page) * CONTENT_WIDTH;
+        const shift = (page - this._page) * contentWidth();
         this._page = page;
         this._pages.remove_transition('translation-x');
-        this._pages.ease({ translation_x: -page * CONTENT_WIDTH, duration: PAGE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+        this._pages.ease({ translation_x: -page * contentWidth(), duration: PAGE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
         this._syncDots();
         this._reorder.shiftSlots(-shift, 0);
         return true;
@@ -297,7 +298,7 @@ export class HomeView {
         iconBox.add_child(this._runningDot('dhruva-start-dot', isRunning));
         content.add_child(iconBox);
         content.add_child(label(name, 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
-        return animateIcon(button('dhruva-start-item', content, onClick, this, { width: CELL_WIDTH }), icon, this);
+        return animateIcon(button('dhruva-start-item', content, onClick, this, { width: CELL_WIDTH * Settings.uiScale }), icon, this);
     }
 
     _appCell(item) {
@@ -373,7 +374,7 @@ export class HomeView {
         icon.y_align = Clutter.ActorAlign.CENTER;
         content.add_child(icon);
         content.add_child(text);
-        const card = animateIcon(button('dhruva-start-card', content, () => this._menu.launchApp(app), this, { width: RECENT_CARD_WIDTH }), icon, this);
+        const card = animateIcon(button('dhruva-start-card', content, () => this._menu.launchApp(app), this, { width: RECENT_CARD_WIDTH * Settings.uiScale }), icon, this);
         onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.appMenuItems(app), x, y), this);
         return card;
     }
@@ -418,7 +419,7 @@ export class HomeView {
         const content = vbox('spacing: 8px;');
         content.add_child(thumbnail(entry, FILE_CARD_WIDTH - FILE_CARD_INSET, THUMB_HEIGHT, THUMB_RADIUS));
         content.add_child(caption);
-        const card = button('dhruva-start-card dhruva-start-file-card', content, () => this._menu.openFile(entry), this, { width: FILE_CARD_WIDTH });
+        const card = button('dhruva-start-card dhruva-start-file-card', content, () => this._menu.openFile(entry), this, { width: FILE_CARD_WIDTH * Settings.uiScale });
         onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.fileMenuItems(entry), x, y), this);
         return card;
     }

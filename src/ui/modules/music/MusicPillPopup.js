@@ -31,6 +31,7 @@ import { PopupLyricsWidget } from './PopupLyricsWidget.js';
 import { TimeoutTracker } from '../../../core/TimeoutTracker.js';
 import { extractColorsFromPixbuf } from './MusicColorExtractor.js';
 import { isActorAlive, setBoxVertical } from '../../../core/Utils.js';
+import { Settings } from '../../../core/SettingsManager.js';
 
 
 let POPUP_ART_BLUR_INTENSITY = 4.0;
@@ -287,7 +288,7 @@ export class MusicPillPopup {
         this._contentBox.add_child(this._metaBox);
 
         this._sliderCanvas = new St.DrawingArea({
-            height: SLIDER_HEIGHT,
+            height: SLIDER_HEIGHT * Settings.uiScale,
             x_expand: true,
             reactive: true,
             style: 'margin-bottom: 2px;',
@@ -609,7 +610,7 @@ export class MusicPillPopup {
         const cr = this._sliderCanvas.get_context();
         if (!cr) return;
 
-        const [w, h] = this._sliderCanvas.get_surface_size();
+        const [w, h] = this._sliderCanvas.get_surface_size().map(size => size / Settings.uiScale);
         if (w <= 0 || h <= 0) {
             cr.$dispose();
             return;
@@ -622,6 +623,7 @@ export class MusicPillPopup {
         cr.setOperator(Cairo.Operator.CLEAR);
         cr.paint();
         cr.setOperator(Cairo.Operator.OVER);
+        cr.scale(Settings.uiScale, Settings.uiScale);
 
         cr.setSourceRGBA(1.0, 1.0, 1.0, 0.22);
         cr.setLineWidth(4.0);
@@ -847,16 +849,17 @@ export class MusicPillPopup {
 
         const dockPos = this._dockUI ? this._dockUI.dockPosition : 'BOTTOM';
 
+        const gap = POPUP_GAP_PX * Settings.uiScale;
         let targetX = pillX + (pillW - boxW) / 2;
-        let targetY = dockY - boxH - POPUP_GAP_PX;
+        let targetY = dockY - boxH - gap;
 
         if (dockPos === 'TOP') {
-            targetY = dockY + dockH + POPUP_GAP_PX;
+            targetY = dockY + dockH + gap;
         } else if (dockPos === 'LEFT') {
-            targetX = dockX + dockW + POPUP_GAP_PX;
+            targetX = dockX + dockW + gap;
             targetY = pillY + (pillH - boxH) / 2;
         } else if (dockPos === 'RIGHT') {
-            targetX = dockX - boxW - POPUP_GAP_PX;
+            targetX = dockX - boxW - gap;
             targetY = pillY + (pillH - boxH) / 2;
         }
 
