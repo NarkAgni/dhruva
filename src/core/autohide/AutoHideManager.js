@@ -29,7 +29,7 @@ import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { getHideOffsets } from './AutoHideGeometry.js';
 import { animateShow, animateHide } from './AutoHideAnimations.js';
-import { WindowOverlapDetection, getVisibleMonitorWindows } from './WindowOverlapDetection.js';
+import { WindowOverlapDetection } from './WindowOverlapDetection.js';
 
 
 const INIT_SYNC_DELAY_MS = 350;
@@ -396,7 +396,10 @@ export default class AutoHideManager {
 
     _isCurrentMonitorFullscreen() {
         if (this._isOverviewOpen()) return false;
-        return getVisibleMonitorWindows(this.dockUI).some(win => win.is_fullscreen());
+        // Match Shell's trackFullscreen decision. A slideshow behind a raised
+        // window stays fullscreen in the tab list even after Super+Tab.
+        const { monitor } = this.dockUI.monitorManager.getCurrentMonitor();
+        return Boolean(monitor?.inFullscreen);
     }
 
     _isFullscreenBlocked() {
