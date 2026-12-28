@@ -22,18 +22,23 @@ import GObject from 'gi://GObject';
 import { BaseDeformEffect } from './BaseDeformEffect.js';
 
 
-const BEND_END = 0.4;
-const SLIDE_START = 0.18;
-const TARGET_WIDTH_RATIO = 0.7;
+const BEND_END = 0.42;
+const PULL_START = 0.1;
+const PULL_LAG = 0.2;
+const PULL_SPAN = 0.7;
+const CURVE_DEPTH = 0.55;
+const TIP_WIDTH_RATIO = 0.64;
 const MIN_TARGET_WIDTH = 12;
 const ALONG_TILES = 64;
-const ACROSS_TILES = 4;
+const ACROSS_TILES = 10;
 
 const clamp01 = t => Math.min(1, Math.max(0, t));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smoothstep = t => t * t * (3 - 2 * t);
 const easeInOutSine = t => 0.5 - Math.cos(Math.PI * t) / 2;
-const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const smootherstep = t => t * t * t * (t * (6 * t - 15) + 10);
+const easeInOutQuad = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const funnelCurve = t => lerp(smoothstep(t), smootherstep(t), CURVE_DEPTH);
 
 class MagicLampBase extends BaseDeformEffect {
     static {
@@ -54,7 +59,9 @@ class MagicLampBase extends BaseDeformEffect {
         const iconCenterY = this._icon.y + this._icon.h / 2 - wy;
         const iconSpan = this._isVertical() ? this._icon.w : this._icon.h;
 
-        this._halfTarget = Math.max(MIN_TARGET_WIDTH, iconSpan * TARGET_WIDTH_RATIO) / 2;
+        const iconDepth = this._isVertical() ? this._icon.h : this._icon.w;
+
+        this._halfMouth = Math.max(MIN_TARGET_WIDTH, iconSpan) / 2;
 
         switch (this._dockPos) {
             case 'TOP':
@@ -75,12 +82,12 @@ class MagicLampBase extends BaseDeformEffect {
                 break;
         }
         this._reach = Math.max(1, this._reach);
+        this._mouth = Math.max(1, this._reach - iconDepth / 2);
     }
 
     _deform(v) {
         const t = clamp01(this.progress);
         const bend = easeInOutSine(clamp01(t / BEND_END));
-        const slide = easeInOutCubic(clamp01((t - SLIDE_START) / (1 - SLIDE_START)));
 
         const isVertical = this._isVertical();
         const towardDock = this._dockPos === 'BOTTOM' || this._dockPos === 'RIGHT';
@@ -90,12 +97,16 @@ class MagicLampBase extends BaseDeformEffect {
         const span = isVertical ? this._win.w : this._win.h;
         const reach = this._reach;
 
-        const fromFarEdge = (towardDock ? alongNorm : 1 - alongNorm) * length;
-        const along = Math.min(reach, fromFarEdge + slide * reach);
+        const nearness = towardDock ? alongNorm : 1 - alongNorm;
+        const pull = easeInOutQuad(clamp01((t - PULL_START - PULL_LAG * (1 - nearness)) / PULL_SPAN));
+        const limit = lerp(Math.max(reach, length), reach, bend);
+        const along = Math.min(limit, nearness * length + pull * reach);
 
-        const pinch = bend * smoothstep(clamp01(along / reach));
-        const low = lerp(0, this._center - this._halfTarget, pinch);
-        const high = lerp(span, this._center + this._halfTarget, pinch);
+        const pinch = bend * funnelCurve(clamp01(along / this._mouth));
+        const depth = clamp01((along - this._mouth) / Math.max(1, reach - this._mouth));
+        const halfTarget = this._halfMouth * lerp(1, TIP_WIDTH_RATIO, depth);
+        const low = lerp(0, this._center - halfTarget, pinch);
+        const high = lerp(span, this._center + halfTarget, pinch);
         const acrossPos = low + across * (high - low);
         const alongPos = towardDock ? along : length - along;
 

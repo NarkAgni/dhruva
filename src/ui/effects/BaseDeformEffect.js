@@ -17,6 +17,7 @@
 */
 
 
+import Cogl from 'gi://Cogl';
 import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -174,6 +175,12 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
                 finishMinimizeEffect(actor);
             }
         }
+    }
+
+    vfunc_paint_target(node, paintContext) {
+        paintContext.get_framebuffer().clear4f(Cogl.BufferBit.DEPTH, 0, 0, 0, 0);
+        this.get_pipeline().set_layer_filters(0, Cogl.PipelineFilter.LINEAR, Cogl.PipelineFilter.LINEAR);
+        super.vfunc_paint_target(node, paintContext);
     }
 
     vfunc_deform_vertex(w, h, v) {
