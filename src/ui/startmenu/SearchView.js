@@ -174,8 +174,8 @@ export class SearchView {
 
         if (apps.length > 0) {
             this._results.add_child(this._bestMatch(apps[0]));
-            this._addGroup('apps', _('Apps'), apps, app => this._row(
-                appIcon(app, ROW_ICON_SIZE), app.get_name(), _('App'), () => this._menu.launchApp(app), () => this._menu.appMenuItems(app)));
+            this._addGroup('apps', _('Apps'), apps.slice(1), app => this._row(
+                appIcon(app, ROW_ICON_SIZE), app.get_name(), app.get_description() || _('App'), () => this._menu.launchApp(app), () => this._menu.appMenuItems(app)));
         }
         if (files.length > 0) {
             this._addGroup('files', _('Files'), files, entry => this._row(
@@ -287,13 +287,15 @@ export class SearchView {
             text.add_child(taskRow);
         }
 
-        const card = hbox('spacing: 16px; padding: 16px;', { style_class: 'dhruva-start-best' });
+        const card = hbox('spacing: 16px; padding: 16px;', { style_class: 'dhruva-start-best', reactive: true });
         card.add_child(appIcon(app, BEST_ICON_SIZE));
         card.add_child(text);
+        onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.appMenuItems(app), x, y), this);
         return card;
     }
 
     _addGroup(id, title, items, makeRow) {
+        if (items.length === 0) return;
         const shown = this._expanded.has(id) ? items : items.slice(0, GROUP_PREVIEW);
         const group = vbox('spacing: 2px;');
         group.add_child(sectionHeader(title));

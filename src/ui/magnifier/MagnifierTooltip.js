@@ -19,6 +19,7 @@
 
 import Clutter from 'gi://Clutter';
 
+import { isActorAlive } from '../../core/Utils.js';
 import { Settings } from '../../core/SettingsManager.js';
 
 
@@ -60,7 +61,7 @@ export function hideTooltip(dockActor) {
         dockActor._magTooltipBlur.blurActor.hide();
     }
 
-    if (dockActor._magTooltip && dockActor._magTooltip.visible && !isFadingOut(dockActor._magTooltip)) {
+    if (isActorAlive(dockActor._magTooltip) && dockActor._magTooltip.visible && !isFadingOut(dockActor._magTooltip)) {
         dockActor._magTooltip.remove_all_transitions();
         dockActor._magTooltip.ease({
             opacity: 0,

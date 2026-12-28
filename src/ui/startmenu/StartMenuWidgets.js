@@ -44,6 +44,9 @@ const SCROLLBAR_HOVER_ZONE = 18;
 const WHEEL_STEP_PX = 60;
 const REVEAL_MARGIN = 24;
 const REVEAL_MS = 150;
+const HOVER_SCALE = 1.08;
+const PRESS_SCALE = 0.94;
+const HOVER_MS = 160;
 
 export function vbox(style = '', params = {}) {
     const box = new St.BoxLayout({ style, ...params });
@@ -64,12 +67,23 @@ export function label(text, styleClass, params = {}) {
 }
 
 export function sectionLabel(text) {
-    return label(text.toUpperCase(), 'dhruva-start-section', { x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+    return label(text, 'dhruva-start-section', { x_expand: true, y_align: Clutter.ActorAlign.CENTER });
 }
 
 export function button(styleClass, child, onClick, owner, params = {}) {
     const actor = new St.Button({ style_class: styleClass, child, can_focus: true, ...params });
     actor.connectObject('clicked', onClick, owner);
+    return actor;
+}
+
+export function animateIcon(actor, icon, owner) {
+    icon.set_pivot_point(0.5, 0.5);
+    const sync = () => {
+        let scale = actor.hover ? HOVER_SCALE : 1;
+        if (actor.pressed) scale = PRESS_SCALE;
+        icon.ease({ scale_x: scale, scale_y: scale, duration: HOVER_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+    };
+    actor.connectObject('notify::hover', sync, 'notify::pressed', sync, owner);
     return actor;
 }
 

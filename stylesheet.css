@@ -460,7 +460,7 @@
 .dhruva-start-menu-box .dhruva-start-search .hint-text { color: rgba(255, 255, 255, 0.5); }
 .dhruva-start-search-icon { icon-size: 18px; color: rgba(255, 255, 255, 0.75); padding-right: 10px; }
 
-.dhruva-start-section { font-size: 8.25pt; font-weight: bold; letter-spacing: 1px; color: rgba(255, 255, 255, 0.6); }
+.dhruva-start-section { font-size: 9.75pt; font-weight: bold; color: rgba(255, 255, 255, 0.85); }
 .dhruva-start-title { font-size: 9pt; font-weight: bold; color: #ffffff; }
 .dhruva-start-best-title { font-size: 15pt; font-weight: bold; color: #ffffff; }
 .dhruva-start-meta { font-size: 8.25pt; color: rgba(255, 255, 255, 0.62); }
@@ -479,6 +479,7 @@
 }
 .dhruva-start-item:hover,
 .dhruva-start-item:focus { background-color: rgba(255, 255, 255, 0.1); }
+.dhruva-start-item:active { background-color: rgba(255, 255, 255, 0.16); }
 
 .dhruva-start-card {
     padding: 10px 12px;
@@ -489,6 +490,7 @@
 }
 .dhruva-start-card:hover,
 .dhruva-start-card:focus { background-color: rgba(255, 255, 255, 0.085); border-color: rgba(255, 255, 255, 0.12); }
+.dhruva-start-card:active { background-color: rgba(255, 255, 255, 0.13); }
 .dhruva-start-file-card { padding: 7px 7px 10px; }
 
 .dhruva-start-row {
@@ -499,6 +501,7 @@
 }
 .dhruva-start-row:hover,
 .dhruva-start-row:focus { background-color: rgba(255, 255, 255, 0.09); }
+.dhruva-start-row:active { background-color: rgba(255, 255, 255, 0.14); }
 
 .dhruva-start-pill {
     min-height: 30px;
@@ -511,9 +514,11 @@
 }
 .dhruva-start-pill:hover,
 .dhruva-start-pill:focus { background-color: rgba(255, 255, 255, 0.18); }
+.dhruva-start-pill:active { background-color: rgba(255, 255, 255, 0.26); }
 .dhruva-start-primary { font-weight: bold; color: #111111; background-color: rgba(255, 255, 255, 0.92); }
 .dhruva-start-primary:hover,
 .dhruva-start-primary:focus { background-color: #ffffff; }
+.dhruva-start-primary:active { background-color: rgba(255, 255, 255, 0.8); }
 
 .dhruva-start-round {
     width: 42px;
@@ -529,6 +534,7 @@
 }
 .dhruva-start-round:hover,
 .dhruva-start-round:focus { background-color: rgba(255, 255, 255, 0.14); }
+.dhruva-start-round:active { background-color: rgba(255, 255, 255, 0.22); }
 .dhruva-start-back {
     width: 44px;
     height: 44px;
@@ -539,6 +545,7 @@
 .dhruva-start-power { color: #ff8a8f; border-color: rgba(229, 72, 77, 0.3); background-color: rgba(229, 72, 77, 0.16); }
 .dhruva-start-power:hover,
 .dhruva-start-power:focus { background-color: rgba(229, 72, 77, 0.28); }
+.dhruva-start-power:active { background-color: rgba(229, 72, 77, 0.4); }
 
 .dhruva-start-best {
     border-radius: 18px;

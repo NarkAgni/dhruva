@@ -44,6 +44,11 @@ export function setUnredirectEnabled(enabled) {
     }
 }
 
+export function disableChildLayout(actor) {
+    if (actor.set_no_layout) actor.set_no_layout(true);
+    else actor.set_flags(Clutter.ActorFlags.NO_LAYOUT);
+}
+
 export function hasPointerBarriers() {
     return Boolean(
         global.backend &&
