@@ -77,6 +77,10 @@ function hexToRgb(str) {
     return [1.0, 1.0, 1.0];
 }
 
+function settleLayout(actor) {
+    actor.get_allocation_box();
+}
+
 export class BlurPanel {
     constructor(targetActor, settings, cornerRadius = 20.0, rootContainer = null, customInsets = null, isPopup = false) {
         this.targetActor = targetActor;
@@ -348,6 +352,7 @@ export class BlurPanel {
 
     _updateGeometry() {
         if (!this._ensureHierarchy()) return false;
+        settleLayout(this.targetActor);
 
         let [rawX, rawY] = this._targetRect ? [this._targetRect.x, this._targetRect.y] : this.targetActor.get_transformed_position();
         let [rawW, rawH] = this._targetRect ? [this._targetRect.width, this._targetRect.height] : this.targetActor.get_transformed_size();

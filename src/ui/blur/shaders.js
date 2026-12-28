@@ -41,6 +41,14 @@ export const BLUR_DECLARATIONS = `
     uniform float u_arrow_w;
     uniform float u_arrow_h;
 
+    float pointerWidth(float across) {
+        float t = clamp(across, 0.0, 1.0);
+        if (t < 0.38) return 0.55 + 0.95 * pow(1.0 - t / 0.38, 3.8);
+        if (t < 0.78) return mix(0.55, 0.29, (t - 0.38) / 0.40);
+        float tip = min((t - 0.78) / 0.18, 1.0);
+        return 0.29 * sqrt(1.0 - tip * tip);
+    }
+
     float sdRoundedBox(vec2 p, vec2 b, float r) {
         vec2 q = abs(p) - b + vec2(r);
         return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
@@ -130,13 +138,13 @@ export const BLUR_CODE = `
                      : (u_arrow_side == 3) ? bodyMin.x - px.x
                      : px.x - bodyMax.x;
         float along = (u_arrow_side <= 2) ? px.x - u_mx : px.y - u_my;
-        float halfWidth = u_arrow_w * 0.5 * (1.0 - across / max(u_arrow_h, 1.0));
+        float halfWidth = u_arrow_w * 0.5 * pointerWidth(across / max(u_arrow_h, 1.0));
         float inside = clamp(halfWidth - abs(along - u_arrow_pos) + 0.5, 0.0, 1.0);
-        float triangle = inside * step(-0.5, across) * step(across, u_arrow_h);
-        mask = max(mask, triangle);
+        float pointer = inside * step(-0.5, across) * step(across, u_arrow_h);
+        mask = max(mask, pointer);
 
-        float baseReach = clamp(u_arrow_w * 0.5 + 2.0 - abs(along - u_arrow_pos), 0.0, 1.0);
-        arrowZone = max(triangle, baseReach * step(-3.0, across) * step(across, u_arrow_h));
+        float baseReach = clamp(u_arrow_w * 0.75 + 2.0 - abs(along - u_arrow_pos), 0.0, 1.0);
+        arrowZone = max(pointer, baseReach * step(-3.0, across) * step(across, u_arrow_h));
     }
 
     if (mask <= 0.0) {

@@ -19,71 +19,55 @@
 import { Settings } from '../../core/SettingsManager.js';
 
 
-export function traceMenuPath(ctx, width, height, cornerRadius, tipHeight, tipWidth, dockPos, arrowX, arrowY) {
-    const [radius, arrowHeight, arrowWidth] = [cornerRadius, tipHeight, tipWidth].map(size => size * Settings.uiScale);
-    const clampedArrowX = Math.max(radius + arrowWidth / 2, Math.min(arrowX, width - radius - arrowWidth / 2));
-    const clampedArrowY = Math.max(radius + arrowWidth / 2, Math.min(arrowY, height - radius - arrowWidth / 2));
+const POINTER_FLARE = 0.5;
+
+function tracePointer(ctx, toPoint, halfWidth, flares, direction) {
+    const point = (along, across) => toPoint(along * halfWidth * direction, across);
+    const curve = (...points) => ctx.curveTo(...points.flatMap(([along, across]) => point(along, across)));
+    const [startFlare, endFlare] = flares.map(room => Math.max(0, Math.min(POINTER_FLARE, room / halfWidth)));
+
+    ctx.lineTo(...point(1 + startFlare, 0));
+    curve([1, 0], [0.72, 0.08], [0.55, 0.38]);
+    ctx.lineTo(...point(0.29, 0.78));
+    curve([0.13, 1.02], [-0.13, 1.02], [-0.29, 0.78]);
+    ctx.lineTo(...point(-0.55, 0.38));
+    curve([-0.72, 0.08], [-1, 0], [-1 - endFlare, 0]);
+}
+
+export function traceMenuPath(ctx, width, height, bodyRadius, tipHeight, tipWidth, dockPos, arrowX, arrowY) {
+    const [radius, arrowHeight, arrowWidth] = [bodyRadius, tipHeight, tipWidth].map(size => size * Settings.uiScale);
+    const isVertical = dockPos === 'LEFT' || dockPos === 'RIGHT';
+    const halfWidth = arrowWidth / 2;
+    const length = isVertical ? height : width;
+    const sideRadius = Math.min(radius, Math.max(0, length / 2 - halfWidth));
+    const center = Math.max(sideRadius + halfWidth, Math.min(isVertical ? arrowY : arrowX, length - sideRadius - halfWidth));
+    const roomBefore = center - sideRadius - halfWidth;
+    const roomAfter = length - sideRadius - halfWidth - center;
+    const cornerRadius = (...sides) => (sides.includes(dockPos) ? sideRadius : radius);
+
+    const left = dockPos === 'LEFT' ? arrowHeight : 0;
+    const right = dockPos === 'RIGHT' ? width - arrowHeight : width;
+    const top = dockPos === 'TOP' ? arrowHeight : 0;
+    const bottom = dockPos === 'BOTTOM' ? height - arrowHeight : height;
+
+    const topLeft = cornerRadius('TOP', 'LEFT');
+    const topRight = cornerRadius('TOP', 'RIGHT');
+    const bottomRight = cornerRadius('BOTTOM', 'RIGHT');
+    const bottomLeft = cornerRadius('BOTTOM', 'LEFT');
 
     ctx.newPath();
-
-    if (dockPos === 'BOTTOM') {
-        ctx.moveTo(radius, 0);
-        ctx.lineTo(width - radius, 0);
-        ctx.arc(width - radius, radius, radius, -Math.PI / 2, 0);
-        ctx.lineTo(width, height - arrowHeight - radius);
-        ctx.arc(width - radius, height - arrowHeight - radius, radius, 0, Math.PI / 2);
-        ctx.lineTo(clampedArrowX + arrowWidth / 2, height - arrowHeight);
-        ctx.lineTo(clampedArrowX + 2, height - 2);
-        ctx.curveTo(clampedArrowX, height, clampedArrowX, height, clampedArrowX - 2, height - 2);
-        ctx.lineTo(clampedArrowX - arrowWidth / 2, height - arrowHeight);
-        ctx.lineTo(radius, height - arrowHeight);
-        ctx.arc(radius, height - arrowHeight - radius, radius, Math.PI / 2, Math.PI);
-        ctx.lineTo(0, radius);
-        ctx.arc(radius, radius, radius, Math.PI, 3 * Math.PI / 2);
-    } else if (dockPos === 'TOP') {
-        ctx.moveTo(radius, arrowHeight);
-        ctx.lineTo(clampedArrowX - arrowWidth / 2, arrowHeight);
-        ctx.lineTo(clampedArrowX - 2, 2);
-        ctx.curveTo(clampedArrowX, 0, clampedArrowX, 0, clampedArrowX + 2, 2);
-        ctx.lineTo(clampedArrowX + arrowWidth / 2, arrowHeight);
-        ctx.lineTo(width - radius, arrowHeight);
-        ctx.arc(width - radius, arrowHeight + radius, radius, -Math.PI / 2, 0);
-        ctx.lineTo(width, height - radius);
-        ctx.arc(width - radius, height - radius, radius, 0, Math.PI / 2);
-        ctx.lineTo(radius, height);
-        ctx.arc(radius, height - radius, radius, Math.PI / 2, Math.PI);
-        ctx.lineTo(0, arrowHeight + radius);
-        ctx.arc(radius, arrowHeight + radius, radius, Math.PI, 3 * Math.PI / 2);
-    } else if (dockPos === 'RIGHT') {
-        ctx.moveTo(radius, 0);
-        ctx.lineTo(width - arrowHeight - radius, 0);
-        ctx.arc(width - arrowHeight - radius, radius, radius, -Math.PI / 2, 0);
-        ctx.lineTo(width - arrowHeight, clampedArrowY - arrowWidth / 2);
-        ctx.lineTo(width - 2, clampedArrowY - 2);
-        ctx.curveTo(width, clampedArrowY, width, clampedArrowY, width - 2, clampedArrowY + 2);
-        ctx.lineTo(width - arrowHeight, clampedArrowY + arrowWidth / 2);
-        ctx.lineTo(width - arrowHeight, height - radius);
-        ctx.arc(width - arrowHeight - radius, height - radius, radius, 0, Math.PI / 2);
-        ctx.lineTo(radius, height);
-        ctx.arc(radius, height - radius, radius, Math.PI / 2, Math.PI);
-        ctx.lineTo(0, radius);
-        ctx.arc(radius, radius, radius, Math.PI, 3 * Math.PI / 2);
-    } else if (dockPos === 'LEFT') {
-        ctx.moveTo(arrowHeight + radius, 0);
-        ctx.lineTo(width - radius, 0);
-        ctx.arc(width - radius, radius, radius, -Math.PI / 2, 0);
-        ctx.lineTo(width, height - radius);
-        ctx.arc(width - radius, height - radius, radius, 0, Math.PI / 2);
-        ctx.lineTo(arrowHeight + radius, height);
-        ctx.arc(arrowHeight + radius, height - radius, radius, Math.PI / 2, Math.PI);
-        ctx.lineTo(arrowHeight, clampedArrowY + arrowWidth / 2);
-        ctx.lineTo(2, clampedArrowY + 2);
-        ctx.curveTo(0, clampedArrowY, 0, clampedArrowY, 2, clampedArrowY - 2);
-        ctx.lineTo(arrowHeight, clampedArrowY - arrowWidth / 2);
-        ctx.lineTo(arrowHeight, radius);
-        ctx.arc(arrowHeight + radius, radius, radius, Math.PI, 3 * Math.PI / 2);
-    }
-
+    ctx.arc(left + topLeft, top + topLeft, topLeft, Math.PI, 3 * Math.PI / 2);
+    if (dockPos === 'TOP')
+        tracePointer(ctx, (along, across) => [center + along, top - across * arrowHeight], halfWidth, [roomBefore, roomAfter], -1);
+    ctx.arc(right - topRight, top + topRight, topRight, -Math.PI / 2, 0);
+    if (dockPos === 'RIGHT')
+        tracePointer(ctx, (along, across) => [right + across * arrowHeight, center + along], halfWidth, [roomBefore, roomAfter], -1);
+    ctx.arc(right - bottomRight, bottom - bottomRight, bottomRight, 0, Math.PI / 2);
+    if (dockPos === 'BOTTOM')
+        tracePointer(ctx, (along, across) => [center + along, bottom + across * arrowHeight], halfWidth, [roomAfter, roomBefore], 1);
+    ctx.arc(left + bottomLeft, bottom - bottomLeft, bottomLeft, Math.PI / 2, Math.PI);
+    if (dockPos === 'LEFT')
+        tracePointer(ctx, (along, across) => [left - across * arrowHeight, center + along], halfWidth, [roomAfter, roomBefore], 1);
     ctx.closePath();
 }
 
