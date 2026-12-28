@@ -458,9 +458,13 @@ export function buildBlurPage(window, settings) {
     const materialGroup = addGroup(page, _('Glass'), _('Start from a look, then fine-tune'));
     addGroupReset(materialGroup, settings, MATERIAL_KEYS);
 
-    const looksBox = new Gtk.Box({
-        spacing: 8,
+    const looksBox = new Gtk.FlowBox({
+        selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
+        min_children_per_line: 1,
+        max_children_per_line: 3,
+        column_spacing: 8,
+        row_spacing: 8,
         margin_top: 10,
         margin_bottom: 10,
         margin_start: 10,
