@@ -1,3 +1,16 @@
+## [5.2.6] - 28-12-2026
+
+### Improved
+* **Music Popup and Pill:** The popup has clean rounded corners and a placeholder when there is no album art. The pill resizes together with the dock and animates when it appears or disappears.
+
+### Fixed
+* **Dock Scaling (#150):** The dock could look tiny on a scaled display. Its icons, indicators and margins now follow the scale.
+* **Dock Size Changing When Apps Open (#167):** The dock grew a little each time an app opened. Every app now takes the same space.
+* **Window Animations from Other Extensions (#153):** Dhruva could block animations from extensions like Burn My Windows even with its own effect set to None. They now play normally.
+* **Notification Banner Position (#158):** In panel mode, a banner moved by another extension now stays where it was put.
+* **Hot Corner in Panel Mode (#170):** The GNOME hot corner stopped working in panel mode, most often after unlocking the screen. It now stays active.
+* **Empty Trash (#153):** The option was missing from the Recycle Bin menu and is back.
+
 ## [5.2.5] - 28-12-2026
 
 ### Improved
