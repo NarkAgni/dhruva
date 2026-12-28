@@ -326,7 +326,7 @@ export default class AppContextMenu {
             addSeparator(this.panel);
         }
 
-        if ((this.app.get_id ? this.app.get_id() : '') === 'dhruva-module-recycle-bin') {
+        if (this.buttonActor._isTrash) {
             attachTrashActions(this);
         }
 
