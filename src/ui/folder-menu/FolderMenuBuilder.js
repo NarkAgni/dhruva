@@ -20,29 +20,23 @@
 import St from 'gi://St';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import Shell from 'gi://Shell';
 import cairo from 'gi://cairo';
 import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
 import PangoCairo from 'gi://PangoCairo';
-import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Slider } from 'resource:///org/gnome/shell/ui/slider.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { FolderGrid } from './FolderGrid.js';
 import { EmojiPicker } from './EmojiPicker.js';
 import { Settings } from '../../core/SettingsManager.js';
-import { getIndicatorProps } from '../dock/DockRenderer.js';
 import { CrispLabel } from '../modules/music/CrispLabel.js';
-import { createIndicatorBox } from '../dock/DockButtonBase.js';
-import AppContextMenu from '../context-menu/AppContextMenu.js';
-import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
-import { iconConfigDir, deleteCustomFolderIcon, pickIconImage, cancelIconPicker } from './FolderIconFiles.js';
+import { setBoxVertical } from '../../core/Utils.js';
+import { iconConfigDir, setFolderIcon, pickIconImage } from './FolderIconFiles.js';
 
 
-const APPS_PER_ROW = 5;
 const EMOJI_TEXTURE_DIM = 256;
-const ENTRY_DURATION_MS = 260;
 const HINT_FADE_MS = 120;
 const SECTION_FADE_MS = 160;
 const SLIDER_SAVE_DELAY_MS = 150;
@@ -128,30 +122,44 @@ export class FolderMenuBuilder {
         this.panel = folderMenu.panel;
         this.timers = folderMenu.timers;
         this._saveSoonId = 0;
-        this._refreshIdleId = 0;
         this._connectedWidgets = [];
-        this._cancellable = new Gio.Cancellable();
+        this._sectionControls = [];
     }
 
     buildMenu() {
-        this._sections = [];
-        this._hintText = '';
-
         this.panel.add_child(this._buildHeader());
-        this._plateSection = this._buildPlateSection();
-        this._letterSection = this._buildLetterSection();
-        this.panel.add_child(this._plateSection);
-        this.panel.add_child(this._letterSection);
-
+        this._buildSections();
         this._updateHeaderState();
 
-        this.folderMenu.gridMasterBox = new St.BoxLayout({
-            style: 'spacing: 8px;',
-            x_align: Clutter.ActorAlign.CENTER
-        });
-        setBoxVertical(this.folderMenu.gridMasterBox, true);
-        this.panel.add_child(this.folderMenu.gridMasterBox);
-        this.refreshGrid(true);
+        this.grid = new FolderGrid(this.folderMenu);
+        this.panel.add_child(this.grid.actor);
+    }
+
+    refresh() {
+        this.folderData = this.folderMenu.folderData;
+        this._nameLabel.text = this.folderData.name;
+        this.grid.refresh();
+    }
+
+    _buildSections() {
+        this._sections = [];
+        this._plateSection = this._buildPlateSection();
+        this._letterSection = this._buildLetterSection();
+        this.panel.insert_child_at_index(this._plateSection, 1);
+        this.panel.insert_child_at_index(this._letterSection, 2);
+    }
+
+    _clearSections() {
+        this._sectionControls.forEach(control => control.disconnectObject(this));
+        this._sectionControls = [];
+        this._sections.forEach(section => section.destroy());
+        this._sections = [];
+    }
+
+    _fadeIn(actor) {
+        actor.opacity = 0;
+        actor.visible = true;
+        actor.ease({ opacity: 255, duration: SECTION_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
     }
 
     _buildHeader() {
@@ -323,8 +331,7 @@ export class FolderMenuBuilder {
         if (newName && newName !== this.folderData.name) {
             this.folderData.name = newName;
             this._nameLabel.text = newName;
-            this.dockUI.folderManager.updateFolder(this.folderData.id, newName, this.folderData.icon);
-            this.folderMenu._saveFolderState();
+            this.dockUI.folderManager.updateFolder(this.folderData.id, newName);
         }
         this._endRename();
     }
@@ -344,13 +351,8 @@ export class FolderMenuBuilder {
         const willOpen = !section.visible;
         this._sections.forEach(other => { other.visible = false; });
 
-        if (willOpen) {
-            section.opacity = 0;
-            section.visible = true;
-            section.ease({ opacity: 255, duration: SECTION_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
-        }
-
-        this.folderMenu.gridMasterBox.visible = !willOpen;
+        this.grid.actor.visible = !willOpen;
+        this._fadeIn(willOpen ? section : this.grid.actor);
         this._updateHeaderState();
     }
 
@@ -368,7 +370,7 @@ export class FolderMenuBuilder {
                 swatches.forEach((other, i) => other.set_style(swatchStyle(colors[i].hex, other === swatch)));
                 onPick(color.hex);
             }, this);
-            this._connectedWidgets.push(swatch);
+            this._sectionControls.push(swatch);
             row.add_child(swatch);
             return swatch;
         });
@@ -381,7 +383,7 @@ export class FolderMenuBuilder {
         slider.x_align = Clutter.ActorAlign.FILL;
         slider.y_align = Clutter.ActorAlign.CENTER;
         slider.connectObject('notify::value', () => onChange(slider.value), this);
-        this._connectedWidgets.push(slider);
+        this._sectionControls.push(slider);
         return slider;
     }
 
@@ -441,9 +443,13 @@ export class FolderMenuBuilder {
             this.timers.remove(this._saveSoonId);
             this._saveSoonId = 0;
         }
-        this.folderMenu._saveFolderState();
+        this.folderMenu.saveFolderState();
         if (fullRender) this.dockUI.queueRender('full', true);
         if (this.folderMenu.actor) this._updateHeaderState();
+    }
+
+    savePending() {
+        if (this._saveSoonId) this._saveStyle();
     }
 
     _saveStyleSoon() {
@@ -459,11 +465,8 @@ export class FolderMenuBuilder {
     }
 
     _setFolderIcon(icon) {
-        const oldIcon = this.folderData.icon;
-        this.folderData.icon = icon;
-        this.dockUI.folderManager.updateFolder(this.folderData.id, this.folderData.name, icon);
-        this._saveStyle(true);
-        if (oldIcon !== icon) deleteCustomFolderIcon(this.dockUI, oldIcon, this._cancellable);
+        setFolderIcon(this.dockUI, this.folderData.id, icon);
+        this._updateHeaderState();
     }
 
     _openLetterStyle() {
@@ -478,8 +481,13 @@ export class FolderMenuBuilder {
         delete this.folderData.plateColor;
         delete this.folderData.plateOpacity;
 
-        this._sections.forEach(section => { section.visible = false; });
-        this.folderMenu.gridMasterBox.visible = true;
+        if (this._saveSoonId) {
+            this.timers.remove(this._saveSoonId);
+            this._saveSoonId = 0;
+        }
+        this._clearSections();
+        this._buildSections();
+        if (!this.grid.actor.visible) this._fadeIn(this.grid.actor);
         this._setFolderIcon('folder');
     }
 
@@ -490,23 +498,19 @@ export class FolderMenuBuilder {
             return;
         }
 
-        pickIconImage(_('Select Custom Folder Icon'), pickedPath => {
-            if (!this._cancellable) return;
+        const { dockUI, folderData } = this;
+        pickIconImage(_('Select Custom Folder Icon'), (pickedPath, cancellable) => {
             const ext = pickedPath.split('.').pop().toLowerCase();
-            const destPath = GLib.build_filenamev([iconConfigDir(this.dockUI), `folder_icon_${this.folderData.id}_${Date.now()}.${ext}`]);
+            const destPath = GLib.build_filenamev([iconConfigDir(dockUI), `folder_icon_${folderData.id}_${Date.now()}.${ext}`]);
 
-            Gio.File.new_for_path(pickedPath).copy_async(Gio.File.new_for_path(destPath), Gio.FileCopyFlags.OVERWRITE, GLib.PRIORITY_DEFAULT, this._cancellable, null, (f, copyRes) => {
+            Gio.File.new_for_path(pickedPath).copy_async(Gio.File.new_for_path(destPath), Gio.FileCopyFlags.OVERWRITE, GLib.PRIORITY_DEFAULT, cancellable, null, (f, copyRes) => {
                 try {
                     f.copy_finish(copyRes);
                 } catch (err) {
-                    console.error('[Dhruva] Folder icon copy failed:', err);
+                    if (!cancellable.is_cancelled()) console.error('[Dhruva] Folder icon copy failed:', err);
                     return;
                 }
-                if (!this.dockUI.folderManager) {
-                    Gio.File.new_for_path(destPath).delete_async(GLib.PRIORITY_DEFAULT, this._cancellable, () => {});
-                    return;
-                }
-                this._setFolderIcon(destPath);
+                setFolderIcon(dockUI, folderData.id, destPath);
             });
         });
     }
@@ -529,498 +533,18 @@ export class FolderMenuBuilder {
         picker.show();
     }
 
-    _isPointerInsideMenu(px, py, margin = 18) {
-        if (!this.folderMenu || !this.folderMenu.menuContainer || !isActorAlive(this.folderMenu.menuContainer)) {
-            return false;
-        }
-        const [mx, my] = this.folderMenu.menuContainer.get_transformed_position();
-        const [mw, mh] = this.folderMenu.menuContainer.get_transformed_size();
-        return px >= mx - margin && px <= mx + mw + margin &&
-               py >= my - margin && py <= my + mh + margin;
-    }
-
-    _findClosestSlotIndex(px, py, slots) {
-        if (!slots || slots.length === 0) return -1;
-        let closestIdx = -1;
-        let minDistSq = Infinity;
-
-        slots.forEach((slot, i) => {
-            const dx = px - slot.cx;
-            const dy = py - slot.cy;
-            const distSq = dx * dx + dy * dy;
-            if (distSq < minDistSq) {
-                minDistSq = distSq;
-                closestIdx = i;
-            }
-        });
-        return closestIdx;
-    }
-
-    _applyVisualSlotShift(allFolderBtns, slots, startIdx, currentIdx, isOutsideMenu = false) {
-        allFolderBtns.forEach((b, i) => {
-            if (i === startIdx || !isActorAlive(b) || !slots[i]) return;
-
-            let targetSlotIdx = i;
-            if (isOutsideMenu) {
-                if (i > startIdx) targetSlotIdx = i - 1;
-            } else if (currentIdx !== -1 && startIdx !== -1) {
-                if (startIdx < currentIdx) {
-                    if (i > startIdx && i <= currentIdx) targetSlotIdx = i - 1;
-                } else if (startIdx > currentIdx) {
-                    if (i >= currentIdx && i < startIdx) targetSlotIdx = i + 1;
-                }
-            }
-
-            const targetSlot = slots[targetSlotIdx];
-            const homeSlot = slots[i];
-            if (!targetSlot || !homeSlot) return;
-
-            const tx = targetSlot.x - homeSlot.x;
-            const ty = targetSlot.y - homeSlot.y;
-
-            if (b._targetTx === tx && b._targetTy === ty) return;
-            b._targetTx = tx;
-            b._targetTy = ty;
-
-            b.remove_transition('translation-x');
-            b.remove_transition('translation-y');
-            b.ease({
-                translation_x: tx,
-                translation_y: ty,
-                duration: 190,
-                mode: Clutter.AnimationMode.EASE_OUT_CUBIC
-            });
-        });
-    }
-
-    _commitInternalReorder(srcAppId) {
-        if (!srcAppId) return false;
-        const toIndex = this.folderMenu._dragCurrentIndex;
-        const appsArray = [...this.folderData.apps];
-        const fromIndex = appsArray.indexOf(srcAppId);
-
-        this.folderMenu._dragCommitted = true;
-
-        if (fromIndex > -1 && toIndex !== undefined && toIndex > -1 && fromIndex !== toIndex) {
-            appsArray.splice(fromIndex, 1);
-            appsArray.splice(toIndex, 0, srcAppId);
-            this.folderData.apps = [...new Set(appsArray)];
-            this.folderMenu._saveFolderState();
-        }
-        this.folderMenu.forceRefresh(true);
-        return true;
-    }
-
-    _stopFolderDragMonitor() {
-        if (this._dragMonitor) {
-            DND.removeDragMonitor(this._dragMonitor);
-            this._dragMonitor = null;
-        }
-    }
-
-    refreshGrid(skipEntryAnimation = false, animatedAppId = null) {
-        this._stopFolderDragMonitor();
-        this.folderData = this.folderMenu.folderData;
-        const oldPositions = new Map();
-
-        if (this._draggables) {
-            this._draggables.forEach(d => d.disconnectObject(this));
-        }
-        this._draggables = [];
-
-        if (this.folderMenu.gridMasterBox.get_n_children() > 0) {
-            this.folderMenu.gridMasterBox.get_children().forEach(row => {
-                row.get_children().forEach(btn => {
-                    btn.disconnectObject(this);
-                    if (btn._appId && isActorAlive(btn)) {
-                        const [x, y] = btn.get_transformed_position();
-                        oldPositions.set(btn._appId, { x, y });
-                    }
-                });
-            });
-        }
-
-        this.folderMenu.gridMasterBox.destroy_all_children();
-
-        const sharedGridDelegate = {
-            handleDragOver: (source) => {
-                if (!source) return DND.DragMotionResult.CONTINUE;
-                if (source.inFolder && source.folderId === this.folderData.id) {
-                    return DND.DragMotionResult.MOVE_DROP;
-                }
-                if (this.folderMenu._handleExternalAppDrop && !source.inFolder && !source.isFolder) {
-                    return DND.DragMotionResult.COPY_DROP;
-                }
-                return DND.DragMotionResult.CONTINUE;
-            },
-            acceptDrop: (source) => {
-                if (!source) return false;
-                if (source.inFolder && source.folderId === this.folderData.id) {
-                    return this._commitInternalReorder(source.appId);
-                }
-                if (this.folderMenu._handleExternalAppDrop) {
-                    return this.folderMenu._handleExternalAppDrop(source);
-                }
-                return false;
-            }
-        };
-
-        this.folderMenu.gridMasterBox._delegate = sharedGridDelegate;
-
-        const iconSize = Settings.iconSize;
-        let currentRow = new St.BoxLayout({ style: 'spacing: 8px;' });
-        setBoxVertical(currentRow, false);
-        currentRow._delegate = sharedGridDelegate;
-        this.folderMenu.gridMasterBox.add_child(currentRow);
-
-        let count = 0;
-        const allFolderBtns = [];
-        this.folderData.apps = [...new Set(this.folderData.apps)];
-
-        this.folderData.apps.forEach((appId) => {
-            const app = this.dockUI.appManager.appSystem.lookup_app(appId);
-            if (!app) return;
-
-            if (count > 0 && count % APPS_PER_ROW === 0) {
-                currentRow = new St.BoxLayout({ style: 'spacing: 8px;' });
-                setBoxVertical(currentRow, false);
-                currentRow._delegate = sharedGridDelegate;
-                this.folderMenu.gridMasterBox.add_child(currentRow);
-            }
-            count++;
-
-            const btnSize = iconSize + 12;
-
-            const iconWrapper = new St.Widget({
-                layout_manager: new Clutter.BinLayout(),
-                width: iconSize,
-                height: iconSize,
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER
-            });
-
-            const iconBin = new St.Bin({
-                child: app.create_icon_texture(iconSize),
-                reactive: false,
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER,
-                width: iconSize,
-                height: iconSize
-            });
-            iconWrapper.add_child(iconBin);
-
-            const isRunning = app.get_state() === Shell.AppState.RUNNING || app.get_windows().length > 0;
-            if (isRunning && Settings.showRunningIndicators) {
-                const indProps = getIndicatorProps(this.dockUI, app);
-                const windows = app.get_windows();
-                const focusWin = global.display.get_focus_window();
-                const isFocused = Array.isArray(windows) && windows.some(w => w === focusWin);
-
-                const indStyle = Settings.indicatorStyle || 'dot';
-                const indCount = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
-                const dotBox = createIndicatorBox(
-                    this.dockUI.dockPosition,
-                    false,
-                    indProps,
-                    indCount,
-                    iconSize,
-                    isFocused
-                );
-                dotBox.y_align = Clutter.ActorAlign.END;
-                iconWrapper.add_child(dotBox);
-            }
-
-            const btn = new St.Button({
-                child: iconWrapper,
-                width: btnSize,
-                height: btnSize,
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER,
-                reactive: true,
-                style: 'border-radius: 10px; background-color: transparent; transition-duration: 120ms;'
-            });
-
-            btn._appId = appId;
-            btn._inFolder = true;
-            btn._folderId = this.folderData.id;
-            btn._folderName = this.folderData.name;
-            btn.set_pivot_point(0.5, 0.5);
-
-            const isJustAdded = Boolean(animatedAppId && animatedAppId === appId);
-            if (isJustAdded) {
-                btn.opacity = 0;
-                btn.set_scale(0.1, 0.1);
-                btn.translation_y = 12;
-            } else {
-                btn.opacity = 255;
-                btn.set_scale(1.0, 1.0);
-                btn.translation_y = 0;
-            }
-
-            btn.connectObject('notify::hover', () => {
-                if (!isActorAlive(btn) || this.folderMenu._isInternalDragging) return;
-                btn.set_style(btn.hover
-                    ? 'background-color: rgba(255,255,255,0.15); border-radius: 10px; transition-duration: 120ms;'
-                    : 'background-color: transparent; border-radius: 10px; transition-duration: 120ms;');
-            }, this);
-
-            btn.connectObject('clicked', () => {
-                if (!isActorAlive(btn)) return;
-                if (btn._wasDragged) {
-                    btn._wasDragged = false;
-                    return;
-                }
-                app.activate();
-                this.folderMenu.hide();
-            }, this);
-
-            btn.connectObject('button-press-event', (_actor, event) => {
-                if (!isActorAlive(btn)) return Clutter.EVENT_PROPAGATE;
-                if (event.get_button() === 3) {
-                    if (this.dockUI.activeContextMenu) this.dockUI.activeContextMenu.hide();
-                    this.dockUI.activeContextMenu = new AppContextMenu(this.dockUI, app, btn);
-                    this.dockUI.activeContextMenu.show(this.dockUI.dockPosition);
-                    return Clutter.EVENT_STOP;
-                }
-                return Clutter.EVENT_PROPAGATE;
-            }, this);
-
-            btn._delegate = {
-                app,
-                appId,
-                isFolderItem: true,
-                inFolder: true,
-                folderId: this.folderData.id,
-                actor: btn,
-                button: btn,
-                getDragActor: () => {
-                    const clone = new Clutter.Clone({ source: iconWrapper });
-                    clone.set_size(iconSize * Settings.uiScale, iconSize * Settings.uiScale);
-                    clone.reactive = false;
-                    return clone;
-                },
-                getDragActorSource: () => btn,
-                handleDragOver: (source) => sharedGridDelegate.handleDragOver(source),
-                acceptDrop: (source) => sharedGridDelegate.acceptDrop(source)
-            };
-
-            if (!Settings.lockIcons) {
-                const draggable = DND.makeDraggable(btn, {
-                    restoreOnSuccess: false,
-                    dragActorOpacity: 235
-                });
-                this._draggables.push(draggable);
-
-                draggable.connectObject('drag-begin', () => {
-                    this._stopFolderDragMonitor();
-
-                    this.folderMenu._isInternalDragging = true;
-                    this.folderMenu._dragCommitted = false;
-                    this.folderMenu._draggedOutOfFolder = false;
-
-                    const startIdx = allFolderBtns.indexOf(btn);
-                    this.folderMenu._dragStartIndex = startIdx;
-                    this.folderMenu._dragCurrentIndex = startIdx;
-
-                    const slots = allFolderBtns.map(b => {
-                        if (!isActorAlive(b)) return null;
-                        b.remove_all_transitions();
-                        b.translation_x = 0;
-                        b.translation_y = 0;
-                        b._targetTx = 0;
-                        b._targetTy = 0;
-                        b.set_style('background-color: transparent; border-radius: 10px;');
-                        const [x, y] = b.get_transformed_position();
-                        const [w, h] = b.get_transformed_size();
-                        return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 };
-                    });
-                    this.folderMenu._dragSlots = slots;
-
-                    if (isActorAlive(btn)) {
-                        btn._wasDragged = true;
-                        btn.opacity = 0;
-                    }
-
-                    this._dragMonitor = {
-                        dragMotion: () => {
-                            if (!this.folderMenu || !this.folderMenu.actor || !isActorAlive(this.folderMenu.actor)) {
-                                return DND.DragMotionResult.CONTINUE;
-                            }
-                            const [px, py] = global.get_pointer();
-                            const insideMenu = this._isPointerInsideMenu(px, py, 20);
-
-                            if (!insideMenu) {
-                                this.folderMenu._draggedOutOfFolder = true;
-                                this._applyVisualSlotShift(allFolderBtns, slots, startIdx, startIdx, true);
-                                return DND.DragMotionResult.MOVE_DROP;
-                            }
-
-                            this.folderMenu._draggedOutOfFolder = false;
-                            const closestSlot = this._findClosestSlotIndex(px, py, slots);
-                            if (closestSlot !== -1 && closestSlot !== this.folderMenu._dragCurrentIndex) {
-                                this.folderMenu._dragCurrentIndex = closestSlot;
-                                this._applyVisualSlotShift(allFolderBtns, slots, startIdx, closestSlot, false);
-                            }
-                            return DND.DragMotionResult.MOVE_DROP;
-                        }
-                    };
-                    DND.addDragMonitor(this._dragMonitor);
-                }, this);
-
-                const finishFolderItemDrag = () => {
-                    this._stopFolderDragMonitor();
-                    this.folderMenu._isInternalDragging = false;
-
-                    if (draggable._dragActor && isActorAlive(draggable._dragActor)) {
-                        draggable._dragActor.opacity = 0;
-                    }
-
-                    if (this.folderMenu._dragCommitted) {
-                        return;
-                    }
-
-                    const [px, py] = global.get_pointer();
-                    const insideMenu = this._isPointerInsideMenu(px, py, 24);
-
-                    if (!insideMenu && this.folderMenu._draggedOutOfFolder) {
-                        this.folderMenu._dragCommitted = true;
-                        const remainingCount = this.folderData.apps.length - 1;
-                        if (this.dockUI && this.dockUI.folderManager) {
-                            this.dockUI.folderManager.removeAppFromFolder(this.folderData.id, appId);
-                        }
-                        if (remainingCount <= 1) {
-                            this.folderMenu.hide();
-                        } else {
-                            this.folderMenu.forceRefresh(false);
-                        }
-                        return;
-                    }
-
-                    if (insideMenu) {
-                        this._commitInternalReorder(appId);
-                        return;
-                    }
-
-                    if (isActorAlive(btn)) btn.opacity = 255;
-                    allFolderBtns.forEach(b => {
-                        if (!isActorAlive(b)) return;
-                        b._targetTx = 0;
-                        b._targetTy = 0;
-                        b.remove_transition('translation-x');
-                        b.remove_transition('translation-y');
-                        b.ease({
-                            translation_x: 0,
-                            translation_y: 0,
-                            duration: 200,
-                            mode: Clutter.AnimationMode.EASE_OUT_CUBIC
-                        });
-                    });
-                };
-
-                draggable.connectObject('drag-cancelled', finishFolderItemDrag, this);
-                draggable.connectObject('drag-end', finishFolderItemDrag, this);
-            }
-
-            allFolderBtns.push(btn);
-            currentRow.add_child(btn);
-        });
-
-        this.folderMenu.gridMasterBox.queue_relayout();
-
-        if (this._refreshIdleId) {
-            this.timers.remove(this._refreshIdleId);
-            this._refreshIdleId = 0;
-        }
-        this._refreshIdleId = this.timers.addIdle(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            this._refreshIdleId = 0;
-            if (!this.folderMenu.gridMasterBox || !isActorAlive(this.folderMenu.gridMasterBox)) return GLib.SOURCE_REMOVE;
-
-            allFolderBtns.forEach(btn => {
-                if (!btn || !isActorAlive(btn)) return;
-
-                if (animatedAppId === btn._appId) {
-                    btn.opacity = 0;
-                    btn.set_scale(0.1, 0.1);
-                    btn.translation_y = 12;
-                    btn.ease({
-                        scale_x: 1.0,
-                        scale_y: 1.0,
-                        translation_y: 0,
-                        opacity: 255,
-                        duration: ENTRY_DURATION_MS,
-                        mode: Clutter.AnimationMode.EASE_OUT_CUBIC
-                    });
-                } else {
-                    const oldPos = oldPositions.get(btn._appId);
-                    if (oldPos) {
-                        const [newX, newY] = btn.get_transformed_position();
-                        if (Math.abs(oldPos.x - newX) > 1 || Math.abs(oldPos.y - newY) > 1) {
-                            btn.translation_x = oldPos.x - newX;
-                            btn.translation_y = oldPos.y - newY;
-                            btn.ease({
-                                translation_x: 0,
-                                translation_y: 0,
-                                duration: 240,
-                                mode: Clutter.AnimationMode.EASE_OUT_CUBIC
-                            });
-                        }
-                    } else {
-                        btn.opacity = 255;
-                        btn.set_scale(1.0, 1.0);
-                        btn.translation_y = 0;
-                    }
-                }
-            });
-
-            if (this.folderMenu && this.folderMenu._updatePosition) {
-                this.folderMenu._updatePosition();
-            }
-
-            return GLib.SOURCE_REMOVE;
-        });
-    }
-
     destroy() {
-        this._stopFolderDragMonitor();
-        cancelIconPicker();
-
-        if (this._cancellable) {
-            this._cancellable.cancel();
-            this._cancellable = null;
-        }
-
-        if (this._saveSoonId && this.timers) {
+        if (this._saveSoonId) {
             this.timers.remove(this._saveSoonId);
             this._saveSoonId = 0;
         }
 
-        if (this._refreshIdleId && this.timers) {
-            this.timers.remove(this._refreshIdleId);
-            this._refreshIdleId = 0;
-        }
-
-        if (this._draggables) {
-            this._draggables.forEach(d => d.disconnectObject(this));
-            this._draggables = [];
-        }
-
-        if (this._connectedWidgets) {
-            this._connectedWidgets.forEach(w => w.disconnectObject(this));
-            this._connectedWidgets = [];
-        }
-
-        if (this._nameEntry && this._nameEntry.clutter_text) {
-            this._nameEntry.clutter_text.disconnectObject(this);
-        }
-
-        [this._renameBtn, this._plateBtn, this._letterBtn, this._imageBtn, this._emojiBtn, this._resetBtn].forEach(btn => {
-            if (btn) btn.disconnectObject(this);
-        });
-
-        if (this.folderMenu && this.folderMenu.gridMasterBox && isActorAlive(this.folderMenu.gridMasterBox)) {
-            this.folderMenu.gridMasterBox.get_children().forEach(row => {
-                row.get_children().forEach(btn => btn.disconnectObject(this));
-            });
-        }
+        this.grid.destroy();
+        [...this._connectedWidgets, ...this._sectionControls].forEach(widget => widget.disconnectObject(this));
+        this._connectedWidgets = [];
+        this._sectionControls = [];
+        this._nameEntry.clutter_text.disconnectObject(this);
+        [this._renameBtn, this._plateBtn, this._letterBtn, this._imageBtn, this._emojiBtn, this._resetBtn]
+            .forEach(btn => btn.disconnectObject(this));
     }
 }

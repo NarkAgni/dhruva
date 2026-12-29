@@ -198,6 +198,7 @@ export function playGhostExit(dockUI, actor, scale, fadeMs = EXIT_MS) {
 export function playDockTransition(dockUI, transition) {
     if (!isActorAlive(dockUI.actor)) return;
 
+    dockUI.actor.get_allocation_box();
     dockUI.boxActor.get_allocation_box();
 
     const dockScale = dockUI.actor.scale_x;

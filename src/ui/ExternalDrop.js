@@ -188,6 +188,10 @@ class ExternalDrop {
         return holder.id ? Shell.AppSystem.get_default().lookup_app(holder.id) : null;
     }
 
+    _isInsertable(source, app) {
+        return Boolean(sourceDelegate(source).isFolderItem) || !this._dockUI.appManager.hasApp(app);
+    }
+
     _isVertical() {
         const position = this._dockUI.dockPosition;
         return position === 'LEFT' || position === 'RIGHT';
@@ -205,7 +209,7 @@ class ExternalDrop {
         this._shrink(dragActor);
 
         const [x, y] = global.get_pointer();
-        if (this._overDock(x, y) && !this._dockUI.appManager.hasApp(app)) this._hover(x, y);
+        if (this._overDock(x, y) && this._isInsertable(source, app)) this._hover(x, y);
         else this._end();
 
         return DND.DragMotionResult.CONTINUE;
@@ -350,10 +354,20 @@ class ExternalDrop {
         }
     }
 
+    _takeFromFolder(folderId, appId, keys) {
+        const { folderManager } = this._dockUI;
+        const { apps } = folderManager.getFolders().find(folder => folder.id === folderId);
+        const remaining = apps.filter(id => id !== appId);
+        folderManager.removeAppFromFolder(folderId, appId);
+
+        const isDissolved = !folderManager.getFolders().some(folder => folder.id === folderId);
+        return isDissolved ? keys.flatMap(key => (key === `folder:${folderId}` ? remaining : [key])) : keys;
+    }
+
     _drop(source) {
         const app = this._externalApp(source);
         const { appManager } = this._dockUI;
-        if (app === null || Settings.lockIcons || appManager.hasApp(app)) {
+        if (app === null || Settings.lockIcons || !this._isInsertable(source, app)) {
             this._end();
             return false;
         }
@@ -375,8 +389,10 @@ class ExternalDrop {
         const appId = app.get_id();
         keys.splice(insertAt, 0, appId);
 
-        appManager.addApp(app);
-        saveDockLayout(this._dockUI, keys, appId);
+        const { isFolderItem, folderId } = sourceDelegate(source);
+        const visibleKeys = isFolderItem ? this._takeFromFolder(folderId, appId, keys) : keys;
+        if (!isFolderItem) appManager.addApp(app);
+        saveDockLayout(this._dockUI, visibleKeys, appId);
         this._dockUI.queueRender('incremental', true);
         return true;
     }

@@ -20,12 +20,14 @@
 import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
 import { SlotKind, isRunningAreaDrop } from '../core/DropZone.js';
 import { playTrashEffect } from './effects/TrashEffect.js';
+import { requestAttention } from './dock/DockTransitions.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { applyRealtimeFrame } from './magnifier/MagnifierFrameEngine.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
@@ -35,6 +37,8 @@ import { ensureExternalDrop, dockOrderKeys, dockSlots, isSlotButton, saveDockLay
 
 const DRAG_SWAP_THROTTLE_MS = 60;
 const REORDER_SLIDE_MS = 200;
+const ABSORB_MS = 200;
+const ABSORB_SCALE = 0.3;
 let lastSwapTime = 0;
 
 function _closestByVisual(buttons, isVertical) {
@@ -164,6 +168,32 @@ function _keepInRunningArea(app, btn, dockUI) {
     return true;
 }
 
+function playAbsorb(dockUI, app, folderBtn) {
+    const size = Settings.iconSize;
+    const icon = app.create_icon_texture(size);
+    icon.set_size(size, size);
+    icon.set_pivot_point(0.5, 0.5);
+
+    const [px, py] = global.get_pointer();
+    const [x, y] = folderBtn.get_transformed_position();
+    const [width, height] = folderBtn.get_transformed_size();
+    icon.set_position(px - size / 2, py - size / 2);
+    Main.layoutManager.uiGroup.add_child(icon);
+    icon.ease({
+        x: x + (width - size) / 2,
+        y: y + (height - size) / 2,
+        scale_x: ABSORB_SCALE,
+        scale_y: ABSORB_SCALE,
+        opacity: 0,
+        duration: ABSORB_MS,
+        mode: Clutter.AnimationMode.EASE_IN_QUAD,
+        onStopped: () => icon.destroy()
+    });
+
+    const folderId = folderBtn._folderData.id;
+    requestAttention(dockUI, actor => Boolean(actor._isFolder) && actor._folderData.id === folderId);
+}
+
 export function applyIconFilter(actor) {
     if (!actor || !isActorAlive(actor)) return;
 
@@ -214,6 +244,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
                 if (!isDraggedFolder && draggedId && dockUI.folderManager) {
                     if (btn._isFolder) {
                         dockUI.folderManager.addAppToFolder(btn._folderData.id, draggedId);
+                        playAbsorb(dockUI, sourceDelegate(source).app, btn);
                     } else {
                         const targetAppId = (app && app.get_id) ? app.get_id() : null;
                         if (targetAppId && targetAppId !== draggedId) {
@@ -402,16 +433,12 @@ export function setupDragAndDrop(btn, app, dockUI) {
             const [mw, mh] = activeMenu.menuContainer.get_transformed_size();
             const isInsideFolderBox = px >= mx - 12 && px <= mx + mw + 12 && py >= my - 12 && py <= my + mh + 12;
 
-            if (isInsideFolderBox && activeMenu._handleExternalAppDrop) {
-                if (activeMenu._handleExternalAppDrop(btn)) {
-                    btn._wasMerged = true;
-                }
-            }
+            if (isInsideFolderBox) activeMenu.acceptApp(btn);
         }
 
         if (btn._wasMerged) {
             btn._wasMerged = false;
-            btn.opacity = 255;
+            dockUI._draggedOutKey = entityKey;
             resetMagnification(mainActor, 180, false);
             return;
         }

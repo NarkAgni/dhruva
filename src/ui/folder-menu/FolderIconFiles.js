@@ -37,6 +37,13 @@ export function deleteCustomFolderIcon(dockUI, icon, cancellable = null) {
     Gio.File.new_for_path(icon).delete_async(GLib.PRIORITY_DEFAULT, cancellable, () => {});
 }
 
+export function setFolderIcon(dockUI, folderId, icon) {
+    const folder = dockUI.folderManager.getFolders().find(entry => entry.id === folderId);
+    const oldIcon = folder ? folder.icon : null;
+    if (!dockUI.folderManager.updateFolder(folderId, undefined, icon)) deleteCustomFolderIcon(dockUI, icon);
+    else if (oldIcon !== icon) deleteCustomFolderIcon(dockUI, oldIcon);
+}
+
 export function pickIconImage(title, onPicked) {
     cancelIconPicker();
 
@@ -48,8 +55,6 @@ export function pickIconImage(title, onPicked) {
     activePicker = { proc, cancellable };
 
     proc.communicate_utf8_async(null, cancellable, (p, res) => {
-        if (activePicker && activePicker.proc === p) activePicker = null;
-
         let stdout;
         try {
             [, stdout] = p.communicate_utf8_finish(res);
@@ -59,7 +64,7 @@ export function pickIconImage(title, onPicked) {
         }
 
         const path = stdout.trim();
-        if (path) onPicked(path);
+        if (path) onPicked(path, cancellable);
     });
 }
 

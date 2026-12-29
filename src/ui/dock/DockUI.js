@@ -67,6 +67,7 @@ const IGNORE_APP_EXPIRY_MS = 2000;
 const PRELOAD_APPS_DELAY_MS = 2500;
 const SESSION_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu', 'activeTrayMenu'];
 const DOCK_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu'];
+const ICON_PRESS_MENU_KEYS = ['activeContextMenu'];
 const CURSOR_BURST_DELAYS = [50, 150, 300, 600, 1000, 1500, 2000];
 
 const BLUR_SETTING_KEYS = [
@@ -96,7 +97,7 @@ const WATCHED_SETTINGS = [
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
     'running-separator-color', 'running-separator-opacity', 'show-panel-separator', 'panel-separator-width',
     'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
-    'custom-grid-icon-scale', 'use-old-grid-icon', 'app-folders', 'show-unpinned-apps',
+    'custom-grid-icon-scale', 'use-old-grid-icon', 'show-unpinned-apps',
     'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color', 'show-independent-in-overview',
     'indicator-color-mode', 'autohide-animation-speed', 'window-effect-speed'
 ];
@@ -343,11 +344,18 @@ export default class DockUI {
         return Boolean(target) && menu.buttonActor.contains(target);
     }
 
+    _isDockIconPress(event) {
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY) return false;
+        const target = global.stage.get_event_actor(event);
+        return this.boxActor.get_children().some(child => child._delegate && child.contains(target));
+    }
+
     _onEmptySpaceClick(event) {
         if (this._isEventOnMenuButton(event, this.activeContextMenu) || this._isEventOnMenuButton(event, this.activeFolderMenu)) {
             return Clutter.EVENT_PROPAGATE;
         }
-        return this._closeMenus(DOCK_MENU_KEYS) ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+        const menuKeys = this._isDockIconPress(event) ? ICON_PRESS_MENU_KEYS : DOCK_MENU_KEYS;
+        return this._closeMenus(menuKeys) ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
     }
 
     _bindMenuDismissal() {
@@ -514,7 +522,7 @@ export default class DockUI {
         this._connectSettings([
             'show-home', 'show-downloads', 'show-documents',
             'show-pictures', 'show-videos', 'show-music',
-            'show-mounts', 'custom-folders'
+            'show-mounts', 'custom-folders', 'app-folders'
         ], () => {
             this.queueRender('incremental', true);
             this.updateLayout();
