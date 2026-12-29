@@ -399,10 +399,6 @@ function readPreview(entry, done) {
     });
 }
 
-export function preloadPreviews(entries) {
-    entries.filter(entry => !entry.previewText && isTextFile(entry)).forEach(entry => readPreview(entry, () => { }));
-}
-
 function loadImage(file, width, height) {
     const scaleFactor = St.ThemeContext.get_for_stage(global.stage).scale_factor;
     const actor = St.TextureCache.get_default().load_file_async(file, width, height, scaleFactor, 1.0);

@@ -32,7 +32,7 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import {
     vbox, hbox, label, button, iconButton, pillButton, sectionHeader,
     appIcon, folderIcon, thumbnail, relativeTime, fitWidth, isKeyboardEvent,
-    onSecondaryClick, horizontalScroller, revealOnFocus, rowContent, animateIcon, contentWidth, EDGE_PADDING,
+    onSecondaryClick, horizontalScroller, scrollAdjustment, revealOnFocus, rowContent, animateIcon, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
 import { Settings } from '../../core/SettingsManager.js';
 
@@ -58,7 +58,19 @@ const FILE_CARD_WIDTH = fitWidth(CONTINUE_VISIBLE, CARD_SPACING);
 const FILE_CARD_INSET = 16;
 const THUMB_HEIGHT = 80;
 const THUMB_RADIUS = 10;
+const CARD_BATCH = 4;
 const SETTINGS_APP_ID = 'org.gnome.Settings.desktop';
+
+
+function pinnedSignature(items) {
+    return items.map(({ key, app, folder, apps }) => (app
+        ? [key, app.get_name()]
+        : [key, folder.name, ...apps.map(member => member.get_id())]).join('\t')).join('\n');
+}
+
+function fileKey(entry) {
+    return `${entry.uri}\t${entry.time}\t${entry.thumbnail}`;
+}
 
 
 export class HomeView {
@@ -67,6 +79,12 @@ export class HomeView {
         this._cells = new Map();
         this._order = [];
         this._items = new Map();
+        this._runningDots = new Map();
+        this._signatures = {};
+        this._files = [];
+        this._fileCards = new Map();
+        this._fillId = 0;
+        this._isRevealed = false;
         this._pageBoxes = [];
         this._dotButtons = [];
         this._page = 0;
@@ -90,7 +108,7 @@ export class HomeView {
         this.actor = vbox('spacing: 14px;', { x_expand: true, y_expand: true });
 
         this._content = vbox(`spacing: 22px; padding-right: ${EDGE_PADDING}px;`, { x_expand: true });
-        const body = new St.ScrollView({
+        this._body = new St.ScrollView({
             x_expand: true,
             y_expand: true,
             min_height: 0,
@@ -99,8 +117,8 @@ export class HomeView {
             enable_mouse_scrolling: false,
             style: '-st-vfade-offset: 24px;',
         });
-        body.set_child(this._content);
-        this.actor.add_child(revealOnFocus(body));
+        this._body.set_child(this._content);
+        this.actor.add_child(revealOnFocus(this._body));
 
         this._pinnedSection = vbox('spacing: 8px;');
         this._recentAppsSection = vbox('spacing: 12px;');
@@ -109,22 +127,80 @@ export class HomeView {
         this._content.add_child(this._recentAppsSection);
         this._content.add_child(this._continueSection);
 
+        this._continueSection.add_child(sectionHeader(_('Continue where you left off')));
+        this._fileRow = hbox(`spacing: ${CARD_SPACING}px;`);
+        this._fileScroller = horizontalScroller(this._fileRow, this);
+        this._continueSection.add_child(this._fileScroller);
+
         this._sessionRow = hbox(`spacing: 8px; margin-right: ${EDGE_PADDING}px;`, { visible: false, opacity: 0, clip_to_allocation: true, x_align: Clutter.ActorAlign.END });
         this.actor.add_child(this._sessionRow);
         this.actor.add_child(this._buildFooter());
 
-        this.refreshPinned();
-        const settings = this._menu.settings;
-        if (settings.get_boolean('start-menu-recent-apps')) this._buildRecentApps();
-        else this._recentAppsSection.visible = false;
-        if (settings.get_boolean('start-menu-continue')) this._loadContinue();
     }
 
-    refreshPinned() {
+    refresh() {
+        const { data, settings } = this._menu;
+        const pinned = data.pinnedItems();
+        if (this._hasChanged('pinned', pinnedSignature(pinned))) this._buildPinned(pinned);
+        for (const { key, app } of pinned.filter(item => item.app)) this._runningDots.get(key).opacity = app.get_n_windows() > 0 ? 255 : 0;
+
+        const recent = settings.get_boolean('start-menu-recent-apps') ? data.recentApps(RECENT_APPS) : [];
+        const signature = recent.map(app => `${app.get_id()}\t${app.get_name()}\t${app.get_n_windows()}`).join('\n');
+        if (this._hasChanged('recent', signature)) this._buildRecentApps(recent);
+        this._recentAppsSection.visible = recent.length > 0;
+
+        if (settings.get_boolean('start-menu-continue')) this._loadContinue();
+        else this._renderContinue([]);
+    }
+
+    reset() {
+        this._page = 0;
+        this._wheelDelta = 0;
+        this._pages.remove_all_transitions();
+        this._pages.translation_x = 0;
+        this._syncDots();
+        for (const [view, isVertical] of [[this._body, true], [this._fileScroller, false]]) {
+            const adjustment = scrollAdjustment(view, isVertical);
+            adjustment.remove_transition('value');
+            adjustment.value = 0;
+        }
+
+        this._isSessionOpen = false;
+        this._sessionRow.remove_all_transitions();
+        this._sessionRow.set({ visible: false, opacity: 0 });
+        this._sessionRow.destroy_all_children();
+        this.actor.set_height(-1);
+        this._isRevealed = false;
+        this._syncRevealed();
+    }
+
+    reveal() {
+        if (this._isRevealed) return;
+        this._isRevealed = true;
+        this._syncRevealed();
+    }
+
+    _syncRevealed() {
+        this._pageBoxes.forEach((page, index) => {
+            page.visible = this._isRevealed || index === this._page;
+        });
+        this._fileRow.get_children().forEach((card, index) => {
+            card.visible = this._isRevealed || index <= CONTINUE_VISIBLE;
+        });
+    }
+
+    _hasChanged(section, signature) {
+        if (this._signatures[section] === signature) return false;
+        this._signatures[section] = signature;
+        return true;
+    }
+
+    _buildPinned(items) {
+        this._reorder.clear();
         this._pinnedSection.destroy_all_children();
         this._cells = new Map();
+        this._runningDots = new Map();
 
-        const items = this._menu.data.pinnedItems();
         this._items = new Map(items.map(item => [item.key, item]));
         this._order = items.map(item => item.key);
         this._pinnedSection.add_child(sectionHeader(_('Pinned'), pillButton(_('All apps'), 'go-next-symbolic', () => this._menu.showAllApps(), this, true)));
@@ -168,6 +244,7 @@ export class HomeView {
         this._page = Math.min(this._page, pageCount - 1);
         this._pages.translation_x = -this._page * contentWidth();
         this._buildDots();
+        this._syncRevealed();
     }
 
     _buildDots() {
@@ -196,6 +273,7 @@ export class HomeView {
     _setPage(index) {
         const page = Math.max(0, Math.min(this._pageBoxes.length - 1, index));
         if (page === this._page) return false;
+        this.reveal();
 
         const shift = (page - this._page) * contentWidth();
         this._page = page;
@@ -282,20 +360,22 @@ export class HomeView {
         else this.actor.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
     }
 
-    _runningDot(styleClass, isRunning) {
+    _runningDot(styleClass, opacity) {
         return new St.Widget({
             style_class: styleClass,
-            opacity: isRunning ? 255 : 0,
+            opacity,
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
     }
 
-    _cell(icon, name, isRunning, onClick) {
+    _cell(key, icon, name, onClick) {
         const content = vbox('spacing: 6px;', { x_expand: true });
         const iconBox = vbox('spacing: 4px;', { x_align: Clutter.ActorAlign.CENTER });
         iconBox.add_child(icon);
-        iconBox.add_child(this._runningDot('dhruva-start-dot', isRunning));
+        const dot = this._runningDot('dhruva-start-dot', 0);
+        this._runningDots.set(key, dot);
+        iconBox.add_child(dot);
         content.add_child(iconBox);
         content.add_child(label(name, 'dhruva-start-cell-label', { x_align: Clutter.ActorAlign.CENTER }));
         return animateIcon(button('dhruva-start-item', content, onClick, this, { width: CELL_WIDTH * Settings.uiScale }), icon, this);
@@ -304,7 +384,7 @@ export class HomeView {
     _appCell(item) {
         const app = item.app;
         const icon = appIcon(app, ICON_SIZE);
-        const cell = this._cell(icon, app.get_name(), app.get_n_windows() > 0, () => this._menu.launchApp(app));
+        const cell = this._cell(item.key, icon, app.get_name(), () => this._menu.launchApp(app));
         onSecondaryClick(cell, (x, y) => this._menu.showContextMenu(this._menu.appMenuItems(app), x, y), this);
         this._makeDraggable(cell, item, icon);
         return cell;
@@ -312,7 +392,7 @@ export class HomeView {
 
     _folderCell(item) {
         const icon = folderIcon(item.apps, ICON_SIZE);
-        const cell = this._cell(icon, item.folder.name, false, () => this._menu.showFolder(item.key));
+        const cell = this._cell(item.key, icon, item.folder.name, () => this._menu.showFolder(item.key));
         onSecondaryClick(cell, (x, y) => this._menu.showContextMenu([
             { text: _('Open'), icon: 'folder-open-symbolic', run: () => this._menu.showFolder(item.key) },
             { text: _('Unpin from Start'), icon: 'view-pin-symbolic', run: () => this._menu.data.unpin(item.key) },
@@ -338,11 +418,8 @@ export class HomeView {
         else data.addToFolder(targetKey, sourceKey);
     }
 
-    _buildRecentApps() {
-        const apps = this._menu.data.recentApps(RECENT_APPS);
-        this._recentAppsSection.visible = apps.length > 0;
-        if (apps.length === 0) return;
-
+    _buildRecentApps(apps) {
+        this._recentAppsSection.destroy_all_children();
         this._recentAppsSection.add_child(sectionHeader(_('Recent apps')));
         const grid = vbox(`spacing: ${CARD_SPACING}px;`);
         for (let start = 0; start < apps.length; start += RECENT_COLUMNS) {
@@ -358,7 +435,7 @@ export class HomeView {
         const isRunning = windows > 0;
 
         const status = hbox('spacing: 6px;');
-        if (isRunning) status.add_child(this._runningDot('dhruva-start-run-dot', true));
+        if (isRunning) status.add_child(this._runningDot('dhruva-start-run-dot', 255));
         status.add_child(label(
             isRunning ? ngettext('%d window', '%d windows', windows).format(windows) : app.get_description() || _('Recently used'),
             'dhruva-start-meta',
@@ -382,23 +459,56 @@ export class HomeView {
     _loadContinue() {
         this._renderContinue(this._menu.data.recentFiles);
         this._menu.data.loadRecentFiles().then(files => {
-            if (!isActorAlive(this._continueSection)) return;
-            const uris = files.slice(0, this._menu.data.recentFilesCount).map(entry => entry.uri).join('\n');
-            if (uris !== this._shownUris) this._renderContinue(files);
+            if (isActorAlive(this._continueSection)) this._renderContinue(files);
         });
     }
 
     _renderContinue(allFiles) {
-        const files = allFiles.slice(0, this._menu.data.recentFilesCount);
-        this._shownUris = files.map(entry => entry.uri).join('\n');
-        this._continueSection.destroy_all_children();
-        this._continueSection.visible = files.length > 0;
-        if (files.length === 0) return;
+        this._files = allFiles.slice(0, this._menu.data.recentFilesCount);
+        this._continueSection.visible = this._files.length > 0;
 
-        this._continueSection.add_child(sectionHeader(_('Continue where you left off')));
-        const row = hbox(`spacing: ${CARD_SPACING}px;`);
-        files.forEach(entry => row.add_child(this._fileCard(entry)));
-        this._continueSection.add_child(horizontalScroller(row, this));
+        const wanted = new Set(this._files.map(fileKey));
+        for (const [key, card] of this._fileCards) {
+            if (wanted.has(key)) continue;
+            this._fileCards.delete(key);
+            card.destroy();
+        }
+        this._fillCards(CONTINUE_VISIBLE + 1);
+        this._files.forEach(entry => {
+            const card = this._fileCards.get(fileKey(entry));
+            if (card) card._meta.text = this._fileMeta(entry);
+        });
+
+        if (this._fileCards.size === wanted.size || this._fillId) return;
+        this._fillId = this._timers.addIdle(GLib.PRIORITY_LOW, () => {
+            if (this._fillCards(CARD_BATCH)) return GLib.SOURCE_CONTINUE;
+            this._fillId = 0;
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _fillCards(limit) {
+        let built = 0;
+        for (let index = 0; index < this._files.length && built < limit; index++) {
+            const entry = this._files[index];
+            const key = fileKey(entry);
+            if (!this._fileCards.has(key)) {
+                const card = this._fileCard(entry);
+                this._fileCards.set(key, card);
+                this._fileRow.add_child(card);
+                built++;
+            }
+            const card = this._fileCards.get(key);
+            if (this._fileRow.get_child_at_index(index) !== card) this._fileRow.set_child_at_index(card, index);
+        }
+        this._syncRevealed();
+        return built === limit;
+    }
+
+    _fileMeta(entry) {
+        const type = this._fileType(entry);
+        const time = relativeTime(entry.time);
+        return type ? `${type} · ${time}` : time;
     }
 
     _fileType(entry) {
@@ -409,17 +519,17 @@ export class HomeView {
 
     _fileCard(entry) {
         const name = label(entry.name, 'dhruva-start-title');
-        const type = this._fileType(entry);
-        const time = relativeTime(entry.time);
+        const meta = label(this._fileMeta(entry), 'dhruva-start-meta');
 
         const caption = vbox('spacing: 2px; padding: 0 3px;');
         caption.add_child(name);
-        caption.add_child(label(type ? `${type} · ${time}` : time, 'dhruva-start-meta'));
+        caption.add_child(meta);
 
         const content = vbox('spacing: 8px;');
         content.add_child(thumbnail(entry, FILE_CARD_WIDTH - FILE_CARD_INSET, THUMB_HEIGHT, THUMB_RADIUS));
         content.add_child(caption);
         const card = button('dhruva-start-card dhruva-start-file-card', content, () => this._menu.openFile(entry), this, { width: FILE_CARD_WIDTH * Settings.uiScale });
+        card._meta = meta;
         onSecondaryClick(card, (x, y) => this._menu.showContextMenu(this._menu.fileMenuItems(entry), x, y), this);
         return card;
     }

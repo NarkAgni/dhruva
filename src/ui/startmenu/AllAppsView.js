@@ -201,6 +201,13 @@ export class AllAppsView {
         return rail;
     }
 
+    reset() {
+        this._targetKey = null;
+        this._adjustment().remove_transition('value');
+        this._adjustment().value = 0;
+        this._syncActiveKey();
+    }
+
     _adjustment() {
         return scrollAdjustment(this._scroll, true);
     }

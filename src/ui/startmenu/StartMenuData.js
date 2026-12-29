@@ -162,7 +162,7 @@ async function loadTrackerLibrary() {
 
 
 export class StartMenuData {
-    constructor(settings, appManager) {
+    constructor(settings, appManager, onRecentChanged) {
         this._settings = settings;
         this._appManager = appManager;
         this._appSystem = Shell.AppSystem.get_default();
@@ -183,6 +183,7 @@ export class StartMenuData {
         this._recentMonitor = this._recentFile.monitor_file(Gio.FileMonitorFlags.NONE, null);
         this._recentMonitor.connectObject('changed', () => {
             this._isRecentDirty = true;
+            onRecentChanged();
         }, this);
 
         this._appSystem.connectObject('app-state-changed', (_system, app) => this._onAppStateChanged(app), this);

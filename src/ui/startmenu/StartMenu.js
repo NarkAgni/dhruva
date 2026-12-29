@@ -40,7 +40,7 @@ import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { resolvePopupBubbleColors } from '../dock/DockThemeResolver.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import {
-    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, preloadPreviews, isKeyboardEvent, animateIcon, rowContent, contentWidth, EDGE_PADDING,
+    vbox, hbox, label, iconButton, button, appIcon, onSecondaryClick, isKeyboardEvent, animateIcon, rowContent, contentWidth, EDGE_PADDING,
 } from './StartMenuWidgets.js';
 import { Settings } from '../../core/SettingsManager.js';
 
@@ -62,8 +62,8 @@ const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Tab, St.DirectionType.TAB_FORWARD],
     [Clutter.KEY_ISO_Left_Tab, St.DirectionType.TAB_BACKWARD],
 ]);
-const OPEN_MS = 260;
-const OPEN_FADE_MS = 180;
+const OPEN_MS = 200;
+const OPEN_FADE_MS = 120;
 const CLOSE_MS = 150;
 const CLOSED_SCALE = 0.93;
 const FIRST_PAINT_OPACITY = 1;
@@ -77,6 +77,7 @@ const FADE_IN_MS = 220;
 const FADE_DELAY_MS = 40;
 const PUSH_MS = 380;
 const PREWARM_DELAY_MS = 100;
+const REFRESH_DELAY_MS = 800;
 const CALCULATOR_PROGRAM = 'gnome-calculator';
 const TERMINAL_SCHEMA = 'org.gnome.desktop.default-applications.terminal';
 const TERMINALS = [
@@ -144,6 +145,9 @@ export class StartMenu {
         this._refreshIdleId = 0;
         this._repositionIdleId = 0;
         this._prewarmId = 0;
+        this._warmId = 0;
+        this._isStale = false;
+        this._hasPainted = false;
         this._switchTracker = {};
         this._openTracker = {};
         this._popupTracker = {};
@@ -159,8 +163,7 @@ export class StartMenu {
         this._blur = null;
         this._timers = new TimeoutTracker();
 
-        this.data = new StartMenuData(dockUI.settings, dockUI.appManager);
-        this._preloadRecent();
+        this.data = new StartMenuData(dockUI.settings, dockUI.appManager, () => this._queueWarm());
         this.data.ensureIndex();
 
         this._overlay = new St.Widget({ style_class: 'dhruva-start-overlay', reactive: true, visible: false });
@@ -189,11 +192,23 @@ export class StartMenu {
         dockUI.settings.connectObject(
             'changed::start-menu-pinned', () => this._queuePinnedRefresh(),
             'changed::start-menu-folders', () => this._queuePinnedRefresh(),
+            'changed::start-menu-recent-app-ids', () => this._queueWarm(),
             this
         );
+        this._appSystem = Shell.AppSystem.get_default();
+        this._appSystem.connectObject(
+            'app-state-changed', () => this._queueWarm(),
+            'installed-changed', () => {
+                this._isStale = true;
+                this._queueWarm();
+            },
+            this
+        );
+        Main.layoutManager.connectObject('monitors-changed', () => this._queueWarm(), this);
         Main.overview.connectObject('showing', () => this.close(), this);
         Main.sessionMode.connectObject('updated', () => this.close(), this);
         global.stage.connectObject('notify::key-focus', () => this._onKeyFocusChanged(), this);
+        this._queueWarm();
     }
 
     get isOpen() {
@@ -311,7 +326,7 @@ export class StartMenu {
         if (this._refreshIdleId) return;
         this._refreshIdleId = this._timers.addIdle(GLib.PRIORITY_DEFAULT, () => {
             this._refreshIdleId = 0;
-            if (this._views.home) this._views.home.refreshPinned();
+            if (this._views.home) this._views.home.refresh();
             if (this._folderKey) this.showFolder(this._folderKey);
             return GLib.SOURCE_REMOVE;
         });
@@ -665,6 +680,10 @@ export class StartMenu {
             this._overlay.opacity = FIRST_PAINT_OPACITY;
             this._overlay.set_scale(CLOSED_SCALE, CLOSED_SCALE);
         }
+        if (this._hasPainted) {
+            this._easeOpen();
+            return;
+        }
         this._afterPaint(this._openTracker, () => {
             this._overlay.queue_redraw();
             this._afterPaint(this._openTracker, () => this._easeOpen());
@@ -679,6 +698,8 @@ export class StartMenu {
             duration: OPEN_MS,
             mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
             onComplete: () => {
+                this._hasPainted = true;
+                if (this._activeView === 'home') this._views.home.reveal();
                 if (this._blur) this._blur.syncGeometry();
                 this._queuePrewarm();
             },
@@ -702,8 +723,8 @@ export class StartMenu {
         this._overlay.hide();
         this.hideContextMenu();
         this.hideFolder();
-        this._destroyViews();
-        this._preloadRecent();
+        this._resetViews();
+        this._queueWarm();
     }
 
     _fadeView(from, to) {
@@ -782,7 +803,7 @@ export class StartMenu {
         const isResuming = this._overlay.visible;
         if (isResuming) {
             this._overlay.remove_all_transitions();
-            this._destroyViews();
+            this._resetViews();
         }
         Shell.util_set_hidden_from_pick(this._overlay, false);
         this._overlay.set_position(0, 0);
@@ -793,12 +814,10 @@ export class StartMenu {
         this._grab = Main.pushModal(this._overlay, { actionMode: Shell.ActionMode.POPUP });
         this._isOpen = true;
 
-        this.data.ensureIndex().then(() => this.refreshSearch());
         this._applyTheme();
         this._syncBlur();
         this._entry.text = '';
-        this.showHome();
-        if (this.settings.get_boolean('start-menu-search-providers')) this.data.remoteProviders();
+        this._prepareHome();
 
         this._reposition();
         this._dockUI.bgActor.connectObject('notify::allocation', () => this._reposition(), this);
@@ -828,10 +847,6 @@ export class StartMenu {
         this._animateClose();
     }
 
-    _preloadRecent() {
-        this.data.loadRecentFiles().then(files => preloadPreviews(files.slice(0, this.data.recentFilesCount)));
-    }
-
     _onOpened() {
         if (this._dockUI.autoHideManager) this._dockUI.autoHideManager.show();
         setMagnifierPauseState(this._dockUI.actor, PAUSE_KEY, true);
@@ -848,7 +863,11 @@ export class StartMenu {
         if (this._prewarmId) this._timers.remove(this._prewarmId);
         this._prewarmId = this._timers.addTimeout(GLib.PRIORITY_LOW, PREWARM_DELAY_MS, () => {
             this._prewarmId = 0;
-            if (this._isOpen) this._ensureView('all');
+            if (this._isOpen) {
+                this._ensureView('all');
+                this.data.ensureIndex().then(() => this.refreshSearch());
+                if (this.settings.get_boolean('start-menu-search-providers')) this.data.remoteProviders();
+            }
             return GLib.SOURCE_REMOVE;
         });
     }
@@ -901,8 +920,56 @@ export class StartMenu {
         else this._fadeView(previous, name);
     }
 
+    _prepareHome() {
+        if (this._isStale) this._destroyViews();
+        this._ensureView('home');
+        this._views.home.refresh();
+        this.showHome();
+    }
+
+    _queueWarm() {
+        if (this._warmId) return;
+        this._warmId = this._timers.addTimeout(GLib.PRIORITY_LOW, REFRESH_DELAY_MS, () => {
+            this._warmId = 0;
+            if (!this._overlay.visible && Main.layoutManager.primaryMonitor) {
+                this._applyTheme();
+                this._prepareHome();
+                if (!this._hasPainted) this._timers.addIdle(GLib.PRIORITY_LOW, () => this._rehearseOpen());
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _rehearseOpen() {
+        if (!this._overlay.visible) {
+            this._overlay.opacity = 0;
+            this._overlay.show();
+            this._box.get_allocation_box();
+            this._overlay.hide();
+        }
+        return GLib.SOURCE_REMOVE;
+    }
+
+    _resetViews() {
+        this._cancelSwitch();
+        const { search } = this._views;
+        if (search) search.destroy();
+        delete this._views.search;
+
+        for (const [name, view] of Object.entries(this._views)) {
+            view.actor.remove_all_transitions();
+            view.actor.set({ visible: name === 'home', translation_x: 0, opacity: 255 });
+            view.reset();
+        }
+        this._activeView = 'home';
+        this._viewArea.set_height(-1);
+        this._syncBackButton(false, 0);
+    }
+
     _destroyViews() {
         this._cancelSwitch();
+        this._isStale = false;
+        this._hasPainted = false;
         for (const view of Object.values(this._views)) view.destroy();
         this._views = {};
         this._activeView = null;
@@ -1097,6 +1164,8 @@ export class StartMenu {
         this._timers = null;
         this._destroyViews();
         this._dockUI.settings.disconnectObject(this);
+        this._appSystem.disconnectObject(this);
+        Main.layoutManager.disconnectObject(this);
         Main.overview.disconnectObject(this);
         Main.sessionMode.disconnectObject(this);
         this._root.disconnectObject(this);
