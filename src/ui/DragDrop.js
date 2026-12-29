@@ -17,6 +17,7 @@
 */
 
 
+import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
@@ -40,6 +41,10 @@ const REORDER_SLIDE_MS = 200;
 const ABSORB_MS = 200;
 const ABSORB_SCALE = 0.3;
 let lastSwapTime = 0;
+
+function _isVerticalDock(dockUI) {
+    return dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
+}
 
 function _closestByVisual(buttons, isVertical) {
     const [px, py] = global.get_pointer();
@@ -110,6 +115,43 @@ function _sourceId(source) {
     const srcBtn = _sourceButton(source);
     if (srcBtn && srcBtn._isFolder && srcBtn._folderData) return srcBtn._folderData.id;
     return null;
+}
+
+function _swapToPointer(draggedBtn, dockUI) {
+    const mainActor = dockUI.actor;
+    const buttons = getDockButtons(mainActor).filter(isSlotButton);
+    const draggedIndex = buttons.indexOf(draggedBtn);
+    if (draggedIndex === -1) return;
+
+    const isVertical = _isVerticalDock(dockUI);
+    const { hoverZoom } = Settings;
+    const closestIndex = hoverZoom
+        ? _closestByVisual(buttons, isVertical)
+        : _closestByLayout(buttons, dockUI.boxActor, isVertical);
+    if (closestIndex === -1 || closestIndex === draggedIndex) return;
+
+    const targetIndex = dockUI.boxActor.get_children().indexOf(buttons[closestIndex]);
+    if (targetIndex !== -1) {
+        if (hoverZoom) dockUI.boxActor.set_child_at_index(draggedBtn, targetIndex);
+        else moveWithSlide(dockUI.boxActor, draggedBtn, targetIndex, isVertical);
+        mainActor._fixedSlots = null;
+        mainActor._structureChanged = true;
+    }
+    lastSwapTime = Date.now();
+}
+
+function _cancelSwap(dockUI) {
+    if (dockUI._swapId && dockUI.registry) dockUI.registry.remove(dockUI._swapId);
+    dockUI._swapId = 0;
+}
+
+function _queueSwap(draggedBtn, dockUI, delay) {
+    if (dockUI._swapId) return;
+    dockUI._swapId = dockUI.registry.addTimeout(GLib.PRIORITY_DEFAULT, delay, () => {
+        dockUI._swapId = 0;
+        if (dockUI.actor._isDragging && !dockUI.actor._mergeDropActive && isActorAlive(draggedBtn)) _swapToPointer(draggedBtn, dockUI);
+        return GLib.SOURCE_REMOVE;
+    });
 }
 
 function _setMergeHint(btn, dockUI) {
@@ -303,30 +345,9 @@ export function setupDragAndDrop(btn, app, dockUI) {
                 }
             }
 
-            const allBtns = getDockButtons(mainActor).filter(isSlotButton);
-
-            const draggedIndex = allBtns.indexOf(draggedBtn);
-            if (draggedIndex === -1) return DND.DragMotionResult.MOVE_DROP;
-
-            const now = Date.now();
-            if (now - lastSwapTime < DRAG_SWAP_THROTTLE_MS) return DND.DragMotionResult.MOVE_DROP;
-
-            const isVertical = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
-            const hoverZoom = Settings.hoverZoom;
-            const closestIndex = hoverZoom
-                ? _closestByVisual(allBtns, isVertical)
-                : _closestByLayout(allBtns, dockUI.boxActor, isVertical);
-
-            if (closestIndex === -1 || closestIndex === draggedIndex) return DND.DragMotionResult.MOVE_DROP;
-
-            const realTargetIndex = dockUI.boxActor.get_children().indexOf(allBtns[closestIndex]);
-            if (realTargetIndex !== -1) {
-                if (hoverZoom) dockUI.boxActor.set_child_at_index(draggedBtn, realTargetIndex);
-                else moveWithSlide(dockUI.boxActor, draggedBtn, realTargetIndex, isVertical);
-                mainActor._fixedSlots = null;
-                mainActor._structureChanged = true;
-            }
-            lastSwapTime = now;
+            const wait = lastSwapTime + DRAG_SWAP_THROTTLE_MS - Date.now();
+            if (wait <= 0) _swapToPointer(draggedBtn, dockUI);
+            else _queueSwap(draggedBtn, dockUI, wait);
 
             return DND.DragMotionResult.MOVE_DROP;
         }
@@ -338,6 +359,14 @@ export function setupDragAndDrop(btn, app, dockUI) {
     });
 
     let dragFinished = true;
+    let isReleased = false;
+    let startIndex = -1;
+    const releaseMonitor = {
+        dragDrop: () => {
+            isReleased = true;
+            return DND.DragDropResult.CONTINUE;
+        }
+    };
 
     const onDragCancelled = () => {
         if (draggable._dragActor) draggable._dragActor.opacity = 0;
@@ -346,6 +375,9 @@ export function setupDragAndDrop(btn, app, dockUI) {
 
     const onDragBegin = () => {
         dragFinished = false;
+        isReleased = false;
+        startIndex = dockUI.boxActor.get_children().indexOf(btn);
+        DND.addDragMonitor(releaseMonitor);
         btn._wasDragged = true;
         btn.opacity = 0;
         const mainActor = dockUI.actor;
@@ -357,7 +389,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
             dockUI.autoHideManager.show();
         }
 
-        const isVertical = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
+        const isVertical = _isVerticalDock(dockUI);
         const allBtns = getDockButtons(mainActor);
 
         mainActor._fixedSlots = null;
@@ -392,6 +424,8 @@ export function setupDragAndDrop(btn, app, dockUI) {
     function finishDrag() {
         if (dragFinished) return;
         dragFinished = true;
+        DND.removeDragMonitor(releaseMonitor);
+        _cancelSwap(dockUI);
 
         const mainActor = dockUI.actor;
         mainActor._isDragging = false;
@@ -428,7 +462,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         }
 
         const activeMenu = dockUI.activeFolderMenu;
-        if (!btn._wasMerged && !btn._isFolder && activeMenu && activeMenu.menuContainer && isActorAlive(activeMenu.menuContainer)) {
+        if (isReleased && !btn._wasMerged && !btn._isFolder && activeMenu && activeMenu.menuContainer && isActorAlive(activeMenu.menuContainer)) {
             const [mx, my] = activeMenu.menuContainer.get_transformed_position();
             const [mw, mh] = activeMenu.menuContainer.get_transformed_size();
             const isInsideFolderBox = px >= mx - 12 && px <= mx + mw + 12 && py >= my - 12 && py <= my + mh + 12;
@@ -443,7 +477,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
             return;
         }
 
-        if (isOutside && !isInsideMain && entityId) {
+        if (isReleased && isOutside && !isInsideMain && entityId) {
             dockUI._draggedOutKey = entityKey;
 
             if (btn._isFolder) dockUI.folderManager.deleteFolder(entityId);
@@ -474,7 +508,9 @@ export function setupDragAndDrop(btn, app, dockUI) {
         btn.rotation_angle_x = 0;
         btn._wasDragged = false;
 
-        if (!_keepInRunningArea(app, btn, dockUI)) {
+        if (!isReleased) moveWithSlide(dockUI.boxActor, btn, startIndex, _isVerticalDock(dockUI));
+        else if (isInsideMain) _swapToPointer(btn, dockUI);
+        if (isReleased && !_keepInRunningArea(app, btn, dockUI)) {
             if (isInsideMain && entityId && !btn._isFolder && !dockUI.appManager.hasApp(app)) {
                 dockUI.appManager.pinByDrag(app);
             }
@@ -487,7 +523,7 @@ export function setupDragAndDrop(btn, app, dockUI) {
         if (!isInsideMain) {
             resetMagnification(mainActor, 180, false);
         } else if (Settings.hoverZoom) {
-            const isVert = dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
+            const isVert = _isVerticalDock(dockUI);
             applyRealtimeFrame(mainActor, px, py, isVert, dockUI.settings, Date.now());
         }
 

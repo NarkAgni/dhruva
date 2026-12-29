@@ -128,7 +128,7 @@ function getIconRowShift(dockActor, btns, isVertical, origin, centers, sizeScale
     return shift;
 }
 
-function getDynamicPanelShift(dockActor, isVertical, origin, startExp, endExp) {
+export function getScreenEdgeShift(dockActor, isVertical, origin, startExp, endExp) {
     const bg = dockActor.bgActor;
     const dockUI = dockActor._dockUI;
     if (!isActorAlive(bg) || bg._baseW === undefined || !dockUI) return 0;
@@ -627,7 +627,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
     let clusterBoundaryShift = 0;
     if (zoomEnabled && clusterEnvelope > 0.001) {
         if (isDynamicPanel) {
-            clusterBoundaryShift = getDynamicPanelShift(dockActor, isVertical, origin,
+            clusterBoundaryShift = getScreenEdgeShift(dockActor, isVertical, origin,
                 isVertical ? topExp : leftExp, isVertical ? botExp : rightExp);
         } else {
             const targetCenters = scaledCenters.map(center => center + zoomOffset);

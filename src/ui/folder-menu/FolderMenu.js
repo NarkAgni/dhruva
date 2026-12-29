@@ -280,6 +280,7 @@ export default class FolderMenu {
 
             if (this.dockUI && this.dockUI.activeFolderMenu === this) {
                 this.dockUI.activeFolderMenu = null;
+                if (this.dockUI.autoHideManager) this.dockUI.autoHideManager.scheduleCheck(100);
             }
 
             const actor = this.actor;

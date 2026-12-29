@@ -358,6 +358,7 @@ export default class AutoHideManager {
 
     _hideForMenu() {
         const [, , mods] = global.get_pointer();
+        this._cancelHide();
         if (mods & POINTER_BUTTONS_MASK) {
             this.scheduleCheck(MENU_BUTTON_RECHECK_MS);
             return;
@@ -441,7 +442,6 @@ export default class AutoHideManager {
     checkVisibility() {
         if (!this._isDockAlive() || !isActorAlive(this.dockUI.boxActor) || this._isGrabPassThrough) return;
 
-        this._cancelHide();
         this._syncDarkText();
 
         if (this._isOverviewOpen()) {
@@ -486,6 +486,8 @@ export default class AutoHideManager {
     }
 
     _scheduleHide(delayMs = Settings.hideDelay) {
+        this._cancelShow();
+        if (this._hideTimeoutId) return;
         const finalDelay = Math.max(MIN_HIDE_DELAY_MS, delayMs);
 
         this._hideTimeoutId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, finalDelay, () => {

@@ -671,6 +671,7 @@ export default class AppContextMenu {
             }
             if (this.dockUI && this.dockUI.activeContextMenu === this) {
                 this.dockUI.activeContextMenu = null;
+                if (this.dockUI.autoHideManager) this.dockUI.autoHideManager.scheduleCheck(100);
             }
             if (this.peekManager) this.peekManager.stopPeek();
 

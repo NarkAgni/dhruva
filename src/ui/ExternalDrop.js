@@ -25,10 +25,11 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import { isActorAlive } from '../core/Utils.js';
 import { Settings } from '../core/SettingsManager.js';
 import { SlotKind } from '../core/DropZone.js';
-import { isPanelOrFullWidth } from '../core/LayoutMode.js';
+import { isFullBarLayout } from '../core/LayoutMode.js';
 import { resetMagnification } from './magnifier/MagnifierReset.js';
 import { getDockButtons, getFixedSlots } from './magnifier/MagnifierMath.js';
 import { startDragLoop, stopDragLoop } from './magnifier/MagnifierDragLoop.js';
+import { getScreenEdgeShift } from './magnifier/MagnifierFrameEngine.js';
 
 
 const SHRINK_DURATION_MS = 160;
@@ -47,15 +48,6 @@ export function sourceActor(source) {
     return source && 'get_parent' in source ? source : null;
 }
 
-export function isSlotButton(btn) {
-    const styleClass = btn.style_class || '';
-    return !btn._isStatic &&
-        !btn._isGridBtn &&
-        !btn._isMusicPill &&
-        !styleClass.includes('dock-separator') &&
-        !styleClass.includes('clock-module');
-}
-
 function buttonKey(btn) {
     const delegate = btn._delegate;
     if (!delegate) return null;
@@ -63,6 +55,10 @@ function buttonKey(btn) {
 
     const app = delegate.app;
     return app && !app.is_module ? app.get_id() : null;
+}
+
+export function isSlotButton(btn) {
+    return buttonKey(btn) !== null;
 }
 
 export function dockOrderKeys(boxActor) {
@@ -306,21 +302,25 @@ class ExternalDrop {
     _slideGap(buttons, half) {
         const isVertical = this._isVertical();
         const prop = isVertical ? 'translation_y' : 'translation_x';
+        const { actor, bgActor: bg } = this._dockUI;
+        const [left, top] = actor.get_transformed_position();
+        const isFullBar = isFullBarLayout();
+        const shift = isFullBar ? 0 : getScreenEdgeShift(actor, isVertical, isVertical ? top : left, half, half);
 
         buttons.forEach(btn => {
-            if (btn._gapSlideTarget === btn._gapTarget) return;
-            btn._gapSlideTarget = btn._gapTarget;
-            btn.ease({ [prop]: btn._gapTarget, duration: GAP_SLIDE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+            const offset = btn._gapTarget + shift;
+            if (btn._gapSlideTarget === offset) return;
+            btn._gapSlideTarget = offset;
+            btn.ease({ [prop]: offset, duration: GAP_SLIDE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
         });
 
-        const bg = this._dockUI.bgActor;
-        if (isPanelOrFullWidth() || !isActorAlive(bg) || this._bgSpread === half) return;
+        if (isFullBar || !isActorAlive(bg) || this._bgSpread === half) return;
         this._bgSpread = half;
 
         const blur = this._dockUI.dockBlur;
         bg.ease({
-            x: isVertical ? bg._baseX : bg._baseX - half,
-            y: isVertical ? bg._baseY - half : bg._baseY,
+            x: isVertical ? bg._baseX : bg._baseX - half + shift,
+            y: isVertical ? bg._baseY - half + shift : bg._baseY,
             width: isVertical ? bg._baseW : bg._baseW + half * 2,
             height: isVertical ? bg._baseH + half * 2 : bg._baseH,
             duration: GAP_SLIDE_MS,
@@ -377,17 +377,9 @@ class ExternalDrop {
         this._end();
         if (!spot) return false;
 
-        const keys = [];
-        let insertAt = 0;
-        spot.slots.forEach((buttonIndex, slotIndex) => {
-            const key = buttonKey(spot.buttons[buttonIndex]);
-            if (key === null) return;
-            if (slotIndex < spot.target) insertAt += 1;
-            keys.push(key);
-        });
-
+        const keys = spot.slots.map(index => buttonKey(spot.buttons[index]));
         const appId = app.get_id();
-        keys.splice(insertAt, 0, appId);
+        keys.splice(spot.target, 0, appId);
 
         const { isFolderItem, folderId } = sourceDelegate(source);
         const visibleKeys = isFolderItem ? this._takeFromFolder(folderId, appId, keys) : keys;

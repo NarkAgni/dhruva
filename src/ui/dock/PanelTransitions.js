@@ -22,7 +22,6 @@ import Gio from 'gi://Gio';
 import Pango from 'gi://Pango';
 
 import { Settings } from '../../core/SettingsManager.js';
-import { isActorAlive } from '../../core/Utils.js';
 import { visualLeaves } from '../../core/panel/TrayManager.js';
 import {
     holdMagnifier, playBackgroundResize, playEnter, playGhostExit, playSquashStretch, resumePose, slideBack, visualPose,
