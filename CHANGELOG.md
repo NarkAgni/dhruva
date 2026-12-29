@@ -1,3 +1,8 @@
+## [5.3.1] - 29-12-2026
+
+### Fixed
+* **Workspace Dots with Dark Text (#163):** With Dark Text over Maximized Windows turned on, the workspace dots stayed white. They now turn dark together with the clock and panel text.
+
 ## [5.3.0] - 28-12-2026
 
 ### New
