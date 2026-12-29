@@ -182,6 +182,6 @@ function buildAboutDonations(page, window) {
     };
 
     addCrypto('Bitcoin (BTC)', 'security-high-symbolic', '1GSHkxfhYjk1Qe4AQSHg3aRN2jg2GQWAcV');
-    addCrypto('Ethereum (ETH)', 'emblem-shared-symbolic', '0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3');
+    addCrypto('Ethereum (ETH)', 'folder-publicshare-symbolic', '0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3');
     addCrypto('Tether (USDT - TRC20)', 'security-medium-symbolic', 'THnqG9nchLgaf1LzGK3CqdmNpRxw59hs82');
 }
