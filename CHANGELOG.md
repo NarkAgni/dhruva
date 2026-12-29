@@ -1,3 +1,9 @@
+## [5.3.12] - 29-12-2026
+
+### Fixed
+* **Wrong Album Art:** Online covers with the same file name could show the picture of another album. Quick track changes also no longer mix up covers, colors and lyrics.
+* **Settings Window:** The Panel tab has its icon back, the Presets page fits in a small window, and the music pill no longer covers icons in the preset preview.
+
 ## [5.3.11] - 29-12-2026
 
 ### Improved
