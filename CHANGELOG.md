@@ -1,3 +1,15 @@
+## [5.3.8] - 29-12-2026
+
+### Improved
+* **Start Menu Folders:** Folders open out of their icon, sit in the middle of the menu and make room while you drag an app.
+* **Dock Folders in the Start Menu:** They can now be reordered and renamed, and apps can be added by holding Ctrl or removed, just like folders made in the start menu.
+
+### Fixed
+* **Dragging an App Out:** The app went back into the folder. It is now pinned right after it.
+* **Large Folders:** A folder with many apps pushed the start menu off the screen. It now scrolls.
+* **Apps Lost from a Folder:** Reordering a folder removed apps that were missing at that moment, for example during an update. They are now kept.
+* **Arrow Keys:** The keyboard focus now stays inside the open folder.
+
 ## [5.3.7] - 29-12-2026
 
 ### Improved
