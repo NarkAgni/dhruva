@@ -48,6 +48,8 @@ import AutoHideManager from '../../core/autohide/AutoHideManager.js';
 import DockOverviewController from './DockOverviewController.js';
 import { teardownMagnification } from '../magnifier/MagnifierReset.js';
 import { requestAttention, cancelDockTransitions } from './DockTransitions.js';
+import { capturePanelScene, playPanelScene } from './PanelTransitions.js';
+import { syncPanelSidesToBackground } from '../magnifier/MagnifierMath.js';
 import { setupWindowEffects, teardownWindowEffects, animateLaunch } from '../effects/WindowEffects.js';
 import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from './LaunchMatcher.js';
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
@@ -114,6 +116,7 @@ export default class DockUI {
         this.settings = settings;
         this.openPrefsCallback = openPrefsCallback;
         this.dockPosition = Settings.dockPosition || 'BOTTOM';
+        this.monitorIndex = monitorIndex;
 
         this.registry = new TimeoutTracker();
         this._launchUnpause = {};
@@ -173,7 +176,9 @@ export default class DockUI {
             this._panelSyncLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
                 this._panelSyncLaterId = 0;
                 if (isActorAlive(this.actor)) {
+                    const scene = capturePanelScene(this);
                     this.updateLayout();
+                    if (scene) playPanelScene(this, scene);
                     this.checkPanelOverflow();
                 }
                 return GLib.SOURCE_REMOVE;
@@ -236,6 +241,7 @@ export default class DockUI {
         this.actor.add_child(this.boxActor);
         this.actor.bgActor = this.bgActor;
         this.actor.boxActor = this.boxActor;
+        this.bgActor.connectObject('notify::allocation', () => syncPanelSidesToBackground(this.actor), this);
 
         if (this.panelIntegrator) {
             if (this.panelIntegrator.leftContainer) {
@@ -783,7 +789,18 @@ export default class DockUI {
         }
     }
 
-    show() {
+    captureHandover() {
+        return { monitorIndex: this.monitorIndex, scene: this.panelIntegrator.captureScene() };
+    }
+
+    _resumeFrom({ scene }) {
+        this.actor.get_allocation_box();
+        this.updateLayout();
+        if (scene) playPanelScene(this, scene);
+        this.actor.opacity = 255;
+    }
+
+    show(handover = null) {
         const isSharedEdge = (this.dockPosition === 'LEFT' || this.dockPosition === 'RIGHT') && this.isOnSharedMonitorEdge();
         const shouldAffectStruts = (Settings.hideMode === 'none') && !isSharedEdge;
         this.actor._affectsStruts = shouldAffectStruts;
@@ -803,6 +820,7 @@ export default class DockUI {
             this.dockManager.updatePosition();
         }
         this.updateLayout();
+        if (handover) this._resumeFrom(handover);
 
         if (this._showInitIdleId) {
             this.registry.remove(this._showInitIdleId);
@@ -820,7 +838,7 @@ export default class DockUI {
                     this.dockBlur.syncSettings();
                     this.dockBlur.queueCapture(true);
                 }
-                this.queueRender('full', true);
+                this.queueRender(handover ? 'incremental' : 'full', true);
             }
             return GLib.SOURCE_REMOVE;
         });

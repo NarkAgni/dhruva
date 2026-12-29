@@ -32,6 +32,7 @@ import QuickSettingsManager from './panel/QuickSettingsManager.js';
 import ExtensionAppletsManager from './panel/ExtensionAppletsManager.js';
 import NotificationBannerManager from './panel/NotificationBannerManager.js';
 import { NativeActorState, panelItemMetrics } from './panel/NativeActorState.js';
+import { capturePanelScene, playPanelScene, settlePanelItems } from '../ui/dock/PanelTransitions.js';
 
 
 const PANEL_RESIZE_THRESHOLD_PX = 2;
@@ -246,7 +247,10 @@ export default class PanelIntegrator {
         const update = () => this._updateWorkspacePills();
         global.workspace_manager.connectObject(
             'active-workspace-changed', update,
-            'notify::n-workspaces', update,
+            'notify::n-workspaces', () => {
+                update();
+                this.dockUI.syncPanelSpace();
+            },
             this
         );
     }
@@ -259,6 +263,37 @@ export default class PanelIntegrator {
         return this.leftContainer.get_children().some(c => c.visible && c.get_n_children() > 0);
     }
 
+    isIntegrated() {
+        return this._isIntegrated;
+    }
+
+    captureScene() {
+        const pending = this.isPanelHost ? this.extensionApplets.pendingScene() : null;
+        return pending || capturePanelScene(this.dockUI, true);
+    }
+
+    trayArrow() {
+        return this.isPanelHost ? this.extensionApplets.arrowItem() : null;
+    }
+
+    trayNames() {
+        return this.isPanelHost ? this.trayManager.getTrayIndicators().map(item => item.name) : [];
+    }
+
+    panelItems() {
+        const items = [{ key: '@workspaces', actor: this._overviewBtn, side: 'start' }];
+        if (this.isPanelHost) {
+            items.push(
+                ...this.extensionApplets.panelItems(),
+                { key: '@quick-settings', actor: this.quickSettings.actor, side: 'end' },
+                { key: '@date', actor: this.dateMenu.actor, side: 'end' }
+            );
+        } else {
+            items.push({ key: '@date', actor: this._secondaryClockBtn, side: 'end' });
+        }
+        return items.filter(({ actor }) => isActorAlive(actor) && actor.visible);
+    }
+
     alignItems() {
         if (!this.container || !isActorAlive(this.container)) return;
         const isVertical = this._isVertical();
@@ -269,7 +304,8 @@ export default class PanelIntegrator {
             const crossAxis = isVertical
                 ? { x_align: Clutter.ActorAlign.CENTER, x_expand: false }
                 : { y_align: Clutter.ActorAlign.CENTER, y_expand: false };
-            this._alignState.set(actor, { ...crossAxis, translation_x: 0, translation_y: 0 });
+            const isSliding = ['translation-x', 'translation-y'].some(name => actor.get_transition(name));
+            this._alignState.set(actor, isSliding ? crossAxis : { ...crossAxis, translation_x: 0, translation_y: 0 });
 
             if (depth < 2 && actor.get_child) {
                 center(actor.get_child(), depth + 1);
@@ -345,12 +381,14 @@ export default class PanelIntegrator {
         this.container.opacity = 255;
     }
 
-    refreshApplets() {
+    refreshApplets(scene = capturePanelScene(this.dockUI, true)) {
         if (!this._isIntegrated || !this.isPanelHost) return;
+        settlePanelItems(this.dockUI);
         this._alignState.restore();
         this.extensionApplets.refresh();
         this.alignItems();
         this.dockUI.updateLayout();
+        if (scene) playPanelScene(this.dockUI, scene);
     }
 
     _watchBoxSize(box) {
@@ -372,6 +410,7 @@ export default class PanelIntegrator {
                 this._overviewBtn.disconnectObject(this);
             }
 
+            settlePanelItems(this.dockUI);
             this._alignState.restore();
             if (this.notifications) this.notifications.restore();
             if (this.dateMenu) this.dateMenu.restore();

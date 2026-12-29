@@ -24,6 +24,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { destroyUtils } from './src/core/Utils.js';
+import { isAnotherExtensionDeactivating } from './src/core/Compat.js';
 import { Settings } from './src/core/SettingsManager.js';
 import { migrateLegacyPaths } from './src/core/DataPaths.js';
 import { TimeoutTracker } from './src/core/TimeoutTracker.js';
@@ -47,7 +48,8 @@ export default class DhruvaExtension extends Extension {
         this._isShortcutRegistered = false;
         this._monitorsChangedId = 0;
 
-        this._monitorController = new MultiMonitorController(this._settings, () => this.openPreferences(), this.uuid);
+        this._monitorController = new MultiMonitorController(this._settings, () => this.openPreferences(), this.uuid, this._handovers || []);
+        this._handovers = null;
 
         Main.layoutManager.connectObject('monitors-changed', () => {
             if (this._monitorsChangedId) {
@@ -71,6 +73,8 @@ export default class DhruvaExtension extends Extension {
     }
 
     disable() {
+        this._handovers = isAnotherExtensionDeactivating(this.uuid) ? this._monitorController.captureHandovers() : null;
+
         if (this._isShortcutRegistered) Main.wm.removeKeybinding(SHORTCUT_KEY);
         this._isShortcutRegistered = false;
 

@@ -88,9 +88,11 @@ export function getPanelSideActors(dockActor) {
     if (!Settings.hybridPanelMode || !dockUI || !dockUI.panelIntegrator) return { start: [], end: [] };
 
     const integrator = dockUI.panelIntegrator;
+    const ghosts = [...(dockUI._exitGhosts || [])];
+    const ghostsOn = side => ghosts.filter(ghost => ghost._panelSide === side);
     return {
-        start: [integrator.leftContainer].filter(actor => isActorAlive(actor)),
-        end: [integrator.container, dockUI.extractedDesktop, dockUI.panelSeparator].filter(actor => isActorAlive(actor)),
+        start: [integrator.leftContainer, ...ghostsOn('start')].filter(actor => isActorAlive(actor)),
+        end: [integrator.container, dockUI.extractedDesktop, dockUI.panelSeparator, ...ghostsOn('end')].filter(actor => isActorAlive(actor)),
     };
 }
 
@@ -145,8 +147,10 @@ export function syncPanelSidesToBackground(dockActor) {
     start.forEach(actor => {
         actor[axis] = -startMove;
     });
+    const bodyMove = dockActor.boxActor[axis];
+    const separator = dockActor._dockUI.panelSeparator;
     end.forEach(actor => {
-        actor[axis] = endMove;
+        actor[axis] = actor === separator && bodyMove !== 0 ? bodyMove : endMove;
     });
 }
 

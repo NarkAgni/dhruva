@@ -34,11 +34,12 @@ function currentUiScale() {
 }
 
 export default class MultiMonitorController {
-    constructor(settings, openPrefsCallback, uuid) {
+    constructor(settings, openPrefsCallback, uuid, handovers) {
         this.settings = settings;
         this.openPrefsCallback = openPrefsCallback;
         this.uuid = uuid;
         this.docks = [];
+        this._handovers = handovers;
         this.timers = new TimeoutTracker();
         this._reloadIdleId = null;
         this._gnomeDash = new GnomeDash();
@@ -70,7 +71,7 @@ export default class MultiMonitorController {
 
     _createDock(monitorIndex) {
         const dock = new DockUI(this.settings, this.openPrefsCallback, this.appManager, this.folderManager, monitorIndex);
-        dock.show();
+        dock.show(this._handovers.find(handover => handover.monitorIndex === monitorIndex));
         this.docks.push(dock);
     }
 
@@ -114,9 +115,14 @@ export default class MultiMonitorController {
             } else {
                 this._createDock(null);
             }
+            this._handovers = [];
 
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    captureHandovers() {
+        return this.docks.map(dock => dock.captureHandover());
     }
 
     getFocusedMonitorIndex() {

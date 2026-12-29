@@ -87,7 +87,7 @@ function visualSlot(actor, dockActor) {
     return slot;
 }
 
-function visualPose(actor) {
+export function visualPose(actor) {
     return { opacity: actor.opacity, scale_x: actor.scale_x, scale_y: actor.scale_y };
 }
 
@@ -158,7 +158,6 @@ function spawnExitGhost(dockUI, actor, rect) {
     if (width <= 0 || height <= 0) return;
 
     const scale = rect.w / width;
-    const [edgeX, edgeY] = towardDockEdge(dockUI.dockPosition);
 
     actor.remove_all_transitions();
     actor.get_parent().remove_child(actor);
@@ -173,11 +172,16 @@ function spawnExitGhost(dockUI, actor, rect) {
     actor.set_position(rect.x + (rect.w - width) / 2, rect.y + (rect.h - height) / 2);
     Main.layoutManager.uiGroup.add_child(actor);
 
+    playGhostExit(dockUI, actor, scale);
+}
+
+export function playGhostExit(dockUI, actor, scale, fadeMs = EXIT_MS) {
+    const [edgeX, edgeY] = towardDockEdge(dockUI.dockPosition);
     const ghosts = ghostSet(dockUI);
     ghosts.add(actor);
 
+    actor.ease({ opacity: 0, duration: fadeMs, mode: Clutter.AnimationMode.EASE_IN_QUAD });
     actor.ease({
-        opacity: 0,
         scale_x: scale * EXIT_END_SCALE,
         scale_y: scale * EXIT_END_SCALE,
         translation_x: edgeX * EDGE_DRIFT_PX,
@@ -235,6 +239,11 @@ function playSlide(actor, dockActor, oldSlot, shiftX, shiftY) {
     const dy = oldSlot.y - newSlot.y + shiftY;
     if (Math.abs(dx) < MIN_MOVE_PX && Math.abs(dy) < MIN_MOVE_PX) return false;
 
+    slideBack(actor, dx, dy);
+    return true;
+}
+
+export function slideBack(actor, dx, dy) {
     actor.remove_transition('translation-x');
     actor.remove_transition('translation-y');
     actor.translation_x = dx;
@@ -245,10 +254,9 @@ function playSlide(actor, dockActor, oldSlot, shiftX, shiftY) {
         duration: MOVE_MS,
         mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
     });
-    return true;
 }
 
-function resumePose(actor, pose, dockPos) {
+export function resumePose(actor, pose, dockPos) {
     if (pose.opacity === 255 && pose.scale_x === 1 && pose.scale_y === 1) return;
 
     setEdgePivot(actor, dockPos);
@@ -263,18 +271,19 @@ function resumePose(actor, pose, dockPos) {
     });
 }
 
-function playEnter(actor, dockPos) {
+export function playEnter(actor, dockPos, startOpacity = 0, delay = 0) {
     const [edgeX, edgeY] = towardDockEdge(dockPos);
 
     actor.remove_all_transitions();
     setEdgePivot(actor, dockPos);
-    actor.opacity = 0;
+    actor.opacity = startOpacity;
     actor.set_scale(ENTER_START_SCALE, ENTER_START_SCALE);
     actor.translation_x = edgeX * EDGE_DRIFT_PX;
     actor.translation_y = edgeY * EDGE_DRIFT_PX;
 
     actor.ease({
         opacity: 255,
+        delay,
         duration: ENTER_FADE_MS,
         mode: Clutter.AnimationMode.EASE_OUT_QUAD,
     });
@@ -283,6 +292,7 @@ function playEnter(actor, dockPos) {
         scale_y: 1.0,
         translation_x: 0,
         translation_y: 0,
+        delay,
         duration: ENTER_MS,
         mode: Clutter.AnimationMode.EASE_OUT_BACK,
     });
@@ -308,7 +318,7 @@ function playIndicatorPop(actor, dockUI) {
     });
 }
 
-function playBackgroundResize(dockUI, oldRect, shiftX, shiftY) {
+export function playBackgroundResize(dockUI, oldRect, shiftX, shiftY) {
     const bg = dockUI.bgActor;
     const newRect = baseBackgroundRect(bg);
     if (!oldRect || !newRect || bg._isMagResetting) return false;
@@ -348,7 +358,7 @@ function playPendingAttention(dockUI) {
     return false;
 }
 
-function playSquashStretch(actor) {
+export function playSquashStretch(actor) {
     const step = ATTENTION_MS / 4;
     actor.ease({
         scale_x: 1.14,
@@ -370,7 +380,7 @@ function playSquashStretch(actor) {
     });
 }
 
-function holdMagnifier(dockUI, isAnimating) {
+export function holdMagnifier(dockUI, isAnimating) {
     if (dockUI._transitionHoldId) {
         dockUI.registry.remove(dockUI._transitionHoldId);
         dockUI._transitionHoldId = null;
@@ -392,9 +402,5 @@ export function cancelDockTransitions(dockUI) {
         dockUI.registry.remove(dockUI._transitionHoldId);
         dockUI._transitionHoldId = null;
     }
-    for (const ghost of [...ghostSet(dockUI)]) {
-        ghost.remove_all_transitions();
-        ghost.destroy();
-    }
-    if (dockUI._exitGhosts) dockUI._exitGhosts.clear();
+    for (const ghost of [...ghostSet(dockUI)]) ghost.remove_all_transitions();
 }

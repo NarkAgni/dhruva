@@ -22,10 +22,21 @@ import GObject from 'gi://GObject';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { ExtensionState } from 'resource:///org/gnome/shell/misc/extensionUtils.js';
 
 
 export const CHILD_ADDED_SIGNAL = GObject.signal_lookup('child-added', Clutter.Actor.$gtype) ? 'child-added' : 'actor-added';
 export const CHILD_REMOVED_SIGNAL = GObject.signal_lookup('child-removed', Clutter.Actor.$gtype) ? 'child-removed' : 'actor-removed';
+const DEACTIVATING_STATE = ExtensionState.DEACTIVATING || ExtensionState.DISABLING;
+
+export function isExtensionDeactivating(extension) {
+    return extension.state === DEACTIVATING_STATE;
+}
+
+export function isAnotherExtensionDeactivating(ownUuid) {
+    const manager = Main.extensionManager;
+    return manager.getUuids().some(uuid => uuid !== ownUuid && isExtensionDeactivating(manager.lookup(uuid)));
+}
 
 export function getCursorTracker() {
     return global.backend.get_cursor_tracker
