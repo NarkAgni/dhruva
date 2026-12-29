@@ -1,3 +1,13 @@
+## [5.3.3] - 29-12-2026
+
+### Improved
+* **Smooth Dynamic Panel:** When an extension is turned on or off, its icon now fades in or out while the panel, dock icons, quick settings and clock slide together. Before, the panel jumped to its new size in one step.
+
+### Fixed
+* **Dock Blinking:** Turning off an extension could make the whole dock blink. It now stays in place.
+* **Open Extension Menus:** A change in one extension no longer rebuilds the icons of all the others, so an open menu stays open.
+* **Icons on the Left Side:** A new extension icon on the left side of the panel now gets its own space.
+
 ## [5.3.2] - 29-12-2026
 
 ### New
