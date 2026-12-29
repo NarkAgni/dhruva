@@ -184,8 +184,19 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     }
 
     const dotSize = isVerticalDock ? dh : dw;
-    const maxDots = Math.max(1, Math.floor((iconSize + 4) / (dotSize + 4)));
+    let spacing = 4;
+    const maxDots = Math.max(1, Math.floor((iconSize + spacing) / (dotSize + spacing)));
     const numDots = Settings.indicatorSingle ? 1 : Math.max(1, Math.min(count, maxDots));
+
+    // Keep the same window count on focus. Fit the pills into the available space.
+    if (indStyle === 'dot' && isFocused) {
+        const target = Math.round(dotSize * 2.5);
+        const gaps = numDots - 1;
+        if (target * numDots + spacing * gaps > iconSize) spacing = 2;
+        const length = Math.min(target, Math.floor((iconSize - spacing * gaps) / numDots));
+        if (isVerticalDock) dh = length;
+        else dw = length;
+    }
 
     const dotBox = new St.BoxLayout({
         x_align: dotX,
@@ -202,7 +213,7 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     dotBox._baseTy = indProps.ty;
     dotBox.translation_x = indProps.tx;
     dotBox.translation_y = indProps.ty;
-    dotBox.set_style('spacing: 4px;');
+    dotBox.set_style(`spacing: ${spacing}px;`);
 
     const cleanStyle = stripIndicatorSize(indProps.style);
     for (let i = 0; i < numDots; i++) {
