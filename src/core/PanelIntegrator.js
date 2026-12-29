@@ -75,7 +75,7 @@ export default class PanelIntegrator {
             this.topBar = new TopBarManager();
             this.dateMenu = new DateMenuManager(this.dockUI);
             this.quickSettings = new QuickSettingsManager(this.dockUI);
-            this.trayManager = new TrayManager(this.dockUI.settings, () => this.refreshApplets());
+            this.trayManager = new TrayManager(this.dockUI.settings);
             this.extensionApplets = new ExtensionAppletsManager(this, this.trayManager);
             this.notifications = new NotificationBannerManager(this.dockUI);
         }

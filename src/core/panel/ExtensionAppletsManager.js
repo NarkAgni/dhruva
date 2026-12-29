@@ -25,6 +25,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
+import { TRAY_KEYS, mergeOrder } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { isActorAlive, setBoxVertical } from '../Utils.js';
@@ -52,16 +53,6 @@ const ARROW_SIDES = {
     RIGHT: St.Side.RIGHT,
 };
 
-function mergeOrder(previous, current) {
-    const merged = [...current];
-    previous.forEach((name, index) => {
-        if (merged.includes(name)) return;
-        const anchor = previous.slice(0, index).reverse().find(other => merged.includes(other));
-        merged.splice(merged.indexOf(anchor) + 1, 0, name);
-    });
-    return merged;
-}
-
 export default class ExtensionAppletsManager {
     constructor(panelIntegrator, trayManager) {
         this.panelIntegrator = panelIntegrator;
@@ -87,6 +78,9 @@ export default class ExtensionAppletsManager {
             if (isExtensionDeactivating(extension)) this._syncBeforeRedraw();
             else this._queueResync();
         }, this);
+
+        const trayHandlers = TRAY_KEYS.flatMap(key => [`changed::${key}`, () => this._syncBeforeRedraw()]);
+        this.dockUI.settings.connectObject(...trayHandlers, this);
     }
 
     createBox(isVertical) {
@@ -214,20 +208,26 @@ export default class ExtensionAppletsManager {
     }
 
     _toggleTray() {
-        if (this._trayMenu) {
-            this._closeTray();
+        if (this._isTrayOpen) {
+            this._trayMenu.hide();
             return;
         }
-        this._trayMenu = new TrayMenu(this.panelIntegrator, this.trayManager, this._arrowButton, () => {
-            this._trayMenu = null;
-            if (this._arrowButton) this._setTrayOpen(false);
+        this._finishTray();
+        this._trayMenu = new TrayMenu({
+            dockUI: this.dockUI,
+            trayManager: this.trayManager,
+            sourceBtn: this._arrowButton,
+            onHide: () => this._setTrayOpen(false),
+            onGone: () => {
+                this._trayMenu = null;
+            },
         });
         this._trayMenu.show(this.dockUI.dockPosition);
         this._setTrayOpen(true);
     }
 
-    _closeTray() {
-        if (this._trayMenu) this._trayMenu.hide();
+    _finishTray() {
+        if (this._trayMenu) this._trayMenu.finish();
     }
 
     _collectApplets() {
@@ -353,9 +353,12 @@ export default class ExtensionAppletsManager {
 
     refresh() {
         if (!isActorAlive(this.box)) return;
-        this._closeTray();
         this._reorder.cancel();
+        if (this._isTrayOpen) this._trayMenu.releaseMissing();
+        else this._finishTray();
         this._populate();
+        if (!this._arrowButton.get_parent()) this._finishTray();
+        else if (this._isTrayOpen) this._trayMenu.refresh();
         this.dockUI.syncPanelSpace();
     }
 
@@ -421,7 +424,7 @@ export default class ExtensionAppletsManager {
         this._scene = null;
         for (const panelBox of getPanelBoxes()) panelBox.disconnectObject(this);
         this._unwatchIndicators();
-        this._closeTray();
+        this._finishTray();
         this._reorder.release();
         this._releaseApplets();
 
@@ -446,6 +449,7 @@ export default class ExtensionAppletsManager {
     destroy() {
         this.restore();
         Main.extensionManager.disconnectObject(this);
+        this.dockUI.settings.disconnectObject(this);
         if (this.timers) {
             this.timers.destroy();
             this.timers = null;

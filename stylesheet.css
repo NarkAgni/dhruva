@@ -423,6 +423,7 @@
 .dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 8.25pt; padding: 6px 4px; }
 .dhruva-tray-footer { spacing: 8px; margin-top: 2px; }
 .dhruva-tray-note { font-size: 7.5pt; color: rgba(255, 255, 255, 0.45); }
+.dhruva-tray-content { spacing: 8px; }
 .dhruva-tray-panel { spacing: 8px; background-color: transparent; border: none; box-shadow: none; }
 
 /* ==================== Overflow menu ==================== */

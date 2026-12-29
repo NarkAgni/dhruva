@@ -21,7 +21,6 @@ import St from 'gi://St';
 import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { Settings } from '../../core/SettingsManager.js';
 import { getIndicatorProps } from '../dock/DockRenderer.js';
@@ -29,40 +28,19 @@ import { dropAppId, dropDelegate } from './FolderMenuStyle.js';
 import { createIndicatorBox } from '../dock/DockButtonBase.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
+import { centerOf, createScroller, flyClone, growIn, isSameOrder, moveInOrder, moveToSlot, scrollAdjustment, setScrollFade, shrinkOut } from '../shared/GridMotion.js';
 
 
 const COLUMNS = 5;
 const CELL_PADDING = 12;
 const CELL_GAP = 8;
-const MOVE_MS = 220;
-const ENTER_MS = 260;
-const EXIT_MS = 160;
-const FLIGHT_MS = 220;
-const SMALL_SCALE = 0.3;
 const MENU_MARGIN = 20;
 const SCROLL_EDGE = 28;
 const SCROLL_STEP = 14;
-const SCROLL_FADE = 24;
 
 const CELL_IDLE = 'border-radius: 10px; background-color: transparent; transition-duration: 120ms;';
 const CELL_HOVER = 'border-radius: 10px; background-color: rgba(255,255,255,0.15); transition-duration: 120ms;';
 
-
-function isSameOrder(a, b) {
-    return a.length === b.length && a.every((id, i) => id === b[i]);
-}
-
-function moveInOrder(order, appId, index) {
-    const next = order.filter(id => id !== appId);
-    next.splice(index, 0, appId);
-    return next;
-}
-
-function centerOf(actor) {
-    const [x, y] = actor.get_transformed_position();
-    const [width, height] = actor.get_transformed_size();
-    return { x: x + width / 2, y: y + height / 2 };
-}
 
 export class FolderGrid {
     constructor(folderMenu) {
@@ -87,12 +65,7 @@ export class FolderGrid {
         setBoxVertical(viewport, true);
         viewport.add_child(this._grid);
 
-        this.actor = new St.ScrollView({
-            x_align: Clutter.ActorAlign.CENTER,
-            hscrollbar_policy: St.PolicyType.NEVER,
-            vscrollbar_policy: St.PolicyType.EXTERNAL
-        });
-        this.actor.add_child(viewport);
+        this.actor = createScroller(viewport);
 
         this._monitor = {
             dragMotion: event => this._onDragMotion(event),
@@ -170,10 +143,9 @@ export class FolderGrid {
         const rows = Math.max(1, Math.ceil(count / COLUMNS));
         const width = columns * this._pitch - (this._pitch - this._cell);
         const height = rows * this._pitch - (this._pitch - this._cell);
-        const isScrollable = height > this._maxHeight;
 
         this._grid.set_size(width, height);
-        this.actor.style = isScrollable ? `-st-vfade-offset: ${SCROLL_FADE}px;` : '';
+        setScrollFade(this.actor, height > this._maxHeight);
         this.actor.set_height(Math.max(this._cell, Math.min(height, this._maxHeight)));
 
         const shift = this._width === 0 ? 0 : (width - this._width) / 2;
@@ -184,41 +156,15 @@ export class FolderGrid {
     _arrange(order, count) {
         const shift = this._resize(count);
         order.forEach((appId, index) => {
-            if (appId !== null) this._moveItem(this._items.get(appId), this._slot(index), shift);
+            if (appId !== null) moveToSlot(this._items.get(appId), this._slot(index), shift);
         });
-    }
-
-    _moveItem(btn, slot, shift) {
-        const from = btn._slot;
-        btn._slot = slot;
-        if (!from) {
-            btn.set_position(slot.x, slot.y);
-            return;
-        }
-
-        const dx = from.x - slot.x + shift;
-        const dy = from.y - slot.y;
-        if (dx === 0 && dy === 0) return;
-
-        const startX = btn.translation_x + dx;
-        const startY = btn.translation_y + dy;
-        btn.remove_transition('translation-x');
-        btn.remove_transition('translation-y');
-        btn.set_position(slot.x, slot.y);
-        btn.translation_x = startX;
-        btn.translation_y = startY;
-        btn.ease({ translation_x: 0, translation_y: 0, duration: MOVE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
     }
 
     _addItem(appId, isAnimated) {
         const btn = this._buildItem(this._appSystem.lookup_app(appId));
         this._items.set(appId, btn);
         this._grid.add_child(btn);
-        if (!isAnimated || (this._incoming && this._incoming.appId === appId)) return;
-
-        btn.opacity = 0;
-        btn.set_scale(SMALL_SCALE, SMALL_SCALE);
-        btn.ease({ opacity: 255, scale_x: 1, scale_y: 1, duration: ENTER_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+        if (isAnimated && !(this._incoming && this._incoming.appId === appId)) growIn(btn);
     }
 
     _removeItem(appId, btn) {
@@ -226,19 +172,8 @@ export class FolderGrid {
         btn.disconnectObject(this);
         btn._draggable.disconnectObject(this);
         btn.reactive = false;
-        if (btn.opacity === 0) {
-            btn.destroy();
-            return;
-        }
-
-        btn.ease({
-            opacity: 0,
-            scale_x: SMALL_SCALE,
-            scale_y: SMALL_SCALE,
-            duration: EXIT_MS,
-            mode: Clutter.AnimationMode.EASE_IN_QUAD,
-            onStopped: () => btn.destroy()
-        });
+        if (btn.opacity === 0) btn.destroy();
+        else shrinkOut(btn);
     }
 
     _buildItem(app) {
@@ -357,15 +292,11 @@ export class FolderGrid {
         return Math.min(count - 1, row * COLUMNS + column);
     }
 
-    _scrollAdjustment() {
-        return this.actor.vadjustment || this.actor.get_vscroll_bar().get_adjustment();
-    }
-
     _scrollNearEdge(y) {
         const [, top] = this.actor.get_transformed_position();
         const [, height] = this.actor.get_transformed_size();
         const edge = SCROLL_EDGE * Settings.uiScale;
-        const adjustment = this._scrollAdjustment();
+        const adjustment = scrollAdjustment(this.actor);
         if (y < top + edge) adjustment.value -= SCROLL_STEP;
         else if (y > top + height - edge) adjustment.value += SCROLL_STEP;
     }
@@ -458,23 +389,13 @@ export class FolderGrid {
 
     _land(btn, from) {
         const [gridX, gridY] = this._grid.get_transformed_position();
-        const half = this._iconSize / 2;
         const clone = this._cloneIcon(btn);
-        clone.set_position(from.x - half, from.y - half);
-        Main.layoutManager.uiGroup.add_child(clone);
+        const target = { x: gridX + btn._slot.x + this._cell / 2, y: gridY + btn._slot.y + this._cell / 2 };
         this._flights.add(clone);
-
         btn.opacity = 0;
-        clone.ease({
-            x: gridX + btn._slot.x + this._cell / 2 - half,
-            y: gridY + btn._slot.y + this._cell / 2 - half,
-            duration: FLIGHT_MS,
-            mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
-            onStopped: () => {
-                this._flights.delete(clone);
-                clone.destroy();
-                if (isActorAlive(btn)) btn.opacity = 255;
-            }
+        flyClone(clone, from, target, () => {
+            this._flights.delete(clone);
+            if (isActorAlive(btn)) btn.opacity = 255;
         });
     }
 
