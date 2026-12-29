@@ -407,7 +407,8 @@ export class DockOverflowMenu {
                 getIndicatorProps(this._dockUI, app),
                 count,
                 iconSize,
-                item.isFocused
+                item.isFocused,
+                item.windows
             );
             indicator.y_align = Clutter.ActorAlign.END;
             iconStack.add_child(indicator);

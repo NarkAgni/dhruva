@@ -246,12 +246,14 @@ function _computeDesiredState(dockUI) {
         if (isIsolated && activeWindows.length === 0) isRunning = false;
         if (dockUI.ignoredAppIds.has(appId)) isRunning = false;
 
+        const isFocused = activeWindows.includes(focusWin);
         const appItem = {
             key: appId,
             type: 'app',
             entity: app,
             isRunning,
-            isFocused: activeWindows.some(w => w === focusWin),
+            isFocused,
+            focusedSequence: isFocused ? focusWin.get_stable_sequence() : null,
             windowCount: activeWindows.length,
             windows: activeWindows,
         };
@@ -614,9 +616,9 @@ export function syncRunningStates(dockUI, force = false) {
         if (!meta || !isActorAlive(meta.actor) || !meta.actor._updateRunningState) continue;
 
         if (item.type === 'app') {
-            if (!force && meta.isRunning === item.isRunning && meta.isFocused === item.isFocused && meta.windowCount === item.windowCount) continue;
+            if (!force && meta.isRunning === item.isRunning && meta.focusedSequence === item.focusedSequence && meta.windowCount === item.windowCount) continue;
             meta.isRunning = item.isRunning;
-            meta.isFocused = item.isFocused;
+            meta.focusedSequence = item.focusedSequence;
             meta.windowCount = item.windowCount;
             meta.actor._updateRunningState(item.isRunning, item.windows, item.isFocused);
         } else if (item.type === 'folder' || item.type === 'module') {
@@ -869,7 +871,7 @@ function _renderDockFull(dockUI, transition) {
             type: item.type,
             entity: item.entity,
             isRunning: item.isRunning,
-            isFocused: item.isFocused,
+            focusedSequence: item.focusedSequence,
             windowCount: item.windowCount,
         });
     }

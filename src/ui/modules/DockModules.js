@@ -259,7 +259,8 @@ export function buildModules(dockUI, iconSize) {
                 indProps,
                 count,
                 iconSize,
-                isFocused
+                isFocused,
+                activeWins
             );
             appBox.add_child(dotBox);
         }
