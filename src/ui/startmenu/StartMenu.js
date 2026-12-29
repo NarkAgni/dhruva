@@ -60,6 +60,8 @@ const NAV_DIRECTIONS = new Map([
     [Clutter.KEY_Tab, St.DirectionType.TAB_FORWARD],
     [Clutter.KEY_ISO_Left_Tab, St.DirectionType.TAB_BACKWARD],
 ]);
+const SHORTCUT_MODIFIERS = Clutter.ModifierType.CONTROL_MASK | Clutter.ModifierType.MOD1_MASK | Clutter.ModifierType.SUPER_MASK;
+const SPACE_CODE = 32;
 const OPEN_MS = 200;
 const OPEN_FADE_MS = 120;
 const CLOSE_MS = 150;
@@ -121,6 +123,12 @@ function clampUnit(value) {
     return Math.max(0, Math.min(1, value));
 }
 
+
+function isTypingEvent(event) {
+    if ((event.get_state() & SHORTCUT_MODIFIERS) !== 0) return false;
+    const symbol = event.get_key_symbol();
+    return symbol === Clutter.KEY_BackSpace || Clutter.keysym_to_unicode(symbol) > SPACE_CODE;
+}
 
 function navDirection(event) {
     const symbol = event.get_key_symbol();
@@ -271,11 +279,22 @@ export class StartMenu {
     }
 
     _onOverlayKeyPress(event) {
-        if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
+        if (event.get_key_symbol() !== Clutter.KEY_Escape) {
+            if (this._overlayBox() || !isTypingEvent(event)) return Clutter.EVENT_PROPAGATE;
+            this.focusSearch();
+            this._typeKey(event.get_key_symbol());
+            return Clutter.EVENT_STOP;
+        }
         if (this._isContextOpen) this.hideContextMenu();
         else if (this._folder.isOpen) this._folder.hide();
         else this.close();
         return Clutter.EVENT_STOP;
+    }
+
+    _typeKey(symbol) {
+        const text = this._entry.clutter_text;
+        if (symbol === Clutter.KEY_BackSpace) text.delete_chars(1);
+        else text.insert_unichar(String.fromCodePoint(Clutter.keysym_to_unicode(symbol)));
     }
 
     _maxContentHeight(strokeWidth) {
@@ -1102,7 +1121,7 @@ export class StartMenu {
         global.focus_manager.remove_group(this._box);
         this._box.disconnectObject(this);
         this._overlay.disconnectObject(this);
-        this._box.get_allocation_box();
+        if (this._hasPainted) this._box.get_allocation_box();
         this._overlay.destroy();
         this._overlay = null;
         this._box = null;

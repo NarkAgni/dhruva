@@ -95,7 +95,7 @@ function isoToUnix(value) {
     return date ? date.to_unix() : 0;
 }
 
-function entryFromInfo(file, info, time) {
+function entryFromInfo(file, info, time, gicon = info.get_icon()) {
     const parent = file.get_parent();
     const home = GLib.get_home_dir();
     const path = file.get_path();
@@ -105,7 +105,7 @@ function entryFromInfo(file, info, time) {
         uri: file.get_uri(),
         name: info.get_display_name(),
         preparedName: prepare(info.get_display_name()),
-        gicon: info.get_icon(),
+        gicon,
         contentType: info.get_content_type() || '',
         thumbnail: info.get_attribute_byte_string('thumbnail::path'),
         isDirectory: info.get_file_type() === Gio.FileType.DIRECTORY,
@@ -172,6 +172,7 @@ export class StartMenuData {
         this._cancellable = new Gio.Cancellable();
         this._recentFiles = [];
         this._indexedFiles = [];
+        this._typeIcons = new Map();
         this._indexPromise = null;
         this._indexTime = 0;
         this._settingsPanels = null;
@@ -264,6 +265,13 @@ export class StartMenuData {
         return this._recentFiles;
     }
 
+    _sharedIcon(info) {
+        const type = info.get_content_type();
+        if (info.get_file_type() === Gio.FileType.DIRECTORY || !type) return info.get_icon();
+        if (!this._typeIcons.has(type)) this._typeIcons.set(type, info.get_icon());
+        return this._typeIcons.get(type);
+    }
+
     async _scan(dir, depth, out) {
         let enumerator;
         try {
@@ -287,7 +295,7 @@ export class StartMenuData {
                 if (name.startsWith('.') || SKIPPED_DIRS.includes(name)) continue;
                 if (info.get_file_type() === Gio.FileType.SYMBOLIC_LINK) continue;
                 const child = dir.get_child(name);
-                const entry = entryFromInfo(child, info, 0);
+                const entry = entryFromInfo(child, info, 0, this._sharedIcon(info));
                 out.push(entry);
                 if (entry.isDirectory && depth > 0 && !info.get_is_symlink()) subdirs.push(child);
             }
@@ -627,6 +635,7 @@ export class StartMenuData {
         this._cancellable.cancel();
         this._recentFiles = [];
         this._indexedFiles = [];
+        this._typeIcons.clear();
         this._indexPromise = null;
         this._settingsPanels = null;
         this._trackerPromise = null;

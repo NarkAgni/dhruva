@@ -19,11 +19,13 @@
 
 const OPERATOR_ALIASES = { '×': '*', '÷': '/', '−': '-', ',': '.' };
 const TOKEN_PATTERN = /\s*(\d+\.?\d*|\.\d+|[-+*/%^()])/y;
+const GROUPED_NUMBER = /(?<![\d.,])[1-9]\d{0,2}(?:,\d{2,3})*,\d{3}(?![\d,])/g;
+const DATE_PATTERN = /^\d{4}-\d{1,2}-\d{1,2}$/;
 const MAX_PRECISION = 12;
 
 
 function tokenize(text) {
-    const source = text.replace(/[×÷−,]/g, char => OPERATOR_ALIASES[char]).trim();
+    const source = text.replace(GROUPED_NUMBER, number => number.replaceAll(',', '')).replace(/[×÷−,]/g, char => OPERATOR_ALIASES[char]).trim();
     const tokens = [];
     TOKEN_PATTERN.lastIndex = 0;
     while (TOKEN_PATTERN.lastIndex < source.length) {
@@ -58,10 +60,22 @@ class Parser {
     expression() {
         let value = this._term();
         for (;;) {
-            if (this._take('+')) value += this._term();
-            else if (this._take('-')) value -= this._term();
+            if (this._take('+')) value += this._addend(value);
+            else if (this._take('-')) value -= this._addend(value);
             else return value;
         }
+    }
+
+    _addend(base) {
+        const start = this._index;
+        const value = this._term();
+        const isPercent = this._index === start + 2 && this._tokens[start + 1] === '%';
+        return isPercent ? base * value : value;
+    }
+
+    _isPercentSign() {
+        const next = this._tokens[this._index + 1];
+        return this._peek() === '%' && (next === undefined || /^[-+*/^)]/.test(next));
     }
 
     _term() {
@@ -69,7 +83,7 @@ class Parser {
         for (;;) {
             if (this._take('*')) value *= this._unary();
             else if (this._take('/')) value /= this._unary();
-            else if (this._take('%')) value %= this._unary();
+            else if (!this._isPercentSign() && this._take('%')) value %= this._unary();
             else return value;
         }
     }
@@ -81,7 +95,11 @@ class Parser {
     }
 
     _power() {
-        const base = this._primary();
+        let base = this._primary();
+        if (this._isPercentSign()) {
+            this._index++;
+            base /= 100;
+        }
         return this._take('^') ? base ** this._unary() : base;
     }
 
@@ -101,7 +119,7 @@ class Parser {
 
 export function evaluate(text) {
     const tokens = tokenize(text.startsWith('=') ? text.slice(1) : text);
-    if (!tokens || tokens.length < 2 || !tokens.slice(1).some(token => /^[-+*/%^]$/.test(token))) return null;
+    if (DATE_PATTERN.test(text) || !tokens || tokens.length < 2 || !tokens.slice(1).some(token => /^[-+*/%^]$/.test(token))) return null;
 
     try {
         const parser = new Parser(tokens);
