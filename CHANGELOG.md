@@ -1,3 +1,12 @@
+## [5.3.10] - 29-12-2026
+
+### Fixed
+* **Fast Minimize and Restore:** A window that was minimized and restored quickly and then closed stayed in memory. It is now released.
+* **Turning Dhruva Off During an Effect:** Windows minimized later could stay visible. They now hide as usual.
+* **Minimize from a Preview:** The effect was almost invisible. It now plays normally.
+* **Window Previews:** The card of a closed window is removed, and moving quickly between previews no longer shows the wrong window.
+* **Maximize from a Preview:** The button now supports GNOME 45 to 48.
+
 ## [5.3.9] - 29-12-2026
 
 ### Improved
