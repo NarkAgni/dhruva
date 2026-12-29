@@ -1,3 +1,13 @@
+## [5.3.9] - 29-12-2026
+
+### Improved
+* **Calculator:** Percentages such as 50% and 200+10% now work, and dates are no longer treated as sums.
+
+### Fixed
+* **Thousands Separators:** 1,000+1 gave 2 in the start menu calculator. It now gives 1,001.
+* **Search Results:** The list stayed scrolled down after typing something new, which hid the best match. It now returns to the top.
+* **Typing After Arrow Keys:** Letters typed while a result was selected were lost. They now go to the search box.
+
 ## [5.3.8] - 29-12-2026
 
 ### Improved
