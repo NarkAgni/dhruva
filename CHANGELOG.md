@@ -1,3 +1,11 @@
+## [5.3.2] - 29-12-2026
+
+### New
+* **Five New Languages:** Dhruva is now available in Spanish, German, French, Brazilian Portuguese and Simplified Chinese.
+
+### Improved
+* **Hindi and Russian:** Both were only partly translated. Every text is now covered.
+
 ## [5.3.1] - 29-12-2026
 
 ### Fixed
