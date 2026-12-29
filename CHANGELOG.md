@@ -1,3 +1,14 @@
+## [5.3.6] - 29-12-2026
+
+### Improved
+* **Smooth Tray:** The tray opens out of its arrow, makes room while you drag an icon and scrolls when there are many icons. Escape closes it.
+
+### Fixed
+* **Show on Panel:** Changing this in Manage closed the tray. It now stays open and the row moves to its new group.
+* **Tray Closing by Itself:** The tray no longer disappears when an extension is turned on or off while it is open.
+* **Click After a Cancelled Drag:** The next click on that icon was ignored. It works now.
+* **Tidy Up Tray:** The button in the settings now updates the tray right away.
+
 ## [5.3.5] - 29-12-2026
 
 ### Improved
