@@ -1,3 +1,9 @@
+## [5.3.13] - 29-12-2026
+
+### Fixed
+* **Dhruva Not Loading:** The source of versions 5.3.8 to 5.3.12 was missing one part of a change, so the extension could not start. It is complete now.
+* **Presets Page:** The page now also fits in a small settings window.
+
 ## [5.3.12] - 29-12-2026
 
 ### Fixed
