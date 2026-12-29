@@ -25,10 +25,10 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
-import { TRAY_KEYS, mergeOrder } from './TrayManager.js';
+import { TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
-import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox, isExtensionDeactivating } from '../Compat.js';
