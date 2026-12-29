@@ -1,3 +1,12 @@
+## [5.3.4] - 29-12-2026
+
+### Improved
+* **Drag Extension Icons:** Extension icons in the panel can be moved by simply dragging them, without holding Ctrl. Neighbours slide out of the way and the icon stays inside the panel. A normal click still opens the menu.
+* **Icon Order:** An extension that was turned off returns to its old place when it is turned on again.
+
+### Fixed
+* **Cut Off Extension Text:** The panel now grows when the text of an extension gets longer.
+
 ## [5.3.3] - 29-12-2026
 
 ### Improved
