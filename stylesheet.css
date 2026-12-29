@@ -676,3 +676,5 @@
     color: rgba(0, 0, 0, 0.85);
     text-shadow: none;
 }
+.dhruva-dark-text .dhruva-workspace-dot { background-color: rgba(0, 0, 0, 0.35); }
+.dhruva-dark-text .dhruva-workspace-dot.active { background-color: rgba(0, 0, 0, 0.85); }
