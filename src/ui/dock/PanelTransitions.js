@@ -170,6 +170,7 @@ export function playPanelScene(dockUI, scene) {
     const isVertical = isVerticalDock(dockUI);
     const mainAxis = isVertical ? 'y' : 'x';
     const removed = new Map(scene.items);
+    const dragged = panelIntegrator.draggedItem();
     let isAnimating = false;
 
     for (const { key, actor, side } of panelIntegrator.panelItems()) {
@@ -180,7 +181,12 @@ export function playPanelScene(dockUI, scene) {
             isAnimating = true;
             continue;
         }
-        if (slideFrom(actor, isVertical, old[mainAxis] - panelRect(dockUI, actor, side)[mainAxis])) isAnimating = true;
+        const distance = old[mainAxis] - panelRect(dockUI, actor, side)[mainAxis];
+        if (actor === dragged) {
+            actor[isVertical ? 'translation_y' : 'translation_x'] = distance;
+            continue;
+        }
+        if (slideFrom(actor, isVertical, distance)) isAnimating = true;
         if (!isSamePose(old.pose, visualPose(actor))) resumePose(actor, old.pose, dockPosition);
     }
 

@@ -75,6 +75,7 @@ function _closestByLayout(buttons, box, isVertical) {
 export function moveWithSlide(box, moved, index, isVertical) {
     const prop = isVertical ? 'translation_y' : 'translation_x';
     const transitionName = isVertical ? 'translation-y' : 'translation-x';
+    box.get_allocation_box();
     const children = box.get_children();
     const before = children.map(c => (isVertical ? c.y : c.x));
 

@@ -226,6 +226,7 @@ export function playDockTransition(dockUI, transition) {
     const canResizeBackground = canSlide && !dockUI.actor._isZoomActive;
     if (canResizeBackground && playBackgroundResize(dockUI, transition.bgRect, shiftX, shiftY)) isAnimating = true;
     if (playPendingAttention(dockUI)) isAnimating = true;
+    if (['translation-x', 'translation-y'].some(name => dockUI.boxActor.get_transition(name))) isAnimating = true;
 
     holdMagnifier(dockUI, isAnimating);
     resumeMagnifier(dockUI);

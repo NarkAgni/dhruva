@@ -171,16 +171,17 @@ export default class DockUI {
 
         this.checkPanelOverflow = debounce(() => syncOverflowWithPanel(this), PANEL_OVERFLOW_DEBOUNCE_MS);
         this.refreshIndicatorColors = debounce(() => syncRunningStates(this, true), INDICATOR_REFRESH_DEBOUNCE_MS);
+        this.slidePanelLayout = () => {
+            const scene = capturePanelScene(this);
+            this.updateLayout();
+            if (scene) playPanelScene(this, scene);
+            this.checkPanelOverflow();
+        };
         this.syncPanelSpace = () => {
             if (this._panelSyncLaterId) return;
             this._panelSyncLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
                 this._panelSyncLaterId = 0;
-                if (isActorAlive(this.actor)) {
-                    const scene = capturePanelScene(this);
-                    this.updateLayout();
-                    if (scene) playPanelScene(this, scene);
-                    this.checkPanelOverflow();
-                }
+                if (isActorAlive(this.actor)) this.slidePanelLayout();
                 return GLib.SOURCE_REMOVE;
             });
         };

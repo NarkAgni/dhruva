@@ -106,7 +106,7 @@ export default class PanelIntegrator {
             if (this.extensionApplets._isTrayOpen || this.extensionApplets._trayMenu) {
                 return true;
             }
-            if (this.extensionApplets._reorder && this.extensionApplets._reorder._drag) {
+            if (this.extensionApplets.draggedActor()) {
                 return true;
             }
         }
@@ -280,6 +280,10 @@ export default class PanelIntegrator {
         return this.isPanelHost ? this.trayManager.getTrayIndicators().map(item => item.name) : [];
     }
 
+    draggedItem() {
+        return this.isPanelHost ? this.extensionApplets.draggedActor() : null;
+    }
+
     panelItems() {
         const items = [{ key: '@workspaces', actor: this._overviewBtn, side: 'start' }];
         if (this.isPanelHost) {
@@ -298,8 +302,9 @@ export default class PanelIntegrator {
         if (!this.container || !isActorAlive(this.container)) return;
         const isVertical = this._isVertical();
 
+        const dragged = this.draggedItem();
         const center = (actor, depth = 0) => {
-            if (!isActorAlive(actor)) return;
+            if (!isActorAlive(actor) || actor === dragged) return;
 
             const crossAxis = isVertical
                 ? { x_align: Clutter.ActorAlign.CENTER, x_expand: false }

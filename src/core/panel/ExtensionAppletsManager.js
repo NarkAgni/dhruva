@@ -52,6 +52,16 @@ const ARROW_SIDES = {
     RIGHT: St.Side.RIGHT,
 };
 
+function mergeOrder(previous, current) {
+    const merged = [...current];
+    previous.forEach((name, index) => {
+        if (merged.includes(name)) return;
+        const anchor = previous.slice(0, index).reverse().find(other => merged.includes(other));
+        merged.splice(merged.indexOf(anchor) + 1, 0, name);
+    });
+    return merged;
+}
+
 export default class ExtensionAppletsManager {
     constructor(panelIntegrator, trayManager) {
         this.panelIntegrator = panelIntegrator;
@@ -67,6 +77,8 @@ export default class ExtensionAppletsManager {
         this._isTrayOpen = false;
         this._resyncId = 0;
         this._syncLaterId = 0;
+        this._sizeLaterId = 0;
+        this._naturalSize = 0;
         this._scene = null;
         this._snapshot = [];
         this._watchedIndicators = new Set();
@@ -102,6 +114,9 @@ export default class ExtensionAppletsManager {
                 this.dockUI.syncPanelSpace();
             }
         }, this);
+
+        for (const zone of [this.box, this.leftBox])
+            zone.connectObject('queue-relayout', () => this._queueSizeCheck(), this);
 
         this._arrowIcon = new St.Icon({
             icon_size: CFG.TRAY_ARROW_SIZE,
@@ -231,7 +246,8 @@ export default class ExtensionAppletsManager {
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
             .map(actor => names.get(actor))
             .filter(Boolean);
-        this.dockUI.settings.set_strv(ORDER_KEY, order);
+        const { settings } = this.dockUI;
+        settings.set_strv(ORDER_KEY, mergeOrder(settings.get_strv(ORDER_KEY), order));
     }
 
     panelItems() {
@@ -338,6 +354,7 @@ export default class ExtensionAppletsManager {
     refresh() {
         if (!isActorAlive(this.box)) return;
         this._closeTray();
+        this._reorder.cancel();
         this._populate();
         this.dockUI.syncPanelSpace();
     }
@@ -364,6 +381,25 @@ export default class ExtensionAppletsManager {
         });
     }
 
+    _queueSizeCheck() {
+        if (this._sizeLaterId) return;
+        this._sizeLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._sizeLaterId = 0;
+            const isVertical = this.panelIntegrator._isVertical();
+            const [start, end] = [this.leftBox, this.box]
+                .map(zone => (isVertical ? zone.get_preferred_height(-1) : zone.get_preferred_width(-1))[1]);
+            if (start + end !== this._naturalSize) {
+                this._naturalSize = start + end;
+                this.dockUI.slidePanelLayout();
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    draggedActor() {
+        return this._reorder.draggedActor();
+    }
+
     pendingScene() {
         return this._scene;
     }
@@ -378,9 +414,9 @@ export default class ExtensionAppletsManager {
             this.timers.remove(this._resyncId);
             this._resyncId = 0;
         }
-        if (this._syncLaterId) {
-            global.compositor.get_laters().remove(this._syncLaterId);
-            this._syncLaterId = 0;
+        for (const id of ['_syncLaterId', '_sizeLaterId']) {
+            if (this[id]) global.compositor.get_laters().remove(this[id]);
+            this[id] = 0;
         }
         this._scene = null;
         for (const panelBox of getPanelBoxes()) panelBox.disconnectObject(this);
@@ -393,7 +429,10 @@ export default class ExtensionAppletsManager {
             this.box.disconnectObject(this);
             this.box.destroy();
         }
-        if (isActorAlive(this.leftBox)) this.leftBox.destroy();
+        if (isActorAlive(this.leftBox)) {
+            this.leftBox.disconnectObject(this);
+            this.leftBox.destroy();
+        }
         if (isActorAlive(this._arrowButton)) {
             this._arrowButton.disconnectObject(this);
             this._arrowButton.destroy();
