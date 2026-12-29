@@ -80,6 +80,16 @@ export function hasPointerBarriers() {
     );
 }
 
+export function isWindowMaximized(win) {
+    return win.is_maximized ? win.is_maximized() : win.get_maximized() === Meta.MaximizeFlags.BOTH;
+}
+
+export function toggleWindowMaximized(win) {
+    const flags = win.is_maximized ? [] : [Meta.MaximizeFlags.BOTH];
+    if (isWindowMaximized(win)) win.unmaximize(...flags);
+    else win.maximize(...flags);
+}
+
 export function isWindowHidden(win) {
     return Boolean(win.is_hidden && win.is_hidden());
 }

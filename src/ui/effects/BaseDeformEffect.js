@@ -44,6 +44,10 @@ export class BaseDeformEffect extends Clutter.DeformEffect {
         this._iconTracker = null;
     }
 
+    get isRestore() {
+        return this._isRestore;
+    }
+
     setIconTracker(tracker) {
         this._iconTracker = tracker;
     }
