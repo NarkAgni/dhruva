@@ -1,3 +1,8 @@
+## [5.3.7] - 29-12-2026
+
+### Improved
+* **Faster Start Menu:** The start menu opens in less than half the time. It is prepared after login and stays ready, instead of being built again on every click. Only the parts that changed are updated.
+
 ## [5.3.6] - 29-12-2026
 
 ### Improved
