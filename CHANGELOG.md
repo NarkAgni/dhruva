@@ -1,3 +1,17 @@
+## [5.3.5] - 29-12-2026
+
+### Improved
+* **Smooth Folders:** Dock folders grow out of their icon, close the same way and change size smoothly when apps are added or removed.
+* **Drop Where You Want:** An app dragged from a folder to the dock now lands where you drop it, not always next to the folder.
+
+### Fixed
+* **Custom Folder Image:** The folder closed as soon as the file chooser opened, so an image could not be picked. It works now.
+* **Dragging Into an Open Folder:** The folder closed when an app was dragged over it. It now stays open and makes room.
+* **Folder Order:** Escape cancels a drag without saving the new order, and apps can be reordered even when one in the folder is no longer installed.
+* **Large Folders:** A folder with many apps could cover the top bar. It now stays on the screen and scrolls.
+* **Reset Style:** The color and the sliders now also return to their defaults.
+* **Blur Left Behind:** With blur on, the blurred area could stay in place while a folder or menu moved with the dock. It now follows in every frame.
+
 ## [5.3.4] - 29-12-2026
 
 ### Improved
