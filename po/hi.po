@@ -3,23 +3,67 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dhruva Dock 3.1\n"
+"Project-Id-Version: Dhruva Dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 21:28+0530\n"
-"PO-Revision-Date: 2026-10-05 21:55+0530\n"
+"POT-Creation-Date: 2026-12-29 12:19+0530\n"
+"PO-Revision-Date: 2026-12-29 12:30+0530\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/core/FolderManager.js:111 src/ui/modules/SystemFoldersModule.js:77
-#: src/ui/DragDrop.js:146 src/ui/context-menu/AppContextMenu.js:148
-#: src/ui/context-menu/AppContextMenu.js:212
-#: src/ui/context-menu/AppContextMenu.js:316
-#: src/ui/folder-menu/FolderMenuBuilder.js:517
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/context-menu/AppContextMenu.js:53
+#: src/ui/DragDrop.js:219 src/ui/modules/SystemFoldersModule.js:89
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "नया फ़ोल्डर"
+
+#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
+msgid "Manage tray"
+msgstr "ट्रे प्रबंधित करें"
+
+#: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
+msgid "Tray"
+msgstr "ट्रे"
+
+#: src/core/panel/TrayMenu.js:226
+msgid "Done"
+msgstr "हो गया"
+
+#: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
+msgid "No icons in the tray"
+msgstr "ट्रे में कोई आइकन नहीं है"
+
+#: src/core/panel/TrayMenu.js:524
+msgid "In tray"
+msgstr "ट्रे में"
+
+#: src/core/panel/TrayMenu.js:528
+msgid "Show on panel"
+msgstr "पैनल पर दिखाएँ"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "On panel"
+msgstr "पैनल पर"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "Nothing on the panel"
+msgstr "पैनल पर कुछ नहीं है"
+
+#: src/core/panel/TrayMenu.js:533
+msgid "Move to tray"
+msgstr "ट्रे में ले जाएँ"
+
+#: src/core/panel/TrayMenu.js:540
+msgid "Wide applets get their own row in the tray"
+msgstr "चौड़े ऐपलेट को ट्रे में अपनी अलग पंक्ति मिलती है"
+
+#: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
+#: src/prefs/PanelPage.js:559
+msgid "Reset"
+msgstr "रीसेट करें"
 
 #: src/prefs/AboutPage.js:29
 msgid "About"
@@ -28,6 +72,11 @@ msgstr "परिचय"
 #: src/prefs/AboutPage.js:62
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "GNOME Shell के लिए एक सुंदर और अत्यधिक कस्टमाइज़ करने योग्य डॉक"
+
+#: src/prefs/AboutPage.js:67
+#, javascript-format
+msgid "Version %s"
+msgstr "संस्करण %s"
 
 #: src/prefs/AboutPage.js:78
 msgid "Links"
@@ -42,8 +91,8 @@ msgid "Credits"
 msgstr "क्रेडिट"
 
 #: src/prefs/AboutPage.js:111
-msgid "Author & Maintainer"
-msgstr "निर्माता एवं डेवलपर"
+msgid "Author &amp; Maintainer"
+msgstr "लेखक और अनुरक्षक"
 
 #: src/prefs/AboutPage.js:116
 msgid "Features"
@@ -52,1777 +101,2183 @@ msgstr "विशेषताएँ"
 #: src/prefs/AboutPage.js:117
 msgid ""
 "Per-app running indicators · Hover zoom magnification · Window minimize "
-"effects (Magic Lamp, Snake, Vortex & more) · Icon click animations (Bounce, "
-"Jelly, Heartbeat & 20+ styles) · Intelligent auto-hide with edge pressure "
-"reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode "
-"· Multi-monitor support · Custom folders, Trash, Desktop button & App Grid · "
-"Workspace isolation · Aero Peek window previews · Lock icons to prevent "
-"accidental reorder"
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge"
+" pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width "
+"dock mode · Multi-monitor support · Custom folders, Trash, Desktop button "
+"&amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons"
+" to prevent accidental reorder"
 msgstr ""
-"ऐप रनिंग इंडिकेटर · होवर ज़ूम आवर्धन · विंडो मिनिमाइज़ प्रभाव (मैजिक लैंप, स्नेक, वोर्टेक्स आदि) · "
-"आइकन क्लिक एनिमेशन (बाउंस, जेली, हार्टबीट और 20+ शैलियाँ) · एज प्रेशर रीवील के साथ इंटेलिजेंट ऑटो-हाइड · "
-"गिरगिट थीम (वॉलपेपर रंग मिलान) · फुल-विड्थ डॉक मोड · मल्टी-मॉनिटर समर्थन · कस्टम फ़ोल्डर्स, ट्रैश, "
-"डेस्कटॉप बटन और ऐप ग्रिड · वर्कस्पेस आइसोलेशन · एरो पीक विंडो पूर्वावलोकन · आइकन लॉक"
+"हर ऐप के चालू संकेतक · होवर पर ज़ूम · विंडो मिनिमाइज़ प्रभाव (मैजिक लैंप, "
+"स्नेक, भँवर और अन्य) · आइकन क्लिक एनिमेशन (बाउंस, जेली, हार्टबीट और 20+ "
+"शैलियाँ) · किनारे पर दबाव से खुलने वाला स्मार्ट ऑटो-हाइड · कैमेलियन थीम "
+"(वॉलपेपर से मिलते रंग) · पूरी चौड़ाई वाला डॉक मोड · एकाधिक मॉनिटर समर्थन · "
+"कस्टम फ़ोल्डर, ट्रैश, डेस्कटॉप बटन और ऐप ग्रिड · कार्यस्थान के अनुसार अलगाव ·"
+" Aero Peek विंडो पूर्वावलोकन · गलती से क्रम बदलने से रोकने के लिए आइकन लॉक"
 
-#: src/prefs/AboutPage.js:122
+#: src/prefs/AboutPage.js:125
 msgid "Disclaimer"
 msgstr "अस्वीकरण"
 
-#: src/prefs/AboutPage.js:123
+#: src/prefs/AboutPage.js:126
 msgid "Dhruva Dock is an independent open-source project."
 msgstr "ध्रुव डॉक एक स्वतंत्र ओपन-सोर्स प्रोजेक्ट है।"
 
-#: src/prefs/AboutPage.js:130
+#: src/prefs/AboutPage.js:133
 msgid "Support Development"
 msgstr "विकास में सहयोग करें"
 
-#: src/prefs/AboutPage.js:131
+#: src/prefs/AboutPage.js:134
 msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
 msgstr "यदि आपको ध्रुव पसंद है, तो एक कॉफ़ी भेंट करें या क्रिप्टो भेजें!"
 
-#: src/prefs/AboutPage.js:136
+#: src/prefs/AboutPage.js:139 src/prefs/HeaderBar.js:51
 msgid "Buy Me a Coffee"
 msgstr "बाय मी अ कॉफ़ी"
 
-#: src/prefs/AboutPage.js:166
-msgid "Copy"
-msgstr "कॉपी करें"
-
-#: src/prefs/AboutPage.js:166
-msgid "address"
-msgstr "पता"
-
-#: src/prefs/AboutPage.js:172
-msgid "address copied!"
-msgstr "पता कॉपी हो गया!"
-
-#: src/prefs/LayoutPage.js:31
-msgid "Layout"
-msgstr "लेआउट"
-
-#: src/prefs/LayoutPage.js:37
-msgid "Screen Placement"
-msgstr "स्क्रीन स्थिति"
-
-#: src/prefs/LayoutPage.js:38
-msgid "Where to place the dock on your display"
-msgstr "डॉक को अपनी स्क्रीन पर कहाँ रखना है"
-
-#: src/prefs/LayoutPage.js:42
-msgid "Screen Edge"
-msgstr "स्क्रीन का किनारा"
-
-#: src/prefs/LayoutPage.js:42
-msgid "Which edge to attach to"
-msgstr "डॉक को किस किनारे से जोड़ना है"
-
-#: src/prefs/LayoutPage.js:43
-msgid "Left"
-msgstr "बायाँ"
-
-#: src/prefs/LayoutPage.js:44
-msgid "Bottom"
-msgstr "नीचे"
-
-#: src/prefs/LayoutPage.js:45
-msgid "Top"
-msgstr "ऊपर"
-
-#: src/prefs/LayoutPage.js:46
-msgid "Right"
-msgstr "दायाँ"
-
-#: src/prefs/LayoutPage.js:55
-msgid "Monitor"
-msgstr "मॉनिटर"
-
-#: src/prefs/LayoutPage.js:57
+#: src/prefs/AboutPage.js:169
 #, javascript-format
-msgid "Primary Monitor (%s)"
-msgstr "प्राथमिक मॉनिटर (%s)"
+msgid "Copy %s address"
+msgstr "%s पता कॉपी करें"
 
-#: src/prefs/LayoutPage.js:65
-msgid "Preferred Monitor"
-msgstr "पसंदीदा मॉनिटर"
+#: src/prefs/AboutPage.js:175
+#, javascript-format
+msgid "%s address copied!"
+msgstr "%s पता कॉपी हो गया!"
 
-#: src/prefs/LayoutPage.js:66
-msgid "Choose display for the dock"
-msgstr "डॉक के लिए डिस्प्ले चुनें"
+#: src/prefs/AppearancePage.js:33
+msgid "Custom Color"
+msgstr "कस्टम रंग"
 
-#: src/prefs/LayoutPage.js:85
-msgid "Show on All Monitors"
-msgstr "सभी मॉनिटरों पर दिखाएँ"
+#: src/prefs/AppearancePage.js:34
+msgid "Wallpaper Color"
+msgstr "वॉलपेपर रंग"
 
-#: src/prefs/LayoutPage.js:85
-msgid "Display the dock on every connected screen"
-msgstr "डॉक को हर कनेक्टेड स्क्रीन पर प्रदर्शित करें"
+#: src/prefs/AppearancePage.js:35
+msgid "Carbon"
+msgstr "कार्बन"
 
-#: src/prefs/LayoutPage.js:86
-msgid "Isolate Monitors"
-msgstr "मॉनिटर्स अलग रखें"
+#: src/prefs/AppearancePage.js:36
+msgid "Nord"
+msgstr "नॉर्ड"
 
-#: src/prefs/LayoutPage.js:86
-msgid "Only show apps running on the current monitor"
-msgstr "केवल वर्तमान मॉनिटर पर चल रहे ऐप्स दिखाएँ"
+#: src/prefs/AppearancePage.js:37
+msgid "Catppuccin Mocha"
+msgstr "कैटपुचिन मोचा"
 
-#: src/prefs/LayoutPage.js:92
-msgid "Independent Dock Mode"
-msgstr "स्वतंत्र डॉक मोड"
+#: src/prefs/AppearancePage.js:38
+msgid "Gruvbox Dark"
+msgstr "ग्रूवबॉक्स डार्क"
 
-#: src/prefs/LayoutPage.js:93
-msgid "Use completely separate pinned apps and custom app launcher"
-msgstr "पूरी तरह से अलग पिन किए गए ऐप्स और कस्टम लॉन्चर का उपयोग करें"
+#: src/prefs/AppearancePage.js:39
+msgid "Ash Glass"
+msgstr "ऐश ग्लास"
 
-#: src/prefs/LayoutPage.js:99
-msgid "Toggle Shortcut"
-msgstr "टॉगल शॉर्टकट"
+#: src/prefs/AppearancePage.js:40
+msgid "Dracula"
+msgstr "ड्रैकुला"
 
-#: src/prefs/LayoutPage.js:100
-msgid "Keyboard shortcut to switch independent dock mode"
-msgstr "स्वतंत्र डॉक मोड चालू/बंद करने के लिए कीबोर्ड शॉर्टकट"
+#: src/prefs/AppearancePage.js:41
+msgid "Tokyo Night"
+msgstr "टोक्यो नाइट"
 
-#: src/prefs/LayoutPage.js:116 src/prefs/BlurPage.js:343
-#: src/prefs/BlurPage.js:407 src/prefs/ModulesPage.js:354
-#: src/prefs/BehaviorPage.js:83 src/prefs/BehaviorPage.js:114
-msgid "None"
-msgstr "कोई नहीं"
+#: src/prefs/AppearancePage.js:42
+msgid "Aurora"
+msgstr "अरोरा"
 
-#: src/prefs/LayoutPage.js:130
-msgid "Reset Shortcut"
-msgstr "शॉर्टकट रीसेट करें"
+#: src/prefs/AppearancePage.js:43
+msgid "Sunset"
+msgstr "सनसेट"
 
-#: src/prefs/LayoutPage.js:160
-msgid "Set Shortcut"
-msgstr "शॉर्टकट सेट करें"
+#: src/prefs/AppearancePage.js:44
+msgid "Slate Ocean"
+msgstr "स्लेट ओशन"
 
-#: src/prefs/LayoutPage.js:183
-msgid ""
-"Press keys combo (e.g. Super+Alt+I or Ctrl+Alt+D)\n"
-"(Esc to Cancel, Backspace to Clear)"
+#: src/prefs/AppearancePage.js:239
+msgid "Appearance"
+msgstr "दिखावट"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Your Dock"
+msgstr "आपका डॉक"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Changes show up here as you make them"
+msgstr "बदलाव करते ही यहाँ दिखते हैं"
+
+#: src/prefs/AppearancePage.js:251 src/prefs/AppearancePage.js:283
+#: src/prefs/BlurPage.js:312 src/prefs/BlurPage.js:357
+msgid "Background"
+msgstr "पृष्ठभूमि"
+
+#: src/prefs/AppearancePage.js:253
+msgid "Theme"
+msgstr "थीम"
+
+#: src/prefs/AppearancePage.js:253
+msgid "A ready palette, or your own colours"
+msgstr "तैयार रंग-पटल, या आपके अपने रंग"
+
+#: src/prefs/AppearancePage.js:256
+msgid "Matching your wallpaper"
+msgstr "आपके वॉलपेपर से मेल"
+
+#: src/prefs/AppearancePage.js:257
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "डॉक और संकेतक के रंग मौजूदा वॉलपेपर के अनुसार बदलते हैं"
+
+#: src/prefs/AppearancePage.js:265 src/prefs/AppearancePage.js:314
+#: src/prefs/AppearancePage.js:332 src/prefs/AppearancePage.js:358
+msgid "Colour"
+msgstr "रंग"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Gradient"
+msgstr "ग्रेडिएंट"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Blend into a second colour"
+msgstr "दूसरे रंग में घुलता है"
+
+#: src/prefs/AppearancePage.js:267
+msgid "Second Colour"
+msgstr "दूसरा रंग"
+
+#: src/prefs/AppearancePage.js:268
+msgid "Direction"
+msgstr "दिशा"
+
+#: src/prefs/AppearancePage.js:269
+msgid "Vertical"
+msgstr "लंबवत (Vertical)"
+
+#: src/prefs/AppearancePage.js:270
+msgid "Horizontal"
+msgstr "क्षैतिज (Horizontal)"
+
+#: src/prefs/AppearancePage.js:272 src/prefs/AppearancePage.js:359
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+#: src/prefs/AppearancePage.js:272
+msgid "Background opacity of dock and panel"
+msgstr "डॉक और पैनल की पृष्ठभूमि की अपारदर्शिता"
+
+#: src/prefs/AppearancePage.js:273
+msgid "Menu &amp; Popup Opacity"
+msgstr "मेनू और पॉपअप की अपारदर्शिता"
+
+#: src/prefs/AppearancePage.js:274
+msgid "Background opacity of context menus, folders, tray and overflow popups"
 msgstr ""
-"कुंजी संयोजन दबाएँ (उदा. Super+Alt+I या Ctrl+Alt+D)\n"
-"(रद्द करने के लिए Esc, साफ़ करने के लिए Backspace)"
+"संदर्भ मेनू, फ़ोल्डर, ट्रे और ओवरफ़्लो पॉपअप की पृष्ठभूमि की अपारदर्शिता"
 
-#: src/prefs/LayoutPage.js:188
-msgid "Clear Shortcut"
-msgstr "शॉर्टकट हटाएँ"
+#: src/prefs/AppearancePage.js:285
+msgid "Blur is on"
+msgstr "ब्लर चालू है"
 
-#: src/prefs/LayoutPage.js:267
-msgid "Show Independent Dock in Overview"
-msgstr "ओवरव्यू में स्वतंत्र डॉक दिखाएँ"
+#: src/prefs/AppearancePage.js:286
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "डॉक अब काँच का बना है। इसका रूप ब्लर पृष्ठ पर सेट होता है"
 
-#: src/prefs/LayoutPage.js:268
-msgid "Shows dock on the left side during overview"
-msgstr "ओवरव्यू के दौरान डॉक को बाईं ओर दिखाता है"
+#: src/prefs/AppearancePage.js:290 src/prefs/LayoutPage.js:211
+msgid "Shape"
+msgstr "आकृति"
 
-#: src/prefs/LayoutPage.js:273
-msgid "Full Screen Width"
-msgstr "पूर्ण स्क्रीन चौड़ाई"
+#: src/prefs/AppearancePage.js:292 src/prefs/PanelPage.js:497
+msgid "Corner Radius"
+msgstr "कोनों की गोलाई"
 
-#: src/prefs/LayoutPage.js:273
-msgid "Extend dock edge to edge"
-msgstr "डॉक को किनारे से किनारे तक फैलाएँ"
+#: src/prefs/AppearancePage.js:293
+msgid "Outline"
+msgstr "बाहरी रेखा"
 
-#: src/prefs/LayoutPage.js:275
-msgid "Icon Alignment"
-msgstr "आइकन संरेखण"
+#: src/prefs/AppearancePage.js:293
+msgid "Line around the dock, 0 hides it"
+msgstr "डॉक के चारों ओर की रेखा, 0 पर छिप जाती है"
 
-#: src/prefs/LayoutPage.js:275
-msgid "Justification when Full Width is active"
-msgstr "पूर्ण चौड़ाई सक्रिय होने पर आइकन स्थिति"
+#: src/prefs/AppearancePage.js:295
+msgid "Outline Colour"
+msgstr "बाहरी रेखा का रंग"
 
-#: src/prefs/LayoutPage.js:276 src/prefs/MusicPillPage.js:57
-#: src/prefs/ModulesPage.js:58 src/prefs/ModulesPage.js:677
-msgid "Start"
-msgstr "आरंभ"
+#: src/prefs/AppearancePage.js:296
+msgid "Outline Opacity"
+msgstr "बाहरी रेखा की अपारदर्शिता"
 
-#: src/prefs/LayoutPage.js:277
-msgid "Center"
-msgstr "मध्य"
+#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:231
+msgid "Running Apps"
+msgstr "चालू ऐप्स"
 
-#: src/prefs/LayoutPage.js:278 src/prefs/MusicPillPage.js:58
-#: src/prefs/ModulesPage.js:59 src/prefs/ModulesPage.js:678
-msgid "End"
-msgstr "अंत"
+#: src/prefs/AppearancePage.js:306
+msgid "Indicators"
+msgstr "संकेतक (Indicators)"
 
-#: src/prefs/LayoutPage.js:281
-msgid "Edge Margin"
-msgstr "किनारे का मार्जिन"
+#: src/prefs/AppearancePage.js:306
+msgid "Marks under apps that are open"
+msgstr "खुले ऐप्स के नीचे के निशान"
 
-#: src/prefs/LayoutPage.js:281
-msgid "Distance from screen edge"
-msgstr "स्क्रीन के किनारे से दूरी"
+#: src/prefs/AppearancePage.js:307
+msgid "Style"
+msgstr "शैली"
 
-#: src/prefs/LayoutPage.js:288
-msgid "Sizing & Spacing"
-msgstr "आकार एवं अंतराल"
+#: src/prefs/AppearancePage.js:308
+msgid "Dot"
+msgstr "बिंदु (Dot)"
 
-#: src/prefs/LayoutPage.js:289
-msgid "Base dimensions for dock and icons"
-msgstr "डॉक और आइकन के लिए मूल आयाम"
+#: src/prefs/AppearancePage.js:309
+msgid "Dash"
+msgstr "डैश (Dash)"
 
-#: src/prefs/LayoutPage.js:293
-msgid "Base Icon Size"
-msgstr "मूल आइकन आकार"
+#: src/prefs/AppearancePage.js:310
+msgid "Line"
+msgstr "रेखा (Line)"
 
-#: src/prefs/LayoutPage.js:293
-msgid "Normal size of app icons"
-msgstr "ऐप आइकन का सामान्य आकार"
+#: src/prefs/AppearancePage.js:311
+msgid "Square"
+msgstr "वर्ग (Square)"
 
-#: src/prefs/LayoutPage.js:299
-msgid "Icon Gap"
-msgstr "आइकन अंतर"
-
-#: src/prefs/LayoutPage.js:299
-msgid "Distance between icons"
-msgstr "आइकनों के बीच की दूरी"
-
-#: src/prefs/LayoutPage.js:305
-msgid "Side Padding"
-msgstr "साइड पैडिंग"
-
-#: src/prefs/LayoutPage.js:305
-msgid "Extra gap inside dock ends"
-msgstr "डॉक सिरों के अंदर अतिरिक्त जगह"
-
-#: src/prefs/LayoutPage.js:311
-msgid "Dock Height / Thickness"
-msgstr "डॉक ऊँचाई / मोटाई"
-
-#: src/prefs/LayoutPage.js:311
-msgid "Extra padding on top/bottom (or left/right)"
-msgstr "ऊपर/नीचे (या बाएँ/दाएँ) अतिरिक्त पैडिंग"
-
-#: src/prefs/BlurPage.js:37
-msgid "Blur"
-msgstr "ब्लर (धुंधलापन)"
-
-#: src/prefs/BlurPage.js:42
-msgid "Blur Material"
-msgstr "ब्लर मटेरियल"
-
-#: src/prefs/BlurPage.js:43
-msgid "Apply refractive backdrop blur to Dhruva dock, menus and panels"
-msgstr "ध्रुव डॉक, मेनू और पैनल पर अपवर्तक बैकड्रॉप ब्लर लागू करें"
-
-#: src/prefs/BlurPage.js:48
-msgid "Enable Blur"
-msgstr "ब्लर सक्षम करें"
-
-#: src/prefs/BlurPage.js:49
-msgid "Overrides current theme with clean refractive blur material"
-msgstr "वर्तमान थीम को साफ़ अपवर्तक ब्लर मटेरियल से बदलें"
-
-#: src/prefs/BlurPage.js:55
-msgid "Blur Mode"
-msgstr "ब्लर मोड"
-
-#: src/prefs/BlurPage.js:56
-msgid "Choose between live real-time tracking or static performance blur"
-msgstr "लाइव रीयल-टाइम ट्रैकिंग या स्टैटिक प्रदर्शन ब्लर के बीच चुनें"
-
-#: src/prefs/BlurPage.js:66 src/prefs/AppearancePage.js:258
+#: src/prefs/AppearancePage.js:312 src/prefs/BlurPage.js:325
 msgid "Dynamic"
 msgstr "डायनामिक"
 
-#: src/prefs/BlurPage.js:70
-msgid "Static"
-msgstr "स्टैटिक"
+#: src/prefs/AppearancePage.js:315
+msgid "From Icon"
+msgstr "आइकन से"
 
-#: src/prefs/BlurPage.js:100
-msgid "Static Background Source"
-msgstr "स्टैटिक बैकग्राउंड स्रोत"
+#: src/prefs/AppearancePage.js:316 src/prefs/AppearancePage.js:334
+#: src/prefs/BlurPage.js:489 src/prefs/PanelPage.js:56
+msgid "Custom"
+msgstr "कस्टम"
 
-#: src/prefs/BlurPage.js:101
-msgid "Choose between built-in vector presets or custom photo"
-msgstr "इन-बिल्ट वेक्टर प्रीसेट या कस्टम फ़ोटो में से चुनें"
+#: src/prefs/AppearancePage.js:318 src/prefs/AppearancePage.js:336
+msgid "Custom Colour"
+msgstr "कस्टम रंग"
 
-#: src/prefs/BlurPage.js:111
-msgid "Preset"
-msgstr "प्रीसेट"
+#: src/prefs/AppearancePage.js:319
+msgid "Size"
+msgstr "आकार"
 
-#: src/prefs/BlurPage.js:115
-msgid "Custom Photo"
-msgstr "कस्टम फ़ोटो"
+#: src/prefs/AppearancePage.js:320
+msgid "One per App"
+msgstr "प्रति ऐप एक"
 
-#: src/prefs/BlurPage.js:148
-msgid "Static Blur Preset"
-msgstr "स्टैटिक ब्लर प्रीसेट"
+#: src/prefs/AppearancePage.js:321
+msgid "Show a single indicator no matter how many windows are open"
+msgstr "कितनी भी विंडो खुली हों, केवल एक संकेतक दिखाएँ"
 
-#: src/prefs/BlurPage.js:149
-msgid "Select an abstract background texture for static blur"
-msgstr "स्टैटिक ब्लर के लिए एक अमूर्त बैकग्राउंड टेक्सचर चुनें"
+#: src/prefs/AppearancePage.js:323 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:536
+msgid "Glow"
+msgstr "ग्लो"
 
-#: src/prefs/BlurPage.js:152
+#: src/prefs/AppearancePage.js:323
+msgid "A soft light around the indicator"
+msgstr "संकेतक के चारों ओर हल्की रोशनी"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Notification Badges"
+msgstr "सूचना बैज"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Unread counts on app icons"
+msgstr "ऐप आइकन पर अपठित की संख्या"
+
+#: src/prefs/AppearancePage.js:333
+msgid "Accent"
+msgstr "एक्सेंट रंग"
+
+#: src/prefs/AppearancePage.js:339
+msgid "Preview Box Opacity"
+msgstr "पूर्वावलोकन बॉक्स की अपारदर्शिता"
+
+#: src/prefs/AppearancePage.js:340
+msgid "Background of the hover preview and app highlight"
+msgstr "होवर पूर्वावलोकन और ऐप हाइलाइट की पृष्ठभूमि"
+
+#: src/prefs/AppearancePage.js:344
+msgid "Highlight Open Apps"
+msgstr "खुले ऐप्स हाइलाइट करें"
+
+#: src/prefs/AppearancePage.js:345
+msgid ""
+"Box behind the icons of open apps. Turn off to show it only under the pointer"
+msgstr ""
+"खुले ऐप्स के आइकन के पीछे का बॉक्स। इसे केवल पॉइंटर के नीचे दिखाने के लिए बंद"
+" करें"
+
+#: src/prefs/AppearancePage.js:349
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: src/prefs/AppearancePage.js:350
+msgid "Dark Text over Maximized Windows"
+msgstr "मैक्सिमाइज़ विंडो पर गहरा टेक्स्ट"
+
+#: src/prefs/AppearancePage.js:351
+msgid ""
+"The clock and panel text turn dark while the dock covers a maximized window. "
+"Best with a see-through dock"
+msgstr ""
+"डॉक के मैक्सिमाइज़ विंडो के ऊपर होने पर घड़ी और पैनल का टेक्स्ट गहरा हो जाता "
+"है। पारदर्शी डॉक के साथ सबसे अच्छा"
+
+#: src/prefs/AppearancePage.js:353
+msgid "Separators"
+msgstr "विभाजक (Separators)"
+
+#: src/prefs/AppearancePage.js:355 src/prefs/LayoutPage.js:226
+msgid "Thickness"
+msgstr "मोटाई"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Length"
+msgstr "लंबाई"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Share of the dock height"
+msgstr "डॉक की ऊँचाई का हिस्सा"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Between Pinned and Running"
+msgstr "पिन किए और चालू ऐप्स के बीच"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Divides your pinned apps from other open apps"
+msgstr "आपके पिन किए ऐप्स को बाकी खुले ऐप्स से अलग करता है"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Before Modules"
+msgstr "मॉड्यूल से पहले"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Divides apps from clock, launcher and folders"
+msgstr "ऐप्स को घड़ी, लॉन्चर और फ़ोल्डर से अलग करता है"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Before Top Bar Items"
+msgstr "टॉप बार आइटम से पहले"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "डायनामिक पैनल मोड में आइकन और टॉप बार के स्टेटस क्षेत्र के बीचोंबीच"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Smart"
+msgstr "स्मार्ट"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Hides when the active window touches the dock"
+msgstr "सक्रिय विंडो के डॉक को छूने पर छिपता है"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Dodge Windows"
+msgstr "विंडो से बचें"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Hides when any window touches the dock"
+msgstr "किसी भी विंडो के डॉक को छूने पर छिपता है"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Maximized"
+msgstr "मैक्सिमाइज़ होने पर"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Hides when a window is maximized"
+msgstr "किसी विंडो के मैक्सिमाइज़ होने पर छिपता है"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Always"
+msgstr "हमेशा"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Stays hidden until you reach the screen edge"
+msgstr "स्क्रीन के किनारे तक पहुँचने तक छिपा रहता है"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "Never"
+msgstr "कभी नहीं"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "The dock is always visible"
+msgstr "डॉक हमेशा दिखता है"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "डेस्कटॉप की तरह स्क्रीन के किनारे पर दिखता है"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Delayed"
+msgstr "विलंबित"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Needs a longer push at the screen edge"
+msgstr "स्क्रीन के किनारे पर अधिक देर दबाना पड़ता है"
+
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
+msgid "Hidden"
+msgstr "छिपा हुआ"
+
+#: src/prefs/BehaviorPage.js:47
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "ऐप के फ़ुलस्क्रीन से निकलने तक छिपा रहता है"
+
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:136
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:325
+msgid "None"
+msgstr "कोई नहीं"
+
+#: src/prefs/BehaviorPage.js:52
+msgid "Bounce"
+msgstr "बाउंस"
+
+#: src/prefs/BehaviorPage.js:53
+msgid "Jump"
+msgstr "जंप"
+
+#: src/prefs/BehaviorPage.js:54
+msgid "Heartbeat"
+msgstr "हार्टबीट"
+
+#: src/prefs/BehaviorPage.js:55
+msgid "Spin"
+msgstr "स्पिन"
+
+#: src/prefs/BehaviorPage.js:56
+msgid "Flip"
+msgstr "फ़्लिप"
+
+#: src/prefs/BehaviorPage.js:57
+msgid "Squeeze"
+msgstr "स्क्वीज़"
+
+#: src/prefs/BehaviorPage.js:59
+msgid "Shake"
+msgstr "शेक"
+
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:162
+msgid "Jelly"
+msgstr "जेली"
+
+#: src/prefs/BehaviorPage.js:61
+msgid "Tada"
+msgstr "टाडा"
+
+#: src/prefs/BehaviorPage.js:62
+msgid "Swing"
+msgstr "स्विंग"
+
+#: src/prefs/BehaviorPage.js:63
+msgid "Dim"
+msgstr "डिम"
+
+#: src/prefs/BehaviorPage.js:64
+msgid "Move Up"
+msgstr "ऊपर जाएँ"
+
+#: src/prefs/BehaviorPage.js:65
+msgid "Move Down"
+msgstr "नीचे जाएँ"
+
+#: src/prefs/BehaviorPage.js:66
+msgid "Move Left"
+msgstr "बाएँ जाएँ"
+
+#: src/prefs/BehaviorPage.js:67
+msgid "Move Right"
+msgstr "दाएँ जाएँ"
+
+#: src/prefs/BehaviorPage.js:68
+msgid "Enlarge"
+msgstr "बड़ा करें"
+
+#: src/prefs/BehaviorPage.js:69
+msgid "Shrink"
+msgstr "छोटा करें"
+
+#: src/prefs/BehaviorPage.js:70
+msgid "Roll (Wheel)"
+msgstr "रोल (पहिया)"
+
+#: src/prefs/BehaviorPage.js:71
+msgid "Squish (Drop)"
+msgstr "स्क्विश (बूंद)"
+
+#: src/prefs/BehaviorPage.js:72
+msgid "Zoom Fade (Ghost)"
+msgstr "ज़ूम फेड (भूत)"
+
+#: src/prefs/BehaviorPage.js:73
+msgid "3D Spin (Coin)"
+msgstr "3D स्पिन (सिक्का)"
+
+#: src/prefs/BehaviorPage.js:79
+msgid "Behavior"
+msgstr "व्यवहार"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "Auto-Hide"
+msgstr "ऑटो-हाइड"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "When the dock steps out of the way"
+msgstr "डॉक कब रास्ते से हटता है"
+
+#: src/prefs/BehaviorPage.js:93
+msgid "Hide"
+msgstr "छिपाएँ"
+
+#: src/prefs/BehaviorPage.js:98
+msgid "Stays Visible"
+msgstr "दिखता रहने वाला भाग"
+
+#: src/prefs/BehaviorPage.js:99
+msgid "Part of the dock left on screen when it hides"
+msgstr "छिपने पर स्क्रीन पर बचा डॉक का भाग"
+
+#: src/prefs/BehaviorPage.js:102
+msgid "In Fullscreen"
+msgstr "फ़ुलस्क्रीन में"
+
+#: src/prefs/BehaviorPage.js:106
+msgid "Fullscreen Edge Push"
+msgstr "फ़ुलस्क्रीन में किनारे का दबाव"
+
+#: src/prefs/BehaviorPage.js:107
+msgid "Never shorter than the normal edge push"
+msgstr "सामान्य किनारे के दबाव से कभी कम नहीं"
+
+#: src/prefs/BehaviorPage.js:112
+msgid "Games and Hidden Pointers"
+msgstr "गेम और छिपे पॉइंटर"
+
+#: src/prefs/BehaviorPage.js:113
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring up"
+" the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"पॉइंटर छिपाने वाले ऐप्स, जैसे ज़्यादातर गेम और वीडियो प्लेयर, डॉक को नहीं "
+"बुलाते। जिन गेम का अपना पॉइंटर है, उनके लिए “फ़ुलस्क्रीन में” के अंतर्गत "
+"“छिपा हुआ” चुनें"
+
+#: src/prefs/BehaviorPage.js:118
+msgid "Auto-Hide Timing"
+msgstr "ऑटो-हाइड का समय"
+
+#: src/prefs/BehaviorPage.js:120
+msgid "Hide After"
+msgstr "इतनी देर बाद छिपाएँ"
+
+#: src/prefs/BehaviorPage.js:121
+msgid "Show After"
+msgstr "इतनी देर बाद दिखाएँ"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "Edge Push"
+msgstr "किनारे का दबाव"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "How long to rest the pointer at the edge"
+msgstr "पॉइंटर को किनारे पर कितनी देर रोकना है"
+
+#: src/prefs/BehaviorPage.js:124
+msgid "Slide Duration"
+msgstr "स्लाइड की अवधि"
+
+#: src/prefs/BehaviorPage.js:128
+msgid "Animations"
+msgstr "एनिमेशन"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "On Click"
+msgstr "क्लिक पर"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "How an icon reacts when clicked"
+msgstr "क्लिक करने पर आइकन कैसे प्रतिक्रिया करता है"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "Minimize"
+msgstr "मिनिमाइज़"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "How windows fly into the dock"
+msgstr "विंडो उड़कर डॉक में कैसे जाती हैं"
+
+#: src/prefs/BehaviorPage.js:131
+msgid "Magic Lamp"
+msgstr "जादुई चिराग (मैजिक लैंप)"
+
+#: src/prefs/BehaviorPage.js:132
+msgid "Snake"
+msgstr "साँप (स्नेक)"
+
+#: src/prefs/BehaviorPage.js:133
+msgid "Vortex (Black Hole)"
+msgstr "भँवर (ब्लैक होल)"
+
+#: src/prefs/BehaviorPage.js:134
+msgid "Origami (3D Fold)"
+msgstr "ओरिगेमी (3D मोड़)"
+
+#: src/prefs/BehaviorPage.js:135
+msgid "Jelly (Squash & Stretch)"
+msgstr "जेली (दबाव और खिंचाव)"
+
+#: src/prefs/BehaviorPage.js:138
+msgid "Minimize Duration"
+msgstr "मिनिमाइज़ की अवधि"
+
+#: src/prefs/BehaviorPage.js:141
+msgid "Minimize into Thumbnails"
+msgstr "थंबनेल में मिनिमाइज़ करें"
+
+#: src/prefs/BehaviorPage.js:142
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"मिनिमाइज़ की गई विंडो को डॉक में ट्रैश के पास अपना लाइव पूर्वावलोकन मिलता है"
+
+#: src/prefs/BehaviorPage.js:148
+msgid "Hover Animation"
+msgstr "होवर एनिमेशन"
+
+#: src/prefs/BehaviorPage.js:149
+msgid "Animate the icon background under the pointer"
+msgstr "पॉइंटर के नीचे आइकन की पृष्ठभूमि को एनिमेट करें"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Hover Zoom"
+msgstr "होवर ज़ूम"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Icons grow as the pointer passes over them"
+msgstr "पॉइंटर के गुज़रने पर आइकन बड़े होते हैं"
+
+#: src/prefs/BehaviorPage.js:153
+msgid "Magnify on Hover"
+msgstr "होवर पर बड़ा करें"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "Motion"
+msgstr "गति"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "The shape of the wave"
+msgstr "लहर की आकृति"
+
+#: src/prefs/BehaviorPage.js:158
+msgid "Fluid"
+msgstr "तरल (Fluid)"
+
+#: src/prefs/BehaviorPage.js:159
+msgid "Domino"
+msgstr "डोमिनोज़"
+
+#: src/prefs/BehaviorPage.js:160
+msgid "Cylinder"
+msgstr "सिलेंडर"
+
+#: src/prefs/BehaviorPage.js:161
+msgid "Magnetic"
+msgstr "चुंबकीय"
+
+#: src/prefs/BehaviorPage.js:163
+msgid "Coverflow"
+msgstr "कवरफ़्लो"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Zoom"
+msgstr "ज़ूम"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Largest size an icon reaches"
+msgstr "आइकन का अधिकतम आकार"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "Smoothness"
+msgstr "सहजता"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "How softly icons follow the pointer"
+msgstr "आइकन कितनी नरमी से पॉइंटर का अनुसरण करते हैं"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "Zoom Out"
+msgstr "ज़ूम आउट"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "How long icons take to shrink when the pointer leaves"
+msgstr "पॉइंटर हटने पर आइकन छोटे होने में कितना समय लेते हैं"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "Spread"
+msgstr "फैलाव"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "How many neighbours react"
+msgstr "कितने पड़ोसी आइकन प्रतिक्रिया करते हैं"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "Lift"
+msgstr "उठान"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "How far icons rise towards the pointer"
+msgstr "आइकन पॉइंटर की ओर कितना उठते हैं"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Make Room"
+msgstr "जगह बनाएँ"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "बड़े हुए आइकन के लिए पड़ोसी खिसक जाते हैं"
+
+#: src/prefs/BehaviorPage.js:179
+msgid "Push Strength"
+msgstr "धकेलने की शक्ति"
+
+#: src/prefs/BehaviorPage.js:184
+msgid "Motion Details"
+msgstr "गति का विवरण"
+
+#: src/prefs/BehaviorPage.js:187
+msgid "Tilt"
+msgstr "झुकाव"
+
+#: src/prefs/BehaviorPage.js:188
+msgid "Curve"
+msgstr "घुमाव"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "Pull"
+msgstr "खिंचाव"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "How strongly icons snap to the pointer"
+msgstr "आइकन पॉइंटर से कितनी मज़बूती से चिपकते हैं"
+
+#: src/prefs/BehaviorPage.js:191
+msgid "Stretch"
+msgstr "फैलाना"
+
+#: src/prefs/BehaviorPage.js:192
+msgid "Squash"
+msgstr "दबाना"
+
+#: src/prefs/BehaviorPage.js:193
+msgid "Card Angle"
+msgstr "कार्ड का कोण"
+
+#: src/prefs/BehaviorPage.js:199
+msgid "Window Previews"
+msgstr "विंडो पूर्वावलोकन"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Preview on Hover"
+msgstr "होवर पर पूर्वावलोकन"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Window thumbnails above the icon"
+msgstr "आइकन के ऊपर विंडो के थंबनेल"
+
+#: src/prefs/BehaviorPage.js:201
+msgid "Pick Window on Click"
+msgstr "क्लिक पर विंडो चुनें"
+
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr ""
+"कई विंडो वाले ऐप पर क्लिक करने से चुनने के लिए उनके पूर्वावलोकन दिखते हैं"
+
+#: src/prefs/BehaviorPage.js:203
+msgid "Cycle Windows on Click"
+msgstr "क्लिक पर विंडो बदलें"
+
+#: src/prefs/BehaviorPage.js:204
+msgid ""
+"Clicking the app you are using switches to its next window instead of "
+"minimizing it"
+msgstr ""
+"आप जिस ऐप का उपयोग कर रहे हैं, उस पर क्लिक करने से वह मिनिमाइज़ होने के बजाय "
+"अगली विंडो पर जाता है"
+
+#: src/prefs/BehaviorPage.js:206
+msgid "Thumbnail Width"
+msgstr "थंबनेल चौड़ाई"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Large Preview"
+msgstr "बड़ा पूर्वावलोकन"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Share of the screen for the big preview"
+msgstr "बड़े पूर्वावलोकन के लिए स्क्रीन का हिस्सा"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Peek"
+msgstr "झलक"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "थंबनेल पर होवर करते समय बाकी विंडो धुंधली करें"
+
+#: src/prefs/BehaviorPage.js:210
+msgid "Peek Fade"
+msgstr "झलक का फ़ेड"
+
+#: src/prefs/BehaviorPage.js:214
+msgid "Mouse &amp; Keyboard"
+msgstr "माउस और कीबोर्ड"
+
+#: src/prefs/BehaviorPage.js:215 src/ui/context-menu/AppContextMenu.js:339
+#: src/ui/startmenu/SearchView.js:263 src/ui/startmenu/StartMenu.js:348
+msgid "New Window"
+msgstr "नई विंडो"
+
+#: src/prefs/BehaviorPage.js:215
+msgid "Open another window of an app"
+msgstr "ऐप की एक और विंडो खोलें"
+
+#: src/prefs/BehaviorPage.js:216
+msgid "Ctrl + Click"
+msgstr "Ctrl + क्लिक"
+
+#: src/prefs/BehaviorPage.js:217 src/prefs/MusicPillPage.js:77
+msgid "Middle Click"
+msgstr "मध्य क्लिक"
+
+#: src/prefs/BehaviorPage.js:218
+msgid "Both"
+msgstr "दोनों"
+
+#: src/prefs/BehaviorPage.js:220
+msgid "Right-Click Context Menu"
+msgstr "राइट-क्लिक संदर्भ मेनू"
+
+#: src/prefs/BehaviorPage.js:221
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"डॉक आइकन पर राइट-क्लिक करने पर संदर्भ मेनू दिखाएँ। ऐप ग्रिड बटन का मेनू हमेशा"
+" रहता है"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Scroll on Dock"
+msgstr "डॉक पर स्क्रॉल"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Switch workspaces"
+msgstr "कार्यस्थान बदलें"
+
+#: src/prefs/BehaviorPage.js:223
+msgid "Wrap Around Workspaces"
+msgstr "कार्यस्थानों में चक्रीय रूप से घूमें"
+
+#: src/prefs/BehaviorPage.js:224
+msgid "Scrolling past the last workspace returns to the first"
+msgstr "अंतिम कार्यस्थान के आगे स्क्रॉल करने पर पहला आ जाता है"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Scroll on Icon"
+msgstr "आइकन पर स्क्रॉल"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Cycle through that app’s windows"
+msgstr "उस ऐप की विंडो बारी-बारी से बदलें"
+
+#: src/prefs/BehaviorPage.js:227
+msgid "Quick Launch"
+msgstr "त्वरित लॉन्च"
+
+#: src/prefs/BehaviorPage.js:228
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 डॉक के पहले नौ ऐप्स खोलता है। इन कुंजियों को GNOME शॉर्टकट के लिए"
+" उपयोग करने हेतु बंद करें"
+
+#: src/prefs/BehaviorPage.js:230
+msgid "Apps on the Dock"
+msgstr "डॉक पर ऐप्स"
+
+#: src/prefs/BehaviorPage.js:231
+msgid "Also show open apps that are not pinned"
+msgstr "वे खुले ऐप्स भी दिखाएँ जो पिन नहीं हैं"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "This Workspace Only"
+msgstr "केवल यह कार्यस्थान"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "Show only apps open on the current workspace"
+msgstr "केवल वर्तमान कार्यस्थान पर खुले ऐप्स दिखाएँ"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Lock Order"
+msgstr "क्रम लॉक करें"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Stop icons from being dragged around"
+msgstr "आइकन को इधर-उधर खींचने से रोकें"
+
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "एब्सट्रैक्ट डार्क"
 
-#: src/prefs/BlurPage.js:153
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "अरोरा बोरेलिस"
 
-#: src/prefs/BlurPage.js:154
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "सनसेट ग्लो"
 
-#: src/prefs/BlurPage.js:155
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "साइबरपंक नियॉन"
 
-#: src/prefs/BlurPage.js:156
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "मिनिमल स्लेट"
 
-#: src/prefs/BlurPage.js:219
-msgid "Adjust Dock Banner Area"
-msgstr "डॉक बैनर क्षेत्र समायोजित करें"
+#: src/prefs/BlurPage.js:52
+msgid "Crystal"
+msgstr "क्रिस्टल"
 
-#: src/prefs/BlurPage.js:233 src/prefs/ModulesPage.js:269
-#: src/prefs/ModulesPage.js:874 src/ui/context-menu/TrashActionsHandler.js:86
-msgid "Cancel"
-msgstr "रद्द करें"
+#: src/prefs/BlurPage.js:53
+msgid "Frosted"
+msgstr "फ़्रॉस्टेड"
 
-#: src/prefs/BlurPage.js:234
-msgid "Apply"
-msgstr "लागू करें"
+#: src/prefs/BlurPage.js:54
+msgid "Vivid"
+msgstr "चटकीला"
 
-#: src/prefs/BlurPage.js:247
-msgid "Use the slider to adjust vertical crop position"
-msgstr "वर्टिकल क्रॉप स्थिति समायोजित करने के लिए स्लाइडर का उपयोग करें"
+#: src/prefs/BlurPage.js:55
+msgid "Midnight"
+msgstr "मिडनाइट"
 
-#: src/prefs/BlurPage.js:296
-msgid "Position:"
-msgstr "स्थिति:"
+#: src/prefs/BlurPage.js:254
+msgid "Blur off"
+msgstr "ब्लर बंद"
 
-#: src/prefs/BlurPage.js:330
-msgid "Custom Static Background"
-msgstr "कस्टम स्टैटिक बैकग्राउंड"
+#: src/prefs/BlurPage.js:255
+msgid "Static blur"
+msgstr "स्टैटिक ब्लर"
 
-#: src/prefs/BlurPage.js:331
-msgid "Choose and crop custom image (.png, .jpg, .jpeg, .svg, .webp)"
-msgstr "कस्टम छवि चुनें और क्रॉप करें (.png, .jpg, .jpeg, .svg, .webp)"
+#: src/prefs/BlurPage.js:255
+msgid "Dynamic blur"
+msgstr "डायनामिक ब्लर"
 
-#: src/prefs/BlurPage.js:350 src/prefs/ModulesPage.js:78
-#: src/prefs/ModulesPage.js:363
-msgid "Browse..."
-msgstr "ब्राउज़ करें..."
+#: src/prefs/BlurPage.js:257 src/prefs/BlurPage.js:316
+msgid "Transparent"
+msgstr "पारदर्शी"
 
-#: src/prefs/BlurPage.js:355
-msgid "Select Blur Background Image"
-msgstr "ब्लर बैकग्राउंड छवि चुनें"
+#: src/prefs/BlurPage.js:258 src/prefs/BlurPage.js:298
+#: src/prefs/BlurPage.js:311
+msgid "Overview"
+msgstr "अवलोकन"
 
-#: src/prefs/BlurPage.js:358
-msgid "Images (.png, .jpg, .svg, .webp)"
-msgstr "छवियाँ (.png, .jpg, .svg, .webp)"
+#: src/prefs/BlurPage.js:278 src/prefs/BlurPage.js:526
+msgid "Blur"
+msgstr "ब्लर (धुंधलापन)"
 
-#: src/prefs/BlurPage.js:401
-msgid "Clear custom photo"
-msgstr "कस्टम फ़ोटो हटाएँ"
+#: src/prefs/BlurPage.js:295
+msgid "Blur Material"
+msgstr "ब्लर मटेरियल"
+
+#: src/prefs/BlurPage.js:295
+msgid "Preview changes as you adjust the settings"
+msgstr "सेटिंग्स बदलते समय बदलावों का पूर्वावलोकन करें"
+
+#: src/prefs/BlurPage.js:299
+msgid "Preview the overview appearance"
+msgstr "अवलोकन में दिखावट का पूर्वावलोकन करें"
+
+#: src/prefs/BlurPage.js:313
+msgid "Dock appearance while the overview is open"
+msgstr "अवलोकन खुला होने पर डॉक की दिखावट"
+
+#: src/prefs/BlurPage.js:314
+msgid "All Effects"
+msgstr "सभी प्रभाव"
+
+#: src/prefs/BlurPage.js:315
+msgid "Blur Disabled"
+msgstr "ब्लर अक्षम"
+
+#: src/prefs/BlurPage.js:320
+msgid "Mode"
+msgstr "मोड"
+
+#: src/prefs/BlurPage.js:325
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "डॉक के पीछे की विंडो और वॉलपेपर को वास्तविक समय में दिखाता है"
+
+#: src/prefs/BlurPage.js:326
+msgid "Static"
+msgstr "स्टैटिक"
+
+#: src/prefs/BlurPage.js:326
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "एक स्थिर छवि को एक बार ब्लर करता है। बैटरी और GPU पर सबसे हल्का"
+
+#: src/prefs/BlurPage.js:357
+msgid "The image that static blur is made from"
+msgstr "वह छवि जिससे स्टैटिक ब्लर बनता है"
+
+#: src/prefs/BlurPage.js:359 src/prefs/PresetsPage.js:56
+#: src/prefs/PresetsPage.js:60
+msgid "Presets"
+msgstr "प्रीसेट"
+
+#: src/prefs/BlurPage.js:360 src/prefs/BlurPage.js:415
+msgid "Your Photo"
+msgstr "आपकी फ़ोटो"
+
+#: src/prefs/BlurPage.js:425 src/prefs/ModulesPage.js:67
+msgid "Choose…"
+msgstr "चुनें…"
 
 #: src/prefs/BlurPage.js:430
-msgid "Tint Color"
-msgstr "टिन्ट रंग"
+msgid "Remove photo"
+msgstr "फ़ोटो हटाएँ"
 
-#: src/prefs/BlurPage.js:431
-msgid "Surface tint accent for blur and background tone"
-msgstr "ब्लर और बैकग्राउंड टोन के लिए टिन्ट एक्सेंट"
+#: src/prefs/BlurPage.js:443
+msgid "Pick another image to replace it"
+msgstr "इसे बदलने के लिए दूसरी छवि चुनें"
 
-#: src/prefs/BlurPage.js:477
-msgid "Blur Intensity"
-msgstr "ब्लर तीव्रता"
+#: src/prefs/BlurPage.js:444
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "कोई छवि चुनें और तय करें कि उसकी कौन-सी पट्टी डॉक के पीछे रहे"
 
-#: src/prefs/BlurPage.js:477
-msgid "Radius diffusion spread"
-msgstr "त्रिज्या फैलाव प्रसार"
+#: src/prefs/BlurPage.js:458
+msgid "Glass"
+msgstr "काँच"
 
-#: src/prefs/BlurPage.js:478
+#: src/prefs/BlurPage.js:458
+msgid "Start from a look, then fine-tune"
+msgstr "किसी एक रूप से शुरू करें, फिर बारीकी से बदलें"
+
+#: src/prefs/BlurPage.js:523
+msgid "Tint"
+msgstr "रंगत"
+
+#: src/prefs/BlurPage.js:523
+msgid "Colour washed over the glass"
+msgstr "काँच पर चढ़ा रंग"
+
+#: src/prefs/BlurPage.js:524
+msgid "Tint Strength"
+msgstr "रंगत की तीव्रता"
+
+#: src/prefs/BlurPage.js:524
+msgid "How much of the tint shows"
+msgstr "रंगत कितनी दिखती है"
+
+#: src/prefs/BlurPage.js:526
+msgid "How soft the background becomes"
+msgstr "पृष्ठभूमि कितनी नरम होती है"
+
+#: src/prefs/BlurPage.js:528
 msgid "Vibrancy"
 msgstr "जीवंतता (Vibrancy)"
 
-#: src/prefs/BlurPage.js:478
-msgid "Saturation behind blur"
-msgstr "ब्लर के पीछे संतृप्ति (Saturation)"
+#: src/prefs/BlurPage.js:528
+msgid "Colour saturation seen through the glass"
+msgstr "काँच के आर-पार दिखने वाले रंगों की संतृप्ति"
 
-#: src/prefs/BlurPage.js:479
+#: src/prefs/BlurPage.js:530
 msgid "Brightness"
 msgstr "चमक (Brightness)"
 
-#: src/prefs/BlurPage.js:479
-msgid "0.0 dark tone, 1.0 bright tone"
-msgstr "0.0 गहरा टोन, 1.0 उज्ज्वल टोन"
+#: src/prefs/BlurPage.js:530
+msgid "Darker glass on the left, lighter on the right"
+msgstr "बाईं ओर गहरा काँच, दाईं ओर हल्का"
 
-#: src/prefs/BlurPage.js:480
-msgid "Tint Opacity"
-msgstr "टिन्ट अपारदर्शिता"
+#: src/prefs/BlurPage.js:534
+msgid "Edge Light"
+msgstr "किनारे की रोशनी"
 
-#: src/prefs/BlurPage.js:480
-msgid "Color tint blend strength"
-msgstr "रंग टिन्ट मिश्रण शक्ति"
+#: src/prefs/BlurPage.js:534
+msgid "A thin highlight along the rim of the glass"
+msgstr "काँच के किनारे पर पतली चमक"
 
-#: src/prefs/BlurPage.js:483
-msgid "Optics & Dispersion"
-msgstr "प्रकाशिकी और फैलाव"
+#: src/prefs/BlurPage.js:536
+msgid "Strength of the rim highlight"
+msgstr "किनारे की चमक की तीव्रता"
 
-#: src/prefs/BlurPage.js:484
-msgid "Specular light angle and surface outline reflections"
-msgstr "प्रकाश कोण और सतह रूपरेखा प्रतिबिंब"
+#: src/prefs/BlurPage.js:538
+msgid "Light Direction"
+msgstr "रोशनी की दिशा"
 
-#: src/prefs/BlurPage.js:488
-msgid "Border Highlight Glow"
-msgstr "बॉर्डर हाइलाइट ग्लो"
+#: src/prefs/BlurPage.js:538
+msgid "Where the light falls from"
+msgstr "रोशनी कहाँ से पड़ती है"
 
-#: src/prefs/BlurPage.js:488
-msgid "Edge outline shine reflection"
-msgstr "किनारे की रूपरेखा की चमक"
+#: src/prefs/BlurPage.js:573 src/prefs/ModulesPage.js:80
+msgid "Images"
+msgstr "छवियाँ"
 
-#: src/prefs/BlurPage.js:489
-msgid "Highlight Angle"
-msgstr "हाइलाइट कोण"
+#: src/prefs/BlurPage.js:578
+msgid "Choose a Background Photo"
+msgstr "पृष्ठभूमि फ़ोटो चुनें"
 
-#: src/prefs/BlurPage.js:489
-msgid "Specular light angle in degrees"
-msgstr "प्रकाश का कोण (डिग्री में)"
+#: src/prefs/BlurPage.js:629
+msgid "Choose the Strip Behind the Dock"
+msgstr "डॉक के पीछे की पट्टी चुनें"
 
-#: src/prefs/MusicPillPage.js:28
-msgid "Music Pill"
-msgstr "म्यूजिक पिल"
+#: src/prefs/BlurPage.js:633 src/prefs/ModulesPage.js:239
+#: src/prefs/ModulesPage.js:770 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:284
+msgid "Cancel"
+msgstr "रद्द करें"
 
-#: src/prefs/MusicPillPage.js:34
-msgid "General Settings"
-msgstr "सामान्य सेटिंग्स"
+#: src/prefs/BlurPage.js:634
+msgid "Use This"
+msgstr "इसे उपयोग करें"
 
-#: src/prefs/MusicPillPage.js:35
-msgid "Configure live media player widget on the dock"
-msgstr "डॉक पर लाइव मीडिया प्लेयर विजेट कॉन्फ़िगर करें"
+#: src/prefs/LayoutPage.js:71
+msgid "Primary monitor"
+msgstr "मुख्य मॉनिटर"
 
-#: src/prefs/MusicPillPage.js:43
-msgid "Show Music Pill"
-msgstr "म्यूजिक पिल दिखाएँ"
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
+msgid "Monitor"
+msgstr "मॉनिटर"
 
-#: src/prefs/MusicPillPage.js:44
-msgid "Display currently playing media and controls"
-msgstr "वर्तमान में चल रहे मीडिया और नियंत्रण प्रदर्शित करें"
+#: src/prefs/LayoutPage.js:79
+msgid "Screen that shows the dock"
+msgstr "डॉक दिखाने वाली स्क्रीन"
 
-#: src/prefs/MusicPillPage.js:53
-msgid "Pill Placement"
-msgstr "पिल की स्थिति"
+#: src/prefs/LayoutPage.js:101
+msgid "Set Shortcut"
+msgstr "शॉर्टकट सेट करें"
 
-#: src/prefs/MusicPillPage.js:54
-msgid "Position of the pill on dock"
-msgstr "डॉक पर पिल की स्थिति"
+#: src/prefs/LayoutPage.js:119
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"कोई कुंजी संयोजन दबाएँ, जैसे Super+Alt+I\n"
+"Esc से रद्द, Backspace से साफ़"
 
-#: src/prefs/ModulesPage.js:42
+#: src/prefs/LayoutPage.js:154
+msgid "Toggle Shortcut"
+msgstr "टॉगल शॉर्टकट"
+
+#: src/prefs/LayoutPage.js:155
+msgid "Switch independent mode from the keyboard"
+msgstr "कीबोर्ड से स्वतंत्र मोड बदलें"
+
+#: src/prefs/LayoutPage.js:162
+msgid "Remove shortcut"
+msgstr "शॉर्टकट हटाएँ"
+
+#: src/prefs/LayoutPage.js:187
+msgid "Layout"
+msgstr "लेआउट"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Screen Edge"
+msgstr "स्क्रीन का किनारा"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Where the dock lives"
+msgstr "डॉक कहाँ रहता है"
+
+#: src/prefs/LayoutPage.js:196
+msgid "Bottom"
+msgstr "नीचे"
+
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
+msgid "Left"
+msgstr "बायाँ"
+
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
+msgid "Right"
+msgstr "दायाँ"
+
+#: src/prefs/LayoutPage.js:199
+msgid "Top"
+msgstr "ऊपर"
+
+#: src/prefs/LayoutPage.js:202
+msgid "Monitors"
+msgstr "मॉनिटर"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Every Monitor"
+msgstr "हर मॉनिटर"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Show a dock on each connected screen"
+msgstr "जुड़ी हुई हर स्क्रीन पर डॉक दिखाएँ"
+
+#: src/prefs/LayoutPage.js:205
+msgid "Apps per Monitor"
+msgstr "प्रति मॉनिटर ऐप्स"
+
+#: src/prefs/LayoutPage.js:206
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "हर डॉक केवल अपनी स्क्रीन पर खुले ऐप्स दिखाता है"
+
+#: src/prefs/LayoutPage.js:211
+msgid "Floating dock or a bar across the whole edge"
+msgstr "तैरता हुआ डॉक या पूरे किनारे पर फैली पट्टी"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Full Width"
+msgstr "पूरी चौड़ाई"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Stretch the dock from edge to edge"
+msgstr "डॉक को एक किनारे से दूसरे किनारे तक फैलाएँ"
+
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
+msgid "Icon Alignment"
+msgstr "आइकन संरेखण"
+
+#: src/prefs/LayoutPage.js:214
+msgid "Where icons sit along the full-width bar"
+msgstr "पूरी चौड़ाई वाली पट्टी पर आइकन कहाँ रहते हैं"
+
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:146
+#: src/prefs/ModulesPage.js:634 src/prefs/PanelPage.js:450
+#: src/prefs/PanelPage.js:517
+msgid "Start"
+msgstr "आरंभ"
+
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493 src/prefs/PanelPage.js:518
+msgid "Center"
+msgstr "मध्य"
+
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:147
+#: src/prefs/ModulesPage.js:635 src/prefs/PanelPage.js:452
+#: src/prefs/PanelPage.js:519
+msgid "End"
+msgstr "अंत"
+
+#: src/prefs/LayoutPage.js:222
+msgid "Size &amp; Spacing"
+msgstr "आकार और दूरी"
+
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:154
+msgid "Icon Size"
+msgstr "आइकन का आकार"
+
+#: src/prefs/LayoutPage.js:225
+msgid "Icon Gap"
+msgstr "आइकन अंतर"
+
+#: src/prefs/LayoutPage.js:226
+msgid "Extra room above and below the icons"
+msgstr "आइकन के ऊपर और नीचे अतिरिक्त जगह"
+
+#: src/prefs/LayoutPage.js:228
+msgid "End Padding"
+msgstr "सिरों पर जगह"
+
+#: src/prefs/LayoutPage.js:229
+msgid "Room at both ends of the dock"
+msgstr "डॉक के दोनों सिरों पर जगह"
+
+#: src/prefs/LayoutPage.js:230
+msgid "Edge Gap"
+msgstr "किनारे से अंतर"
+
+#: src/prefs/LayoutPage.js:231
+msgid "Distance from the screen edge"
+msgstr "स्क्रीन के किनारे से दूरी"
+
+#: src/prefs/LayoutPage.js:235
+msgid "Independent Dock"
+msgstr "स्वतंत्र डॉक"
+
+#: src/prefs/LayoutPage.js:236
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "इसके अपने पिन किए ऐप्स और लॉन्चर, GNOME के पसंदीदा से अलग"
+
+#: src/prefs/LayoutPage.js:240
+msgid "Show in Overview"
+msgstr "अवलोकन में दिखाएँ"
+
+#: src/prefs/LayoutPage.js:241
+msgid "Keep the dock on the left side during the overview"
+msgstr "अवलोकन के दौरान डॉक को बाईं ओर रखें"
+
+#: src/prefs/ModulesPage.js:61
+msgid "Your Own Icon"
+msgstr "आपका अपना आइकन"
+
+#: src/prefs/ModulesPage.js:62
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "वर्गाकार छवि, 256 या 512 px (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:70
+msgid "Back to the default icon"
+msgstr "डिफ़ॉल्ट आइकन पर लौटें"
+
+#: src/prefs/ModulesPage.js:85
+msgid "Choose a Launcher Icon"
+msgstr "लॉन्चर आइकन चुनें"
+
+#: src/prefs/ModulesPage.js:120
 msgid "Modules"
 msgstr "मॉड्यूल"
 
-#: src/prefs/ModulesPage.js:48
-msgid "Dock Modules"
-msgstr "डॉक मॉड्यूल"
+#: src/prefs/ModulesPage.js:137
+msgid "App Launcher"
+msgstr "ऐप लॉन्चर"
 
-#: src/prefs/ModulesPage.js:49
-msgid "Enable extra shortcuts on your dock"
-msgstr "अपने डॉक पर अतिरिक्त शॉर्टकट सक्षम करें"
+#: src/prefs/ModulesPage.js:137
+msgid "Opens your list of applications"
+msgstr "आपके अनुप्रयोगों की सूची खोलता है"
 
-#: src/prefs/ModulesPage.js:53
-msgid "Recycle Bin (Trash)"
-msgstr "रीसायकल बिन (ट्रैश)"
+#: src/prefs/ModulesPage.js:144 src/prefs/ModulesPage.js:633
+#: src/prefs/PanelPage.js:490 src/prefs/PanelPage.js:515
+msgid "Position"
+msgstr "स्थिति"
 
-#: src/prefs/ModulesPage.js:53
-msgid "Show a shortcut to the trash folder"
-msgstr "ट्रैश फ़ोल्डर का शॉर्टकट दिखाएँ"
+#: src/prefs/ModulesPage.js:145
+msgid "Far Edge"
+msgstr "बिल्कुल किनारे"
 
-#: src/prefs/ModulesPage.js:54
-msgid "Show Desktop Button"
-msgstr "डेस्कटॉप दिखाएँ बटन"
+#: src/prefs/ModulesPage.js:156
+msgid "Classic Grid Icon"
+msgstr "क्लासिक ग्रिड आइकन"
 
-#: src/prefs/ModulesPage.js:54
-msgid "Quickly minimize all windows"
-msgstr "सभी खुली खिड़कियों को तुरंत मिनिमाइज़ करें"
+#: src/prefs/ModulesPage.js:157
+msgid "Dotted grid instead of the Dhruva logo"
+msgstr "ध्रुव लोगो की जगह बिंदुओं वाली ग्रिड"
 
-#: src/prefs/ModulesPage.js:55
-msgid "Show Applications Button"
-msgstr "अनुप्रयोग बटन दिखाएँ"
+#: src/prefs/ModulesPage.js:158
+msgid "Grid Icon Colour"
+msgstr "ग्रिड आइकन का रंग"
 
-#: src/prefs/ModulesPage.js:55
-msgid "App drawer launcher"
-msgstr "ऐप ड्रॉअर लॉन्चर"
+#: src/prefs/ModulesPage.js:164 src/ui/modules/DockModules.js:391
+msgid "Show Desktop"
+msgstr "डेस्कटॉप दिखाएँ"
 
-#: src/prefs/ModulesPage.js:56
-msgid "Application Button Position"
-msgstr "अनुप्रयोग बटन की स्थिति"
+#: src/prefs/ModulesPage.js:164
+msgid "One click hides every window"
+msgstr "एक क्लिक से सभी विंडो छिप जाती हैं"
 
-#: src/prefs/ModulesPage.js:56
-msgid "Where to place the launcher"
-msgstr "लॉन्चर कहाँ रखना है"
+#: src/prefs/ModulesPage.js:170
+msgid "Strip Width"
+msgstr "पट्टी की चौड़ाई"
 
-#: src/prefs/ModulesPage.js:57
-msgid "Left Edge"
-msgstr "बायाँ किनारा"
+#: src/prefs/ModulesPage.js:170
+msgid "The thin strip at the end of the bar"
+msgstr "बार के अंत की पतली पट्टी"
 
-#: src/prefs/ModulesPage.js:62
-msgid "App Grid Button Color"
-msgstr "ऐप ग्रिड बटन का रंग"
+#: src/prefs/ModulesPage.js:172
+msgid "Strip Colour"
+msgstr "पट्टी का रंग"
 
-#: src/prefs/ModulesPage.js:64
-msgid "Use Old App Grid Icon"
-msgstr "पुराना ऐप ग्रिड आइकन उपयोग करें"
+#: src/prefs/ModulesPage.js:173
+msgid "Strip Opacity"
+msgstr "पट्टी की अपारदर्शिता"
 
-#: src/prefs/ModulesPage.js:64
-msgid "Show default dotted grid icon instead of Dhruva logo"
-msgstr "ध्रुव लोगो के बजाय डिफ़ॉल्ट डॉटेड ग्रिड आइकन दिखाएँ"
+#: src/prefs/ModulesPage.js:181
+msgid "Places"
+msgstr "स्थान"
 
-#: src/prefs/ModulesPage.js:67
-msgid "Custom App Grid Icon"
-msgstr "कस्टम ऐप ग्रिड आइकन"
+#: src/prefs/ModulesPage.js:181
+msgid "Shortcuts that open in your file manager"
+msgstr "शॉर्टकट जो आपके फ़ाइल प्रबंधक में खुलते हैं"
 
-#: src/prefs/ModulesPage.js:68
-msgid "Size: 256x256 or 512x512 (.png, .svg, .ico)"
-msgstr "आकार: 256x256 या 512x512 (.png, .svg, .ico)"
-
-#: src/prefs/ModulesPage.js:83
-msgid "Select App Custom Grid Icon"
-msgstr "कस्टम ग्रिड आइकन चुनें"
-
-#: src/prefs/ModulesPage.js:86 src/prefs/ModulesPage.js:371
-msgid "Images (.png, .svg, .ico)"
-msgstr "छवियाँ (.png, .svg, .ico)"
-
-#: src/prefs/ModulesPage.js:133
-msgid "Reset to default icon"
-msgstr "डिफ़ॉल्ट आइकन पर रीसेट करें"
-
-#: src/prefs/ModulesPage.js:148
-msgid "Custom Icon Scale (%)"
-msgstr "कस्टम आइकन पैमाना (%)"
-
-#: src/prefs/ModulesPage.js:149
-msgid "Adjust size multiplier (Default: 125)"
-msgstr "आकार गुणक समायोजित करें (डिफ़ॉल्ट: 125)"
-
-#: src/prefs/ModulesPage.js:182
-msgid "Standard Folders"
-msgstr "मानक फ़ोल्डर"
-
-#: src/prefs/ModulesPage.js:183
-msgid "Add quick access folders to the dock"
-msgstr "डॉक में त्वरित पहुँच फ़ोल्डर जोड़ें"
-
-#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:234
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
 #: src/ui/modules/SystemFoldersModule.js:33
 msgid "Home"
 msgstr "होम"
 
-#: src/prefs/ModulesPage.js:187
-msgid "Shortcut to Home directory"
-msgstr "होम डायरेक्टरी का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:188 src/prefs/ModulesPage.js:235
-#: src/ui/modules/SystemFoldersModule.js:45
+#: src/prefs/ModulesPage.js:183 src/prefs/ModulesPage.js:205
+#: src/ui/modules/SystemFoldersModule.js:52
 msgid "Downloads"
 msgstr "डाउनलोड्स"
 
-#: src/prefs/ModulesPage.js:188
-msgid "Shortcut to Downloads"
-msgstr "डाउनलोड्स का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:189 src/prefs/ModulesPage.js:236
-#: src/ui/modules/SystemFoldersModule.js:46
+#: src/prefs/ModulesPage.js:184 src/prefs/ModulesPage.js:206
+#: src/ui/modules/SystemFoldersModule.js:53
 msgid "Documents"
 msgstr "दस्तावेज़"
 
-#: src/prefs/ModulesPage.js:189
-msgid "Shortcut to Documents"
-msgstr "दस्तावेज़ों का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:190 src/prefs/ModulesPage.js:237
-#: src/ui/modules/SystemFoldersModule.js:47
+#: src/prefs/ModulesPage.js:185 src/prefs/ModulesPage.js:207
+#: src/ui/modules/SystemFoldersModule.js:54
 msgid "Pictures"
 msgstr "चित्र"
 
-#: src/prefs/ModulesPage.js:190
-msgid "Shortcut to Pictures"
-msgstr "चित्रों का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:191 src/prefs/ModulesPage.js:238
-#: src/ui/modules/SystemFoldersModule.js:48
+#: src/prefs/ModulesPage.js:186 src/prefs/ModulesPage.js:208
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Videos"
 msgstr "वीडियो"
 
-#: src/prefs/ModulesPage.js:191
-msgid "Shortcut to Videos"
-msgstr "वीडियो का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:192 src/prefs/ModulesPage.js:239
-#: src/ui/modules/SystemFoldersModule.js:49
+#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:209
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Music"
 msgstr "संगीत"
 
-#: src/prefs/ModulesPage.js:192
-msgid "Shortcut to Music"
-msgstr "संगीत का शॉर्टकट"
-
-#: src/prefs/ModulesPage.js:195
-msgid "Show USB & Mounted Drives"
-msgstr "USB और माउंटेड ड्राइव दिखाएँ"
-
-#: src/prefs/ModulesPage.js:196
-msgid "Automatically show connected drives and partitions on the dock"
-msgstr "कनेक्ट की गई ड्राइव और पार्टीशन स्वचालित रूप से डॉक पर दिखाएँ"
-
-#: src/prefs/ModulesPage.js:216
-msgid "Custom Quick Folders"
-msgstr "कस्टम त्वरित फ़ोल्डर"
-
-#: src/prefs/ModulesPage.js:217
-msgid "Add your own directory shortcuts to the dock"
-msgstr "डॉक में अपनी डायरेक्टरी के शॉर्टकट जोड़ें"
-
-#: src/prefs/ModulesPage.js:233
-msgid "System Folder (Default)"
-msgstr "सिस्टम फ़ोल्डर (डिफ़ॉल्ट)"
-
-#: src/prefs/ModulesPage.js:240
-msgid "Public Share"
-msgstr "सार्वजनिक साझा"
-
-#: src/prefs/ModulesPage.js:241
-msgid "Templates"
-msgstr "टेम्पलेट्स"
-
-#: src/prefs/ModulesPage.js:242
-msgid "Desktop"
-msgstr "डेस्कटॉप"
-
-#: src/prefs/ModulesPage.js:243
-msgid "Projects / Code"
-msgstr "प्रोजेक्ट्स / कोड"
-
-#: src/prefs/ModulesPage.js:244
-msgid "Cloud / Remote"
-msgstr "क्लाउड / रिमोट"
-
-#: src/prefs/ModulesPage.js:254
-msgid "Edit Quick Folder"
-msgstr "फ़ोल्डर संपादित करें"
-
-#: src/prefs/ModulesPage.js:254 src/prefs/ModulesPage.js:628
-msgid "Add Quick Folder"
-msgstr "त्वरित फ़ोल्डर जोड़ें"
-
-#: src/prefs/ModulesPage.js:255
-msgid "Update"
-msgstr "अपडेट करें"
-
-#: src/prefs/ModulesPage.js:255
-msgid "Add"
-msgstr "जोड़ें"
-
-#: src/prefs/ModulesPage.js:280
-msgid "Folder Name (e.g. Workspace)"
-msgstr "फ़ोल्डर का नाम (उदा. कार्यस्थान)"
-
-#: src/prefs/ModulesPage.js:287
-msgid "Folder Path"
-msgstr "फ़ोल्डर पथ"
-
-#: src/prefs/ModulesPage.js:297
-msgid "Browse folder..."
-msgstr "फ़ोल्डर ब्राउज़ करें..."
-
-#: src/prefs/ModulesPage.js:302
-msgid "Select Folder"
-msgstr "फ़ोल्डर चुनें"
-
-#: src/prefs/ModulesPage.js:325
-msgid "Preset System Icon"
-msgstr "प्रीसेट सिस्टम आइकन"
-
-#: src/prefs/ModulesPage.js:326
-msgid "Custom Image File"
-msgstr "कस्टम छवि फ़ाइल"
-
-#: src/prefs/ModulesPage.js:327
-msgid "Custom Emoji"
-msgstr "कस्टम इमोजी"
-
-#: src/prefs/ModulesPage.js:331
-msgid "Icon Type"
-msgstr "आइकन प्रकार"
-
-#: src/prefs/ModulesPage.js:337
-msgid "Select Preset Icon"
-msgstr "प्रीसेट आइकन चुनें"
-
-#: src/prefs/ModulesPage.js:342
-msgid "Select Image File"
-msgstr "छवि फ़ाइल चुनें"
-
-#: src/prefs/ModulesPage.js:343
-msgid "PNG, SVG, ICO format"
-msgstr "PNG, SVG, ICO प्रारूप"
-
-#: src/prefs/ModulesPage.js:368
-msgid "Select Custom Folder Icon Image"
-msgstr "कस्टम फ़ोल्डर आइकन छवि चुनें"
-
-#: src/prefs/ModulesPage.js:416
-msgid "Enter Emoji (Only 1 emoji allowed)"
-msgstr "इमोजी दर्ज करें (केवल 1 इमोजी की अनुमति है)"
-
-#: src/prefs/ModulesPage.js:420
-msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
-msgstr "केवल 1 इमोजी की अनुमति है। एकाधिक इमोजी समर्थित नहीं हैं।"
-
-#: src/prefs/ModulesPage.js:507 src/ui/modules/SystemFoldersModule.js:75
-msgid "Custom Folder"
-msgstr "कस्टम फ़ोल्डर"
-
-#: src/prefs/ModulesPage.js:598
-msgid "Edit folder"
-msgstr "फ़ोल्डर संपादित करें"
-
-#: src/prefs/ModulesPage.js:609
-msgid "Remove folder"
-msgstr "फ़ोल्डर हटाएँ"
-
-#: src/prefs/ModulesPage.js:644
-msgid "Clock & Date"
-msgstr "घड़ी एवं दिनांक"
-
-#: src/prefs/ModulesPage.js:645
-msgid "Display time on horizontal docks"
-msgstr "क्षैतिज (हॉरिजॉन्टल) डॉक पर समय प्रदर्शित करें"
-
-#: src/prefs/ModulesPage.js:649
-msgid "Show Clock"
-msgstr "घड़ी दिखाएँ"
-
-#: src/prefs/ModulesPage.js:649
-msgid "Hidden automatically on left/right docks"
-msgstr "बाएँ/दाएँ डॉक पर स्वचालित रूप से छिपा हुआ"
-
-#: src/prefs/ModulesPage.js:651
-msgid "Use 24-Hour Clock"
-msgstr "24-घंटे की घड़ी का उपयोग करें"
-
-#: src/prefs/ModulesPage.js:651
-msgid "Display time in 24-hour format"
-msgstr "समय 24 घंटे के प्रारूप में दिखाएँ"
-
-#: src/prefs/ModulesPage.js:653
-msgid "Clock Text Size"
-msgstr "घड़ी का फ़ॉन्ट आकार"
-
-#: src/prefs/ModulesPage.js:653
-msgid "Adjust font size"
-msgstr "फ़ॉन्ट का आकार समायोजित करें"
-
-#: src/prefs/ModulesPage.js:682
-msgid "Right Edge"
-msgstr "दायाँ किनारा"
-
-#: src/prefs/ModulesPage.js:685
-msgid "Clock Position"
-msgstr "घड़ी की स्थिति"
-
-#: src/prefs/ModulesPage.js:685
-msgid "Separate from App Grid"
-msgstr "ऐप ग्रिड से अलग रखें"
-
-#: src/prefs/ModulesPage.js:697
-msgid "Danger Zone"
-msgstr "डेंजर ज़ोन"
-
-#: src/prefs/ModulesPage.js:698
-msgid "Master controls for your settings"
-msgstr "अपनी सेटिंग्स के मुख्य नियंत्रण"
-
-#: src/prefs/ModulesPage.js:703
-msgid "Backup & Restore"
-msgstr "बैकअप एवं पुनर्स्थापना"
-
-#: src/prefs/ModulesPage.js:704
-msgid ""
-"Import or export your dock layout, themes, custom folders, and pinned apps"
-msgstr "डॉक लेआउट, थीम, कस्टम फ़ोल्डर और पिन किए गए ऐप्स आयात या निर्यात करें"
-
-#: src/prefs/ModulesPage.js:709
-msgid "Export Configuration"
-msgstr "कॉन्फ़िगरेशन निर्यात करें"
-
-#: src/prefs/ModulesPage.js:710
-msgid "Save your current settings and apps to a file"
-msgstr "अपनी वर्तमान सेटिंग्स और ऐप्स को फ़ाइल में सहेजें"
-
-#: src/prefs/ModulesPage.js:715
-msgid "Export"
-msgstr "निर्यात करें"
-
-#: src/prefs/ModulesPage.js:723
-msgid "Export Dock Configuration"
-msgstr "डॉक कॉन्फ़िगरेशन निर्यात करें"
-
-#: src/prefs/ModulesPage.js:769
-msgid "Import Configuration"
-msgstr "कॉन्फ़िगरेशन आयात करें"
-
-#: src/prefs/ModulesPage.js:770
-msgid "Load a previously saved configuration file"
-msgstr "पहले से सहेजी गई कॉन्फ़िगरेशन फ़ाइल लोड करें"
-
-#: src/prefs/ModulesPage.js:775
-msgid "Import"
-msgstr "आयात करें"
-
-#: src/prefs/ModulesPage.js:782
-msgid "Import Dock Configuration"
-msgstr "डॉक कॉन्फ़िगरेशन आयात करें"
-
-#: src/prefs/ModulesPage.js:784
-msgid "JSON Files"
-msgstr "JSON फ़ाइलें"
-
-#: src/prefs/ModulesPage.js:845
-msgid "Reset All Settings"
-msgstr "सभी सेटिंग्स रीसेट करें"
-
-#: src/prefs/ModulesPage.js:846
-msgid "Restore all Dhruva Dock settings to their default values"
-msgstr "ध्रुव डॉक की सभी सेटिंग्स को उनके डिफ़ॉल्ट मानों पर पुनर्स्थापित करें"
-
-#: src/prefs/ModulesPage.js:851
-msgid "Reset Defaults"
-msgstr "डिफ़ॉल्ट रीसेट करें"
-
-#: src/prefs/ModulesPage.js:862 src/prefs/ModulesPage.js:869
-msgid "Reset All Settings?"
-msgstr "सभी सेटिंग्स रीसेट करें?"
-
-#: src/prefs/ModulesPage.js:863 src/prefs/ModulesPage.js:870
-msgid ""
-"Are you sure you want to reset all settings to default? This action cannot "
-"be undone."
-msgstr ""
-"क्या आप वाकई सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करना चाहते हैं? यह क्रिया पूर्ववत "
-"नहीं की जा सकती।"
-
-#: src/prefs/ModulesPage.js:875
-msgid "Reset Settings"
-msgstr "सेटिंग्स रीसेट करें"
-
-#: src/prefs/AppearancePage.js:29
-msgid "Appearance"
-msgstr "दिखावट"
-
-#: src/prefs/AppearancePage.js:35
-msgid "Panel Style"
-msgstr "पैनल शैली"
-
-#: src/prefs/AppearancePage.js:36
-msgid "Background colors and borders"
-msgstr "पृष्ठभूमि का रंग और बॉर्डर"
-
-#: src/prefs/AppearancePage.js:41 src/prefs/AppearancePage.js:263
-msgid "Custom Color"
-msgstr "कस्टम रंग"
-
-#: src/prefs/AppearancePage.js:42
-msgid "Wallpaper Color"
-msgstr "वॉलपेपर रंग"
-
-#: src/prefs/AppearancePage.js:43
-msgid "Carbon"
-msgstr "कार्बन"
-
-#: src/prefs/AppearancePage.js:44
-msgid "Nord"
-msgstr "नॉर्ड"
-
-#: src/prefs/AppearancePage.js:45
-msgid "Catppuccin Mocha"
-msgstr "कैटपुचिन मोचा"
-
-#: src/prefs/AppearancePage.js:46
-msgid "Gruvbox Dark"
-msgstr "ग्रूवबॉक्स डार्क"
-
-#: src/prefs/AppearancePage.js:47
-msgid "Ash Glass"
-msgstr "ऐश ग्लास"
-
-#: src/prefs/AppearancePage.js:48
-msgid "Dracula"
-msgstr "ड्रैकुला"
-
-#: src/prefs/AppearancePage.js:49
-msgid "Tokyo Night"
-msgstr "टोक्यो नाइट"
-
-#: src/prefs/AppearancePage.js:50
-msgid "Aurora"
-msgstr "अरोरा"
-
-#: src/prefs/AppearancePage.js:51
-msgid "Sunset"
-msgstr "सनसेट"
-
-#: src/prefs/AppearancePage.js:52
-msgid "Slate Ocean"
-msgstr "स्लेट ओशन"
-
-#: src/prefs/AppearancePage.js:55
-msgid "Dock Theme"
-msgstr "डॉक थीम"
-
-#: src/prefs/AppearancePage.js:55
-msgid "Choose a preset theme or use custom colors"
-msgstr "एक प्रीसेट थीम चुनें या कस्टम रंगों का उपयोग करें"
-
-#: src/prefs/AppearancePage.js:58
-msgid "Chameleon Active"
-msgstr "गिरगिट मोड सक्रिय"
-
-#: src/prefs/AppearancePage.js:59
-msgid "Dock color & indicator auto-update from your wallpaper"
-msgstr "डॉक रंग और इंडिकेटर आपके वॉलपेपर से अपने आप अपडेट होते हैं"
-
-#: src/prefs/AppearancePage.js:65
-msgid "Primary Color"
-msgstr "प्राथमिक रंग"
-
-#: src/prefs/AppearancePage.js:66
-msgid "Use Gradient"
-msgstr "ग्रेडिएंट का उपयोग करें"
-
-#: src/prefs/AppearancePage.js:66
-msgid "Blend with a second color"
-msgstr "दूसरे रंग के साथ सम्मिश्रण करें"
-
-#: src/prefs/AppearancePage.js:67
-msgid "Secondary Color"
-msgstr "द्वितीयक रंग"
-
-#: src/prefs/AppearancePage.js:68
-msgid "Gradient Direction"
-msgstr "ग्रेडिएंट दिशा"
-
-#: src/prefs/AppearancePage.js:68
-msgid "Flow of the gradient"
-msgstr "ग्रेडिएंट का बहाव"
-
-#: src/prefs/AppearancePage.js:69
-msgid "Vertical"
-msgstr "लंबवत (Vertical)"
-
-#: src/prefs/AppearancePage.js:70
-msgid "Horizontal"
-msgstr "क्षैतिज (Horizontal)"
-
-#: src/prefs/AppearancePage.js:73
-msgid "Background Opacity"
-msgstr "पृष्ठभूमि अपारदर्शिता"
-
-#: src/prefs/AppearancePage.js:73 src/prefs/AppearancePage.js:124
-#: src/prefs/AppearancePage.js:147 src/prefs/AppearancePage.js:191
-#: src/prefs/AppearancePage.js:221
-msgid "0 = Invisible, 100 = Solid"
-msgstr "0 = अदृश्य, 100 = ठोस"
-
-#: src/prefs/AppearancePage.js:79
-msgid "Hover Box Opacity"
-msgstr "होवर बॉक्स अपारदर्शिता"
-
-#: src/prefs/AppearancePage.js:79
-msgid "App preview box background opacity (0-100)"
-msgstr "ऐप पूर्वावलोकन बॉक्स पृष्ठभूमि अपारदर्शिता (0-100)"
-
-#: src/prefs/AppearancePage.js:92
-msgid "Border Radius"
-msgstr "बॉर्डर त्रिज्या (Radius)"
-
-#: src/prefs/AppearancePage.js:92
-msgid "Corner roundness"
-msgstr "कोने की गोलाई"
-
-#: src/prefs/AppearancePage.js:99
-msgid "Border Outline (Stroke)"
-msgstr "बॉर्डर आउटलाइन (स्ट्रोक)"
-
-#: src/prefs/AppearancePage.js:100
-msgid "Draw an outer line around the dock"
-msgstr "डॉक के चारों ओर एक बाहरी रेखा बनाएँ"
-
-#: src/prefs/AppearancePage.js:108
-msgid "Show Desktop Button Style"
-msgstr "डेस्कटॉप बटन शैली दिखाएँ"
-
-#: src/prefs/AppearancePage.js:109
-msgid "Customize the right-edge desktop button"
-msgstr "दाएँ किनारे के डेस्कटॉप बटन को कस्टमाइज़ करें"
-
-#: src/prefs/AppearancePage.js:118 src/prefs/AppearancePage.js:180
-#: src/prefs/AppearancePage.js:210
-msgid "Thickness"
-msgstr "मोटाई"
-
-#: src/prefs/AppearancePage.js:118 src/prefs/AppearancePage.js:180
-#: src/prefs/AppearancePage.js:210
-msgid "Width in pixels"
-msgstr "पिक्सेल में चौड़ाई"
-
-#: src/prefs/AppearancePage.js:124 src/prefs/AppearancePage.js:191
-#: src/prefs/AppearancePage.js:221
-msgid "Opacity"
-msgstr "अपारदर्शिता"
-
-#: src/prefs/AppearancePage.js:130 src/prefs/AppearancePage.js:190
-#: src/prefs/AppearancePage.js:220
-msgid "Color"
-msgstr "रंग"
-
-#: src/prefs/AppearancePage.js:139
-msgid "Stroke Width"
-msgstr "स्ट्रोक चौड़ाई"
-
-#: src/prefs/AppearancePage.js:139
-msgid "Thickness in pixels (0 to disable)"
-msgstr "पिक्सेल में मोटाई (अक्षम करने के लिए 0)"
-
-#: src/prefs/AppearancePage.js:145
-msgid "Stroke Color"
-msgstr "स्ट्रोक रंग"
-
-#: src/prefs/AppearancePage.js:147
-msgid "Stroke Opacity"
-msgstr "स्ट्रोक अपारदर्शिता"
-
-#: src/prefs/AppearancePage.js:162
-msgid "Separators"
-msgstr "विभाजक (Separators)"
-
-#: src/prefs/AppearancePage.js:163
-msgid "Divider lines between dock items"
-msgstr "डॉक वस्तुओं के बीच विभाजक रेखाएँ"
-
-#: src/prefs/AppearancePage.js:168
-msgid "Module Separator"
-msgstr "मॉड्यूल विभाजक"
-
-#: src/prefs/AppearancePage.js:169
-msgid "Divides clock, grid, and system icons"
-msgstr "घड़ी, ग्रिड और सिस्टम आइकन को विभाजित करता है"
-
-#: src/prefs/AppearancePage.js:178
-msgid "Enable Module Separator"
-msgstr "मॉड्यूल विभाजक सक्षम करें"
-
-#: src/prefs/AppearancePage.js:178
-msgid "Show a divider for system modules"
-msgstr "सिस्टम मॉड्यूल के लिए एक विभाजक दिखाएँ"
-
-#: src/prefs/AppearancePage.js:185 src/prefs/AppearancePage.js:215
-msgid "Height / Length"
-msgstr "ऊँचाई / लंबाई"
-
-#: src/prefs/AppearancePage.js:185 src/prefs/AppearancePage.js:215
-msgid "Percentage of dock size (10-100)"
-msgstr "डॉक आकार का प्रतिशत (10-100)"
-
-#: src/prefs/AppearancePage.js:198
-msgid "App Separator"
-msgstr "ऐप विभाजक"
-
-#: src/prefs/AppearancePage.js:199
-msgid "Divides pinned apps from running apps"
-msgstr "पिन किए गए ऐप्स को चल रहे ऐप्स से अलग करता है"
-
-#: src/prefs/AppearancePage.js:208
-msgid "Enable App Separator"
-msgstr "ऐप विभाजक सक्षम करें"
-
-#: src/prefs/AppearancePage.js:208
-msgid "Show a divider between pinned and unpinned apps"
-msgstr "पिन और अनपिन ऐप्स के बीच एक विभाजक दिखाएँ"
-
-#: src/prefs/AppearancePage.js:228
-msgid "App Notifications"
-msgstr "ऐप सूचनाएँ"
-
-#: src/prefs/AppearancePage.js:229
-msgid "Unread message counters"
-msgstr "अपठित संदेश काउंटर"
-
-#: src/prefs/AppearancePage.js:232
-msgid "Show Notification Badges"
-msgstr "सूचना बैज दिखाएँ"
-
-#: src/prefs/AppearancePage.js:232
-msgid "Display unread message counts on app icons"
-msgstr "ऐप आइकन पर अपठित संदेशों की संख्या प्रदर्शित करें"
-
-#: src/prefs/AppearancePage.js:235
-msgid "Indicators"
-msgstr "संकेतक (Indicators)"
-
-#: src/prefs/AppearancePage.js:236
-msgid "Styles for currently active applications"
-msgstr "वर्तमान में सक्रिय अनुप्रयोगों के लिए शैलियाँ"
-
-#: src/prefs/AppearancePage.js:241
-msgid "Running Indicators"
-msgstr "रनिंग इंडिकेटर"
-
-#: src/prefs/AppearancePage.js:242
-msgid "Settings for the active app dots/lines"
-msgstr "सक्रिय ऐप डॉट्स/लाइनों के लिए सेटिंग्स"
-
-#: src/prefs/AppearancePage.js:251
-msgid "Show Indicators"
-msgstr "इंडिकेटर दिखाएँ"
-
-#: src/prefs/AppearancePage.js:251
-msgid "Display active marks under icons"
-msgstr "आइकन के नीचे सक्रिय चिह्न प्रदर्शित करें"
-
-#: src/prefs/AppearancePage.js:253
-msgid "Indicator Style"
-msgstr "इंडिकेटर शैली"
-
-#: src/prefs/AppearancePage.js:253
-msgid "Shape of the indicator"
-msgstr "इंडिकेटर का आकार"
-
-#: src/prefs/AppearancePage.js:254
-msgid "Dot"
-msgstr "बिंदु (Dot)"
-
-#: src/prefs/AppearancePage.js:255
-msgid "Dash"
-msgstr "डैश (Dash)"
-
-#: src/prefs/AppearancePage.js:256
-msgid "Line"
-msgstr "रेखा (Line)"
-
-#: src/prefs/AppearancePage.js:257
-msgid "Square"
-msgstr "वर्ग (Square)"
-
-#: src/prefs/AppearancePage.js:261
-msgid "Color Mode"
-msgstr "रंग मोड"
-
-#: src/prefs/AppearancePage.js:261
-msgid "Match indicator color with icon or use custom"
-msgstr "इंडिकेटर का रंग आइकन से मिलाएँ या कस्टम उपयोग करें"
-
-#: src/prefs/AppearancePage.js:262
-msgid "Match Icon Color"
-msgstr "आइकन रंग से मिलाएँ"
-
-#: src/prefs/AppearancePage.js:266
-msgid "Indicator Color"
-msgstr "इंडिकेटर रंग"
-
-#: src/prefs/AppearancePage.js:268
-msgid "Indicator Size"
-msgstr "इंडिकेटर आकार"
-
-#: src/prefs/AppearancePage.js:268
-msgid "Limit: 2px to 12px"
-msgstr "सीमा: 2px से 12px"
-
-#: src/prefs/AppearancePage.js:273
-msgid "Indicator Spacing"
-msgstr "इंडिकेटर अंतराल"
-
-#: src/prefs/AppearancePage.js:273
-msgid "Gap between icon and indicator"
-msgstr "आइकन और इंडिकेटर के बीच की दूरी"
-
-#: src/prefs/AppearancePage.js:278
-msgid "Indicator Glow"
-msgstr "इंडिकेटर चमक"
-
-#: src/prefs/AppearancePage.js:278
-msgid "Add a shining shadow effect"
-msgstr "एक चमकदार छाया प्रभाव जोड़ें"
-
-#: src/prefs/ResetButtons.js:43
-msgid "Reset to default"
-msgstr "डिफ़ॉल्ट पर रीसेट करें"
-
-#: src/prefs/ResetButtons.js:80
-msgid "Reset all in this group"
-msgstr "इस समूह में सभी को रीसेट करें"
-
-#: src/prefs/BehaviorPage.js:29
-msgid "Behavior"
-msgstr "व्यवहार"
-
-#: src/prefs/BehaviorPage.js:35
-msgid "Visibility Rules"
-msgstr "दृश्यता नियम"
-
-#: src/prefs/BehaviorPage.js:36
-msgid "Configure dock auto-hide behavior and timings"
-msgstr "डॉक स्वतः-छिपाने का व्यवहार और समय कॉन्फ़िगर करें"
-
-#: src/prefs/BehaviorPage.js:40
-msgid "Hide Mode"
-msgstr "छिपाने का मोड"
-
-#: src/prefs/BehaviorPage.js:40
-msgid "Choose when the dock should hide"
-msgstr "चुनें कि डॉक कब छिपना चाहिए"
-
-#: src/prefs/BehaviorPage.js:41
-msgid "Intelligent (Dodge Active)"
-msgstr "इंटेलिजेंट (सक्रिय खिड़की से बचें)"
-
-#: src/prefs/BehaviorPage.js:42
-msgid "Dodge All Windows"
-msgstr "सभी खिड़कियों से बचें"
-
-#: src/prefs/BehaviorPage.js:43
-msgid "Dodge Maximized"
-msgstr "मैक्सिमाइज़्ड खिड़कियों से बचें"
-
-#: src/prefs/BehaviorPage.js:44
-msgid "Always Hide"
-msgstr "हमेशा छिपाएँ"
-
-#: src/prefs/BehaviorPage.js:45
-msgid "Never Hide"
-msgstr "कभी न छिपाएँ"
-
-#: src/prefs/BehaviorPage.js:48
-msgid "Hide Delay"
-msgstr "छिपाने में देरी"
-
-#: src/prefs/BehaviorPage.js:48
-msgid "Milliseconds before hiding"
-msgstr "छिपाने से पहले मिलीसेकंड"
-
-#: src/prefs/BehaviorPage.js:54
-msgid "Unhide Delay"
-msgstr "दिखाने में देरी"
-
-#: src/prefs/BehaviorPage.js:54
-msgid "Milliseconds before showing"
-msgstr "दिखाने से पहले मिलीसेकंड"
-
-#: src/prefs/BehaviorPage.js:60
-msgid "Edge Pressure Delay"
-msgstr "एज प्रेशर देरी"
-
-#: src/prefs/BehaviorPage.js:60
-msgid "Hold mouse at screen edge to reveal (ms)"
-msgstr "डॉक दिखाने के लिए माउस को किनारे पर रखें (ms)"
-
-#: src/prefs/BehaviorPage.js:78
-msgid "Animations & Effects"
-msgstr "एनिमेशन एवं प्रभाव"
-
-#: src/prefs/BehaviorPage.js:82
-msgid "Icon Click Effect"
-msgstr "आइकन क्लिक प्रभाव"
-
-#: src/prefs/BehaviorPage.js:82
-msgid "Animation when an app is clicked"
-msgstr "ऐप पर क्लिक करने पर एनिमेशन"
-
-#: src/prefs/BehaviorPage.js:84
-msgid "Bounce"
-msgstr "बाउंस"
-
-#: src/prefs/BehaviorPage.js:85
-msgid "Jump"
-msgstr "जंप"
-
-#: src/prefs/BehaviorPage.js:86
-msgid "Heartbeat"
-msgstr "हार्टबीट"
-
-#: src/prefs/BehaviorPage.js:87
-msgid "Spin"
-msgstr "स्पिन"
-
-#: src/prefs/BehaviorPage.js:88
-msgid "Flip"
-msgstr "फ़्लिप"
-
-#: src/prefs/BehaviorPage.js:89
-msgid "Squeeze"
-msgstr "स्क्वीज़"
-
-#: src/prefs/BehaviorPage.js:90
-msgid "Glow"
-msgstr "ग्लो"
-
-#: src/prefs/BehaviorPage.js:91
-msgid "Shake"
-msgstr "शेक"
-
-#: src/prefs/BehaviorPage.js:92 src/prefs/BehaviorPage.js:151
-msgid "Jelly"
-msgstr "जेली"
-
-#: src/prefs/BehaviorPage.js:93
-msgid "Tada"
-msgstr "टाडा"
-
-#: src/prefs/BehaviorPage.js:94
-msgid "Swing"
-msgstr "स्विंग"
-
-#: src/prefs/BehaviorPage.js:95
-msgid "Dim"
-msgstr "डिम"
-
-#: src/prefs/BehaviorPage.js:96
-msgid "Move Up"
-msgstr "ऊपर जाएँ"
-
-#: src/prefs/BehaviorPage.js:97
-msgid "Move Down"
-msgstr "नीचे जाएँ"
-
-#: src/prefs/BehaviorPage.js:98
-msgid "Move Left"
-msgstr "बाएँ जाएँ"
-
-#: src/prefs/BehaviorPage.js:99
-msgid "Move Right"
-msgstr "दाएँ जाएँ"
-
-#: src/prefs/BehaviorPage.js:100
-msgid "Enlarge"
-msgstr "बड़ा करें"
-
-#: src/prefs/BehaviorPage.js:101
-msgid "Shrink"
-msgstr "छोटा करें"
-
-#: src/prefs/BehaviorPage.js:102
-msgid "Roll (Wheel)"
-msgstr "रोल (पहिया)"
-
-#: src/prefs/BehaviorPage.js:103
-msgid "Squish (Drop)"
-msgstr "स्क्विश (बूंद)"
-
-#: src/prefs/BehaviorPage.js:104
-msgid "Zoom Fade (Ghost)"
-msgstr "ज़ूम फेड (भूत)"
-
-#: src/prefs/BehaviorPage.js:105
-msgid "3D Spin (Coin)"
-msgstr "3D स्पिन (सिक्का)"
-
-#: src/prefs/BehaviorPage.js:108
-msgid "Window Minimize Effect"
-msgstr "विंडो मिनिमाइज़ प्रभाव"
-
-#: src/prefs/BehaviorPage.js:108
-msgid "Animation when minimizing or restoring"
-msgstr "विंडो मिनिमाइज़ या रीस्टोर करने पर एनिमेशन"
-
-#: src/prefs/BehaviorPage.js:109
-msgid "Magic Lamp"
-msgstr "जादुई चिराग (मैजिक लैंप)"
-
-#: src/prefs/BehaviorPage.js:110
-msgid "Snake"
-msgstr "साँप (स्नेक)"
-
-#: src/prefs/BehaviorPage.js:111
-msgid "Vortex (Black Hole)"
-msgstr "भँवर (ब्लैक होल)"
-
-#: src/prefs/BehaviorPage.js:112
-msgid "Origami (3D Fold)"
-msgstr "ओरिगेमी (3D मोड़)"
-
-#: src/prefs/BehaviorPage.js:113
-msgid "Jelly (Squash & Stretch)"
-msgstr "जेली (दबाव और खिंचाव)"
-
-#: src/prefs/BehaviorPage.js:121
-msgid "Dock Animation Duration"
-msgstr "डॉक एनिमेशन अवधि"
-
-#: src/prefs/BehaviorPage.js:122
-msgid "Slide in and slide out duration (ms)"
-msgstr "अंदर आने और बाहर जाने की अवधि (मिलीसेकंड)"
-
-#: src/prefs/BehaviorPage.js:132
-msgid "Window Animation Duration"
-msgstr "विंडो एनिमेशन अवधि"
-
-#: src/prefs/BehaviorPage.js:133
-msgid "Window minimize effect speed (ms)"
-msgstr "विंडो मिनिमाइज़ प्रभाव गति (मिलीसेकंड)"
-
-#: src/prefs/BehaviorPage.js:140
-msgid "Hover Zoom Physics & Motion"
-msgstr "होवर ज़ूम भौतिकी एवं गति"
-
-#: src/prefs/BehaviorPage.js:144
-msgid "Hover Zoom"
-msgstr "होवर ज़ूम"
-
-#: src/prefs/BehaviorPage.js:144
-msgid "Magnification effect on hover"
-msgstr "कर्सर ले जाने पर आवर्धन प्रभाव"
-
-#: src/prefs/BehaviorPage.js:146
-msgid "Zoom Motion Style"
-msgstr "ज़ूम गति शैली"
-
-#: src/prefs/BehaviorPage.js:146
-msgid "Physics profile for magnification curve"
-msgstr "आवर्धन वक्र के लिए भौतिकी प्रोफ़ाइल"
-
-#: src/prefs/BehaviorPage.js:147
-msgid "Fluid"
-msgstr "तरल (Fluid)"
-
-#: src/prefs/BehaviorPage.js:148
-msgid "Domino"
-msgstr "डोमिनोज़"
-
-#: src/prefs/BehaviorPage.js:149
-msgid "Cylinder"
-msgstr "सिलेंडर"
-
-#: src/prefs/BehaviorPage.js:150
-msgid "Magnetic"
-msgstr "चुंबकीय"
-
-#: src/prefs/BehaviorPage.js:152
-msgid "Coverflow"
-msgstr "कवरफ़्लो"
-
-#: src/prefs/BehaviorPage.js:155
-msgid "Zoom Factor"
-msgstr "ज़ूम गुणक"
-
-#: src/prefs/BehaviorPage.js:155
-msgid "Maximum size multiplier"
-msgstr "अधिकतम आकार गुणक"
-
-#: src/prefs/BehaviorPage.js:161
-msgid "Animation Smoothness"
-msgstr "एनिमेशन सहजता"
-
-#: src/prefs/BehaviorPage.js:161
-msgid "Tracking fluidity"
-msgstr "ट्रैकिंग प्रवाह"
-
-#: src/prefs/BehaviorPage.js:167
-msgid "Influence Spread Radius"
-msgstr "प्रभाव प्रसार त्रिज्या"
-
-#: src/prefs/BehaviorPage.js:167
-msgid "How far neighbor icons react"
-msgstr "पड़ोसी आइकन कितनी दूरी तक प्रतिक्रिया करते हैं"
-
-#: src/prefs/BehaviorPage.js:173
-msgid "Icon Elevation (Rise)"
-msgstr "आइकन उभार (Rise)"
-
-#: src/prefs/BehaviorPage.js:173
-msgid "Distance icons lift towards cursor"
-msgstr "कर्सर की ओर आइकन कितनी ऊँचाई तक उठते हैं"
-
-#: src/prefs/BehaviorPage.js:179
-msgid "Dynamic Slot Push"
-msgstr "डायनामिक स्लॉट पुश"
-
-#: src/prefs/BehaviorPage.js:179
-msgid "Expand adjacent icon slots smoothly"
-msgstr "आस-पास के आइकन स्लॉट को आसानी से फैलाएँ"
-
-#: src/prefs/BehaviorPage.js:181
-msgid "Slot Spread Strength"
-msgstr "स्लॉट फैलाव शक्ति"
-
-#: src/prefs/BehaviorPage.js:181
-msgid "Push strength between adjacent icons"
-msgstr "आस-पास के आइकनों के बीच धक्का देने की शक्ति"
-
-#: src/prefs/BehaviorPage.js:188
-msgid "Effect Fine Tuning"
-msgstr "प्रभाव फाइन ट्यूनिंग"
-
-#: src/prefs/BehaviorPage.js:192
-msgid "Domino Tilt Angle"
-msgstr "डोमिनोज़ झुकाव कोण"
-
-#: src/prefs/BehaviorPage.js:192
-msgid "Cascade tilt angle in degrees"
-msgstr "डिग्री में कैस्केड झुकाव कोण"
-
-#: src/prefs/BehaviorPage.js:198
-msgid "Cylinder Angle"
-msgstr "सिलेंडर कोण"
-
-#: src/prefs/BehaviorPage.js:198
-msgid "3D rotation arc angle"
-msgstr "3D घूर्णन चाप कोण"
-
-#: src/prefs/BehaviorPage.js:204
-msgid "Magnetic Snap Distance"
-msgstr "चुंबकीय स्नैप दूरी"
-
-#: src/prefs/BehaviorPage.js:204
-msgid "Cursor attraction force in pixels"
-msgstr "पिक्सेल में कर्सर आकर्षण बल"
-
-#: src/prefs/BehaviorPage.js:210
-msgid "Jelly Stretch Intensity"
-msgstr "जेली खिंचाव तीव्रता"
-
-#: src/prefs/BehaviorPage.js:210
-msgid "How much icons pull/elongate along cursor path"
-msgstr "कर्सर पथ पर आइकन कितने खिंचते हैं"
-
-#: src/prefs/BehaviorPage.js:216
-msgid "Jelly Shrink Intensity"
-msgstr "जेली सिकुड़न तीव्रता"
-
-#: src/prefs/BehaviorPage.js:216
-msgid "How much opposite side compresses/squashes"
-msgstr "विपरीत दिशा कितनी दबती/सिकुड़ती है"
-
-#: src/prefs/BehaviorPage.js:222
-msgid "Coverflow Angle"
-msgstr "कवरफ़्लो कोण"
-
-#: src/prefs/BehaviorPage.js:222
-msgid "Perspective card angle in degrees"
-msgstr "डिग्री में परिप्रेक्ष्य कार्ड कोण"
-
-#: src/prefs/BehaviorPage.js:261
-msgid "Interaction & Previews"
-msgstr "इंटरैक्शन एवं पूर्वावलोकन"
-
-#: src/prefs/BehaviorPage.js:265
-msgid "Show App Previews"
-msgstr "ऐप पूर्वावलोकन दिखाएँ"
-
-#: src/prefs/BehaviorPage.js:265
-msgid "Display interactive window thumbnails on hover"
-msgstr "होवर करने पर विंडो थंबनेल प्रदर्शित करें"
-
-#: src/prefs/BehaviorPage.js:267
-msgid "Thumbnail Width"
-msgstr "थंबनेल चौड़ाई"
-
-#: src/prefs/BehaviorPage.js:267
-msgid "Max width of window thumbnails"
-msgstr "विंडो थंबनेल की अधिकतम चौड़ाई"
-
-#: src/prefs/BehaviorPage.js:273
-msgid "Live Preview Scale (%)"
-msgstr "लाइव पूर्वावलोकन पैमाना (%)"
-
-#: src/prefs/BehaviorPage.js:273
-msgid "Screen percentage for the big center preview"
-msgstr "केंद्र पूर्वावलोकन के लिए स्क्रीन प्रतिशत"
-
-#: src/prefs/BehaviorPage.js:283
-msgid "Window Aero Peek"
-msgstr "विंडो एरो पीक"
-
-#: src/prefs/BehaviorPage.js:284
-msgid "Make other windows transparent when hovering thumbnails"
-msgstr "थंबनेल पर होवर करते समय अन्य खिड़कियों को पारदर्शी बनाएँ"
-
-#: src/prefs/BehaviorPage.js:293
-msgid "Peek Animation Speed"
-msgstr "पीक एनिमेशन गति"
-
-#: src/prefs/BehaviorPage.js:294
-msgid "Higher = slower animation (ms)"
-msgstr "उच्च = धीमा एनिमेशन (ms)"
-
-#: src/prefs/BehaviorPage.js:320
-msgid "Multitasking & Utilities"
-msgstr "मल्टीटास्किंग एवं उपयोगिताएँ"
-
-#: src/prefs/BehaviorPage.js:324
-msgid "New Window Action"
-msgstr "नई विंडो क्रिया"
-
-#: src/prefs/BehaviorPage.js:324
-msgid "Shortcut to open a new instance of an app"
-msgstr "ऐप का नया उदाहरण (इंस्टेंस) खोलने के लिए शॉर्टकट"
-
-#: src/prefs/BehaviorPage.js:325
-msgid "Ctrl + Left Click"
-msgstr "Ctrl + बायाँ क्लिक"
-
-#: src/prefs/BehaviorPage.js:326
-msgid "Middle Mouse Click"
-msgstr "माउस का मध्य क्लिक"
-
-#: src/prefs/BehaviorPage.js:327
-msgid "Both"
-msgstr "दोनों"
-
-#: src/prefs/BehaviorPage.js:330
-msgid "Lock Icons"
-msgstr "आइकन लॉक करें"
-
-#: src/prefs/BehaviorPage.js:330
-msgid "Prevent drag and drop reordering"
-msgstr "ड्रैग और ड्रॉप से क्रम बदलने से रोकें"
-
-#: src/prefs/BehaviorPage.js:331
-msgid "Show Unpinned Apps"
-msgstr "अनपिन किए गए ऐप्स दिखाएँ"
-
-#: src/prefs/BehaviorPage.js:331
-msgid "Display running apps that are not pinned to the dock"
-msgstr "डॉक में पिन न किए गए चल रहे ऐप्स दिखाएँ"
-
-#: src/prefs/BehaviorPage.js:334
-msgid "Quick launch"
-msgstr "क्विक लॉन्च"
-
-#: src/prefs/BehaviorPage.js:335
-msgid ""
-"Super + 1–9 targets the first nine dock apps (registered as keyboard "
-"shortcuts). Change under Settings → Keyboard."
-msgstr ""
-"Super + 1–9 पहले नौ डॉक ऐप्स को खोलता है (कीबोर्ड शॉर्टकट के रूप में पंजीकृत)। "
-"सेटिंग्स → कीबोर्ड में बदलें।"
-
-#: src/prefs/BehaviorPage.js:342
-msgid "Isolate Workspaces"
-msgstr "वर्कस्पेस अलग रखें"
-
-#: src/prefs/BehaviorPage.js:342
-msgid "Only show apps running on the current workspace"
-msgstr "केवल वर्तमान वर्कस्पेस पर चल रहे ऐप्स दिखाएँ"
-
-#: src/prefs/BehaviorPage.js:343
-msgid "Dock Scroll Action"
-msgstr "डॉक स्क्रॉल क्रिया"
-
-#: src/prefs/BehaviorPage.js:343
-msgid "Scroll on empty dock area to switch workspaces"
-msgstr "वर्कस्पेस बदलने के लिए खाली डॉक क्षेत्र पर स्क्रॉल करें"
-
-#: src/prefs/BehaviorPage.js:344
-msgid "App Scroll Action"
-msgstr "ऐप स्क्रॉल क्रिया"
-
-#: src/prefs/BehaviorPage.js:344
-msgid "Scroll on app icons to cycle through its windows"
-msgstr "इसकी खिड़कियों के बीच स्विच करने के लिए ऐप आइकन पर स्क्रॉल करें"
-
-#: src/ui/AppGridUI.js:114
-msgid "All Applications"
-msgstr "सभी अनुप्रयोग"
-
-#: src/ui/AppGridUI.js:154
-msgid "Search apps..."
-msgstr "ऐप्स खोजें..."
-
-#: src/ui/modules/ClockModule.js:105
-msgid "Date & Time"
-msgstr "दिनांक एवं समय"
-
-#: src/ui/modules/AppGridModule.js:292
-#: src/ui/magnifier/MagnifierFrameEngine.js:636
-msgid "Applications"
-msgstr "अनुप्रयोग"
-
-#: src/ui/modules/TrashModule.js:38
+#: src/prefs/ModulesPage.js:188
+msgid "USB &amp; Other Drives"
+msgstr "USB और अन्य ड्राइव"
+
+#: src/prefs/ModulesPage.js:188
+msgid "Appear while they are connected"
+msgstr "जुड़े रहने तक दिखते हैं"
+
+#: src/prefs/ModulesPage.js:189 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "रीसायकल बिन"
 
-#: src/ui/modules/MusicPill.js:652
-msgid "Unknown Artist"
-msgstr "अज्ञात कलाकार"
+#: src/prefs/ModulesPage.js:191
+msgid "Your Folders"
+msgstr "आपके फ़ोल्डर"
 
-#: src/ui/modules/DockModules.js:402 src/ui/modules/DesktopButtonModule.js:100
-msgid "Show Desktop"
-msgstr "डेस्कटॉप दिखाएँ"
+#: src/prefs/ModulesPage.js:191
+msgid "Any folder you like, with its own name and icon"
+msgstr "आपका कोई भी फ़ोल्डर, अपने नाम और आइकन के साथ"
 
-#: src/ui/magnifier/MagnifierTooltipRenderer.js:275
-#: src/ui/context-menu/WindowThumbnailBuilder.js:59
-msgid "Window"
-msgstr "विंडो"
+#: src/prefs/ModulesPage.js:203
+msgid "System Folder (Default)"
+msgstr "सिस्टम फ़ोल्डर (डिफ़ॉल्ट)"
 
-#: src/ui/context-menu/AppContextMenu.js:159
+#: src/prefs/ModulesPage.js:210
+msgid "Public Share"
+msgstr "सार्वजनिक साझा"
+
+#: src/prefs/ModulesPage.js:211
+msgid "Templates"
+msgstr "टेम्पलेट्स"
+
+#: src/prefs/ModulesPage.js:212
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+#: src/prefs/ModulesPage.js:213
+msgid "Projects / Code"
+msgstr "प्रोजेक्ट्स / कोड"
+
+#: src/prefs/ModulesPage.js:214
+msgid "Cloud / Remote"
+msgstr "क्लाउड / रिमोट"
+
+#: src/prefs/ModulesPage.js:224
+msgid "Edit Quick Folder"
+msgstr "फ़ोल्डर संपादित करें"
+
+#: src/prefs/ModulesPage.js:224 src/prefs/ModulesPage.js:597
+msgid "Add Quick Folder"
+msgstr "त्वरित फ़ोल्डर जोड़ें"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Update"
+msgstr "अपडेट करें"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Add"
+msgstr "जोड़ें"
+
+#: src/prefs/ModulesPage.js:250
+msgid "Folder Name (e.g. Workspace)"
+msgstr "फ़ोल्डर का नाम (उदा. कार्यस्थान)"
+
+#: src/prefs/ModulesPage.js:257
+msgid "Folder Path"
+msgstr "फ़ोल्डर पथ"
+
+#: src/prefs/ModulesPage.js:267
+msgid "Browse folder..."
+msgstr "फ़ोल्डर ब्राउज़ करें..."
+
+#: src/prefs/ModulesPage.js:273
+msgid "Select Folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: src/prefs/ModulesPage.js:296
+msgid "Preset System Icon"
+msgstr "प्रीसेट सिस्टम आइकन"
+
+#: src/prefs/ModulesPage.js:297
+msgid "Custom Image File"
+msgstr "कस्टम छवि फ़ाइल"
+
+#: src/prefs/ModulesPage.js:298
+msgid "Custom Emoji"
+msgstr "कस्टम इमोजी"
+
+#: src/prefs/ModulesPage.js:302
+msgid "Icon Type"
+msgstr "आइकन प्रकार"
+
+#: src/prefs/ModulesPage.js:308
+msgid "Select Preset Icon"
+msgstr "प्रीसेट आइकन चुनें"
+
+#: src/prefs/ModulesPage.js:313
+msgid "Select Image File"
+msgstr "छवि फ़ाइल चुनें"
+
+#: src/prefs/ModulesPage.js:314
+msgid "PNG, SVG, ICO format"
+msgstr "PNG, SVG, ICO प्रारूप"
+
+#: src/prefs/ModulesPage.js:334
+msgid "Browse..."
+msgstr "ब्राउज़ करें..."
+
+#: src/prefs/ModulesPage.js:340
+msgid "Select Custom Folder Icon Image"
+msgstr "कस्टम फ़ोल्डर आइकन छवि चुनें"
+
+#: src/prefs/ModulesPage.js:343
+msgid "Images (.png, .svg, .ico)"
+msgstr "छवियाँ (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:390
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "इमोजी दर्ज करें (केवल 1 इमोजी की अनुमति है)"
+
+#: src/prefs/ModulesPage.js:394
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "केवल 1 इमोजी की अनुमति है। एकाधिक इमोजी समर्थित नहीं हैं।"
+
+#: src/prefs/ModulesPage.js:481 src/ui/modules/SystemFoldersModule.js:87
+msgid "Custom Folder"
+msgstr "कस्टम फ़ोल्डर"
+
+#: src/prefs/ModulesPage.js:567
+msgid "Edit folder"
+msgstr "फ़ोल्डर संपादित करें"
+
+#: src/prefs/ModulesPage.js:578
+msgid "Remove folder"
+msgstr "फ़ोल्डर हटाएँ"
+
+#: src/prefs/ModulesPage.js:612 src/prefs/PanelPage.js:542
+msgid "Clock"
+msgstr "घड़ी"
+
+#: src/prefs/ModulesPage.js:612
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "डॉक पर दिनांक और समय। बगल वाले डॉक पर नहीं दिखता"
+
+#: src/prefs/ModulesPage.js:637 src/prefs/PanelPage.js:283
+msgid "24-Hour Time"
+msgstr "24-घंटे का समय"
+
+#: src/prefs/ModulesPage.js:638
+msgid "Text Size"
+msgstr "टेक्स्ट का आकार"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Backup"
+msgstr "बैकअप"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "आपकी सेटिंग्स, पिन किए ऐप्स और फ़ोल्डर एक ही फ़ाइल में"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Export"
+msgstr "निर्यात करें"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Save everything to a file"
+msgstr "सब कुछ एक फ़ाइल में सहेजें"
+
+#: src/prefs/ModulesPage.js:646
+msgid "Export…"
+msgstr "निर्यात करें…"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Import"
+msgstr "आयात करें"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Load a file you exported before"
+msgstr "पहले निर्यात की गई फ़ाइल लोड करें"
+
+#: src/prefs/ModulesPage.js:652
+msgid "Import…"
+msgstr "आयात करें…"
+
+#: src/prefs/ModulesPage.js:659
+msgid "Start Over"
+msgstr "नए सिरे से शुरू करें"
+
+#: src/prefs/ModulesPage.js:660
+msgid "Put every Dhruva setting back to its default"
+msgstr "ध्रुव की हर सेटिंग को डिफ़ॉल्ट पर लौटाएँ"
+
+#: src/prefs/ModulesPage.js:662
+msgid "Reset All…"
+msgstr "सब रीसेट करें…"
+
+#: src/prefs/ModulesPage.js:673
+msgid "Export Dhruva Settings"
+msgstr "ध्रुव सेटिंग्स निर्यात करें"
+
+#: src/prefs/ModulesPage.js:716
+msgid "Dhruva settings (JSON)"
+msgstr "ध्रुव सेटिंग्स (JSON)"
+
+#: src/prefs/ModulesPage.js:721
+msgid "Import Dhruva Settings"
+msgstr "ध्रुव सेटिंग्स आयात करें"
+
+#: src/prefs/ModulesPage.js:764
+msgid "Reset Every Setting?"
+msgstr "हर सेटिंग रीसेट करें?"
+
+#: src/prefs/ModulesPage.js:765
+msgid "Dhruva goes back to how it looked on day one. This cannot be undone."
+msgstr ""
+"ध्रुव वैसा ही हो जाएगा जैसा पहले दिन था। इसे पूर्ववत नहीं किया जा सकता।"
+
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:83
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: src/prefs/MusicPillPage.js:35
+msgid "Play or Pause"
+msgstr "चलाएँ या रोकें"
+
+#: src/prefs/MusicPillPage.js:36
+msgid "Next Track"
+msgstr "अगला ट्रैक"
+
+#: src/prefs/MusicPillPage.js:37
+msgid "Previous Track"
+msgstr "पिछला ट्रैक"
+
+#: src/prefs/MusicPillPage.js:38
+msgid "Open Big Player"
+msgstr "बड़ा प्लेयर खोलें"
+
+#: src/prefs/MusicPillPage.js:39
+msgid "Show or Hide Player"
+msgstr "प्लेयर दिखाएँ या छिपाएँ"
+
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
+msgid "Music Pill"
+msgstr "म्यूजिक पिल"
+
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"डॉक पर अभी चल रहा संगीत: आर्टवर्क, नियंत्रण और लाइव बोल। Spotify, ब्राउज़र और"
+" अन्य म्यूज़िक प्लेयर के साथ काम करता है"
+
+#: src/prefs/MusicPillPage.js:55
+msgid "Placement"
+msgstr "स्थान"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "Before Apps"
+msgstr "ऐप्स से पहले"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "At the start of the dock"
+msgstr "डॉक के आरंभ में"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "After Apps"
+msgstr "ऐप्स के बाद"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "At the end of the dock"
+msgstr "डॉक के अंत में"
+
+#: src/prefs/MusicPillPage.js:62
+msgid "Look"
+msgstr "रूप"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Track Progress"
+msgstr "ट्रैक की प्रगति"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Where the progress line is drawn"
+msgstr "प्रगति रेखा कहाँ बनती है"
+
+#: src/prefs/MusicPillPage.js:64
+msgid "Around the Pill"
+msgstr "पिल के चारों ओर"
+
+#: src/prefs/MusicPillPage.js:65
+msgid "Around the Artwork"
+msgstr "आर्टवर्क के चारों ओर"
+
+#: src/prefs/MusicPillPage.js:68
+msgid "Previous Button"
+msgstr "पिछला बटन"
+
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
+msgid "Appears when hovering the pill"
+msgstr "पिल पर होवर करने पर दिखता है"
+
+#: src/prefs/MusicPillPage.js:69
+msgid "Next Button"
+msgstr "अगला बटन"
+
+#: src/prefs/MusicPillPage.js:70
+msgid "Live Lyrics"
+msgstr "लाइव बोल"
+
+#: src/prefs/MusicPillPage.js:70
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "गाना चलते समय पिल पर उसके बोल दिखाएँ। बोल lrclib.net से आते हैं"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "Mouse"
+msgstr "माउस"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "What the pill does when you click or scroll on it"
+msgstr "पिल पर क्लिक या स्क्रॉल करने पर क्या होता है"
+
+#: src/prefs/MusicPillPage.js:74
+msgid "Click"
+msgstr "क्लिक"
+
+#: src/prefs/MusicPillPage.js:75
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click does"
+" nothing"
+msgstr ""
+"इसे डबल क्लिक से अलग पहचानने के लिए थोड़ा रुकता है, जब तक कि डबल क्लिक पर "
+"“कुछ नहीं” न हो"
+
+#: src/prefs/MusicPillPage.js:76
+msgid "Double Click"
+msgstr "डबल क्लिक"
+
+#: src/prefs/MusicPillPage.js:78
+msgid "Right Click"
+msgstr "राइट क्लिक"
+
+#: src/prefs/MusicPillPage.js:79
+msgid "Scroll"
+msgstr "स्क्रॉल"
+
+#: src/prefs/MusicPillPage.js:80
+msgid "Change Volume"
+msgstr "वॉल्यूम बदलें"
+
+#: src/prefs/MusicPillPage.js:81
+msgid "Seek 5 Seconds"
+msgstr "5 सेकंड आगे-पीछे करें"
+
+#: src/prefs/MusicPillPage.js:82
+msgid "Next or Previous Track"
+msgstr "अगला या पिछला ट्रैक"
+
+#: src/prefs/PanelPage.js:60
+msgid "System Default"
+msgstr "सिस्टम डिफ़ॉल्ट"
+
+#: src/prefs/PanelPage.js:327
+msgid "Date Format"
+msgstr "दिनांक का प्रारूप"
+
+#: src/prefs/PanelPage.js:328
+msgid "How the date under the clock is written"
+msgstr "घड़ी के नीचे दिनांक कैसे लिखा जाता है"
+
+#: src/prefs/PanelPage.js:354
+msgid "Search Engine"
+msgstr "सर्च इंजन"
+
+#: src/prefs/PanelPage.js:355
+msgid "Provider used for web searches in the Start Menu"
+msgstr "स्टार्ट मेनू में वेब खोज के लिए उपयोग होने वाला प्रदाता"
+
+#: src/prefs/PanelPage.js:360
+#, javascript-format
+msgid "Custom Search Address (%s is the search text)"
+msgstr "कस्टम खोज पता (%s खोज का टेक्स्ट है)"
+
+#: src/prefs/PanelPage.js:430
+msgid "Panel"
+msgstr "पैनल"
+
+#: src/prefs/PanelPage.js:438
+msgid "Panel Mode"
+msgstr "पैनल मोड"
+
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"GNOME के टॉप बार को डॉक में ले आता है: कार्यस्थान, ट्रे, त्वरित सेटिंग्स और "
+"घड़ी एक ही बार में"
+
+#: src/prefs/PanelPage.js:445
+msgid "Panel Layout"
+msgstr "पैनल लेआउट"
+
+#: src/prefs/PanelPage.js:446
+msgid "Workspace Indicator"
+msgstr "कार्यस्थान सूचक"
+
+#: src/prefs/PanelPage.js:447
+msgid "Show the workspace pills at the start of the panel"
+msgstr "पैनल के आरंभ में कार्यस्थान के सूचक दिखाएँ"
+
+#: src/prefs/PanelPage.js:449
+msgid "Where app icons and the start menu button sit"
+msgstr "ऐप आइकन और स्टार्ट मेनू बटन कहाँ रहते हैं"
+
+#: src/prefs/PanelPage.js:455
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "डायनामिक पैनल (डॉक + पैनल)"
+
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"पैनल को तैरते डॉक की तरह उसकी सामग्री जितना छोटा करें, सभी ऐपलेट और नियंत्रण "
+"बने रहते हैं"
+
+#: src/prefs/PanelPage.js:459
+msgid "Dynamic Panel"
+msgstr "डायनामिक पैनल"
+
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "पैनल के लिए डॉक जैसी सघन पृष्ठभूमि, गोल कोने और बॉर्डर उपयोग करें"
+
+#: src/prefs/PanelPage.js:466
+msgid "Panel Length"
+msgstr "पैनल की लंबाई"
+
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0% अपने आप सामग्री के अनुसार रहता है; अधिक मान न्यूनतम लंबाई तय करते हैं"
+
+#: src/prefs/PanelPage.js:485
+msgid "Auto"
+msgstr "स्वचालित"
+
+#: src/prefs/PanelPage.js:491
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "स्क्रीन के किनारे पर डायनामिक पैनल का स्थान"
+
+#: src/prefs/PanelPage.js:508
+msgid "Start Menu"
+msgstr "स्टार्ट मेनू"
+
+#: src/prefs/PanelPage.js:508
+msgid "Opens from the App Grid button"
+msgstr "ऐप ग्रिड बटन से खुलता है"
+
+#: src/prefs/PanelPage.js:509 src/prefs/PanelPage.js:512
+msgid "Dhruva Start Menu"
+msgstr "ध्रुव स्टार्ट मेनू"
+
+#: src/prefs/PanelPage.js:510 src/prefs/PanelPage.js:513
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"पिन किए ऐप्स, हाल के ऐप्स और फ़ाइलें, खोज, लॉक और पावर। इसकी जगह GNOME का ऐप "
+"ग्रिड खोलने के लिए बंद करें"
+
+#: src/prefs/PanelPage.js:516
+msgid "Where the menu opens along the dock"
+msgstr "डॉक पर मेनू कहाँ खुलता है"
+
+#: src/prefs/PanelPage.js:521
+msgid "Recent Apps"
+msgstr "हाल के ऐप्स"
+
+#: src/prefs/PanelPage.js:522
+msgid "Show the apps you use most under Pinned"
+msgstr "“पिन किए गए” के नीचे आपके सबसे ज़्यादा उपयोग वाले ऐप्स दिखाएँ"
+
+#: src/prefs/PanelPage.js:523
+msgid "Continue Where You Left Off"
+msgstr "जहाँ छोड़ा था वहीं से जारी रखें"
+
+#: src/prefs/PanelPage.js:524
+msgid "Show the files you opened recently"
+msgstr "हाल ही में खोली गई फ़ाइलें दिखाएँ"
+
+#: src/prefs/PanelPage.js:525
+msgid "Recent Files"
+msgstr "हाल की फ़ाइलें"
+
+#: src/prefs/PanelPage.js:526
+msgid "How many files Continue where you left off shows"
+msgstr "“जहाँ छोड़ा था वहीं से जारी रखें” में कितनी फ़ाइलें दिखें"
+
+#: src/prefs/PanelPage.js:527
+msgid "Search Providers"
+msgstr "खोज प्रदाता"
+
+#: src/prefs/PanelPage.js:528
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "कैरेक्टर, कैलेंडर और कैलकुलेटर जैसे ऐप्स के परिणाम"
+
+#: src/prefs/PanelPage.js:529
+msgid "Web Search"
+msgstr "वेब खोज"
+
+#: src/prefs/PanelPage.js:530
+msgid "Offer to search the web for what you type"
+msgstr "आप जो लिखते हैं उसे वेब पर खोजने का विकल्प दें"
+
+#: src/prefs/PanelPage.js:542
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr ""
+"ये GNOME की अपनी घड़ी सेटिंग्स हैं, इसलिए लॉक स्क्रीन पर भी लागू होती हैं"
+
+#: src/prefs/PanelPage.js:543
+msgid "Date"
+msgstr "दिनांक"
+
+#: src/prefs/PanelPage.js:543
+msgid "Second line under the time"
+msgstr "समय के नीचे दूसरी पंक्ति"
+
+#: src/prefs/PanelPage.js:546
+msgid "Seconds"
+msgstr "सेकंड"
+
+#: src/prefs/PanelPage.js:551
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"दूसरे एक्सटेंशन के छोटे आइकन तीर के पीछे रहते हैं। CPU या नेटवर्क गति जैसे "
+"चौड़े आइकन बार पर ही रहते हैं"
+
+#: src/prefs/PanelPage.js:552
+msgid "Show Tray Icons Inline"
+msgstr "ट्रे आइकन सीधे बार पर दिखाएँ"
+
+#: src/prefs/PanelPage.js:553
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "ट्रे आइकन को तीर के पीछे समेटने के बजाय सीधे बार पर दिखाएँ"
+
+#: src/prefs/PanelPage.js:555
+msgid "Tidy Up Tray"
+msgstr "ट्रे व्यवस्थित करें"
+
+#: src/prefs/PanelPage.js:556
+msgid "Undo every move and reorder made from the tray"
+msgstr "ट्रे से किए गए सभी स्थानांतरण और क्रम-बदलाव पूर्ववत करें"
+
+#: src/prefs/PanelPage.js:571
+msgid "Pin an icon to the bar"
+msgstr "बार पर आइकन पिन करें"
+
+#: src/prefs/PanelPage.js:572
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"पिन करने, क्रम बदलने या चौड़े ऐपलेट उसमें ले जाने के लिए तीर से ट्रे खोलें"
+
+#: src/prefs/PresetData.js:59
+msgid "Fresh Start"
+msgstr "नई शुरुआत"
+
+#: src/prefs/PresetData.js:60
+msgid "A plain dock with only running dots. Set it up your own way"
+msgstr "केवल चालू ऐप्स के बिंदुओं वाला सादा डॉक। इसे अपने तरीके से सजाएँ"
+
+#: src/prefs/PresetData.js:65
+msgid "GNOME Classic+"
+msgstr "GNOME Classic+"
+
+#: src/prefs/PresetData.js:66
+msgid "Looks like the GNOME dash, with nothing extra"
+msgstr "GNOME डैश जैसा, बिना किसी अतिरिक्त चीज़ के"
+
+#: src/prefs/PresetData.js:76
+msgid "macOS Dock"
+msgstr "macOS डॉक"
+
+#: src/prefs/PresetData.js:77
+msgid "A light dock that magnifies under the pointer and bounces on click"
+msgstr "हल्के रंग का डॉक जो पॉइंटर के नीचे बड़ा होता है और क्लिक पर उछलता है"
+
+#: src/prefs/PresetData.js:94
+msgid "Windows 11 Taskbar"
+msgstr "Windows 11 टास्कबार"
+
+#: src/prefs/PresetData.js:95
+msgid "One dark bar with centered apps, start menu, tray and clock"
+msgstr "बीच में ऐप्स, स्टार्ट मेनू, ट्रे और घड़ी वाला एक गहरा बार"
+
+#: src/prefs/PresetData.js:109
+msgid "Classic Taskbar"
+msgstr "क्लासिक टास्कबार"
+
+#: src/prefs/PresetData.js:110
+msgid "A solid edge-to-edge bar with apps starting on the left"
+msgstr "एक किनारे से दूसरे तक ठोस बार, जिसमें ऐप्स बाईं ओर से शुरू होते हैं"
+
+#: src/prefs/PresetData.js:124
+msgid "Floating Island"
+msgstr "तैरता द्वीप"
+
+#: src/prefs/PresetData.js:125
+msgid "A compact panel that floats in the middle above your windows"
+msgstr "एक छोटा पैनल जो आपकी विंडो के ऊपर बीच में तैरता है"
+
+#: src/prefs/PresetData.js:139
+msgid "Ubuntu Dock"
+msgstr "Ubuntu डॉक"
+
+#: src/prefs/PresetData.js:140
+msgid "A full-height dock fixed to the left side of the screen"
+msgstr "स्क्रीन के बाईं ओर स्थिर, पूरी ऊँचाई वाला डॉक"
+
+#: src/prefs/PresetData.js:153
+msgid "Minimal"
+msgstr "न्यूनतम"
+
+#: src/prefs/PresetData.js:154
+msgid "Small icons and nothing else"
+msgstr "छोटे आइकन और कुछ नहीं"
+
+#: src/prefs/PresetData.js:166
+msgid "Showcase"
+msgstr "प्रदर्शन"
+
+#: src/prefs/PresetData.js:167
+msgid "Every effect turned up, with colours from your wallpaper"
+msgstr "हर प्रभाव पूरे ज़ोर पर, आपके वॉलपेपर के रंगों के साथ"
+
+#: src/prefs/PresetsPage.js:61
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"कोई शैली चुनकर उसे यहाँ देखें, फिर लागू करें। बाद में भी आप कोई भी सेटिंग बदल"
+" सकते हैं"
+
+#: src/prefs/PresetsPage.js:65 src/prefs/PresetsPage.js:100
+msgid "Apply"
+msgstr "लागू करें"
+
+#: src/prefs/PresetsPage.js:80
+msgid "Styles"
+msgstr "शैलियाँ"
+
+#: src/prefs/PresetsPage.js:100
+msgid "Reset to Preset"
+msgstr "प्रीसेट पर रीसेट करें"
+
+#: src/prefs/PresetsPage.js:102
+msgid "Not applied yet"
+msgstr "अभी लागू नहीं हुआ"
+
+#: src/prefs/PresetsPage.js:103
+#, javascript-format
+msgid "Current style: %s, with your own changes"
+msgstr "वर्तमान शैली: %s, आपके अपने बदलावों के साथ"
+
+#: src/prefs/PresetsPage.js:104
+#, javascript-format
+msgid "Current style: %s"
+msgstr "वर्तमान शैली: %s"
+
+#: src/prefs/ResetButtons.js:45
+msgid "Reset all in this group"
+msgstr "इस समूह में सभी को रीसेट करें"
+
+#: src/ui/context-menu/AppContextMenu.js:54
+msgid "Stack"
+msgstr "स्टैक"
+
+#: src/ui/context-menu/AppContextMenu.js:192
 msgid "Unpack Stack"
 msgstr "स्टैक खोलें"
 
-#: src/ui/context-menu/AppContextMenu.js:166
+#: src/ui/context-menu/AppContextMenu.js:200
 msgid "Close All Apps"
 msgstr "सभी ऐप्स बंद करें"
 
-#: src/ui/context-menu/AppContextMenu.js:175
+#: src/ui/context-menu/AppContextMenu.js:209
 #, javascript-format
 msgid "Delete %s"
 msgstr "%s हटाएँ"
 
-#: src/ui/context-menu/AppContextMenu.js:213
+#: src/ui/context-menu/AppContextMenu.js:263
 #, javascript-format
 msgid "Add to %s"
 msgstr "%s में जोड़ें"
 
-#: src/ui/context-menu/AppContextMenu.js:265
+#: src/ui/context-menu/AppContextMenu.js:321
 #, javascript-format
 msgid "Open %s"
 msgstr "%s खोलें"
 
-#: src/ui/context-menu/AppContextMenu.js:283
-msgid "New Window"
-msgstr "नई विंडो"
-
-#: src/ui/context-menu/AppContextMenu.js:305
+#: src/ui/context-menu/AppContextMenu.js:362
 msgid "Unpin from Dhruva"
 msgstr "ध्रुव से अनपिन करें"
 
-#: src/ui/context-menu/AppContextMenu.js:305
+#: src/ui/context-menu/AppContextMenu.js:362
 msgid "Pin to Dhruva"
 msgstr "ध्रुव में पिन करें"
 
-#: src/ui/context-menu/AppContextMenu.js:316
-msgid "Stack"
-msgstr "स्टैक"
-
-#: src/ui/context-menu/AppContextMenu.js:319
+#: src/ui/context-menu/AppContextMenu.js:376
 #, javascript-format
 msgid "Remove from %s"
 msgstr "%s से हटाएँ"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Close All Windows"
 msgstr "सभी खिड़कियाँ बंद करें"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Close Folder"
 msgstr "फ़ोल्डर बंद करें"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Quit"
 msgstr "बंद करें"
 
-#: src/ui/context-menu/AppContextMenu.js:373
+#: src/ui/context-menu/AppContextMenu.js:426
 msgid "Dhruva Settings"
 msgstr "ध्रुव सेटिंग्स"
 
-#: src/ui/context-menu/TrashActionsHandler.js:73
+#: src/ui/context-menu/AppContextMenu.js:449 src/ui/startmenu/StartMenu.js:936
+msgid "Unable to launch app"
+msgstr "ऐप शुरू नहीं हो सका"
+
+#: src/ui/context-menu/AppContextMenu.js:460 src/ui/startmenu/StartMenu.js:354
+msgid "Launch Using Integrated Graphics Card"
+msgstr "इंटीग्रेटेड ग्राफ़िक्स कार्ड से चलाएँ"
+
+#: src/ui/context-menu/AppContextMenu.js:461 src/ui/startmenu/StartMenu.js:355
+msgid "Launch Using Discrete Graphics Card"
+msgstr "डेडिकेटेड ग्राफ़िक्स कार्ड से चलाएँ"
+
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "ट्रैश खाली करें?"
 
-#: src/ui/context-menu/TrashActionsHandler.js:78
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -1830,35 +2285,385 @@ msgstr ""
 "क्या आप वाकई ट्रैश से सभी वस्तुओं को स्थायी रूप से हटाना चाहते हैं?\n"
 "यह क्रिया पूर्ववत नहीं की जा सकती।"
 
-#: src/ui/context-menu/TrashActionsHandler.js:87
-#: src/ui/context-menu/TrashActionsHandler.js:138
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "ट्रैश खाली करें"
 
-#: src/ui/context-menu/TrashActionsHandler.js:98
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "ट्रैश की जाँच हो रही है..."
 
-#: src/ui/context-menu/TrashActionsHandler.js:148
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "ट्रैश खाली है"
 
-#: src/ui/folder-menu/EmojiPicker.js:111
-msgid "Search emojis..."
-msgstr "इमोजी खोजें..."
+#: src/ui/context-menu/WindowThumbnailBuilder.js:59
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:261
+msgid "Window"
+msgstr "विंडो"
 
-#: src/ui/folder-menu/EmojiPicker.js:223
-msgid "Hover an emoji"
-msgstr "किसी इमोजी पर कर्सर ले जाएँ"
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:363
+msgid "Recently used"
+msgstr "हाल ही में उपयोग किए गए"
 
-#: src/ui/folder-menu/EmojiPicker.js:227
-msgid "Category"
-msgstr "श्रेणी"
+#: src/ui/folder-menu/EmojiPicker.js:53
+msgid "Smileys & Emotion"
+msgstr "स्माइली और भावनाएँ"
 
-#: src/ui/folder-menu/FolderMenuBuilder.js:168
-msgid "Name"
-msgstr "नाम"
+#: src/ui/folder-menu/EmojiPicker.js:54
+msgid "People & Body"
+msgstr "लोग और शरीर"
 
-#: src/ui/folder-menu/FolderMenuBuilder.js:474
+#: src/ui/folder-menu/EmojiPicker.js:55
+msgid "Animals & Nature"
+msgstr "जानवर और प्रकृति"
+
+#: src/ui/folder-menu/EmojiPicker.js:56
+msgid "Food & Drink"
+msgstr "भोजन और पेय"
+
+#: src/ui/folder-menu/EmojiPicker.js:57
+msgid "Travel & Places"
+msgstr "यात्रा और स्थान"
+
+#: src/ui/folder-menu/EmojiPicker.js:58
+msgid "Activities"
+msgstr "गतिविधियाँ"
+
+#: src/ui/folder-menu/EmojiPicker.js:59
+msgid "Objects"
+msgstr "वस्तुएँ"
+
+#: src/ui/folder-menu/EmojiPicker.js:60
+msgid "Symbols"
+msgstr "प्रतीक"
+
+#: src/ui/folder-menu/EmojiPicker.js:61
+msgid "Flags"
+msgstr "झंडे"
+
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
+msgid "No emojis found"
+msgstr "कोई इमोजी नहीं मिला"
+
+#: src/ui/folder-menu/EmojiPicker.js:247
+msgid "Search emoji"
+msgstr "इमोजी खोजें"
+
+#: src/ui/folder-menu/EmojiPicker.js:352
+msgid "Pick an emoji to use it often"
+msgstr "बार-बार उपयोग के लिए कोई इमोजी चुनें"
+
+#: src/ui/folder-menu/EmojiPicker.js:377
+msgid "Search results"
+msgstr "खोज के परिणाम"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:181
+msgid "Rename folder"
+msgstr "फ़ोल्डर का नाम बदलें"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:183
+msgid "Background color"
+msgstr "पृष्ठभूमि का रंग"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:185
+msgid "Letter style"
+msgstr "अक्षर की शैली"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:187
+msgid "Custom image"
+msgstr "कस्टम छवि"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:189
+msgid "Emoji icon"
+msgstr "इमोजी आइकन"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:191
+msgid "Reset style"
+msgstr "शैली रीसेट करें"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:268
+msgid "Folder name"
+msgstr "फ़ोल्डर का नाम"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:278
+msgid "Save"
+msgstr "सहेजें"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:489
 msgid "zenity is required for file selection dialogs."
 msgstr "फ़ाइल चयन संवाद के लिए zenity आवश्यक है।"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:493
+msgid "Select Custom Folder Icon"
+msgstr "कस्टम फ़ोल्डर आइकन चुनें"
+
+#: src/ui/magnifier/MagnifierFrameEngine.js:886
+#: src/ui/modules/AppGridModule.js:266
+msgid "Applications"
+msgstr "अनुप्रयोग"
+
+#: src/ui/modules/ClockModule.js:108
+msgid "Date & Time"
+msgstr "दिनांक एवं समय"
+
+#: src/ui/modules/music/MusicPillPopup.js:231
+msgid "Lyrics"
+msgstr "बोल"
+
+#: src/ui/modules/music/MusicPillPopup.js:234
+msgid "Shuffle"
+msgstr "शफ़ल"
+
+#: src/ui/modules/music/MusicPillPopup.js:235
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+#: src/ui/modules/music/MusicPillPopup.js:477
+msgid "Show lyrics earlier"
+msgstr "बोल पहले दिखाएँ"
+
+#: src/ui/modules/music/MusicPillPopup.js:479
+msgid "Show lyrics later"
+msgstr "बोल बाद में दिखाएँ"
+
+#: src/ui/startmenu/AllAppsView.js:66 src/ui/startmenu/HomeView.js:130
+msgid "All apps"
+msgstr "सभी ऐप्स"
+
+#: src/ui/startmenu/AllAppsView.js:67
+msgid "Switch between list and grid"
+msgstr "सूची और ग्रिड के बीच बदलें"
+
+#: src/ui/startmenu/HomeView.js:130
+msgid "Pinned"
+msgstr "पिन किए गए"
+
+#: src/ui/startmenu/HomeView.js:180
+#, javascript-format
+msgid "Page %d"
+msgstr "पृष्ठ %d"
+
+#: src/ui/startmenu/HomeView.js:317 src/ui/startmenu/SearchView.js:261
+#: src/ui/startmenu/StartMenu.js:347 src/ui/startmenu/StartMenu.js:402
+msgid "Open"
+msgstr "खोलें"
+
+#: src/ui/startmenu/HomeView.js:318 src/ui/startmenu/SearchView.js:266
+#: src/ui/startmenu/StartMenu.js:361
+msgid "Unpin from Start"
+msgstr "स्टार्ट से अनपिन करें"
+
+#: src/ui/startmenu/HomeView.js:346
+msgid "Recent apps"
+msgstr "हाल के ऐप्स"
+
+#: src/ui/startmenu/HomeView.js:363
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d विंडो"
+msgstr[1] "%d विंडो"
+
+#: src/ui/startmenu/HomeView.js:398
+msgid "Continue where you left off"
+msgstr "जहाँ छोड़ा था वहीं से जारी रखें"
+
+#: src/ui/startmenu/HomeView.js:405
+msgid "Folder"
+msgstr "फ़ोल्डर"
+
+#: src/ui/startmenu/HomeView.js:445 src/ui/startmenu/SearchView.js:186
+#: src/ui/startmenu/SearchView.js:187
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: src/ui/startmenu/HomeView.js:446
+msgid "Lock"
+msgstr "लॉक करें"
+
+#: src/ui/startmenu/HomeView.js:447
+msgid "Power Off / Log Out"
+msgstr "पावर ऑफ़ / लॉग आउट"
+
+#: src/ui/startmenu/HomeView.js:457
+msgid "Switch User"
+msgstr "उपयोगकर्ता बदलें"
+
+#: src/ui/startmenu/HomeView.js:458
+msgid "Suspend"
+msgstr "सस्पेंड करें"
+
+#: src/ui/startmenu/HomeView.js:459
+msgid "Hibernate"
+msgstr "हाइबरनेट करें"
+
+#: src/ui/startmenu/HomeView.js:460
+msgid "Restart"
+msgstr "पुनः आरंभ करें"
+
+#: src/ui/startmenu/HomeView.js:461
+msgid "Power Off"
+msgstr "पावर ऑफ़"
+
+#: src/ui/startmenu/HomeView.js:462
+msgid "Log Out"
+msgstr "लॉग आउट"
+
+#: src/ui/startmenu/SearchView.js:146
+msgid "Type a command to run"
+msgstr "चलाने के लिए कमांड लिखें"
+
+#: src/ui/startmenu/SearchView.js:150
+msgid "Command"
+msgstr "कमांड"
+
+#: src/ui/startmenu/SearchView.js:153
+msgid "Run in Terminal · Enter"
+msgstr "टर्मिनल में चलाएँ · Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Ctrl+Enter"
+msgstr "पृष्ठभूमि में चलाएँ · Ctrl+Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Enter"
+msgstr "पृष्ठभूमि में चलाएँ · Enter"
+
+#: src/ui/startmenu/SearchView.js:177
+msgid "Apps"
+msgstr "ऐप्स"
+
+#: src/ui/startmenu/SearchView.js:178
+msgid "App"
+msgstr "ऐप"
+
+#: src/ui/startmenu/SearchView.js:181
+msgid "Files"
+msgstr "फ़ाइलें"
+
+#: src/ui/startmenu/SearchView.js:198
+#, javascript-format
+msgid "No results for “%s”"
+msgstr "“%s” के लिए कोई परिणाम नहीं"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search %s for “%s”"
+msgstr "%s पर “%s” खोजें"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "वेब पर “%s” खोजें"
+
+#: src/ui/startmenu/SearchView.js:210
+#, javascript-format
+msgid "Opens in %s"
+msgstr "%s में खुलता है"
+
+#: src/ui/startmenu/SearchView.js:210
+msgid "Opens in your browser"
+msgstr "आपके ब्राउज़र में खुलता है"
+
+#: src/ui/startmenu/SearchView.js:213
+msgid "Web"
+msgstr "वेब"
+
+#: src/ui/startmenu/SearchView.js:241
+msgid "Calculator"
+msgstr "कैलकुलेटर"
+
+#: src/ui/startmenu/SearchView.js:248
+msgid "Open in Calculator"
+msgstr "कैलकुलेटर में खोलें"
+
+#: src/ui/startmenu/SearchView.js:266 src/ui/startmenu/StartMenu.js:361
+msgid "Pin to Start"
+msgstr "स्टार्ट में पिन करें"
+
+#: src/ui/startmenu/SearchView.js:278
+msgid "Best match · App"
+msgstr "सर्वश्रेष्ठ मिलान · ऐप"
+
+#: src/ui/startmenu/SearchView.js:312
+#, javascript-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "%d और दिखाएँ"
+msgstr[1] "%d और दिखाएँ"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Pin to Dock"
+msgstr "डॉक में पिन करें"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Unpin from Dock"
+msgstr "डॉक से अनपिन करें"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Pin to Dynamic Panel"
+msgstr "डायनामिक पैनल में पिन करें"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Unpin from Dynamic Panel"
+msgstr "डायनामिक पैनल से अनपिन करें"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Pin to Panel"
+msgstr "पैनल में पिन करें"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Unpin from Panel"
+msgstr "पैनल से अनपिन करें"
+
+#: src/ui/startmenu/StartMenu.js:403
+msgid "Show in Files"
+msgstr "फ़ाइल प्रबंधक में दिखाएँ"
+
+#: src/ui/startmenu/StartMenu.js:475
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: src/ui/startmenu/StartMenu.js:521
+msgid "Remove from Folder"
+msgstr "फ़ोल्डर से हटाएँ"
+
+#: src/ui/startmenu/StartMenu.js:1007
+msgid "Search apps, files and settings"
+msgstr "ऐप्स, फ़ाइलें और सेटिंग्स खोजें"
+
+#: src/ui/startmenu/StartMenu.js:1039
+msgid "Back"
+msgstr "वापस"
+
+#: src/ui/startmenu/StartMenuWidgets.js:472
+msgid "Just now"
+msgstr "अभी-अभी"
+
+#: src/ui/startmenu/StartMenuWidgets.js:475
+#, javascript-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d मिनट पहले"
+msgstr[1] "%d मिनट पहले"
+
+#: src/ui/startmenu/StartMenuWidgets.js:479
+#, javascript-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d घंटा पहले"
+msgstr[1] "%d घंटे पहले"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+msgid "Yesterday"
+msgstr "कल"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+#, javascript-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d दिन पहले"
+msgstr[1] "%d दिन पहले"

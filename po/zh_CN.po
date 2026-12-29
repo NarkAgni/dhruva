@@ -1,0 +1,2627 @@
+# Chinese (Simplified) translations for Dhruva Dock
+# Copyright (C) 2026 NarkAgni
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dhruva Dock\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 12:19+0530\n"
+"PO-Revision-Date: 2026-12-29 12:30+0530\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/context-menu/AppContextMenu.js:53
+#: src/ui/DragDrop.js:219 src/ui/modules/SystemFoldersModule.js:89
+#: src/ui/startmenu/StartMenuData.js:518
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
+msgid "Manage tray"
+msgstr "管理托盘"
+
+#: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
+msgid "Tray"
+msgstr "托盘"
+
+#: src/core/panel/TrayMenu.js:226
+msgid "Done"
+msgstr "完成"
+
+#: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
+msgid "No icons in the tray"
+msgstr "托盘中没有图标"
+
+#: src/core/panel/TrayMenu.js:524
+msgid "In tray"
+msgstr "在托盘中"
+
+#: src/core/panel/TrayMenu.js:528
+msgid "Show on panel"
+msgstr "在面板上显示"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "On panel"
+msgstr "在面板上"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "Nothing on the panel"
+msgstr "面板上没有内容"
+
+#: src/core/panel/TrayMenu.js:533
+msgid "Move to tray"
+msgstr "移到托盘"
+
+#: src/core/panel/TrayMenu.js:540
+msgid "Wide applets get their own row in the tray"
+msgstr "较宽的小程序在托盘中单独占一行"
+
+#: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
+#: src/prefs/PanelPage.js:559
+msgid "Reset"
+msgstr "重置"
+
+#: src/prefs/AboutPage.js:29
+msgid "About"
+msgstr "关于"
+
+#: src/prefs/AboutPage.js:62
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr "一款精美且高度可定制的 GNOME Shell 程序坞"
+
+#: src/prefs/AboutPage.js:67
+#, javascript-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: src/prefs/AboutPage.js:78
+msgid "Links"
+msgstr "链接"
+
+#: src/prefs/AboutPage.js:101
+msgid "GitHub Repository"
+msgstr "GitHub 仓库"
+
+#: src/prefs/AboutPage.js:106
+msgid "Credits"
+msgstr "鸣谢"
+
+#: src/prefs/AboutPage.js:111
+msgid "Author &amp; Maintainer"
+msgstr "作者与维护者"
+
+#: src/prefs/AboutPage.js:116
+msgid "Features"
+msgstr "功能"
+
+#: src/prefs/AboutPage.js:117
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge"
+" pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width "
+"dock mode · Multi-monitor support · Custom folders, Trash, Desktop button "
+"&amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons"
+" to prevent accidental reorder"
+msgstr ""
+"应用运行指示器 · 悬停放大 · 窗口最小化效果（神灯、贪吃蛇、漩涡等） · 图标点击动画（弹跳、果冻、心跳等 20 多种样式） · "
+"智能自动隐藏，推压屏幕边缘即可唤出 · 变色龙主题（匹配壁纸颜色） · 全宽程序坞模式 · 多显示器支持 · 自定义文件夹、回收站、桌面按钮和应用网格 ·"
+" 工作区隔离 · Aero Peek 窗口预览 · 锁定图标以防误排序"
+
+#: src/prefs/AboutPage.js:125
+msgid "Disclaimer"
+msgstr "免责声明"
+
+#: src/prefs/AboutPage.js:126
+msgid "Dhruva Dock is an independent open-source project."
+msgstr "Dhruva Dock 是一个独立的开源项目。"
+
+#: src/prefs/AboutPage.js:133
+msgid "Support Development"
+msgstr "支持开发"
+
+#: src/prefs/AboutPage.js:134
+msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
+msgstr "如果您喜欢 Dhruva，欢迎请我喝杯咖啡或捐赠加密货币！"
+
+#: src/prefs/AboutPage.js:139 src/prefs/HeaderBar.js:51
+msgid "Buy Me a Coffee"
+msgstr "请我喝杯咖啡"
+
+#: src/prefs/AboutPage.js:169
+#, javascript-format
+msgid "Copy %s address"
+msgstr "复制 %s 地址"
+
+#: src/prefs/AboutPage.js:175
+#, javascript-format
+msgid "%s address copied!"
+msgstr "%s 地址已复制！"
+
+#: src/prefs/AppearancePage.js:33
+msgid "Custom Color"
+msgstr "自定义颜色"
+
+#: src/prefs/AppearancePage.js:34
+msgid "Wallpaper Color"
+msgstr "壁纸颜色"
+
+#: src/prefs/AppearancePage.js:35
+msgid "Carbon"
+msgstr "碳黑"
+
+#: src/prefs/AppearancePage.js:36
+msgid "Nord"
+msgstr "Nord"
+
+#: src/prefs/AppearancePage.js:37
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+#: src/prefs/AppearancePage.js:38
+msgid "Gruvbox Dark"
+msgstr "Gruvbox Dark"
+
+#: src/prefs/AppearancePage.js:39
+msgid "Ash Glass"
+msgstr "灰烬玻璃"
+
+#: src/prefs/AppearancePage.js:40
+msgid "Dracula"
+msgstr "Dracula"
+
+#: src/prefs/AppearancePage.js:41
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+#: src/prefs/AppearancePage.js:42
+msgid "Aurora"
+msgstr "极光"
+
+#: src/prefs/AppearancePage.js:43
+msgid "Sunset"
+msgstr "日落"
+
+#: src/prefs/AppearancePage.js:44
+msgid "Slate Ocean"
+msgstr "岩板海洋"
+
+#: src/prefs/AppearancePage.js:239
+msgid "Appearance"
+msgstr "外观"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Your Dock"
+msgstr "您的程序坞"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Changes show up here as you make them"
+msgstr "更改会实时显示在这里"
+
+#: src/prefs/AppearancePage.js:251 src/prefs/AppearancePage.js:283
+#: src/prefs/BlurPage.js:312 src/prefs/BlurPage.js:357
+msgid "Background"
+msgstr "背景"
+
+#: src/prefs/AppearancePage.js:253
+msgid "Theme"
+msgstr "主题"
+
+#: src/prefs/AppearancePage.js:253
+msgid "A ready palette, or your own colours"
+msgstr "使用现成的配色或您自己的颜色"
+
+#: src/prefs/AppearancePage.js:256
+msgid "Matching your wallpaper"
+msgstr "匹配壁纸"
+
+#: src/prefs/AppearancePage.js:257
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "程序坞和指示器的颜色跟随当前壁纸"
+
+#: src/prefs/AppearancePage.js:265 src/prefs/AppearancePage.js:314
+#: src/prefs/AppearancePage.js:332 src/prefs/AppearancePage.js:358
+msgid "Colour"
+msgstr "颜色"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Gradient"
+msgstr "渐变"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Blend into a second colour"
+msgstr "过渡到第二种颜色"
+
+#: src/prefs/AppearancePage.js:267
+msgid "Second Colour"
+msgstr "第二种颜色"
+
+#: src/prefs/AppearancePage.js:268
+msgid "Direction"
+msgstr "方向"
+
+#: src/prefs/AppearancePage.js:269
+msgid "Vertical"
+msgstr "垂直"
+
+#: src/prefs/AppearancePage.js:270
+msgid "Horizontal"
+msgstr "水平"
+
+#: src/prefs/AppearancePage.js:272 src/prefs/AppearancePage.js:359
+msgid "Opacity"
+msgstr "不透明度"
+
+#: src/prefs/AppearancePage.js:272
+msgid "Background opacity of dock and panel"
+msgstr "程序坞和面板背景的不透明度"
+
+#: src/prefs/AppearancePage.js:273
+msgid "Menu &amp; Popup Opacity"
+msgstr "菜单和弹出窗口不透明度"
+
+#: src/prefs/AppearancePage.js:274
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr "右键菜单、文件夹、托盘和溢出弹窗背景的不透明度"
+
+#: src/prefs/AppearancePage.js:285
+msgid "Blur is on"
+msgstr "模糊已开启"
+
+#: src/prefs/AppearancePage.js:286
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr "程序坞现在是玻璃材质，可在“模糊”页面设置其外观"
+
+#: src/prefs/AppearancePage.js:290 src/prefs/LayoutPage.js:211
+msgid "Shape"
+msgstr "形状"
+
+#: src/prefs/AppearancePage.js:292 src/prefs/PanelPage.js:497
+msgid "Corner Radius"
+msgstr "圆角半径"
+
+#: src/prefs/AppearancePage.js:293
+msgid "Outline"
+msgstr "轮廓"
+
+#: src/prefs/AppearancePage.js:293
+msgid "Line around the dock, 0 hides it"
+msgstr "程序坞四周的线条，0 表示隐藏"
+
+#: src/prefs/AppearancePage.js:295
+msgid "Outline Colour"
+msgstr "轮廓颜色"
+
+#: src/prefs/AppearancePage.js:296
+msgid "Outline Opacity"
+msgstr "轮廓不透明度"
+
+#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:231
+msgid "Running Apps"
+msgstr "正在运行的应用"
+
+#: src/prefs/AppearancePage.js:306
+msgid "Indicators"
+msgstr "指示器"
+
+#: src/prefs/AppearancePage.js:306
+msgid "Marks under apps that are open"
+msgstr "已打开应用下方的标记"
+
+#: src/prefs/AppearancePage.js:307
+msgid "Style"
+msgstr "样式"
+
+#: src/prefs/AppearancePage.js:308
+msgid "Dot"
+msgstr "圆点"
+
+#: src/prefs/AppearancePage.js:309
+msgid "Dash"
+msgstr "短线"
+
+#: src/prefs/AppearancePage.js:310
+msgid "Line"
+msgstr "线条"
+
+#: src/prefs/AppearancePage.js:311
+msgid "Square"
+msgstr "方块"
+
+#: src/prefs/AppearancePage.js:312 src/prefs/BlurPage.js:325
+msgid "Dynamic"
+msgstr "动态"
+
+#: src/prefs/AppearancePage.js:315
+msgid "From Icon"
+msgstr "取自图标"
+
+#: src/prefs/AppearancePage.js:316 src/prefs/AppearancePage.js:334
+#: src/prefs/BlurPage.js:489 src/prefs/PanelPage.js:56
+msgid "Custom"
+msgstr "自定义"
+
+#: src/prefs/AppearancePage.js:318 src/prefs/AppearancePage.js:336
+msgid "Custom Colour"
+msgstr "自定义颜色"
+
+#: src/prefs/AppearancePage.js:319
+msgid "Size"
+msgstr "大小"
+
+#: src/prefs/AppearancePage.js:320
+msgid "One per App"
+msgstr "每个应用一个"
+
+#: src/prefs/AppearancePage.js:321
+msgid "Show a single indicator no matter how many windows are open"
+msgstr "无论打开多少窗口都只显示一个指示器"
+
+#: src/prefs/AppearancePage.js:323 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:536
+msgid "Glow"
+msgstr "发光"
+
+#: src/prefs/AppearancePage.js:323
+msgid "A soft light around the indicator"
+msgstr "指示器周围的柔和光晕"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Notification Badges"
+msgstr "通知角标"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Unread counts on app icons"
+msgstr "在应用图标上显示未读数量"
+
+#: src/prefs/AppearancePage.js:333
+msgid "Accent"
+msgstr "强调色"
+
+#: src/prefs/AppearancePage.js:339
+msgid "Preview Box Opacity"
+msgstr "预览框不透明度"
+
+#: src/prefs/AppearancePage.js:340
+msgid "Background of the hover preview and app highlight"
+msgstr "悬停预览和应用高亮的背景"
+
+#: src/prefs/AppearancePage.js:344
+msgid "Highlight Open Apps"
+msgstr "高亮已打开的应用"
+
+#: src/prefs/AppearancePage.js:345
+msgid ""
+"Box behind the icons of open apps. Turn off to show it only under the pointer"
+msgstr "已打开应用图标后面的方框。关闭后仅在指针下方显示"
+
+#: src/prefs/AppearancePage.js:349
+msgid "Text"
+msgstr "文字"
+
+#: src/prefs/AppearancePage.js:350
+msgid "Dark Text over Maximized Windows"
+msgstr "最大化窗口上使用深色文字"
+
+#: src/prefs/AppearancePage.js:351
+msgid ""
+"The clock and panel text turn dark while the dock covers a maximized window. "
+"Best with a see-through dock"
+msgstr "当程序坞覆盖最大化窗口时，时钟和面板文字会变为深色。适合搭配透明程序坞"
+
+#: src/prefs/AppearancePage.js:353
+msgid "Separators"
+msgstr "分隔线"
+
+#: src/prefs/AppearancePage.js:355 src/prefs/LayoutPage.js:226
+msgid "Thickness"
+msgstr "粗细"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Length"
+msgstr "长度"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Share of the dock height"
+msgstr "占程序坞高度的比例"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Between Pinned and Running"
+msgstr "固定与运行中的应用之间"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Divides your pinned apps from other open apps"
+msgstr "将固定的应用与其他已打开的应用分开"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Before Modules"
+msgstr "模块之前"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Divides apps from clock, launcher and folders"
+msgstr "将应用与时钟、启动器和文件夹分开"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Before Top Bar Items"
+msgstr "顶栏项目之前"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr "在动态面板模式下，位于图标与顶栏状态区之间的中央"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Smart"
+msgstr "智能"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Hides when the active window touches the dock"
+msgstr "当前活动窗口触及程序坞时隐藏"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Dodge Windows"
+msgstr "避让窗口"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Hides when any window touches the dock"
+msgstr "任意窗口触及程序坞时隐藏"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Maximized"
+msgstr "最大化时"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Hides when a window is maximized"
+msgstr "有窗口最大化时隐藏"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Always"
+msgstr "始终"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Stays hidden until you reach the screen edge"
+msgstr "保持隐藏，直到指针到达屏幕边缘"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "Never"
+msgstr "从不"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "The dock is always visible"
+msgstr "程序坞始终可见"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Show"
+msgstr "显示"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "与在桌面上一样，在屏幕边缘唤出"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Delayed"
+msgstr "延迟"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Needs a longer push at the screen edge"
+msgstr "需要在屏幕边缘推压更长时间"
+
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
+msgid "Hidden"
+msgstr "隐藏"
+
+#: src/prefs/BehaviorPage.js:47
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "保持隐藏，直到应用退出全屏"
+
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:136
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:325
+msgid "None"
+msgstr "无"
+
+#: src/prefs/BehaviorPage.js:52
+msgid "Bounce"
+msgstr "弹跳"
+
+#: src/prefs/BehaviorPage.js:53
+msgid "Jump"
+msgstr "跳跃"
+
+#: src/prefs/BehaviorPage.js:54
+msgid "Heartbeat"
+msgstr "心跳"
+
+#: src/prefs/BehaviorPage.js:55
+msgid "Spin"
+msgstr "旋转"
+
+#: src/prefs/BehaviorPage.js:56
+msgid "Flip"
+msgstr "翻转"
+
+#: src/prefs/BehaviorPage.js:57
+msgid "Squeeze"
+msgstr "挤压"
+
+#: src/prefs/BehaviorPage.js:59
+msgid "Shake"
+msgstr "抖动"
+
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:162
+msgid "Jelly"
+msgstr "果冻"
+
+#: src/prefs/BehaviorPage.js:61
+msgid "Tada"
+msgstr "嗒哒"
+
+#: src/prefs/BehaviorPage.js:62
+msgid "Swing"
+msgstr "摇摆"
+
+#: src/prefs/BehaviorPage.js:63
+msgid "Dim"
+msgstr "变暗"
+
+#: src/prefs/BehaviorPage.js:64
+msgid "Move Up"
+msgstr "上移"
+
+#: src/prefs/BehaviorPage.js:65
+msgid "Move Down"
+msgstr "下移"
+
+#: src/prefs/BehaviorPage.js:66
+msgid "Move Left"
+msgstr "左移"
+
+#: src/prefs/BehaviorPage.js:67
+msgid "Move Right"
+msgstr "右移"
+
+#: src/prefs/BehaviorPage.js:68
+msgid "Enlarge"
+msgstr "放大"
+
+#: src/prefs/BehaviorPage.js:69
+msgid "Shrink"
+msgstr "缩小"
+
+#: src/prefs/BehaviorPage.js:70
+msgid "Roll (Wheel)"
+msgstr "滚动（车轮）"
+
+#: src/prefs/BehaviorPage.js:71
+msgid "Squish (Drop)"
+msgstr "压扁（水滴）"
+
+#: src/prefs/BehaviorPage.js:72
+msgid "Zoom Fade (Ghost)"
+msgstr "缩放淡出（幽灵）"
+
+#: src/prefs/BehaviorPage.js:73
+msgid "3D Spin (Coin)"
+msgstr "3D 旋转（硬币）"
+
+#: src/prefs/BehaviorPage.js:79
+msgid "Behavior"
+msgstr "行为"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "Auto-Hide"
+msgstr "自动隐藏"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "When the dock steps out of the way"
+msgstr "程序坞何时让出空间"
+
+#: src/prefs/BehaviorPage.js:93
+msgid "Hide"
+msgstr "隐藏"
+
+#: src/prefs/BehaviorPage.js:98
+msgid "Stays Visible"
+msgstr "保留可见部分"
+
+#: src/prefs/BehaviorPage.js:99
+msgid "Part of the dock left on screen when it hides"
+msgstr "程序坞隐藏时留在屏幕上的部分"
+
+#: src/prefs/BehaviorPage.js:102
+msgid "In Fullscreen"
+msgstr "全屏时"
+
+#: src/prefs/BehaviorPage.js:106
+msgid "Fullscreen Edge Push"
+msgstr "全屏边缘推压"
+
+#: src/prefs/BehaviorPage.js:107
+msgid "Never shorter than the normal edge push"
+msgstr "不会短于普通边缘推压时间"
+
+#: src/prefs/BehaviorPage.js:112
+msgid "Games and Hidden Pointers"
+msgstr "游戏和隐藏的指针"
+
+#: src/prefs/BehaviorPage.js:113
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring up"
+" the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr "隐藏指针的应用（如大多数游戏和视频播放器）不会唤出程序坞。对于自带指针的游戏，请在“全屏时”中选择“隐藏”"
+
+#: src/prefs/BehaviorPage.js:118
+msgid "Auto-Hide Timing"
+msgstr "自动隐藏时间"
+
+#: src/prefs/BehaviorPage.js:120
+msgid "Hide After"
+msgstr "隐藏延迟"
+
+#: src/prefs/BehaviorPage.js:121
+msgid "Show After"
+msgstr "显示延迟"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "Edge Push"
+msgstr "边缘推压"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "How long to rest the pointer at the edge"
+msgstr "指针需在边缘停留的时间"
+
+#: src/prefs/BehaviorPage.js:124
+msgid "Slide Duration"
+msgstr "滑动时长"
+
+#: src/prefs/BehaviorPage.js:128
+msgid "Animations"
+msgstr "动画"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "On Click"
+msgstr "点击时"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "How an icon reacts when clicked"
+msgstr "点击图标时的反应"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "Minimize"
+msgstr "最小化"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "How windows fly into the dock"
+msgstr "窗口飞入程序坞的方式"
+
+#: src/prefs/BehaviorPage.js:131
+msgid "Magic Lamp"
+msgstr "神灯"
+
+#: src/prefs/BehaviorPage.js:132
+msgid "Snake"
+msgstr "贪吃蛇"
+
+#: src/prefs/BehaviorPage.js:133
+msgid "Vortex (Black Hole)"
+msgstr "漩涡（黑洞）"
+
+#: src/prefs/BehaviorPage.js:134
+msgid "Origami (3D Fold)"
+msgstr "折纸（3D 折叠）"
+
+#: src/prefs/BehaviorPage.js:135
+msgid "Jelly (Squash & Stretch)"
+msgstr "果冻（挤压与拉伸）"
+
+#: src/prefs/BehaviorPage.js:138
+msgid "Minimize Duration"
+msgstr "最小化时长"
+
+#: src/prefs/BehaviorPage.js:141
+msgid "Minimize into Thumbnails"
+msgstr "最小化为缩略图"
+
+#: src/prefs/BehaviorPage.js:142
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "最小化的窗口会在程序坞中回收站旁显示自己的实时预览"
+
+#: src/prefs/BehaviorPage.js:148
+msgid "Hover Animation"
+msgstr "悬停动画"
+
+#: src/prefs/BehaviorPage.js:149
+msgid "Animate the icon background under the pointer"
+msgstr "为指针下方的图标背景添加动画"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Hover Zoom"
+msgstr "悬停缩放"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Icons grow as the pointer passes over them"
+msgstr "指针经过时图标放大"
+
+#: src/prefs/BehaviorPage.js:153
+msgid "Magnify on Hover"
+msgstr "悬停时放大"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "Motion"
+msgstr "动态效果"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "The shape of the wave"
+msgstr "波浪的形状"
+
+#: src/prefs/BehaviorPage.js:158
+msgid "Fluid"
+msgstr "流体"
+
+#: src/prefs/BehaviorPage.js:159
+msgid "Domino"
+msgstr "多米诺"
+
+#: src/prefs/BehaviorPage.js:160
+msgid "Cylinder"
+msgstr "圆柱"
+
+#: src/prefs/BehaviorPage.js:161
+msgid "Magnetic"
+msgstr "磁性"
+
+#: src/prefs/BehaviorPage.js:163
+msgid "Coverflow"
+msgstr "Coverflow"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Zoom"
+msgstr "缩放"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Largest size an icon reaches"
+msgstr "图标可达到的最大尺寸"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "Smoothness"
+msgstr "平滑度"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "How softly icons follow the pointer"
+msgstr "图标跟随指针的柔和程度"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "Zoom Out"
+msgstr "缩回"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "How long icons take to shrink when the pointer leaves"
+msgstr "指针离开后图标缩小所需的时间"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "Spread"
+msgstr "扩散范围"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "How many neighbours react"
+msgstr "多少个相邻图标会响应"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "Lift"
+msgstr "抬升"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "How far icons rise towards the pointer"
+msgstr "图标向指针抬升的高度"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Make Room"
+msgstr "让出空间"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "相邻图标为放大的图标让位"
+
+#: src/prefs/BehaviorPage.js:179
+msgid "Push Strength"
+msgstr "推开力度"
+
+#: src/prefs/BehaviorPage.js:184
+msgid "Motion Details"
+msgstr "动态细节"
+
+#: src/prefs/BehaviorPage.js:187
+msgid "Tilt"
+msgstr "倾斜"
+
+#: src/prefs/BehaviorPage.js:188
+msgid "Curve"
+msgstr "弯曲"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "Pull"
+msgstr "吸引力"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "How strongly icons snap to the pointer"
+msgstr "图标吸附到指针的强度"
+
+#: src/prefs/BehaviorPage.js:191
+msgid "Stretch"
+msgstr "拉伸"
+
+#: src/prefs/BehaviorPage.js:192
+msgid "Squash"
+msgstr "挤压"
+
+#: src/prefs/BehaviorPage.js:193
+msgid "Card Angle"
+msgstr "卡片角度"
+
+#: src/prefs/BehaviorPage.js:199
+msgid "Window Previews"
+msgstr "窗口预览"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Preview on Hover"
+msgstr "悬停预览"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Window thumbnails above the icon"
+msgstr "在图标上方显示窗口缩略图"
+
+#: src/prefs/BehaviorPage.js:201
+msgid "Pick Window on Click"
+msgstr "点击时选择窗口"
+
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr "点击有多个窗口的应用时，显示窗口预览供选择"
+
+#: src/prefs/BehaviorPage.js:203
+msgid "Cycle Windows on Click"
+msgstr "点击时循环切换窗口"
+
+#: src/prefs/BehaviorPage.js:204
+msgid ""
+"Clicking the app you are using switches to its next window instead of "
+"minimizing it"
+msgstr "点击正在使用的应用时，切换到它的下一个窗口而不是最小化"
+
+#: src/prefs/BehaviorPage.js:206
+msgid "Thumbnail Width"
+msgstr "缩略图宽度"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Large Preview"
+msgstr "大预览"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Share of the screen for the big preview"
+msgstr "大预览占屏幕的比例"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Peek"
+msgstr "窥视"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "悬停在缩略图上时淡化其他窗口"
+
+#: src/prefs/BehaviorPage.js:210
+msgid "Peek Fade"
+msgstr "窥视淡入淡出"
+
+#: src/prefs/BehaviorPage.js:214
+msgid "Mouse &amp; Keyboard"
+msgstr "鼠标和键盘"
+
+#: src/prefs/BehaviorPage.js:215 src/ui/context-menu/AppContextMenu.js:339
+#: src/ui/startmenu/SearchView.js:263 src/ui/startmenu/StartMenu.js:348
+msgid "New Window"
+msgstr "新建窗口"
+
+#: src/prefs/BehaviorPage.js:215
+msgid "Open another window of an app"
+msgstr "打开应用的另一个窗口"
+
+#: src/prefs/BehaviorPage.js:216
+msgid "Ctrl + Click"
+msgstr "Ctrl + 点击"
+
+#: src/prefs/BehaviorPage.js:217 src/prefs/MusicPillPage.js:77
+msgid "Middle Click"
+msgstr "中键点击"
+
+#: src/prefs/BehaviorPage.js:218
+msgid "Both"
+msgstr "两者"
+
+#: src/prefs/BehaviorPage.js:220
+msgid "Right-Click Context Menu"
+msgstr "右键菜单"
+
+#: src/prefs/BehaviorPage.js:221
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr "右键点击程序坞图标时显示菜单。应用网格按钮始终保留其菜单"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Scroll on Dock"
+msgstr "在程序坞上滚动"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Switch workspaces"
+msgstr "切换工作区"
+
+#: src/prefs/BehaviorPage.js:223
+msgid "Wrap Around Workspaces"
+msgstr "循环切换工作区"
+
+#: src/prefs/BehaviorPage.js:224
+msgid "Scrolling past the last workspace returns to the first"
+msgstr "滚动越过最后一个工作区时返回第一个"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Scroll on Icon"
+msgstr "在图标上滚动"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Cycle through that app’s windows"
+msgstr "循环切换该应用的窗口"
+
+#: src/prefs/BehaviorPage.js:227
+msgid "Quick Launch"
+msgstr "快速启动"
+
+#: src/prefs/BehaviorPage.js:228
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr "Super + 1–9 打开程序坞中的前九个应用。关闭后可将这些按键用于 GNOME 快捷键"
+
+#: src/prefs/BehaviorPage.js:230
+msgid "Apps on the Dock"
+msgstr "程序坞上的应用"
+
+#: src/prefs/BehaviorPage.js:231
+msgid "Also show open apps that are not pinned"
+msgstr "同时显示未固定的已打开应用"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "This Workspace Only"
+msgstr "仅当前工作区"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "Show only apps open on the current workspace"
+msgstr "仅显示在当前工作区打开的应用"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Lock Order"
+msgstr "锁定顺序"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Stop icons from being dragged around"
+msgstr "防止图标被拖动"
+
+#: src/prefs/BlurPage.js:44
+msgid "Abstract Dark"
+msgstr "暗色抽象"
+
+#: src/prefs/BlurPage.js:45
+msgid "Aurora Borealis"
+msgstr "北极光"
+
+#: src/prefs/BlurPage.js:46
+msgid "Sunset Glow"
+msgstr "落日余晖"
+
+#: src/prefs/BlurPage.js:47
+msgid "Cyberpunk Neon"
+msgstr "赛博朋克霓虹"
+
+#: src/prefs/BlurPage.js:48
+msgid "Minimal Slate"
+msgstr "极简岩板"
+
+#: src/prefs/BlurPage.js:52
+msgid "Crystal"
+msgstr "水晶"
+
+#: src/prefs/BlurPage.js:53
+msgid "Frosted"
+msgstr "磨砂"
+
+#: src/prefs/BlurPage.js:54
+msgid "Vivid"
+msgstr "鲜艳"
+
+#: src/prefs/BlurPage.js:55
+msgid "Midnight"
+msgstr "午夜"
+
+#: src/prefs/BlurPage.js:254
+msgid "Blur off"
+msgstr "模糊已关闭"
+
+#: src/prefs/BlurPage.js:255
+msgid "Static blur"
+msgstr "静态模糊"
+
+#: src/prefs/BlurPage.js:255
+msgid "Dynamic blur"
+msgstr "动态模糊"
+
+#: src/prefs/BlurPage.js:257 src/prefs/BlurPage.js:316
+msgid "Transparent"
+msgstr "透明"
+
+#: src/prefs/BlurPage.js:258 src/prefs/BlurPage.js:298
+#: src/prefs/BlurPage.js:311
+msgid "Overview"
+msgstr "概览"
+
+#: src/prefs/BlurPage.js:278 src/prefs/BlurPage.js:526
+msgid "Blur"
+msgstr "模糊"
+
+#: src/prefs/BlurPage.js:295
+msgid "Blur Material"
+msgstr "模糊材质"
+
+#: src/prefs/BlurPage.js:295
+msgid "Preview changes as you adjust the settings"
+msgstr "调整设置时预览更改"
+
+#: src/prefs/BlurPage.js:299
+msgid "Preview the overview appearance"
+msgstr "预览概览中的外观"
+
+#: src/prefs/BlurPage.js:313
+msgid "Dock appearance while the overview is open"
+msgstr "概览打开时程序坞的外观"
+
+#: src/prefs/BlurPage.js:314
+msgid "All Effects"
+msgstr "全部效果"
+
+#: src/prefs/BlurPage.js:315
+msgid "Blur Disabled"
+msgstr "禁用模糊"
+
+#: src/prefs/BlurPage.js:320
+msgid "Mode"
+msgstr "模式"
+
+#: src/prefs/BlurPage.js:325
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "实时跟随程序坞后面的窗口和壁纸"
+
+#: src/prefs/BlurPage.js:326
+msgid "Static"
+msgstr "静态"
+
+#: src/prefs/BlurPage.js:326
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "仅对固定图片模糊一次，对电池和 GPU 负担最小"
+
+#: src/prefs/BlurPage.js:357
+msgid "The image that static blur is made from"
+msgstr "用于生成静态模糊的图片"
+
+#: src/prefs/BlurPage.js:359 src/prefs/PresetsPage.js:56
+#: src/prefs/PresetsPage.js:60
+msgid "Presets"
+msgstr "预设"
+
+#: src/prefs/BlurPage.js:360 src/prefs/BlurPage.js:415
+msgid "Your Photo"
+msgstr "您的照片"
+
+#: src/prefs/BlurPage.js:425 src/prefs/ModulesPage.js:67
+msgid "Choose…"
+msgstr "选择…"
+
+#: src/prefs/BlurPage.js:430
+msgid "Remove photo"
+msgstr "移除照片"
+
+#: src/prefs/BlurPage.js:443
+msgid "Pick another image to replace it"
+msgstr "选择另一张图片替换它"
+
+#: src/prefs/BlurPage.js:444
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "选择一张图片，并选定位于程序坞后面的部分"
+
+#: src/prefs/BlurPage.js:458
+msgid "Glass"
+msgstr "玻璃"
+
+#: src/prefs/BlurPage.js:458
+msgid "Start from a look, then fine-tune"
+msgstr "先选择一种外观，再进行微调"
+
+#: src/prefs/BlurPage.js:523
+msgid "Tint"
+msgstr "色调"
+
+#: src/prefs/BlurPage.js:523
+msgid "Colour washed over the glass"
+msgstr "覆盖在玻璃上的颜色"
+
+#: src/prefs/BlurPage.js:524
+msgid "Tint Strength"
+msgstr "色调强度"
+
+#: src/prefs/BlurPage.js:524
+msgid "How much of the tint shows"
+msgstr "色调的明显程度"
+
+#: src/prefs/BlurPage.js:526
+msgid "How soft the background becomes"
+msgstr "背景的柔化程度"
+
+#: src/prefs/BlurPage.js:528
+msgid "Vibrancy"
+msgstr "鲜艳度"
+
+#: src/prefs/BlurPage.js:528
+msgid "Colour saturation seen through the glass"
+msgstr "透过玻璃看到的色彩饱和度"
+
+#: src/prefs/BlurPage.js:530
+msgid "Brightness"
+msgstr "亮度"
+
+#: src/prefs/BlurPage.js:530
+msgid "Darker glass on the left, lighter on the right"
+msgstr "向左玻璃变暗，向右变亮"
+
+#: src/prefs/BlurPage.js:534
+msgid "Edge Light"
+msgstr "边缘光"
+
+#: src/prefs/BlurPage.js:534
+msgid "A thin highlight along the rim of the glass"
+msgstr "沿玻璃边缘的细高光"
+
+#: src/prefs/BlurPage.js:536
+msgid "Strength of the rim highlight"
+msgstr "边缘高光的强度"
+
+#: src/prefs/BlurPage.js:538
+msgid "Light Direction"
+msgstr "光线方向"
+
+#: src/prefs/BlurPage.js:538
+msgid "Where the light falls from"
+msgstr "光线照射的来源方向"
+
+#: src/prefs/BlurPage.js:573 src/prefs/ModulesPage.js:80
+msgid "Images"
+msgstr "图片"
+
+#: src/prefs/BlurPage.js:578
+msgid "Choose a Background Photo"
+msgstr "选择背景照片"
+
+#: src/prefs/BlurPage.js:629
+msgid "Choose the Strip Behind the Dock"
+msgstr "选择程序坞后面的部分"
+
+#: src/prefs/BlurPage.js:633 src/prefs/ModulesPage.js:239
+#: src/prefs/ModulesPage.js:770 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:284
+msgid "Cancel"
+msgstr "取消"
+
+#: src/prefs/BlurPage.js:634
+msgid "Use This"
+msgstr "使用此图"
+
+#: src/prefs/LayoutPage.js:71
+msgid "Primary monitor"
+msgstr "主显示器"
+
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
+msgid "Monitor"
+msgstr "显示器"
+
+#: src/prefs/LayoutPage.js:79
+msgid "Screen that shows the dock"
+msgstr "显示程序坞的屏幕"
+
+#: src/prefs/LayoutPage.js:101
+msgid "Set Shortcut"
+msgstr "设置快捷键"
+
+#: src/prefs/LayoutPage.js:119
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"按下组合键，例如 Super+Alt+I\n"
+"Esc 取消，Backspace 清除"
+
+#: src/prefs/LayoutPage.js:154
+msgid "Toggle Shortcut"
+msgstr "切换快捷键"
+
+#: src/prefs/LayoutPage.js:155
+msgid "Switch independent mode from the keyboard"
+msgstr "用键盘切换独立模式"
+
+#: src/prefs/LayoutPage.js:162
+msgid "Remove shortcut"
+msgstr "移除快捷键"
+
+#: src/prefs/LayoutPage.js:187
+msgid "Layout"
+msgstr "布局"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Screen Edge"
+msgstr "屏幕边缘"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Where the dock lives"
+msgstr "程序坞所在的位置"
+
+#: src/prefs/LayoutPage.js:196
+msgid "Bottom"
+msgstr "底部"
+
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
+msgid "Left"
+msgstr "左侧"
+
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
+msgid "Right"
+msgstr "右侧"
+
+#: src/prefs/LayoutPage.js:199
+msgid "Top"
+msgstr "顶部"
+
+#: src/prefs/LayoutPage.js:202
+msgid "Monitors"
+msgstr "显示器"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Every Monitor"
+msgstr "所有显示器"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Show a dock on each connected screen"
+msgstr "在每个已连接的屏幕上显示程序坞"
+
+#: src/prefs/LayoutPage.js:205
+msgid "Apps per Monitor"
+msgstr "按显示器区分应用"
+
+#: src/prefs/LayoutPage.js:206
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "每个程序坞仅显示在其屏幕上打开的应用"
+
+#: src/prefs/LayoutPage.js:211
+msgid "Floating dock or a bar across the whole edge"
+msgstr "悬浮程序坞或贯穿整个边缘的长条"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Full Width"
+msgstr "全宽"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Stretch the dock from edge to edge"
+msgstr "将程序坞从一端延伸到另一端"
+
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
+msgid "Icon Alignment"
+msgstr "图标对齐"
+
+#: src/prefs/LayoutPage.js:214
+msgid "Where icons sit along the full-width bar"
+msgstr "图标在全宽长条上的位置"
+
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:146
+#: src/prefs/ModulesPage.js:634 src/prefs/PanelPage.js:450
+#: src/prefs/PanelPage.js:517
+msgid "Start"
+msgstr "起始"
+
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493 src/prefs/PanelPage.js:518
+msgid "Center"
+msgstr "居中"
+
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:147
+#: src/prefs/ModulesPage.js:635 src/prefs/PanelPage.js:452
+#: src/prefs/PanelPage.js:519
+msgid "End"
+msgstr "末尾"
+
+#: src/prefs/LayoutPage.js:222
+msgid "Size &amp; Spacing"
+msgstr "大小与间距"
+
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:154
+msgid "Icon Size"
+msgstr "图标大小"
+
+#: src/prefs/LayoutPage.js:225
+msgid "Icon Gap"
+msgstr "图标间距"
+
+#: src/prefs/LayoutPage.js:226
+msgid "Extra room above and below the icons"
+msgstr "图标上下方的额外空间"
+
+#: src/prefs/LayoutPage.js:228
+msgid "End Padding"
+msgstr "两端留白"
+
+#: src/prefs/LayoutPage.js:229
+msgid "Room at both ends of the dock"
+msgstr "程序坞两端的空间"
+
+#: src/prefs/LayoutPage.js:230
+msgid "Edge Gap"
+msgstr "边缘间距"
+
+#: src/prefs/LayoutPage.js:231
+msgid "Distance from the screen edge"
+msgstr "与屏幕边缘的距离"
+
+#: src/prefs/LayoutPage.js:235
+msgid "Independent Dock"
+msgstr "独立程序坞"
+
+#: src/prefs/LayoutPage.js:236
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "拥有自己的固定应用和启动器，与 GNOME 收藏分开"
+
+#: src/prefs/LayoutPage.js:240
+msgid "Show in Overview"
+msgstr "在概览中显示"
+
+#: src/prefs/LayoutPage.js:241
+msgid "Keep the dock on the left side during the overview"
+msgstr "在概览期间将程序坞保持在左侧"
+
+#: src/prefs/ModulesPage.js:61
+msgid "Your Own Icon"
+msgstr "您自己的图标"
+
+#: src/prefs/ModulesPage.js:62
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "正方形图片，256 或 512 像素（.png、.svg、.ico）"
+
+#: src/prefs/ModulesPage.js:70
+msgid "Back to the default icon"
+msgstr "恢复默认图标"
+
+#: src/prefs/ModulesPage.js:85
+msgid "Choose a Launcher Icon"
+msgstr "选择启动器图标"
+
+#: src/prefs/ModulesPage.js:120
+msgid "Modules"
+msgstr "模块"
+
+#: src/prefs/ModulesPage.js:137
+msgid "App Launcher"
+msgstr "应用启动器"
+
+#: src/prefs/ModulesPage.js:137
+msgid "Opens your list of applications"
+msgstr "打开应用程序列表"
+
+#: src/prefs/ModulesPage.js:144 src/prefs/ModulesPage.js:633
+#: src/prefs/PanelPage.js:490 src/prefs/PanelPage.js:515
+msgid "Position"
+msgstr "位置"
+
+#: src/prefs/ModulesPage.js:145
+msgid "Far Edge"
+msgstr "最边缘"
+
+#: src/prefs/ModulesPage.js:156
+msgid "Classic Grid Icon"
+msgstr "经典网格图标"
+
+#: src/prefs/ModulesPage.js:157
+msgid "Dotted grid instead of the Dhruva logo"
+msgstr "使用点阵网格代替 Dhruva 徽标"
+
+#: src/prefs/ModulesPage.js:158
+msgid "Grid Icon Colour"
+msgstr "网格图标颜色"
+
+#: src/prefs/ModulesPage.js:164 src/ui/modules/DockModules.js:391
+msgid "Show Desktop"
+msgstr "显示桌面"
+
+#: src/prefs/ModulesPage.js:164
+msgid "One click hides every window"
+msgstr "单击即可隐藏所有窗口"
+
+#: src/prefs/ModulesPage.js:170
+msgid "Strip Width"
+msgstr "细条宽度"
+
+#: src/prefs/ModulesPage.js:170
+msgid "The thin strip at the end of the bar"
+msgstr "长条末端的细条"
+
+#: src/prefs/ModulesPage.js:172
+msgid "Strip Colour"
+msgstr "细条颜色"
+
+#: src/prefs/ModulesPage.js:173
+msgid "Strip Opacity"
+msgstr "细条不透明度"
+
+#: src/prefs/ModulesPage.js:181
+msgid "Places"
+msgstr "常用位置"
+
+#: src/prefs/ModulesPage.js:181
+msgid "Shortcuts that open in your file manager"
+msgstr "在文件管理器中打开的快捷方式"
+
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:33
+msgid "Home"
+msgstr "主文件夹"
+
+#: src/prefs/ModulesPage.js:183 src/prefs/ModulesPage.js:205
+#: src/ui/modules/SystemFoldersModule.js:52
+msgid "Downloads"
+msgstr "下载"
+
+#: src/prefs/ModulesPage.js:184 src/prefs/ModulesPage.js:206
+#: src/ui/modules/SystemFoldersModule.js:53
+msgid "Documents"
+msgstr "文档"
+
+#: src/prefs/ModulesPage.js:185 src/prefs/ModulesPage.js:207
+#: src/ui/modules/SystemFoldersModule.js:54
+msgid "Pictures"
+msgstr "图片"
+
+#: src/prefs/ModulesPage.js:186 src/prefs/ModulesPage.js:208
+#: src/ui/modules/SystemFoldersModule.js:55
+msgid "Videos"
+msgstr "视频"
+
+#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:209
+#: src/ui/modules/SystemFoldersModule.js:56
+msgid "Music"
+msgstr "音乐"
+
+#: src/prefs/ModulesPage.js:188
+msgid "USB &amp; Other Drives"
+msgstr "USB 和其他驱动器"
+
+#: src/prefs/ModulesPage.js:188
+msgid "Appear while they are connected"
+msgstr "连接时显示"
+
+#: src/prefs/ModulesPage.js:189 src/ui/modules/TrashModule.js:55
+msgid "Recycle Bin"
+msgstr "回收站"
+
+#: src/prefs/ModulesPage.js:191
+msgid "Your Folders"
+msgstr "您的文件夹"
+
+#: src/prefs/ModulesPage.js:191
+msgid "Any folder you like, with its own name and icon"
+msgstr "任意文件夹，可设置自己的名称和图标"
+
+#: src/prefs/ModulesPage.js:203
+msgid "System Folder (Default)"
+msgstr "系统文件夹（默认）"
+
+#: src/prefs/ModulesPage.js:210
+msgid "Public Share"
+msgstr "公共"
+
+#: src/prefs/ModulesPage.js:211
+msgid "Templates"
+msgstr "模板"
+
+#: src/prefs/ModulesPage.js:212
+msgid "Desktop"
+msgstr "桌面"
+
+#: src/prefs/ModulesPage.js:213
+msgid "Projects / Code"
+msgstr "项目 / 代码"
+
+#: src/prefs/ModulesPage.js:214
+msgid "Cloud / Remote"
+msgstr "云端 / 远程"
+
+#: src/prefs/ModulesPage.js:224
+msgid "Edit Quick Folder"
+msgstr "编辑快捷文件夹"
+
+#: src/prefs/ModulesPage.js:224 src/prefs/ModulesPage.js:597
+msgid "Add Quick Folder"
+msgstr "添加快捷文件夹"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Update"
+msgstr "更新"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Add"
+msgstr "添加"
+
+#: src/prefs/ModulesPage.js:250
+msgid "Folder Name (e.g. Workspace)"
+msgstr "文件夹名称（例如“工作”）"
+
+#: src/prefs/ModulesPage.js:257
+msgid "Folder Path"
+msgstr "文件夹路径"
+
+#: src/prefs/ModulesPage.js:267
+msgid "Browse folder..."
+msgstr "浏览文件夹..."
+
+#: src/prefs/ModulesPage.js:273
+msgid "Select Folder"
+msgstr "选择文件夹"
+
+#: src/prefs/ModulesPage.js:296
+msgid "Preset System Icon"
+msgstr "预设系统图标"
+
+#: src/prefs/ModulesPage.js:297
+msgid "Custom Image File"
+msgstr "自定义图片文件"
+
+#: src/prefs/ModulesPage.js:298
+msgid "Custom Emoji"
+msgstr "自定义表情符号"
+
+#: src/prefs/ModulesPage.js:302
+msgid "Icon Type"
+msgstr "图标类型"
+
+#: src/prefs/ModulesPage.js:308
+msgid "Select Preset Icon"
+msgstr "选择预设图标"
+
+#: src/prefs/ModulesPage.js:313
+msgid "Select Image File"
+msgstr "选择图片文件"
+
+#: src/prefs/ModulesPage.js:314
+msgid "PNG, SVG, ICO format"
+msgstr "PNG、SVG、ICO 格式"
+
+#: src/prefs/ModulesPage.js:334
+msgid "Browse..."
+msgstr "浏览..."
+
+#: src/prefs/ModulesPage.js:340
+msgid "Select Custom Folder Icon Image"
+msgstr "选择自定义文件夹图标图片"
+
+#: src/prefs/ModulesPage.js:343
+msgid "Images (.png, .svg, .ico)"
+msgstr "图片（.png、.svg、.ico）"
+
+#: src/prefs/ModulesPage.js:390
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "输入表情符号（仅限 1 个）"
+
+#: src/prefs/ModulesPage.js:394
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "仅允许 1 个表情符号，不支持多个。"
+
+#: src/prefs/ModulesPage.js:481 src/ui/modules/SystemFoldersModule.js:87
+msgid "Custom Folder"
+msgstr "自定义文件夹"
+
+#: src/prefs/ModulesPage.js:567
+msgid "Edit folder"
+msgstr "编辑文件夹"
+
+#: src/prefs/ModulesPage.js:578
+msgid "Remove folder"
+msgstr "移除文件夹"
+
+#: src/prefs/ModulesPage.js:612 src/prefs/PanelPage.js:542
+msgid "Clock"
+msgstr "时钟"
+
+#: src/prefs/ModulesPage.js:612
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "在程序坞上显示日期和时间。侧边程序坞上不显示"
+
+#: src/prefs/ModulesPage.js:637 src/prefs/PanelPage.js:283
+msgid "24-Hour Time"
+msgstr "24 小时制"
+
+#: src/prefs/ModulesPage.js:638
+msgid "Text Size"
+msgstr "文字大小"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Backup"
+msgstr "备份"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "将设置、固定的应用和文件夹保存在一个文件中"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Export"
+msgstr "导出"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Save everything to a file"
+msgstr "将所有内容保存到文件"
+
+#: src/prefs/ModulesPage.js:646
+msgid "Export…"
+msgstr "导出…"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Import"
+msgstr "导入"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Load a file you exported before"
+msgstr "加载之前导出的文件"
+
+#: src/prefs/ModulesPage.js:652
+msgid "Import…"
+msgstr "导入…"
+
+#: src/prefs/ModulesPage.js:659
+msgid "Start Over"
+msgstr "重新开始"
+
+#: src/prefs/ModulesPage.js:660
+msgid "Put every Dhruva setting back to its default"
+msgstr "将 Dhruva 的所有设置恢复为默认值"
+
+#: src/prefs/ModulesPage.js:662
+msgid "Reset All…"
+msgstr "全部重置…"
+
+#: src/prefs/ModulesPage.js:673
+msgid "Export Dhruva Settings"
+msgstr "导出 Dhruva 设置"
+
+#: src/prefs/ModulesPage.js:716
+msgid "Dhruva settings (JSON)"
+msgstr "Dhruva 设置 (JSON)"
+
+#: src/prefs/ModulesPage.js:721
+msgid "Import Dhruva Settings"
+msgstr "导入 Dhruva 设置"
+
+#: src/prefs/ModulesPage.js:764
+msgid "Reset Every Setting?"
+msgstr "重置所有设置？"
+
+#: src/prefs/ModulesPage.js:765
+msgid "Dhruva goes back to how it looked on day one. This cannot be undone."
+msgstr "Dhruva 将恢复到最初的样子。此操作无法撤销。"
+
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:83
+msgid "Nothing"
+msgstr "无操作"
+
+#: src/prefs/MusicPillPage.js:35
+msgid "Play or Pause"
+msgstr "播放或暂停"
+
+#: src/prefs/MusicPillPage.js:36
+msgid "Next Track"
+msgstr "下一首"
+
+#: src/prefs/MusicPillPage.js:37
+msgid "Previous Track"
+msgstr "上一首"
+
+#: src/prefs/MusicPillPage.js:38
+msgid "Open Big Player"
+msgstr "打开大播放器"
+
+#: src/prefs/MusicPillPage.js:39
+msgid "Show or Hide Player"
+msgstr "显示或隐藏播放器"
+
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
+msgid "Music Pill"
+msgstr "音乐胶囊"
+
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr "在程序坞上显示正在播放的内容：封面、控制按钮和实时歌词。支持 Spotify、浏览器和其他音乐播放器"
+
+#: src/prefs/MusicPillPage.js:55
+msgid "Placement"
+msgstr "放置位置"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "Before Apps"
+msgstr "应用之前"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "At the start of the dock"
+msgstr "在程序坞的起始处"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "After Apps"
+msgstr "应用之后"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "At the end of the dock"
+msgstr "在程序坞的末尾"
+
+#: src/prefs/MusicPillPage.js:62
+msgid "Look"
+msgstr "外观"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Track Progress"
+msgstr "播放进度"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Where the progress line is drawn"
+msgstr "进度线的绘制位置"
+
+#: src/prefs/MusicPillPage.js:64
+msgid "Around the Pill"
+msgstr "环绕胶囊"
+
+#: src/prefs/MusicPillPage.js:65
+msgid "Around the Artwork"
+msgstr "环绕封面"
+
+#: src/prefs/MusicPillPage.js:68
+msgid "Previous Button"
+msgstr "“上一首”按钮"
+
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
+msgid "Appears when hovering the pill"
+msgstr "悬停在胶囊上时显示"
+
+#: src/prefs/MusicPillPage.js:69
+msgid "Next Button"
+msgstr "“下一首”按钮"
+
+#: src/prefs/MusicPillPage.js:70
+msgid "Live Lyrics"
+msgstr "实时歌词"
+
+#: src/prefs/MusicPillPage.js:70
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr "播放时在胶囊上显示歌词。歌词来自 lrclib.net"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "Mouse"
+msgstr "鼠标"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "What the pill does when you click or scroll on it"
+msgstr "点击或滚动胶囊时执行的操作"
+
+#: src/prefs/MusicPillPage.js:74
+msgid "Click"
+msgstr "单击"
+
+#: src/prefs/MusicPillPage.js:75
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click does"
+" nothing"
+msgstr "会稍作等待以区分双击，除非“双击”设为无操作"
+
+#: src/prefs/MusicPillPage.js:76
+msgid "Double Click"
+msgstr "双击"
+
+#: src/prefs/MusicPillPage.js:78
+msgid "Right Click"
+msgstr "右键单击"
+
+#: src/prefs/MusicPillPage.js:79
+msgid "Scroll"
+msgstr "滚动"
+
+#: src/prefs/MusicPillPage.js:80
+msgid "Change Volume"
+msgstr "调节音量"
+
+#: src/prefs/MusicPillPage.js:81
+msgid "Seek 5 Seconds"
+msgstr "快进/快退 5 秒"
+
+#: src/prefs/MusicPillPage.js:82
+msgid "Next or Previous Track"
+msgstr "下一首或上一首"
+
+#: src/prefs/PanelPage.js:60
+msgid "System Default"
+msgstr "系统默认"
+
+#: src/prefs/PanelPage.js:327
+msgid "Date Format"
+msgstr "日期格式"
+
+#: src/prefs/PanelPage.js:328
+msgid "How the date under the clock is written"
+msgstr "时钟下方日期的书写方式"
+
+#: src/prefs/PanelPage.js:354
+msgid "Search Engine"
+msgstr "搜索引擎"
+
+#: src/prefs/PanelPage.js:355
+msgid "Provider used for web searches in the Start Menu"
+msgstr "开始菜单中网页搜索使用的提供商"
+
+#: src/prefs/PanelPage.js:360
+#, javascript-format
+msgid "Custom Search Address (%s is the search text)"
+msgstr "自定义搜索地址（%s 为搜索文本）"
+
+#: src/prefs/PanelPage.js:430
+msgid "Panel"
+msgstr "面板"
+
+#: src/prefs/PanelPage.js:438
+msgid "Panel Mode"
+msgstr "面板模式"
+
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr "将 GNOME 顶栏移入程序坞：工作区、托盘、快速设置和时钟合为一条"
+
+#: src/prefs/PanelPage.js:445
+msgid "Panel Layout"
+msgstr "面板布局"
+
+#: src/prefs/PanelPage.js:446
+msgid "Workspace Indicator"
+msgstr "工作区指示器"
+
+#: src/prefs/PanelPage.js:447
+msgid "Show the workspace pills at the start of the panel"
+msgstr "在面板起始处显示工作区指示点"
+
+#: src/prefs/PanelPage.js:449
+msgid "Where app icons and the start menu button sit"
+msgstr "应用图标和开始菜单按钮的位置"
+
+#: src/prefs/PanelPage.js:455
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "动态面板（程序坞 + 面板）"
+
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr "像悬浮程序坞一样将面板收缩至内容大小，同时保留所有面板小程序和控件"
+
+#: src/prefs/PanelPage.js:459
+msgid "Dynamic Panel"
+msgstr "动态面板"
+
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr "为面板使用程序坞风格的紧凑背景、圆角和边框"
+
+#: src/prefs/PanelPage.js:466
+msgid "Panel Length"
+msgstr "面板长度"
+
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr "0% 自动贴合内容；更高的值用于设置最小长度"
+
+#: src/prefs/PanelPage.js:485
+msgid "Auto"
+msgstr "自动"
+
+#: src/prefs/PanelPage.js:491
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "动态面板在屏幕边缘上的位置"
+
+#: src/prefs/PanelPage.js:508
+msgid "Start Menu"
+msgstr "开始菜单"
+
+#: src/prefs/PanelPage.js:508
+msgid "Opens from the App Grid button"
+msgstr "通过应用网格按钮打开"
+
+#: src/prefs/PanelPage.js:509 src/prefs/PanelPage.js:512
+msgid "Dhruva Start Menu"
+msgstr "Dhruva 开始菜单"
+
+#: src/prefs/PanelPage.js:510 src/prefs/PanelPage.js:513
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr "固定的应用、最近使用的应用和文件、搜索、锁定和电源。关闭后将改为打开 GNOME 的应用网格"
+
+#: src/prefs/PanelPage.js:516
+msgid "Where the menu opens along the dock"
+msgstr "菜单在程序坞上的打开位置"
+
+#: src/prefs/PanelPage.js:521
+msgid "Recent Apps"
+msgstr "最近使用的应用"
+
+#: src/prefs/PanelPage.js:522
+msgid "Show the apps you use most under Pinned"
+msgstr "在“已固定”下方显示您最常用的应用"
+
+#: src/prefs/PanelPage.js:523
+msgid "Continue Where You Left Off"
+msgstr "继续上次的工作"
+
+#: src/prefs/PanelPage.js:524
+msgid "Show the files you opened recently"
+msgstr "显示您最近打开的文件"
+
+#: src/prefs/PanelPage.js:525
+msgid "Recent Files"
+msgstr "最近的文件"
+
+#: src/prefs/PanelPage.js:526
+msgid "How many files Continue where you left off shows"
+msgstr "“继续上次的工作”显示的文件数量"
+
+#: src/prefs/PanelPage.js:527
+msgid "Search Providers"
+msgstr "搜索提供者"
+
+#: src/prefs/PanelPage.js:528
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "来自字符、日历和计算器等应用的结果"
+
+#: src/prefs/PanelPage.js:529
+msgid "Web Search"
+msgstr "网页搜索"
+
+#: src/prefs/PanelPage.js:530
+msgid "Offer to search the web for what you type"
+msgstr "提供在网上搜索所输入内容的选项"
+
+#: src/prefs/PanelPage.js:542
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr "这些是 GNOME 自己的时钟设置，因此锁屏也会随之改变"
+
+#: src/prefs/PanelPage.js:543
+msgid "Date"
+msgstr "日期"
+
+#: src/prefs/PanelPage.js:543
+msgid "Second line under the time"
+msgstr "时间下方的第二行"
+
+#: src/prefs/PanelPage.js:546
+msgid "Seconds"
+msgstr "秒"
+
+#: src/prefs/PanelPage.js:551
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr "其他扩展的小图标收在箭头后面。较宽的项目（如 CPU 或网速）保留在面板上"
+
+#: src/prefs/PanelPage.js:552
+msgid "Show Tray Icons Inline"
+msgstr "直接显示托盘图标"
+
+#: src/prefs/PanelPage.js:553
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "将托盘图标直接显示在面板上，而不是折叠在箭头后面"
+
+#: src/prefs/PanelPage.js:555
+msgid "Tidy Up Tray"
+msgstr "整理托盘"
+
+#: src/prefs/PanelPage.js:556
+msgid "Undo every move and reorder made from the tray"
+msgstr "撤销在托盘中进行的所有移动和重新排序"
+
+#: src/prefs/PanelPage.js:571
+msgid "Pin an icon to the bar"
+msgstr "将图标固定到面板"
+
+#: src/prefs/PanelPage.js:572
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr "通过箭头打开托盘，即可固定、重新排序或将较宽的小程序移入其中"
+
+#: src/prefs/PresetData.js:59
+msgid "Fresh Start"
+msgstr "全新开始"
+
+#: src/prefs/PresetData.js:60
+msgid "A plain dock with only running dots. Set it up your own way"
+msgstr "只有运行指示点的朴素程序坞，可按您的喜好设置"
+
+#: src/prefs/PresetData.js:65
+msgid "GNOME Classic+"
+msgstr "GNOME Classic+"
+
+#: src/prefs/PresetData.js:66
+msgid "Looks like the GNOME dash, with nothing extra"
+msgstr "外观与 GNOME Dash 相同，没有任何额外内容"
+
+#: src/prefs/PresetData.js:76
+msgid "macOS Dock"
+msgstr "macOS 程序坞"
+
+#: src/prefs/PresetData.js:77
+msgid "A light dock that magnifies under the pointer and bounces on click"
+msgstr "浅色程序坞，指针经过时放大，点击时弹跳"
+
+#: src/prefs/PresetData.js:94
+msgid "Windows 11 Taskbar"
+msgstr "Windows 11 任务栏"
+
+#: src/prefs/PresetData.js:95
+msgid "One dark bar with centered apps, start menu, tray and clock"
+msgstr "一条深色长条，包含居中的应用、开始菜单、托盘和时钟"
+
+#: src/prefs/PresetData.js:109
+msgid "Classic Taskbar"
+msgstr "经典任务栏"
+
+#: src/prefs/PresetData.js:110
+msgid "A solid edge-to-edge bar with apps starting on the left"
+msgstr "贯穿两端的实色长条，应用从左侧开始排列"
+
+#: src/prefs/PresetData.js:124
+msgid "Floating Island"
+msgstr "悬浮岛"
+
+#: src/prefs/PresetData.js:125
+msgid "A compact panel that floats in the middle above your windows"
+msgstr "悬浮在窗口上方中间的紧凑面板"
+
+#: src/prefs/PresetData.js:139
+msgid "Ubuntu Dock"
+msgstr "Ubuntu 程序坞"
+
+#: src/prefs/PresetData.js:140
+msgid "A full-height dock fixed to the left side of the screen"
+msgstr "固定在屏幕左侧的全高程序坞"
+
+#: src/prefs/PresetData.js:153
+msgid "Minimal"
+msgstr "极简"
+
+#: src/prefs/PresetData.js:154
+msgid "Small icons and nothing else"
+msgstr "只有小图标，别无其他"
+
+#: src/prefs/PresetData.js:166
+msgid "Showcase"
+msgstr "炫彩展示"
+
+#: src/prefs/PresetData.js:167
+msgid "Every effect turned up, with colours from your wallpaper"
+msgstr "开启全部特效，并使用壁纸中的颜色"
+
+#: src/prefs/PresetsPage.js:61
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr "选择一种样式在此预览，然后应用。之后仍可更改任何设置"
+
+#: src/prefs/PresetsPage.js:65 src/prefs/PresetsPage.js:100
+msgid "Apply"
+msgstr "应用"
+
+#: src/prefs/PresetsPage.js:80
+msgid "Styles"
+msgstr "样式"
+
+#: src/prefs/PresetsPage.js:100
+msgid "Reset to Preset"
+msgstr "重置为预设"
+
+#: src/prefs/PresetsPage.js:102
+msgid "Not applied yet"
+msgstr "尚未应用"
+
+#: src/prefs/PresetsPage.js:103
+#, javascript-format
+msgid "Current style: %s, with your own changes"
+msgstr "当前样式：%s，包含您自己的更改"
+
+#: src/prefs/PresetsPage.js:104
+#, javascript-format
+msgid "Current style: %s"
+msgstr "当前样式：%s"
+
+#: src/prefs/ResetButtons.js:45
+msgid "Reset all in this group"
+msgstr "重置此组中的所有设置"
+
+#: src/ui/context-menu/AppContextMenu.js:54
+msgid "Stack"
+msgstr "叠放"
+
+#: src/ui/context-menu/AppContextMenu.js:192
+msgid "Unpack Stack"
+msgstr "拆开叠放"
+
+#: src/ui/context-menu/AppContextMenu.js:200
+msgid "Close All Apps"
+msgstr "关闭所有应用"
+
+#: src/ui/context-menu/AppContextMenu.js:209
+#, javascript-format
+msgid "Delete %s"
+msgstr "删除 %s"
+
+#: src/ui/context-menu/AppContextMenu.js:263
+#, javascript-format
+msgid "Add to %s"
+msgstr "添加到 %s"
+
+#: src/ui/context-menu/AppContextMenu.js:321
+#, javascript-format
+msgid "Open %s"
+msgstr "打开 %s"
+
+#: src/ui/context-menu/AppContextMenu.js:362
+msgid "Unpin from Dhruva"
+msgstr "从 Dhruva 取消固定"
+
+#: src/ui/context-menu/AppContextMenu.js:362
+msgid "Pin to Dhruva"
+msgstr "固定到 Dhruva"
+
+#: src/ui/context-menu/AppContextMenu.js:376
+#, javascript-format
+msgid "Remove from %s"
+msgstr "从 %s 中移除"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Close All Windows"
+msgstr "关闭所有窗口"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Close Folder"
+msgstr "关闭文件夹"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Quit"
+msgstr "退出"
+
+#: src/ui/context-menu/AppContextMenu.js:426
+msgid "Dhruva Settings"
+msgstr "Dhruva 设置"
+
+#: src/ui/context-menu/AppContextMenu.js:449 src/ui/startmenu/StartMenu.js:936
+msgid "Unable to launch app"
+msgstr "无法启动应用"
+
+#: src/ui/context-menu/AppContextMenu.js:460 src/ui/startmenu/StartMenu.js:354
+msgid "Launch Using Integrated Graphics Card"
+msgstr "使用集成显卡启动"
+
+#: src/ui/context-menu/AppContextMenu.js:461 src/ui/startmenu/StartMenu.js:355
+msgid "Launch Using Discrete Graphics Card"
+msgstr "使用独立显卡启动"
+
+#: src/ui/context-menu/TrashActionsHandler.js:74
+msgid "Empty Trash?"
+msgstr "清空回收站？"
+
+#: src/ui/context-menu/TrashActionsHandler.js:79
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"确定要永久删除回收站中的所有项目吗？\n"
+"此操作无法撤销。"
+
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
+msgid "Empty Trash"
+msgstr "清空回收站"
+
+#: src/ui/context-menu/TrashActionsHandler.js:100
+msgid "Checking Trash..."
+msgstr "正在检查回收站..."
+
+#: src/ui/context-menu/TrashActionsHandler.js:127
+msgid "Trash is Empty"
+msgstr "回收站为空"
+
+#: src/ui/context-menu/WindowThumbnailBuilder.js:59
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:261
+msgid "Window"
+msgstr "窗口"
+
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:363
+msgid "Recently used"
+msgstr "最近使用"
+
+#: src/ui/folder-menu/EmojiPicker.js:53
+msgid "Smileys & Emotion"
+msgstr "表情与情感"
+
+#: src/ui/folder-menu/EmojiPicker.js:54
+msgid "People & Body"
+msgstr "人物与身体"
+
+#: src/ui/folder-menu/EmojiPicker.js:55
+msgid "Animals & Nature"
+msgstr "动物与自然"
+
+#: src/ui/folder-menu/EmojiPicker.js:56
+msgid "Food & Drink"
+msgstr "食物与饮料"
+
+#: src/ui/folder-menu/EmojiPicker.js:57
+msgid "Travel & Places"
+msgstr "旅行与地点"
+
+#: src/ui/folder-menu/EmojiPicker.js:58
+msgid "Activities"
+msgstr "活动"
+
+#: src/ui/folder-menu/EmojiPicker.js:59
+msgid "Objects"
+msgstr "物品"
+
+#: src/ui/folder-menu/EmojiPicker.js:60
+msgid "Symbols"
+msgstr "符号"
+
+#: src/ui/folder-menu/EmojiPicker.js:61
+msgid "Flags"
+msgstr "旗帜"
+
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
+msgid "No emojis found"
+msgstr "未找到表情符号"
+
+#: src/ui/folder-menu/EmojiPicker.js:247
+msgid "Search emoji"
+msgstr "搜索表情符号"
+
+#: src/ui/folder-menu/EmojiPicker.js:352
+msgid "Pick an emoji to use it often"
+msgstr "选择一个常用的表情符号"
+
+#: src/ui/folder-menu/EmojiPicker.js:377
+msgid "Search results"
+msgstr "搜索结果"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:181
+msgid "Rename folder"
+msgstr "重命名文件夹"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:183
+msgid "Background color"
+msgstr "背景颜色"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:185
+msgid "Letter style"
+msgstr "字母样式"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:187
+msgid "Custom image"
+msgstr "自定义图片"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:189
+msgid "Emoji icon"
+msgstr "表情符号图标"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:191
+msgid "Reset style"
+msgstr "重置样式"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:268
+msgid "Folder name"
+msgstr "文件夹名称"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:278
+msgid "Save"
+msgstr "保存"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:489
+msgid "zenity is required for file selection dialogs."
+msgstr "文件选择对话框需要 zenity。"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:493
+msgid "Select Custom Folder Icon"
+msgstr "选择自定义文件夹图标"
+
+#: src/ui/magnifier/MagnifierFrameEngine.js:886
+#: src/ui/modules/AppGridModule.js:266
+msgid "Applications"
+msgstr "应用程序"
+
+#: src/ui/modules/ClockModule.js:108
+msgid "Date & Time"
+msgstr "日期和时间"
+
+#: src/ui/modules/music/MusicPillPopup.js:231
+msgid "Lyrics"
+msgstr "歌词"
+
+#: src/ui/modules/music/MusicPillPopup.js:234
+msgid "Shuffle"
+msgstr "随机播放"
+
+#: src/ui/modules/music/MusicPillPopup.js:235
+msgid "Repeat"
+msgstr "循环播放"
+
+#: src/ui/modules/music/MusicPillPopup.js:477
+msgid "Show lyrics earlier"
+msgstr "提前显示歌词"
+
+#: src/ui/modules/music/MusicPillPopup.js:479
+msgid "Show lyrics later"
+msgstr "延后显示歌词"
+
+#: src/ui/startmenu/AllAppsView.js:66 src/ui/startmenu/HomeView.js:130
+msgid "All apps"
+msgstr "所有应用"
+
+#: src/ui/startmenu/AllAppsView.js:67
+msgid "Switch between list and grid"
+msgstr "在列表和网格之间切换"
+
+#: src/ui/startmenu/HomeView.js:130
+msgid "Pinned"
+msgstr "已固定"
+
+#: src/ui/startmenu/HomeView.js:180
+#, javascript-format
+msgid "Page %d"
+msgstr "第 %d 页"
+
+#: src/ui/startmenu/HomeView.js:317 src/ui/startmenu/SearchView.js:261
+#: src/ui/startmenu/StartMenu.js:347 src/ui/startmenu/StartMenu.js:402
+msgid "Open"
+msgstr "打开"
+
+#: src/ui/startmenu/HomeView.js:318 src/ui/startmenu/SearchView.js:266
+#: src/ui/startmenu/StartMenu.js:361
+msgid "Unpin from Start"
+msgstr "从“开始”菜单取消固定"
+
+#: src/ui/startmenu/HomeView.js:346
+msgid "Recent apps"
+msgstr "最近使用的应用"
+
+#: src/ui/startmenu/HomeView.js:363
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d 个窗口"
+
+#: src/ui/startmenu/HomeView.js:398
+msgid "Continue where you left off"
+msgstr "继续上次的工作"
+
+#: src/ui/startmenu/HomeView.js:405
+msgid "Folder"
+msgstr "文件夹"
+
+#: src/ui/startmenu/HomeView.js:445 src/ui/startmenu/SearchView.js:186
+#: src/ui/startmenu/SearchView.js:187
+msgid "Settings"
+msgstr "设置"
+
+#: src/ui/startmenu/HomeView.js:446
+msgid "Lock"
+msgstr "锁定"
+
+#: src/ui/startmenu/HomeView.js:447
+msgid "Power Off / Log Out"
+msgstr "关机 / 注销"
+
+#: src/ui/startmenu/HomeView.js:457
+msgid "Switch User"
+msgstr "切换用户"
+
+#: src/ui/startmenu/HomeView.js:458
+msgid "Suspend"
+msgstr "挂起"
+
+#: src/ui/startmenu/HomeView.js:459
+msgid "Hibernate"
+msgstr "休眠"
+
+#: src/ui/startmenu/HomeView.js:460
+msgid "Restart"
+msgstr "重启"
+
+#: src/ui/startmenu/HomeView.js:461
+msgid "Power Off"
+msgstr "关机"
+
+#: src/ui/startmenu/HomeView.js:462
+msgid "Log Out"
+msgstr "注销"
+
+#: src/ui/startmenu/SearchView.js:146
+msgid "Type a command to run"
+msgstr "输入要运行的命令"
+
+#: src/ui/startmenu/SearchView.js:150
+msgid "Command"
+msgstr "命令"
+
+#: src/ui/startmenu/SearchView.js:153
+msgid "Run in Terminal · Enter"
+msgstr "在终端中运行 · Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Ctrl+Enter"
+msgstr "在后台运行 · Ctrl+Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Enter"
+msgstr "在后台运行 · Enter"
+
+#: src/ui/startmenu/SearchView.js:177
+msgid "Apps"
+msgstr "应用"
+
+#: src/ui/startmenu/SearchView.js:178
+msgid "App"
+msgstr "应用"
+
+#: src/ui/startmenu/SearchView.js:181
+msgid "Files"
+msgstr "文件"
+
+#: src/ui/startmenu/SearchView.js:198
+#, javascript-format
+msgid "No results for “%s”"
+msgstr "没有找到“%s”的结果"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search %s for “%s”"
+msgstr "用 %s 搜索“%s”"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "在网上搜索“%s”"
+
+#: src/ui/startmenu/SearchView.js:210
+#, javascript-format
+msgid "Opens in %s"
+msgstr "在 %s 中打开"
+
+#: src/ui/startmenu/SearchView.js:210
+msgid "Opens in your browser"
+msgstr "在浏览器中打开"
+
+#: src/ui/startmenu/SearchView.js:213
+msgid "Web"
+msgstr "网页"
+
+#: src/ui/startmenu/SearchView.js:241
+msgid "Calculator"
+msgstr "计算器"
+
+#: src/ui/startmenu/SearchView.js:248
+msgid "Open in Calculator"
+msgstr "在计算器中打开"
+
+#: src/ui/startmenu/SearchView.js:266 src/ui/startmenu/StartMenu.js:361
+msgid "Pin to Start"
+msgstr "固定到“开始”菜单"
+
+#: src/ui/startmenu/SearchView.js:278
+msgid "Best match · App"
+msgstr "最佳匹配 · 应用"
+
+#: src/ui/startmenu/SearchView.js:312
+#, javascript-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "再显示 %d 项"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Pin to Dock"
+msgstr "固定到程序坞"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Unpin from Dock"
+msgstr "从程序坞取消固定"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Pin to Dynamic Panel"
+msgstr "固定到动态面板"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Unpin from Dynamic Panel"
+msgstr "从动态面板取消固定"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Pin to Panel"
+msgstr "固定到面板"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Unpin from Panel"
+msgstr "从面板取消固定"
+
+#: src/ui/startmenu/StartMenu.js:403
+msgid "Show in Files"
+msgstr "在文件管理器中显示"
+
+#: src/ui/startmenu/StartMenu.js:475
+msgid "Rename"
+msgstr "重命名"
+
+#: src/ui/startmenu/StartMenu.js:521
+msgid "Remove from Folder"
+msgstr "从文件夹中移除"
+
+#: src/ui/startmenu/StartMenu.js:1007
+msgid "Search apps, files and settings"
+msgstr "搜索应用、文件和设置"
+
+#: src/ui/startmenu/StartMenu.js:1039
+msgid "Back"
+msgstr "返回"
+
+#: src/ui/startmenu/StartMenuWidgets.js:472
+msgid "Just now"
+msgstr "刚刚"
+
+#: src/ui/startmenu/StartMenuWidgets.js:475
+#, javascript-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d 分钟前"
+
+#: src/ui/startmenu/StartMenuWidgets.js:479
+#, javascript-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d 小时前"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+msgid "Yesterday"
+msgstr "昨天"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+#, javascript-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d 天前"
