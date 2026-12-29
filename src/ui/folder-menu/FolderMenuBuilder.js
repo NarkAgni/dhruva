@@ -30,7 +30,6 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 
 import { FolderGrid } from './FolderGrid.js';
 import { EmojiPicker } from './EmojiPicker.js';
-import { Settings } from '../../core/SettingsManager.js';
 import { CrispLabel } from '../modules/music/CrispLabel.js';
 import { setBoxVertical } from '../../core/Utils.js';
 import { iconConfigDir, setFolderIcon, pickIconImage } from './FolderIconFiles.js';

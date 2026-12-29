@@ -652,7 +652,6 @@
 .dhruva-start-menu-box .dhruva-start-scroll StScrollBar StButton#vhandle:active { background-color: rgba(255, 255, 255, 0.55); }
 
 .dhruva-start-item:drop { background-color: rgba(255, 255, 255, 0.2); }
-.dhruva-start-folder-layer { border-radius: 24px; background-color: rgba(0, 0, 0, 0.4); }
 .dhruva-start-folder-popup {
     padding: 22px;
     border-radius: 24px;

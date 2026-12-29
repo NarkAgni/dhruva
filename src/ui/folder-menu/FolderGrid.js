@@ -28,15 +28,13 @@ import { dropAppId, dropDelegate } from './FolderMenuStyle.js';
 import { createIndicatorBox } from '../dock/DockButtonBase.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
-import { centerOf, createScroller, flyClone, growIn, isSameOrder, moveInOrder, moveToSlot, scrollAdjustment, setScrollFade, shrinkOut } from '../shared/GridMotion.js';
+import { centerOf, createScroller, flyClone, gridIndexAt, growIn, isNearActor, isSameOrder, moveInOrder, moveToSlot, scrollAtEdge, setScrollFade, shrinkOut } from '../shared/GridMotion.js';
 
 
 const COLUMNS = 5;
 const CELL_PADDING = 12;
 const CELL_GAP = 8;
 const MENU_MARGIN = 20;
-const SCROLL_EDGE = 28;
-const SCROLL_STEP = 14;
 
 const CELL_IDLE = 'border-radius: 10px; background-color: transparent; transition-duration: 120ms;';
 const CELL_HOVER = 'border-radius: 10px; background-color: rgba(255,255,255,0.15); transition-duration: 120ms;';
@@ -278,27 +276,11 @@ export class FolderGrid {
     }
 
     _isInsideMenu(x, y) {
-        const [left, top] = this._menu.menuContainer.get_transformed_position();
-        const [width, height] = this._menu.menuContainer.get_transformed_size();
-        const margin = MENU_MARGIN * Settings.uiScale;
-        return x >= left - margin && x <= left + width + margin && y >= top - margin && y <= top + height + margin;
+        return isNearActor(this._menu.menuContainer, x, y, MENU_MARGIN * Settings.uiScale);
     }
 
     _indexAt(x, y, count) {
-        const [, localX, localY] = this._grid.transform_stage_point(x, y);
-        const column = Math.max(0, Math.min(COLUMNS - 1, Math.floor(localX / this._pitch)));
-        const lastRow = Math.floor((count - 1) / COLUMNS);
-        const row = Math.max(0, Math.min(lastRow, Math.floor(localY / this._pitch)));
-        return Math.min(count - 1, row * COLUMNS + column);
-    }
-
-    _scrollNearEdge(y) {
-        const [, top] = this.actor.get_transformed_position();
-        const [, height] = this.actor.get_transformed_size();
-        const edge = SCROLL_EDGE * Settings.uiScale;
-        const adjustment = scrollAdjustment(this.actor);
-        if (y < top + edge) adjustment.value -= SCROLL_STEP;
-        else if (y > top + height - edge) adjustment.value += SCROLL_STEP;
+        return gridIndexAt(this._grid, x, y, this._pitch, this._pitch, COLUMNS, count);
     }
 
     _beginDrag(btn) {
@@ -321,7 +303,7 @@ export class FolderGrid {
         const drag = this._drag;
         const { length } = this._order;
         drag.isInside = this._isInsideMenu(x, y);
-        if (drag.isInside) this._scrollNearEdge(y);
+        if (drag.isInside) scrollAtEdge(this.actor, y);
 
         const index = drag.isInside ? this._indexAt(x, y, length) : length - 1;
         const order = moveInOrder(this._order, drag.appId, index);
@@ -332,7 +314,7 @@ export class FolderGrid {
 
     _trackIncoming(x, y) {
         const index = this._isInsideMenu(x, y) ? this._indexAt(x, y, this._order.length + 1) : -1;
-        if (index !== -1) this._scrollNearEdge(y);
+        if (index !== -1) scrollAtEdge(this.actor, y);
         if (index === (this._preview ? this._preview.index : -1)) return;
 
         this._preview = index === -1 ? null : { index };

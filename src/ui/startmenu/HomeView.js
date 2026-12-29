@@ -28,6 +28,7 @@ import { gettext as _, ngettext } from 'resource:///org/gnome/shell/extensions/e
 
 import { GridReorder } from './GridReorder.js';
 import { isActorAlive } from '../../core/Utils.js';
+import { centerOf, flyClone } from '../shared/GridMotion.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import {
     vbox, hbox, label, button, iconButton, pillButton, sectionHeader,
@@ -172,6 +173,23 @@ export class HomeView {
         this.actor.set_height(-1);
         this._isRevealed = false;
         this._syncRevealed();
+    }
+
+    pinnedCell(key) {
+        return this._cells.get(key) || null;
+    }
+
+    landPinned(key, from) {
+        const cell = this._cells.get(key);
+        if (!cell || !this._pageBoxes[this._page].contains(cell)) return;
+
+        cell.get_allocation_box();
+        const icon = cell._delegate.getDragActorSource();
+        const [width, height] = icon.get_size();
+        icon.opacity = 0;
+        flyClone(new Clutter.Clone({ source: icon, reactive: false, width, height }), from, centerOf(icon), () => {
+            if (isActorAlive(icon)) icon.opacity = 255;
+        });
     }
 
     reveal() {
@@ -408,8 +426,7 @@ export class HomeView {
 
     _canGroup(sourceKey, targetKey) {
         if (sourceKey.includes(':')) return false;
-        const target = this._items.get(targetKey);
-        return Boolean(target) && (Boolean(target.app) || target.isStartFolder);
+        return this._items.has(targetKey);
     }
 
     _group(sourceKey, targetKey) {

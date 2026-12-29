@@ -21,6 +21,8 @@ import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { Settings } from '../../core/SettingsManager.js';
+
 
 const MOVE_MS = 220;
 const ENTER_MS = 260;
@@ -28,6 +30,8 @@ const EXIT_MS = 160;
 const FLIGHT_MS = 220;
 const SMALL_SCALE = 0.3;
 const SCROLL_FADE = 24;
+const SCROLL_EDGE = 28;
+const SCROLL_STEP = 14;
 
 
 export function isSameOrder(a, b) {
@@ -46,6 +50,20 @@ export function centerOf(actor) {
     return { x: x + width / 2, y: y + height / 2 };
 }
 
+export function isNearActor(actor, x, y, margin) {
+    const [left, top] = actor.get_transformed_position();
+    const [width, height] = actor.get_transformed_size();
+    return x >= left - margin && x <= left + width + margin && y >= top - margin && y <= top + height + margin;
+}
+
+export function gridIndexAt(grid, x, y, pitchX, pitchY, columns, count) {
+    const [, localX, localY] = grid.transform_stage_point(x, y);
+    const column = Math.max(0, Math.min(columns - 1, Math.floor(localX / pitchX)));
+    const lastRow = Math.floor((count - 1) / columns);
+    const row = Math.max(0, Math.min(lastRow, Math.floor(localY / pitchY)));
+    return Math.min(count - 1, row * columns + column);
+}
+
 export function createScroller(viewport) {
     const scroller = new St.ScrollView({
         x_align: Clutter.ActorAlign.CENTER,
@@ -58,6 +76,17 @@ export function createScroller(viewport) {
 
 export function scrollAdjustment(scroller) {
     return scroller.vadjustment || scroller.get_vscroll_bar().get_adjustment();
+}
+
+export function scrollAtEdge(scroller, y) {
+    const [, top] = scroller.get_transformed_position();
+    const [, height] = scroller.get_transformed_size();
+    const edge = SCROLL_EDGE * Settings.uiScale;
+    const adjustment = scrollAdjustment(scroller);
+    const before = adjustment.value;
+    if (y < top + edge) adjustment.value -= SCROLL_STEP;
+    else if (y > top + height - edge) adjustment.value += SCROLL_STEP;
+    return adjustment.value !== before;
 }
 
 export function setScrollFade(scroller, isScrollable) {

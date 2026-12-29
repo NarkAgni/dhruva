@@ -23,6 +23,8 @@ import Shell from 'gi://Shell';
 import * as RemoteSearch from 'resource:///org/gnome/shell/ui/remoteSearch.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { mergeOrder } from '../../core/Utils.js';
+
 
 Gio._promisify(Gio.File.prototype, 'load_contents_async', 'load_contents_finish');
 Gio._promisify(Gio.File.prototype, 'query_info_async', 'query_info_finish');
@@ -162,9 +164,10 @@ async function loadTrackerLibrary() {
 
 
 export class StartMenuData {
-    constructor(settings, appManager, onRecentChanged) {
+    constructor(settings, appManager, folderManager, onRecentChanged) {
         this._settings = settings;
         this._appManager = appManager;
+        this._folderManager = folderManager;
         this._appSystem = Shell.AppSystem.get_default();
         this._cancellable = new Gio.Cancellable();
         this._recentFiles = [];
@@ -511,8 +514,28 @@ export class StartMenuData {
         }).filter(Boolean);
     }
 
+    pinnedFolder(key) {
+        return this.pinnedItems().find(item => item.key === key && Boolean(item.folder)) || null;
+    }
+
     setPinnedOrder(keys) {
-        this._settings.set_strv(PINNED_KEY, keys);
+        this._settings.set_strv(PINNED_KEY, mergeOrder(this._pinnedKeys(), keys));
+    }
+
+    _updateFolder(key, updateStartFolder, updateDockFolder) {
+        const { folder, isStartFolder } = this.pinnedFolder(key);
+        if (!isStartFolder) {
+            updateDockFolder(folder);
+            return;
+        }
+        const folders = this._startFolders();
+        updateStartFolder(folders.find(item => item.id === folder.id));
+        this._saveStartFolders(folders);
+    }
+
+    _syncPinned(keys, folderKey) {
+        const isOwnOrder = this._settings.get_strv(PINNED_KEY).length > 0;
+        if (isOwnOrder || folderKey.startsWith(START_FOLDER_PREFIX)) this._settings.set_strv(PINNED_KEY, keys);
     }
 
     _uniqueFolderName() {
@@ -524,21 +547,22 @@ export class StartMenuData {
         return `${base} ${counter}`;
     }
 
-    renameFolder(folderId, name) {
-        const folders = this._startFolders();
-        const folder = folders.find(item => item.id === folderId);
+    renameFolder(key, name) {
         const clean = name.trim();
-        if (!folder || !clean || clean === folder.name) return;
-        folder.name = clean;
-        this._saveStartFolders(folders);
+        if (!clean || clean === this.pinnedFolder(key).folder.name) return;
+        this._updateFolder(key, folder => {
+            folder.name = clean;
+        }, folder => this._folderManager.updateFolder(folder.id, clean));
     }
 
-    setFolderApps(folderId, appIds) {
-        const folders = this._startFolders();
-        const folder = folders.find(item => item.id === folderId);
-        if (!folder) return;
-        folder.apps = appIds;
-        this._saveStartFolders(folders);
+    setFolderApps(key, appIds) {
+        const reorder = folder => {
+            folder.apps = mergeOrder(folder.apps, appIds);
+        };
+        this._updateFolder(key, reorder, folder => {
+            reorder(folder);
+            this._folderManager.saveFolders();
+        });
     }
 
     unpin(key) {
@@ -558,33 +582,28 @@ export class StartMenuData {
     }
 
     addToFolder(folderKey, appKey) {
-        const folders = this._startFolders();
-        const folder = folders.find(item => `${START_FOLDER_PREFIX}${item.id}` === folderKey);
-        if (!folder) return;
-        if (!folder.apps.includes(appKey)) folder.apps.push(appKey);
-        this._saveStartFolders(folders);
-        this._settings.set_strv(PINNED_KEY, this._pinnedKeys().filter(key => key !== appKey));
+        const keys = this._pinnedKeys().filter(key => key !== appKey);
+        this._updateFolder(folderKey, folder => {
+            if (!folder.apps.includes(appKey)) folder.apps.push(appKey);
+        }, folder => this._folderManager.addAppToFolder(folder.id, appKey));
+        this._syncPinned(keys, folderKey);
     }
 
-    removeFromFolder(folderId, appId) {
-        const folders = this._startFolders();
-        const folder = folders.find(item => item.id === folderId);
-        if (!folder) return;
+    removeFromFolder(folderKey, appId) {
+        const { folder, isStartFolder } = this.pinnedFolder(folderKey);
+        const remaining = folder.apps.filter(id => id !== appId);
+        const isDissolved = remaining.length <= 1;
+        const restored = isDissolved ? [...remaining, appId] : [appId];
+        const keys = this._pinnedKeys().filter(key => !restored.includes(key));
+        keys.splice(keys.indexOf(folderKey) + (isDissolved ? 0 : 1), isDissolved ? 1 : 0, ...restored);
 
-        folder.apps = folder.apps.filter(id => id !== appId);
-        const folderKey = `${START_FOLDER_PREFIX}${folderId}`;
-        const keys = this._pinnedKeys();
-        const index = keys.indexOf(folderKey);
-        const restored = folder.apps.length <= 1 ? [...folder.apps, appId] : [appId];
-
-        if (folder.apps.length <= 1) {
-            this._saveStartFolders(folders.filter(item => item !== folder));
-            keys.splice(index, 1, ...restored);
+        if (isStartFolder) {
+            const others = this._startFolders().filter(item => item.id !== folder.id || !isDissolved);
+            this._saveStartFolders(others.map(item => (item.id === folder.id ? { ...item, apps: remaining } : item)));
         } else {
-            this._saveStartFolders(folders);
-            keys.splice(index + 1, 0, ...restored);
+            this._folderManager.removeAppFromFolder(folder.id, appId);
         }
-        this._settings.set_strv(PINNED_KEY, keys);
+        this._syncPinned(keys, folderKey);
     }
 
     isPinned(app) {

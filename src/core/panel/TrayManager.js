@@ -19,7 +19,7 @@
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import { isActorAlive } from '../Utils.js';
+import { isActorAlive, mergeOrder } from '../Utils.js';
 
 
 const SYSTEM_INDICATORS = [
@@ -101,16 +101,6 @@ function indicatorDisplayName(name, indicator) {
     if (indicator.accessible_name) return indicator.accessible_name;
     const base = name.split('@')[0].replace(/[-_.]+/g, ' ').trim();
     return base.charAt(0).toUpperCase() + base.slice(1);
-}
-
-export function mergeOrder(previous, current) {
-    const merged = [...current];
-    previous.forEach((name, index) => {
-        if (merged.includes(name)) return;
-        const anchor = previous.slice(0, index).reverse().find(other => merged.includes(other));
-        merged.splice(merged.indexOf(anchor) + 1, 0, name);
-    });
-    return merged;
 }
 
 export default class TrayManager {
