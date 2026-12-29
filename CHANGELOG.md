@@ -1,3 +1,14 @@
+## [5.3.11] - 29-12-2026
+
+### Improved
+* **Dragging Apps to the Dock:** In the dynamic panel, the background, status icons and clock now move together with the dock icons when an app is dragged in from the app grid.
+
+### Fixed
+* **Apps Among Modules:** Apps can no longer be dropped between modules such as folders and the trash. They stay in the pinned and running section.
+* **Escape While Dragging:** It could remove the app, break up a folder or save the new order. It now puts the icon back.
+* **Fast Dragging:** The icon could stop one place too early. It now lands where you drop it.
+* **Auto-hide:** The dock now hides when a window is dragged over it, does not flash when the edge is touched briefly, and hides again after a folder or menu closes.
+
 ## [5.3.10] - 29-12-2026
 
 ### Fixed
