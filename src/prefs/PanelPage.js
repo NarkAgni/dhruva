@@ -124,11 +124,15 @@ class PanelPreview {
 
         const showWorkspaces = this._settings.get_boolean('panel-workspace-indicator');
         const workspacesSpan = showWorkspaces ? WORKSPACES_W + ITEM_GAP : 0;
+        const traySize = this._settings.get_boolean('tray-inline')
+            ? this._settings.get_int('tray-icon-size') / 2 : 0;
+        const trayGap = this._settings.get_int('tray-icon-spacing') / 2;
+        const trayWidth = traySize ? 2 * traySize + trayGap : 0;
+        const statusW = this._clockWidth(cr) + STATUS_ICONS_W + trayWidth;
 
         if (isDynamic) {
             const appSize = 20;
             const appGap = 6;
-            const statusW = this._clockWidth(cr) + STATUS_ICONS_W;
             const contentW = DYN_PAD * 2 + workspacesSpan + ITEM_GAP + this._appsWidth(appSize, appGap) + statusW;
             const minBarW = Math.min(w - 16, Math.max(360, contentW));
             const targetW = dynLen > 0 ? Math.max(minBarW, Math.round(w * (dynLen / 100.0))) : minBarW;
@@ -151,7 +155,7 @@ class PanelPreview {
             const corridorEnd = barX + barW - DYN_PAD - statusW - ITEM_GAP;
             if (showWorkspaces) this._paintWorkspaces(cr, barX + DYN_PAD, centerY);
             this._paintApps(cr, (corridorStart + corridorEnd) / 2, centerY, appSize, appGap);
-            this._paintStatus(cr, barX + barW - DYN_PAD, centerY);
+            this._paintStatus(cr, barX + barW - DYN_PAD, centerY, traySize, trayGap);
             return;
         }
 
@@ -162,7 +166,7 @@ class PanelPreview {
 
         const centerY = barY + BAR_HEIGHT / 2;
         const appsHalf = this._appsWidth(26, 8) / 2;
-        const statusStart = w - 14 - this._clockWidth(cr) - STATUS_ICONS_W;
+        const statusStart = w - 14 - statusW;
         const minCenter = 16 + workspacesSpan + appsHalf;
         const maxCenter = statusStart - ITEM_GAP - appsHalf;
         const alignment = this._settings.get_string('panel-icon-alignment');
@@ -171,7 +175,7 @@ class PanelPreview {
         else if (alignment === 'END') appsCenter = Math.max(minCenter, maxCenter);
         if (showWorkspaces) this._paintWorkspaces(cr, 16, centerY);
         this._paintApps(cr, appsCenter, centerY, 26, 8);
-        this._paintStatus(cr, w - 14, centerY);
+        this._paintStatus(cr, w - 14, centerY, traySize, trayGap);
     }
 
     _appsWidth(size, gap) {
@@ -217,7 +221,8 @@ class PanelPreview {
         }
     }
 
-    _paintStatus(cr, right, y) {
+    // Preview the inline tray at half scale and reserve its width in both panel layouts.
+    _paintStatus(cr, right, y, traySize, trayGap) {
         const clockW = this._paintClock(cr, right, y, false);
         let x = right - clockW - 18;
 
@@ -228,12 +233,12 @@ class PanelPreview {
             x -= 20;
         }
 
-        if (this._settings.get_boolean('tray-inline')) {
+        if (traySize) {
             cr.setSourceRGBA(1, 1, 1, 0.65);
             for (let i = 0; i < 2; i++) {
-                cr.arc(x - 6, y, 4.5, 0, 2 * Math.PI);
+                cr.arc(x - traySize / 2, y, traySize / 2, 0, 2 * Math.PI);
                 cr.fill();
-                x -= 14;
+                x -= traySize + trayGap;
             }
         } else {
             x -= 6;
@@ -551,6 +556,12 @@ export function buildPanelPage(window, settings) {
         _('Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar'));
     addSwitchRow(trayGroup, settings, 'tray-inline', _('Show Tray Icons Inline'),
         _('Display tray icons directly on the bar instead of collapsed behind the arrow'));
+    const sizeRow = addSliderRow(trayGroup, settings, 'tray-icon-size', _('Icon Size'),
+        null, { lower: 12, upper: 32, step: 1 }, fmt.px);
+    const spacingRow = addSliderRow(trayGroup, settings, 'tray-icon-spacing', _('Icon Gap'),
+        null, { lower: 0, upper: 30, step: 1 }, fmt.px);
+    for (const row of [sizeRow, spacingRow])
+        showWhen(row, settings, ['tray-inline'], () => settings.get_boolean('tray-inline'));
     const resetRow = new Adw.ActionRow({
         title: _('Tidy Up Tray'),
         subtitle: _('Undo every move and reorder made from the tray'),
@@ -579,7 +590,7 @@ export function buildPanelPage(window, settings) {
 
     const previewKeys = [
         'hybrid-panel-mode', 'dynamic-panel', 'dynamic-panel-length', 'dynamic-panel-position', 'panel-workspace-indicator',
-        'panel-icon-alignment', 'tray-inline', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY,
+        'panel-icon-alignment', 'tray-inline', 'tray-icon-size', 'tray-icon-spacing', 'border-radius', 'blur-enabled', DATE_FORMAT_KEY,
     ];
     for (const key of previewKeys)
         onSettingChanged(settings, key, () => preview.redraw());

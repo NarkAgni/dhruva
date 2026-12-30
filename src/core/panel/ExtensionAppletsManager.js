@@ -80,19 +80,20 @@ export default class ExtensionAppletsManager {
         }, this);
 
         const trayHandlers = TRAY_KEYS.flatMap(key => [`changed::${key}`, () => this._syncBeforeRedraw()]);
-        this.dockUI.settings.connectObject(...trayHandlers, this);
+        this.dockUI.settings.connectObject(...trayHandlers,
+            'changed::tray-icon-size', () => this._styleApplets(),
+            'changed::tray-icon-spacing', () => this._styleApplets(), this);
     }
 
     createBox(isVertical) {
         if (isActorAlive(this.box)) return this.box;
 
-        this.box = new St.BoxLayout({ name: 'DhruvaStolenExtensionsBox', style: 'spacing: 4px;', reactive: true });
+        this.box = new St.BoxLayout({ name: 'DhruvaStolenExtensionsBox', reactive: true });
         this.box._isAppletZone = true;
         setBoxVertical(this.box, isVertical);
         this._anchorBox(isVertical);
 
         this.leftBox = new St.BoxLayout({
-            style: 'spacing: 4px;',
             reactive: true,
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
@@ -267,7 +268,7 @@ export default class ExtensionAppletsManager {
     }
 
     _adopt(item) {
-        const { actor, indicator, isIconLike } = item;
+        const { actor, indicator } = item;
         const state = new NativeActorState();
         const parent = actor.get_parent();
         const zone = parent === getPanelLeftBox() ? this.leftBox : this.box;
@@ -285,8 +286,15 @@ export default class ExtensionAppletsManager {
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        this._compactTree(state, actor);
-        stylePanelItem(state, actor, isIconLike, this.panelIntegrator._isVertical());
+
+        // AppIndicator resets its icon size after mapping. Enforce the inline size only while adopted.
+        if (item.isIconLike && indicator.icon instanceof St.Icon) {
+            state.connect(indicator.icon, 'notify::icon-size', icon => {
+                if (!this.trayManager.isInline()) return;
+                const size = this.dockUI.settings.get_int('tray-icon-size');
+                if (icon.icon_size !== size) icon.icon_size = size;
+            });
+        }
 
         if (indicator.menu) {
             state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
@@ -308,6 +316,26 @@ export default class ExtensionAppletsManager {
         state.restore();
     }
 
+    // Size icons and their live buttons together so resizing keeps the requested gap.
+    _styleApplets() {
+        if (!isActorAlive(this.box)) return;
+        const isInline = this.trayManager.isInline();
+        const iconSize = isInline ? this.dockUI.settings.get_int('tray-icon-size') : CFG.TRAY_ICON_SIZE;
+        const gap = isInline ? this.dockUI.settings.get_int('tray-icon-spacing') : 4;
+        // Include up to 1px on each side in the hit area without increasing the visible gap.
+        const padding = isInline ? Math.min(2, gap) : 0;
+        const inlineSpan = isInline ? iconSize + padding : null;
+        const style = `spacing: ${gap - padding}px;`;
+        this.box.set_style(style);
+        this.leftBox.set_style(style);
+
+        const isVertical = this.panelIntegrator._isVertical();
+        for (const { state, actor, isIconLike } of this._applets) {
+            this._compactTree(state, actor, isIconLike ? iconSize : null);
+            stylePanelItem(state, actor, isIconLike, isVertical, inlineSpan);
+        }
+    }
+
     _populate() {
         const wanted = this._collectApplets();
         const isWanted = applet => wanted.some(item => item.actor === applet.actor && item.isIconLike === applet.isIconLike);
@@ -315,6 +343,7 @@ export default class ExtensionAppletsManager {
 
         const kept = new Map(this._applets.filter(isWanted).map(applet => [applet.actor, applet]));
         this._applets = wanted.map(item => kept.get(item.actor) || this._adopt(item));
+        this._styleApplets();
         for (const zone of [this.leftBox, this.box]) {
             this._applets.filter(applet => applet.zone === zone).forEach(({ actor }, index) => zone.set_child_at_index(actor, index));
         }
@@ -328,17 +357,25 @@ export default class ExtensionAppletsManager {
         this._watchIndicators();
     }
 
-    _compactTree(state, actor) {
+    // AppIndicators can fix the actor height independently of the St.Icon theme size.
+    _compactTree(state, actor, iconSize) {
         state.set(actor, { y_align: Clutter.ActorAlign.CENTER, y_expand: false });
 
         if ('icon_size' in actor) {
-            const size = CFG.TRAY_ICON_SIZE;
+            const size = iconSize ?? CFG.TRAY_ICON_SIZE;
             state.set(actor, { icon_size: size });
+            if (iconSize) state.setSize(actor, size, size);
             state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px; margin: 0; padding: 0;`);
-        } else if ('clutter_text' in actor) {
+            return;
+        }
+        if (iconSize && ('get_surface_size' in actor || 'source' in actor || actor.content)) {
+            state.setSize(actor, iconSize, iconSize);
+            return;
+        }
+        if ('clutter_text' in actor) {
             state.setStyle(actor, `font-size: ${CFG.TRAY_LABEL_FONT_SIZE}px; font-weight: 600; margin-left: 3px; padding-top: 1px; line-height: 1;`);
         }
-        for (const child of actor.get_children()) this._compactTree(state, child);
+        for (const child of actor.get_children()) this._compactTree(state, child, iconSize);
     }
 
     _detachArrow() {

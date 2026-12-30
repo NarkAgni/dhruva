@@ -1077,6 +1077,20 @@
       <description>Display system tray icons directly inline on the dock instead of collapsed behind the arrow button.</description>
     </key>
 
+    <key name="tray-icon-size" type="i">
+      <range min="12" max="32"/>
+      <default>18</default>
+      <summary>Tray Icon Size</summary>
+      <description>Size in pixels of tray icons shown inline on the panel.</description>
+    </key>
+
+    <key name="tray-icon-spacing" type="i">
+      <range min="0" max="30"/>
+      <default>6</default>
+      <summary>Tray Icon Spacing</summary>
+      <description>Gap in pixels between adjacent tray icons shown inline on the panel.</description>
+    </key>
+
     <key name="panel-applet-order" type="as">
       <default>[]</default>
       <summary>Order of extension applets on the panel, changed with Ctrl + drag</summary>

@@ -127,17 +127,20 @@ function findPanelButton(root) {
     return null;
 }
 
-export function stylePanelItem(state, root, isSquare = false, isVertical = false) {
+// A null span preserves the original sizing for pinned icons in collapsed mode.
+export function stylePanelItem(state, root, isIconLike = false, isVertical = false, inlineSpan = null) {
     const button = findPanelButton(root);
     if (!button) return;
 
     const { height, radius } = panelItemMetrics();
+    const isInlineIcon = isIconLike && inlineSpan !== null;
+    const span = inlineSpan ?? height;
     if (isVertical) {
-        state.setSize(button, -1, -1);
-        state.setStyle(button, `min-width: ${height}px; padding: 6px 4px; border-radius: ${radius}px;`);
+        state.setSize(button, -1, isInlineIcon ? span : -1);
+        state.setStyle(button, `min-width: ${height}px; padding: ${isInlineIcon ? '0 4px' : '6px 4px'}; border-radius: ${radius}px;`);
     } else {
-        state.setSize(button, isSquare ? height : -1, height);
-        state.setStyle(button, `min-height: ${height}px; padding: ${isSquare ? '0' : '0 8px'}; border-radius: ${radius}px;`);
+        state.setSize(button, isIconLike ? span : -1, isInlineIcon ? Math.max(height, span) : height);
+        state.setStyle(button, `min-height: ${height}px; padding: ${isIconLike ? '0' : '0 8px'}; border-radius: ${radius}px;`);
     }
 
     const content = button.get_first_child();
