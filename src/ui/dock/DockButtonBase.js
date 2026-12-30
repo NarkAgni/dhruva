@@ -20,6 +20,7 @@
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
+import { focusedDotIndex } from './WindowOrder.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
 
@@ -191,14 +192,7 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     let focusedIndex = -1;
     let pillLength = dotSize;
     if (indStyle === 'dot' && isFocused) {
-        // Shell reorders windows on focus. Keep each dot in creation order.
-        const focus = global.display.get_focus_window();
-        const sequence = focus?.get_stable_sequence();
-        const index = windows.includes(focus)
-            ? windows.filter(win => win.get_stable_sequence() < sequence).length
-            : 0;
-        // The last visible dot represents any windows beyond the capacity.
-        focusedIndex = Math.min(index, numDots - 1);
+        focusedIndex = focusedDotIndex(windows, global.display.get_focus_window(), numDots);
 
         const target = Math.round(dotSize * 2.5);
         const others = numDots - 1;
