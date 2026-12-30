@@ -24,7 +24,7 @@ import { isActorAlive, mergeOrder } from '../Utils.js';
 
 const SYSTEM_INDICATORS = [
     'activities', 'aggregateMenu', 'quickSettings', 'dateMenu', 'appMenu',
-    'keyboard', 'a11y', 'screenShield', 'dwellClick', 'system', 'power',
+    'a11y', 'screenShield', 'dwellClick', 'system', 'power',
     'volume', 'network', 'bluetooth', 'input-method', 'ibus',
     'tiling-assistant@leleat-on-github',
     'tiling-assistant@ubuntu.com',
