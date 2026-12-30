@@ -19,7 +19,7 @@
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import { isActorAlive } from '../Utils.js';
+import { isActorAlive, mergeOrder } from '../Utils.js';
 
 
 const SYSTEM_INDICATORS = [
@@ -42,6 +42,9 @@ const BLACKLISTED_KEYWORDS = [
 const PANEL_KEY = 'tray-panel-indicators';
 const WIDE_KEY = 'tray-wide-indicators';
 const ORDER_KEY = 'tray-order';
+
+export const TRAY_KEYS = [PANEL_KEY, WIDE_KEY, ORDER_KEY];
+
 const INLINE_KEY = 'tray-inline';
 const MAX_ICON_SPAN = 1.5;
 
@@ -101,9 +104,8 @@ function indicatorDisplayName(name, indicator) {
 }
 
 export default class TrayManager {
-    constructor(settings, onStateChanged) {
+    constructor(settings) {
         this._settings = settings;
-        this.onStateChanged = onStateChanged;
     }
 
     _choices(key) {
@@ -195,7 +197,6 @@ export default class TrayManager {
         }
         this._settings.set_strv(PANEL_KEY, [...pinned]);
         this._settings.set_strv(WIDE_KEY, [...wide]);
-        this.onStateChanged();
     }
 
     moveToPanel(name) {
@@ -210,17 +211,9 @@ export default class TrayManager {
         this._settings.set_strv(PANEL_KEY, []);
         this._settings.set_strv(WIDE_KEY, []);
         this._settings.set_strv(ORDER_KEY, []);
-        this.onStateChanged();
     }
 
-    reorderTrayIndicators(fromIndex, toIndex) {
-        const trayItems = this.getTrayIndicators();
-        const names = trayItems.filter(item => item.isIconLike).map(item => item.name);
-        if (fromIndex < 0 || fromIndex >= names.length || toIndex < 0 || toIndex >= names.length) return;
-
-        const [moved] = names.splice(fromIndex, 1);
-        names.splice(toIndex, 0, moved);
-        const wideNames = trayItems.filter(item => !item.isIconLike).map(item => item.name);
-        this._settings.set_strv(ORDER_KEY, [...names, ...wideNames]);
+    saveTrayOrder(names) {
+        this._settings.set_strv(ORDER_KEY, mergeOrder(this._settings.get_strv(ORDER_KEY), names));
     }
 }

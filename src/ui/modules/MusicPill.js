@@ -821,7 +821,7 @@ export const MusicPill = GObject.registerClass(
             } catch (_e) {
                 entry = null;
             }
-            if (!this._cancellable || !isActorAlive(this)) return;
+            if (!this._cancellable || !isActorAlive(this) || this._activeTrackId !== requestedTrackId) return;
 
             if (this._lyricsApplyIdleId) this._tracker.remove(this._lyricsApplyIdleId);
             this._lyricsApplyIdleId = this._tracker.addIdle(GLib.PRIORITY_DEFAULT, () => {
@@ -1033,8 +1033,9 @@ export const MusicPill = GObject.registerClass(
                 return;
             }
 
-            if (artUrl === this._lastArtUrl || artUrl === this._pendingArtUrl) return;
-            this._pendingArtUrl = artUrl;
+            if (artUrl === this._pendingArtUrl) return;
+            this._pendingArtUrl = artUrl === this._lastArtUrl ? null : artUrl;
+            if (!this._pendingArtUrl) return;
 
             let localPath = artUrl;
             if (artUrl.startsWith('file://')) {
@@ -1059,11 +1060,8 @@ export const MusicPill = GObject.registerClass(
         async _downloadImage(url) {
             if (!this._cancellable) return null;
 
-            const urlParts = url.split('/');
-            let uniqueID = urlParts[urlParts.length - 1].split('?')[0].replace(/[^a-z0-9]/gi, '_');
-            if (!uniqueID || uniqueID.length < 2) uniqueID = 'img_' + Math.floor(Math.random() * 10000);
-
-            const filePath = GLib.build_filenamev([this._cacheDir, uniqueID + '.jpg']);
+            const checksum = GLib.compute_checksum_for_string(GLib.ChecksumType.SHA256, url, -1);
+            const filePath = GLib.build_filenamev([this._cacheDir, `${checksum}.jpg`]);
             const file = Gio.File.new_for_path(filePath);
 
             if (await fileExists(file, this._cancellable)) return filePath;
@@ -1124,7 +1122,7 @@ export const MusicPill = GObject.registerClass(
             } catch (_e) {
                 return;
             }
-            if (!this._cancellable || !isActorAlive(this)) return;
+            if (!this._cancellable || !isActorAlive(this) || this._artPath !== filePath) return;
 
             const colors = extractColorsFromPixbuf(pixbuf);
             if (!colors) return;

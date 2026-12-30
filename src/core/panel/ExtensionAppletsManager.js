@@ -19,16 +19,19 @@
 
 import St from 'gi://St';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
+import { TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
-import { isActorAlive, setBoxVertical } from '../Utils.js';
+import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
-import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox } from '../Compat.js';
+import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
+import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox, isExtensionDeactivating } from '../Compat.js';
 import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
 
 
@@ -60,15 +63,24 @@ export default class ExtensionAppletsManager {
         this.box = null;
         this.leftBox = null;
         this._reorder = new AppletReorder(() => this._saveOrder(), this.dockUI);
-        this._state = new NativeActorState();
         this._applets = [];
         this._trayMenu = null;
         this._isTrayOpen = false;
         this._resyncId = 0;
+        this._syncLaterId = 0;
+        this._sizeLaterId = 0;
+        this._naturalSize = 0;
+        this._scene = null;
         this._snapshot = [];
         this._watchedIndicators = new Set();
 
-        Main.extensionManager.connectObject('extension-state-changed', () => this._queueResync(), this);
+        Main.extensionManager.connectObject('extension-state-changed', (_manager, extension) => {
+            if (isExtensionDeactivating(extension)) this._syncBeforeRedraw();
+            else this._queueResync();
+        }, this);
+
+        const trayHandlers = TRAY_KEYS.flatMap(key => [`changed::${key}`, () => this._syncBeforeRedraw()]);
+        this.dockUI.settings.connectObject(...trayHandlers, this);
     }
 
     createBox(isVertical) {
@@ -96,6 +108,9 @@ export default class ExtensionAppletsManager {
                 this.dockUI.syncPanelSpace();
             }
         }, this);
+
+        for (const zone of [this.box, this.leftBox])
+            zone.connectObject('queue-relayout', () => this._queueSizeCheck(), this);
 
         this._arrowIcon = new St.Icon({
             icon_size: CFG.TRAY_ARROW_SIZE,
@@ -135,15 +150,13 @@ export default class ExtensionAppletsManager {
             if (!isActorAlive(indicator) || this._watchedIndicators.has(indicator)) continue;
             this._watchedIndicators.add(indicator);
             indicator.connectObject(
-                'notify::visible', () => this._queueResync(),
-                'destroy', () => {
-                    this._watchedIndicators.delete(indicator);
-                    this._queueResync();
-                },
+                'notify::visible', () => this._syncBeforeRedraw(),
+                'destroy', () => this._watchedIndicators.delete(indicator),
                 this);
             indicator.container.connectObject(
                 'notify::width', () => this._queueResync(),
                 'notify::height', () => this._queueResync(),
+                'destroy', () => this._syncBeforeRedraw(),
                 this);
         }
     }
@@ -195,20 +208,26 @@ export default class ExtensionAppletsManager {
     }
 
     _toggleTray() {
-        if (this._trayMenu) {
-            this._closeTray();
+        if (this._isTrayOpen) {
+            this._trayMenu.hide();
             return;
         }
-        this._trayMenu = new TrayMenu(this.panelIntegrator, this.trayManager, this._arrowButton, () => {
-            this._trayMenu = null;
-            if (this._arrowButton) this._setTrayOpen(false);
+        this._finishTray();
+        this._trayMenu = new TrayMenu({
+            dockUI: this.dockUI,
+            trayManager: this.trayManager,
+            sourceBtn: this._arrowButton,
+            onHide: () => this._setTrayOpen(false),
+            onGone: () => {
+                this._trayMenu = null;
+            },
         });
         this._trayMenu.show(this.dockUI.dockPosition);
         this._setTrayOpen(true);
     }
 
-    _closeTray() {
-        if (this._trayMenu) this._trayMenu.hide();
+    _finishTray() {
+        if (this._trayMenu) this._trayMenu.finish();
     }
 
     _collectApplets() {
@@ -227,89 +246,119 @@ export default class ExtensionAppletsManager {
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
             .map(actor => names.get(actor))
             .filter(Boolean);
-        this.dockUI.settings.set_strv(ORDER_KEY, order);
+        const { settings } = this.dockUI;
+        settings.set_strv(ORDER_KEY, mergeOrder(settings.get_strv(ORDER_KEY), order));
+    }
+
+    panelItems() {
+        const items = this._applets.map(({ name, actor, indicator, zone }) => ({
+            key: name,
+            actor,
+            content: indicator,
+            side: zone === this.leftBox ? 'start' : 'end',
+        }));
+        const arrow = this.arrowItem();
+        return arrow ? [...items, arrow] : items;
+    }
+
+    arrowItem() {
+        if (!isActorAlive(this._arrowButton) || !this._arrowButton.get_parent()) return null;
+        return { key: '@tray', actor: this._arrowButton, content: this._arrowButton, side: 'end' };
+    }
+
+    _adopt(item) {
+        const { actor, indicator, isIconLike } = item;
+        const state = new NativeActorState();
+        const parent = actor.get_parent();
+        const zone = parent === getPanelLeftBox() ? this.leftBox : this.box;
+        if (parent) {
+            state.rememberPlace(actor);
+            parent.remove_child(actor);
+        }
+
+        state.set(actor, {
+            visible: true,
+            opacity: 255,
+            reactive: true,
+            track_hover: true,
+            can_focus: false,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._compactTree(state, actor);
+        stylePanelItem(state, actor, isIconLike, this.panelIntegrator._isVertical());
+
+        if (indicator.menu) {
+            state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
+                if (!this.dockUI || !this.dockUI.autoHideManager) return;
+                if (isOpen) this.dockUI.autoHideManager.show();
+                else this.dockUI.autoHideManager.scheduleCheck(100);
+            });
+            if (indicator.menu._boxPointer) {
+                state.setArrowSide(indicator.menu._boxPointer, ARROW_SIDES[this.dockUI.dockPosition]);
+                hookPopupGap(this.dockUI, indicator.menu);
+            }
+        }
+        zone.add_child(actor);
+        return { ...item, zone, state };
+    }
+
+    _release({ indicator, state }) {
+        if (indicator.menu) unhookPopupGap(indicator.menu);
+        state.restore();
     }
 
     _populate() {
-        const dockPos = this.dockUI.dockPosition;
-        const isVertical = this.panelIntegrator._isVertical();
-        const isInline = this.trayManager.isInline();
-        this._applets = this._collectApplets();
+        const wanted = this._collectApplets();
+        const isWanted = applet => wanted.some(item => item.actor === applet.actor && item.isIconLike === applet.isIconLike);
+        for (const applet of this._applets.filter(item => !isWanted(item)).reverse()) this._release(applet);
 
-        for (const { actor, indicator, isIconLike } of this._applets) {
-            const parent = actor.get_parent();
-            const zone = parent === getPanelLeftBox() ? this.leftBox : this.box;
-            if (parent) {
-                this._state.rememberPlace(actor);
-                parent.remove_child(actor);
-            }
-
-            this._state.set(actor, {
-                visible: true,
-                opacity: 255,
-                reactive: true,
-                track_hover: true,
-                can_focus: false,
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER,
-            });
-            this._compactTree(actor);
-            stylePanelItem(this._state, actor, isIconLike, isVertical);
-
-            if (indicator.menu) {
-                this._state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
-                    if (!this.dockUI || !this.dockUI.autoHideManager) return;
-                    if (isOpen) this.dockUI.autoHideManager.show();
-                    else this.dockUI.autoHideManager.scheduleCheck(100);
-                });
-                if (indicator.menu._boxPointer) {
-                    this._state.setArrowSide(indicator.menu._boxPointer, ARROW_SIDES[dockPos]);
-                    hookPopupGap(this.dockUI, indicator.menu);
-                }
-            }
-
-            zone.add_child(actor);
+        const kept = new Map(this._applets.filter(isWanted).map(applet => [applet.actor, applet]));
+        this._applets = wanted.map(item => kept.get(item.actor) || this._adopt(item));
+        for (const zone of [this.leftBox, this.box]) {
+            this._applets.filter(applet => applet.zone === zone).forEach(({ actor }, index) => zone.set_child_at_index(actor, index));
         }
 
-        if (!isInline && this.trayManager.hasTrayContent()) {
-            this.box.add_child(this._arrowButton);
-        }
+        const needsArrow = !this.trayManager.isInline() && this.trayManager.hasTrayContent();
+        if (needsArrow && !this._arrowButton.get_parent()) this.box.add_child(this._arrowButton);
+        else if (!needsArrow) this._detachArrow();
         this.box.visible = this.box.get_n_children() > 0;
         this.leftBox.visible = this.leftBox.get_n_children() > 0;
         this._snapshot = this.trayManager.snapshot();
         this._watchIndicators();
     }
 
-    _compactTree(actor) {
-        this._state.set(actor, { y_align: Clutter.ActorAlign.CENTER, y_expand: false });
+    _compactTree(state, actor) {
+        state.set(actor, { y_align: Clutter.ActorAlign.CENTER, y_expand: false });
 
         if ('icon_size' in actor) {
             const size = CFG.TRAY_ICON_SIZE;
-            this._state.set(actor, { icon_size: size });
-            this._state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px; margin: 0; padding: 0;`);
+            state.set(actor, { icon_size: size });
+            state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px; margin: 0; padding: 0;`);
         } else if ('clutter_text' in actor) {
-            this._state.setStyle(actor, `font-size: ${CFG.TRAY_LABEL_FONT_SIZE}px; font-weight: 600; margin-left: 3px; padding-top: 1px; line-height: 1;`);
+            state.setStyle(actor, `font-size: ${CFG.TRAY_LABEL_FONT_SIZE}px; font-weight: 600; margin-left: 3px; padding-top: 1px; line-height: 1;`);
         }
-        for (const child of actor.get_children()) this._compactTree(child);
+        for (const child of actor.get_children()) this._compactTree(state, child);
+    }
+
+    _detachArrow() {
+        if (this._arrowButton.get_parent()) this._arrowButton.get_parent().remove_child(this._arrowButton);
     }
 
     _releaseApplets() {
-        for (const { indicator } of this._applets) {
-            if (indicator.menu) unhookPopupGap(indicator.menu);
-        }
-        if (isActorAlive(this._arrowButton) && this._arrowButton.get_parent()) {
-            this._arrowButton.get_parent().remove_child(this._arrowButton);
-        }
-
-        this._state.restore();
+        if (isActorAlive(this._arrowButton)) this._detachArrow();
+        for (const applet of [...this._applets].reverse()) this._release(applet);
         this._applets = [];
     }
 
     refresh() {
         if (!isActorAlive(this.box)) return;
-        this._closeTray();
-        this._releaseApplets();
+        this._reorder.cancel();
+        if (this._isTrayOpen) this._trayMenu.releaseMissing();
+        else this._finishTray();
         this._populate();
+        if (!this._arrowButton.get_parent()) this._finishTray();
+        else if (this._isTrayOpen) this._trayMenu.refresh();
         this.dockUI.syncPanelSpace();
     }
 
@@ -318,13 +367,49 @@ export default class ExtensionAppletsManager {
         if (this._resyncId) this.timers.remove(this._resyncId);
         this._resyncId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, RESYNC_SETTLE_MS, () => {
             this._resyncId = 0;
-            this._watchIndicators();
-            if (!this._isSnapshotCurrent()) {
-                this._closeTray();
-                this.panelIntegrator.refreshApplets();
+            this._syncIfChanged();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _syncBeforeRedraw() {
+        if (!isActorAlive(this.box) || this._syncLaterId) return;
+        this._scene = capturePanelScene(this.dockUI, true);
+        this._syncLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            const scene = this._scene;
+            this._syncLaterId = 0;
+            this._scene = null;
+            this._syncIfChanged(scene);
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _queueSizeCheck() {
+        if (this._sizeLaterId) return;
+        this._sizeLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._sizeLaterId = 0;
+            const isVertical = this.panelIntegrator._isVertical();
+            const [start, end] = [this.leftBox, this.box]
+                .map(zone => (isVertical ? zone.get_preferred_height(-1) : zone.get_preferred_width(-1))[1]);
+            if (start + end !== this._naturalSize) {
+                this._naturalSize = start + end;
+                this.dockUI.slidePanelLayout();
             }
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    draggedActor() {
+        return this._reorder.draggedActor();
+    }
+
+    pendingScene() {
+        return this._scene;
+    }
+
+    _syncIfChanged(scene) {
+        this._watchIndicators();
+        if (!this._isSnapshotCurrent()) this.panelIntegrator.refreshApplets(scene);
     }
 
     restore() {
@@ -332,9 +417,14 @@ export default class ExtensionAppletsManager {
             this.timers.remove(this._resyncId);
             this._resyncId = 0;
         }
+        for (const id of ['_syncLaterId', '_sizeLaterId']) {
+            if (this[id]) global.compositor.get_laters().remove(this[id]);
+            this[id] = 0;
+        }
+        this._scene = null;
         for (const panelBox of getPanelBoxes()) panelBox.disconnectObject(this);
         this._unwatchIndicators();
-        this._closeTray();
+        this._finishTray();
         this._reorder.release();
         this._releaseApplets();
 
@@ -342,7 +432,10 @@ export default class ExtensionAppletsManager {
             this.box.disconnectObject(this);
             this.box.destroy();
         }
-        if (isActorAlive(this.leftBox)) this.leftBox.destroy();
+        if (isActorAlive(this.leftBox)) {
+            this.leftBox.disconnectObject(this);
+            this.leftBox.destroy();
+        }
         if (isActorAlive(this._arrowButton)) {
             this._arrowButton.disconnectObject(this);
             this._arrowButton.destroy();
@@ -356,6 +449,7 @@ export default class ExtensionAppletsManager {
     destroy() {
         this.restore();
         Main.extensionManager.disconnectObject(this);
+        this.dockUI.settings.disconnectObject(this);
         if (this.timers) {
             this.timers.destroy();
             this.timers = null;

@@ -271,15 +271,6 @@ export default class AppContextMenu {
                         const commitAdd = () => {
                             if (!dockUI.folderManager) return;
                             dockUI.folderManager.addAppToFolder(folderId, appId);
-
-                            const activeFMenu = dockUI.activeFolderMenu;
-                            if (activeFMenu && isActorAlive(activeFMenu.actor) && activeFMenu.folderData && activeFMenu.folderData.id === folderId) {
-                                activeFMenu._suppressSync = false;
-                                if (!activeFMenu.folderData.apps.includes(appId)) {
-                                    activeFMenu.folderData.apps.push(appId);
-                                }
-                                activeFMenu.forceRefresh(false, appId);
-                            }
                         };
 
                         if (targetBtn && isActorAlive(targetBtn)) {
@@ -371,7 +362,6 @@ export default class AppContextMenu {
             const folderId = this.buttonActor._folderId;
             const liveFolder = this.dockUI.folderManager.getFolders().find(f => f.id === folderId);
             const rawName = liveFolder ? liveFolder.name : (this.buttonActor._folderName || 'Stack');
-            const targetBtn = this.buttonActor;
 
             const removeLabel = _('Remove from %s').format(folderDisplayName(rawName));
             this.panel.add_child(createIconMenuItem(removeLabel, () => {
@@ -379,27 +369,6 @@ export default class AppContextMenu {
 
                 this.dockUI.folderManager.removeAppFromFolder(folderId, appId);
 
-                if (targetBtn && isActorAlive(targetBtn)) {
-                    targetBtn.remove_all_transitions();
-                    targetBtn.set_pivot_point(0.5, 0.5);
-                    targetBtn.ease({
-                        opacity: 0,
-                        scale_x: 0.1,
-                        scale_y: 0.1,
-                        duration: 180,
-                        mode: Clutter.AnimationMode.EASE_IN_CUBIC,
-                        onComplete: () => {
-                            if (isActorAlive(targetBtn)) {
-                                const parent = targetBtn.get_parent();
-                                if (parent) parent.remove_child(targetBtn);
-                                targetBtn.destroy();
-                            }
-                            if (this.dockUI.activeFolderMenu && this.dockUI.activeFolderMenu.folderData && this.dockUI.activeFolderMenu.folderData.id === folderId) {
-                                this.dockUI.activeFolderMenu.forceRefresh(true);
-                            }
-                        }
-                    });
-                }
                 this.buttonActor = null;
 
                 this.dockUI.queueRender('incremental');
@@ -702,6 +671,7 @@ export default class AppContextMenu {
             }
             if (this.dockUI && this.dockUI.activeContextMenu === this) {
                 this.dockUI.activeContextMenu = null;
+                if (this.dockUI.autoHideManager) this.dockUI.autoHideManager.scheduleCheck(100);
             }
             if (this.peekManager) this.peekManager.stopPeek();
 

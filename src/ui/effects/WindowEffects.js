@@ -34,8 +34,9 @@ import { getWindowIdentity, hasPendingLaunchFor } from '../dock/LaunchMatcher.js
 import { MagicLampMinimize, MagicLampRestore } from './GenieEffect.js';
 
 
-const MIN_EFFECT_NAME = 'we-minimize-effect';
-const UNMIN_EFFECT_NAME = 'we-unminimize-effect';
+const EFFECT_NAME = 'we-window-effect';
+const FADE_SCALE = 0.95;
+const MIN_FADE_MS = 120;
 const DEFAULT_EFFECT_DURATION_MS = 350;
 const LAUNCH_DURATION_RATIO = 0.4;
 const LAUNCH_MAX_DURATION_MS = 250;
@@ -48,7 +49,7 @@ let _dockUI = null;
 const _docks = [];
 const WM_SIGNAL_OWNER = {};
 
-const _animatingActors = [];
+const _animations = new Map();
 let _effectTimers = null;
 let _effectIdleId = 0;
 
@@ -142,9 +143,23 @@ function _createIconTracker(btn, win) {
     };
 }
 
-function _startEffect(actor, effectName, effect, tracker) {
+function _endAnimation(actor) {
+    const finish = _animations.get(actor);
+    if (finish) finish();
+}
+
+function _beginAnimation(actor, finish) {
+    _endAnimation(actor);
+    _animations.set(actor, finish);
+    actor.remove_all_transitions();
+    actor.opacity = 255;
+}
+
+function _startEffect(actor, effect, tracker) {
+    _beginAnimation(actor, () => effect.destroy());
+    if (effect.isRestore) actor.show();
     effect.setIconTracker(tracker);
-    actor.add_effect_with_name(effectName, effect);
+    actor.add_effect_with_name(EFFECT_NAME, effect);
 }
 
 function _getEffectDuration() {
@@ -154,17 +169,6 @@ function _getEffectDuration() {
 
 function _getLaunchDuration() {
     return Math.min(LAUNCH_MAX_DURATION_MS, Math.round(_getEffectDuration() * LAUNCH_DURATION_RATIO));
-}
-
-function _addAnimatingActor(actor) {
-    if (!_animatingActors.includes(actor)) {
-        _animatingActors.push(actor);
-    }
-}
-
-function _removeAnimatingActor(actor) {
-    const idx = _animatingActors.indexOf(actor);
-    if (idx !== -1) _animatingActors.splice(idx, 1);
 }
 
 function _addEffectIdle(cb) {
@@ -280,7 +284,7 @@ function _patchWm() {
 
     _origShouldAnimate = getWindowAnimationFilter();
     setWindowAnimationFilter(function (actor, types) {
-        if (actor === _pendingActor || _animatingActors.includes(actor)) return false;
+        if (actor === _pendingActor || _animations.has(actor)) return false;
 
         if (_getEffectType() !== 'none' && actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
             const identity = getWindowIdentity(actor.meta_window, Shell.WindowTracker.get_default());
@@ -294,13 +298,13 @@ function _patchWm() {
 
     _origCompletedMinimize = shellwm.completed_minimize;
     shellwm.completed_minimize = function (actor) {
-        if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (actor === _pendingActor || _animations.has(actor)) return;
         _origCompletedMinimize.call(this, actor);
     };
 
     _origCompletedUnminimize = shellwm.completed_unminimize;
     shellwm.completed_unminimize = function (actor) {
-        if (actor === _pendingActor || _animatingActors.includes(actor)) return;
+        if (actor === _pendingActor || _animations.has(actor)) return;
         _origCompletedUnminimize.call(this, actor);
     };
 }
@@ -319,17 +323,51 @@ function _unpatchWm() {
 }
 
 export function finishMinimizeEffect(actor) {
-    _removeAnimatingActor(actor);
+    _animations.delete(actor);
     _revealThumbnail(actor);
     if (isActorAlive(actor)) _completeMinimize(actor);
 }
 
 export function finishRestoreEffect(actor) {
-    _removeAnimatingActor(actor);
+    _animations.delete(actor);
     if (isActorAlive(actor)) {
         if (actor._isDhruvaLaunching) actor._isDhruvaLaunching = false;
         else _completeUnminimize(actor);
     }
+}
+
+function _finishFade(actor, isMinimize) {
+    if (isActorAlive(actor)) {
+        actor.set_pivot_point(0, 0);
+        actor.set_scale(1, 1);
+        actor.opacity = 255;
+        if (isMinimize) actor.hide();
+    }
+    if (isMinimize) finishMinimizeEffect(actor);
+    else finishRestoreEffect(actor);
+}
+
+function _playFade(actor, isMinimize) {
+    global._dhruvaIsFade = false;
+    _releasePending(actor);
+    _beginAnimation(actor, () => actor.remove_all_transitions());
+
+    actor.set_pivot_point(0.5, 0.5);
+    if (!isMinimize) {
+        actor.show();
+        actor.opacity = 0;
+        actor.set_scale(FADE_SCALE, FADE_SCALE);
+    }
+
+    const scale = isMinimize ? FADE_SCALE : 1;
+    actor.ease({
+        opacity: isMinimize ? 0 : 255,
+        scale_x: scale,
+        scale_y: scale,
+        duration: Math.max(MIN_FADE_MS, Math.round(_getEffectDuration() * 0.5)),
+        mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+        onStopped: () => _finishFade(actor, isMinimize),
+    });
 }
 
 export function setupWindowEffects(settings, dockUI) {
@@ -349,124 +387,58 @@ export function setupWindowEffects(settings, dockUI) {
 
     global.window_manager.connectObject(
         'minimize', (_wm, actor) => {
+            _endAnimation(actor);
             const type = _getEffectType();
             const isFade = actor === _pendingActor && global._dhruvaIsFade;
             _prepareThumbnail(actor, isFade || type !== 'none');
 
             if (isFade) {
-                global._dhruvaIsFade = false;
-
-                _releasePending(actor);
-
-                _addAnimatingActor(actor);
-                actor.remove_all_transitions();
-
-                const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
-                actor.set_pivot_point(0.5, 0.5);
-                actor.ease({
-                    opacity: 0,
-                    scale_x: 0.95,
-                    scale_y: 0.95,
-                    duration: fadeDuration,
-                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-                    onComplete: () => {
-                        _removeAnimatingActor(actor);
-                        _revealThumbnail(actor);
-                        if (isActorAlive(actor)) {
-                            actor.set_pivot_point(0, 0);
-                            actor.set_scale(1.0, 1.0);
-                            actor.opacity = 255;
-                            actor.hide();
-                            _completeMinimize(actor);
-                        }
-                    }
-                });
+                _playFade(actor, true);
                 return;
             }
 
             if (type === 'none') {
                 _releasePending(actor);
-                if (isActorAlive(actor)) _completeMinimize(actor);
+                _completeMinimize(actor);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             if (!target) {
                 _revealThumbnail(actor);
-                if (isActorAlive(actor)) _completeMinimize(actor);
+                _completeMinimize(actor);
                 return;
             }
 
-            _addAnimatingActor(actor);
-            actor.remove_all_transitions();
-
-            const old = actor.get_effect(MIN_EFFECT_NAME);
-            if (old) actor.remove_effect(old);
-
-            _startEffect(actor, MIN_EFFECT_NAME, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker);
+            _startEffect(actor, _makeMinimize(target.iconRect, target.dockPos, type), target.tracker);
         },
         'unminimize', (_wm, actor) => {
+            _endAnimation(actor);
             const type = _getEffectType();
 
             if (actor.meta_window) _syncActorToWindow(actor);
 
             if (actor === _pendingActor && global._dhruvaIsFade) {
-                global._dhruvaIsFade = false;
                 _dropThumbnail(actor);
-
-                _releasePending(actor);
-
-                _addAnimatingActor(actor);
-                actor.remove_all_transitions();
-
-                const fadeDuration = Math.max(120, Math.round(_getEffectDuration() * 0.5));
-                actor.show();
-                actor.opacity = 0;
-                actor.set_pivot_point(0.5, 0.5);
-                actor.set_scale(0.95, 0.95);
-
-                actor.ease({
-                    opacity: 255,
-                    scale_x: 1.0,
-                    scale_y: 1.0,
-                    duration: fadeDuration,
-                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-                    onComplete: () => {
-                        _removeAnimatingActor(actor);
-                        if (isActorAlive(actor)) {
-                            actor.set_pivot_point(0, 0);
-                            actor.set_scale(1.0, 1.0);
-                            actor.opacity = 255;
-                            _completeUnminimize(actor);
-                        }
-                    }
-                });
+                _playFade(actor, false);
                 return;
             }
 
             if (type === 'none') {
                 _releasePending(actor);
                 _dropThumbnail(actor);
-                if (isActorAlive(actor)) _completeUnminimize(actor);
+                _completeUnminimize(actor);
                 return;
             }
 
             const target = _resolveEffectTarget(actor);
             _dropThumbnail(actor);
             if (!target) {
-                if (isActorAlive(actor)) _completeUnminimize(actor);
+                _completeUnminimize(actor);
                 return;
             }
 
-            _addAnimatingActor(actor);
-            actor.remove_all_transitions();
-
-            const old = actor.get_effect(UNMIN_EFFECT_NAME);
-            if (old) actor.remove_effect(old);
-
-            actor.show();
-            actor.set_opacity(255);
-            _startEffect(actor, UNMIN_EFFECT_NAME, _makeRestore(target.iconRect, target.dockPos, type), target.tracker);
+            _startEffect(actor, _makeRestore(target.iconRect, target.dockPos, type), target.tracker);
         },
         WM_SIGNAL_OWNER
     );
@@ -479,9 +451,9 @@ export function teardownWindowEffects(dockUI) {
         if (_dockUI === dockUI) _dockUI = _docks[0];
     } else {
         global.window_manager.disconnectObject(WM_SIGNAL_OWNER);
+        [..._animations.keys()].forEach(_endAnimation);
         _clearEffectIdles();
 
-        _animatingActors.length = 0;
         _hiddenThumbs.clear();
         _minimizeStamps = new WeakMap();
         _minimizeCounter = 0;
@@ -529,18 +501,10 @@ export function animateLaunch(win, btn, _dockPosition, iconRect = null) {
     const type = _getEffectType();
     if (type === 'none') return;
 
-    _addAnimatingActor(actor);
-    actor._isDhruvaLaunching = true;
-    actor.remove_all_transitions();
-
-    const old = actor.get_effect(UNMIN_EFFECT_NAME);
-    if (old) actor.remove_effect(old);
-
     const tracker = _createIconTracker(btn, win);
     const resolvedIconRect = tracker() || iconRect || captureActorRect(btn, win);
-    actor.show();
-    actor.set_opacity(255);
-    _startEffect(actor, UNMIN_EFFECT_NAME, _makeRestore(resolvedIconRect, _dockPosition, type, _getLaunchDuration()), tracker);
+    _startEffect(actor, _makeRestore(resolvedIconRect, _dockPosition, type, _getLaunchDuration()), tracker);
+    actor._isDhruvaLaunching = true;
 }
 
 export function fadeMinimize(win) {

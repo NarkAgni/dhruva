@@ -1,3 +1,114 @@
+## [5.3.13] - 29-12-2026
+
+### Fixed
+* **Dhruva Not Loading:** The source of versions 5.3.8 to 5.3.12 was missing one part of a change, so the extension could not start. It is complete now.
+* **Presets Page:** The page now also fits in a small settings window.
+
+## [5.3.12] - 29-12-2026
+
+### Fixed
+* **Wrong Album Art:** Online covers with the same file name could show the picture of another album. Quick track changes also no longer mix up covers, colors and lyrics.
+* **Settings Window:** The Panel tab has its icon back, the Presets page fits in a small window, and the music pill no longer covers icons in the preset preview.
+
+## [5.3.11] - 29-12-2026
+
+### Improved
+* **Dragging Apps to the Dock:** In the dynamic panel, the background, status icons and clock now move together with the dock icons when an app is dragged in from the app grid.
+
+### Fixed
+* **Apps Among Modules:** Apps can no longer be dropped between modules such as folders and the trash. They stay in the pinned and running section.
+* **Escape While Dragging:** It could remove the app, break up a folder or save the new order. It now puts the icon back.
+* **Fast Dragging:** The icon could stop one place too early. It now lands where you drop it.
+* **Auto-hide:** The dock now hides when a window is dragged over it, does not flash when the edge is touched briefly, and hides again after a folder or menu closes.
+
+## [5.3.10] - 29-12-2026
+
+### Fixed
+* **Fast Minimize and Restore:** A window that was minimized and restored quickly and then closed stayed in memory. It is now released.
+* **Turning Dhruva Off During an Effect:** Windows minimized later could stay visible. They now hide as usual.
+* **Minimize from a Preview:** The effect was almost invisible. It now plays normally.
+* **Window Previews:** The card of a closed window is removed, and moving quickly between previews no longer shows the wrong window.
+* **Maximize from a Preview:** The button now supports GNOME 45 to 48.
+
+## [5.3.9] - 29-12-2026
+
+### Improved
+* **Calculator:** Percentages such as 50% and 200+10% now work, and dates are no longer treated as sums.
+
+### Fixed
+* **Thousands Separators:** 1,000+1 gave 2 in the start menu calculator. It now gives 1,001.
+* **Search Results:** The list stayed scrolled down after typing something new, which hid the best match. It now returns to the top.
+* **Typing After Arrow Keys:** Letters typed while a result was selected were lost. They now go to the search box.
+
+## [5.3.8] - 29-12-2026
+
+### Improved
+* **Start Menu Folders:** Folders open out of their icon, sit in the middle of the menu and make room while you drag an app.
+* **Dock Folders in the Start Menu:** They can now be reordered and renamed, and apps can be added by holding Ctrl or removed, just like folders made in the start menu.
+
+### Fixed
+* **Dragging an App Out:** The app went back into the folder. It is now pinned right after it.
+* **Large Folders:** A folder with many apps pushed the start menu off the screen. It now scrolls.
+* **Apps Lost from a Folder:** Reordering a folder removed apps that were missing at that moment, for example during an update. They are now kept.
+* **Arrow Keys:** The keyboard focus now stays inside the open folder.
+
+## [5.3.7] - 29-12-2026
+
+### Improved
+* **Faster Start Menu:** The start menu opens in less than half the time. It is prepared after login and stays ready, instead of being built again on every click. Only the parts that changed are updated.
+
+## [5.3.6] - 29-12-2026
+
+### Improved
+* **Smooth Tray:** The tray opens out of its arrow, makes room while you drag an icon and scrolls when there are many icons. Escape closes it.
+
+### Fixed
+* **Show on Panel:** Changing this in Manage closed the tray. It now stays open and the row moves to its new group.
+* **Tray Closing by Itself:** The tray no longer disappears when an extension is turned on or off while it is open.
+* **Click After a Cancelled Drag:** The next click on that icon was ignored. It works now.
+* **Tidy Up Tray:** The button in the settings now updates the tray right away.
+
+## [5.3.5] - 29-12-2026
+
+### Improved
+* **Smooth Folders:** Dock folders grow out of their icon, close the same way and change size smoothly when apps are added or removed.
+* **Drop Where You Want:** An app dragged from a folder to the dock now lands where you drop it, not always next to the folder.
+
+### Fixed
+* **Custom Folder Image:** The folder closed as soon as the file chooser opened, so an image could not be picked. It works now.
+* **Dragging Into an Open Folder:** The folder closed when an app was dragged over it. It now stays open and makes room.
+* **Folder Order:** Escape cancels a drag without saving the new order, and apps can be reordered even when one in the folder is no longer installed.
+* **Large Folders:** A folder with many apps could cover the top bar. It now stays on the screen and scrolls.
+* **Reset Style:** The color and the sliders now also return to their defaults.
+* **Blur Left Behind:** With blur on, the blurred area could stay in place while a folder or menu moved with the dock. It now follows in every frame.
+
+## [5.3.4] - 29-12-2026
+
+### Improved
+* **Drag Extension Icons:** Extension icons in the panel can be moved by simply dragging them, without holding Ctrl. Neighbours slide out of the way and the icon stays inside the panel. A normal click still opens the menu.
+* **Icon Order:** An extension that was turned off returns to its old place when it is turned on again.
+
+### Fixed
+* **Cut Off Extension Text:** The panel now grows when the text of an extension gets longer.
+
+## [5.3.3] - 29-12-2026
+
+### Improved
+* **Smooth Dynamic Panel:** When an extension is turned on or off, its icon now fades in or out while the panel, dock icons, quick settings and clock slide together. Before, the panel jumped to its new size in one step.
+
+### Fixed
+* **Dock Blinking:** Turning off an extension could make the whole dock blink. It now stays in place.
+* **Open Extension Menus:** A change in one extension no longer rebuilds the icons of all the others, so an open menu stays open.
+* **Icons on the Left Side:** A new extension icon on the left side of the panel now gets its own space.
+
+## [5.3.2] - 29-12-2026
+
+### New
+* **Five New Languages:** Dhruva is now available in Spanish, German, French, Brazilian Portuguese and Simplified Chinese.
+
+### Improved
+* **Hindi and Russian:** Both were only partly translated. Every text is now covered.
+
 ## [5.3.1] - 29-12-2026
 
 ### Fixed

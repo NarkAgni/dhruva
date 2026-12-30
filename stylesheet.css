@@ -423,6 +423,7 @@
 .dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 8.25pt; padding: 6px 4px; }
 .dhruva-tray-footer { spacing: 8px; margin-top: 2px; }
 .dhruva-tray-note { font-size: 7.5pt; color: rgba(255, 255, 255, 0.45); }
+.dhruva-tray-content { spacing: 8px; }
 .dhruva-tray-panel { spacing: 8px; background-color: transparent; border: none; box-shadow: none; }
 
 /* ==================== Overflow menu ==================== */
@@ -651,7 +652,6 @@
 .dhruva-start-menu-box .dhruva-start-scroll StScrollBar StButton#vhandle:active { background-color: rgba(255, 255, 255, 0.55); }
 
 .dhruva-start-item:drop { background-color: rgba(255, 255, 255, 0.2); }
-.dhruva-start-folder-layer { border-radius: 24px; background-color: rgba(0, 0, 0, 0.4); }
 .dhruva-start-folder-popup {
     padding: 22px;
     border-radius: 24px;

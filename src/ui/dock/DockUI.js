@@ -48,6 +48,8 @@ import AutoHideManager from '../../core/autohide/AutoHideManager.js';
 import DockOverviewController from './DockOverviewController.js';
 import { teardownMagnification } from '../magnifier/MagnifierReset.js';
 import { requestAttention, cancelDockTransitions } from './DockTransitions.js';
+import { capturePanelScene, playPanelScene } from './PanelTransitions.js';
+import { syncPanelSidesToBackground } from '../magnifier/MagnifierMath.js';
 import { setupWindowEffects, teardownWindowEffects, animateLaunch } from '../effects/WindowEffects.js';
 import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from './LaunchMatcher.js';
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
@@ -65,6 +67,7 @@ const IGNORE_APP_EXPIRY_MS = 2000;
 const PRELOAD_APPS_DELAY_MS = 2500;
 const SESSION_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu', 'activeTrayMenu'];
 const DOCK_MENU_KEYS = ['activeContextMenu', 'activeFolderMenu'];
+const ICON_PRESS_MENU_KEYS = ['activeContextMenu'];
 const CURSOR_BURST_DELAYS = [50, 150, 300, 600, 1000, 1500, 2000];
 
 const BLUR_SETTING_KEYS = [
@@ -94,7 +97,7 @@ const WATCHED_SETTINGS = [
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',
     'running-separator-color', 'running-separator-opacity', 'show-panel-separator', 'panel-separator-width',
     'panel-separator-height', 'panel-separator-color', 'panel-separator-opacity', 'grid-icon-color', 'custom-grid-icon',
-    'custom-grid-icon-scale', 'use-old-grid-icon', 'app-folders', 'show-unpinned-apps',
+    'custom-grid-icon-scale', 'use-old-grid-icon', 'show-unpinned-apps',
     'desktop-btn-width', 'desktop-btn-opacity', 'desktop-btn-color', 'show-independent-in-overview',
     'indicator-color-mode', 'autohide-animation-speed', 'window-effect-speed'
 ];
@@ -114,6 +117,7 @@ export default class DockUI {
         this.settings = settings;
         this.openPrefsCallback = openPrefsCallback;
         this.dockPosition = Settings.dockPosition || 'BOTTOM';
+        this.monitorIndex = monitorIndex;
 
         this.registry = new TimeoutTracker();
         this._launchUnpause = {};
@@ -168,14 +172,17 @@ export default class DockUI {
 
         this.checkPanelOverflow = debounce(() => syncOverflowWithPanel(this), PANEL_OVERFLOW_DEBOUNCE_MS);
         this.refreshIndicatorColors = debounce(() => syncRunningStates(this, true), INDICATOR_REFRESH_DEBOUNCE_MS);
+        this.slidePanelLayout = () => {
+            const scene = capturePanelScene(this);
+            this.updateLayout();
+            if (scene) playPanelScene(this, scene);
+            this.checkPanelOverflow();
+        };
         this.syncPanelSpace = () => {
             if (this._panelSyncLaterId) return;
             this._panelSyncLaterId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
                 this._panelSyncLaterId = 0;
-                if (isActorAlive(this.actor)) {
-                    this.updateLayout();
-                    this.checkPanelOverflow();
-                }
+                if (isActorAlive(this.actor)) this.slidePanelLayout();
                 return GLib.SOURCE_REMOVE;
             });
         };
@@ -236,6 +243,7 @@ export default class DockUI {
         this.actor.add_child(this.boxActor);
         this.actor.bgActor = this.bgActor;
         this.actor.boxActor = this.boxActor;
+        this.bgActor.connectObject('notify::allocation', () => syncPanelSidesToBackground(this.actor), this);
 
         if (this.panelIntegrator) {
             if (this.panelIntegrator.leftContainer) {
@@ -336,11 +344,18 @@ export default class DockUI {
         return Boolean(target) && menu.buttonActor.contains(target);
     }
 
+    _isDockIconPress(event) {
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY) return false;
+        const target = global.stage.get_event_actor(event);
+        return this.boxActor.get_children().some(child => child._delegate && child.contains(target));
+    }
+
     _onEmptySpaceClick(event) {
         if (this._isEventOnMenuButton(event, this.activeContextMenu) || this._isEventOnMenuButton(event, this.activeFolderMenu)) {
             return Clutter.EVENT_PROPAGATE;
         }
-        return this._closeMenus(DOCK_MENU_KEYS) ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
+        const menuKeys = this._isDockIconPress(event) ? ICON_PRESS_MENU_KEYS : DOCK_MENU_KEYS;
+        return this._closeMenus(menuKeys) ? Clutter.EVENT_STOP : Clutter.EVENT_PROPAGATE;
     }
 
     _bindMenuDismissal() {
@@ -507,7 +522,7 @@ export default class DockUI {
         this._connectSettings([
             'show-home', 'show-downloads', 'show-documents',
             'show-pictures', 'show-videos', 'show-music',
-            'show-mounts', 'custom-folders'
+            'show-mounts', 'custom-folders', 'app-folders'
         ], () => {
             this.queueRender('incremental', true);
             this.updateLayout();
@@ -783,7 +798,18 @@ export default class DockUI {
         }
     }
 
-    show() {
+    captureHandover() {
+        return { monitorIndex: this.monitorIndex, scene: this.panelIntegrator.captureScene() };
+    }
+
+    _resumeFrom({ scene }) {
+        this.actor.get_allocation_box();
+        this.updateLayout();
+        if (scene) playPanelScene(this, scene);
+        this.actor.opacity = 255;
+    }
+
+    show(handover = null) {
         const isSharedEdge = (this.dockPosition === 'LEFT' || this.dockPosition === 'RIGHT') && this.isOnSharedMonitorEdge();
         const shouldAffectStruts = (Settings.hideMode === 'none') && !isSharedEdge;
         this.actor._affectsStruts = shouldAffectStruts;
@@ -803,6 +829,7 @@ export default class DockUI {
             this.dockManager.updatePosition();
         }
         this.updateLayout();
+        if (handover) this._resumeFrom(handover);
 
         if (this._showInitIdleId) {
             this.registry.remove(this._showInitIdleId);
@@ -820,7 +847,7 @@ export default class DockUI {
                     this.dockBlur.syncSettings();
                     this.dockBlur.queueCapture(true);
                 }
-                this.queueRender('full', true);
+                this.queueRender(handover ? 'incremental' : 'full', true);
             }
             return GLib.SOURCE_REMOVE;
         });

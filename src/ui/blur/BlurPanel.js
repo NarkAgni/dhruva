@@ -26,7 +26,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { BlurEffect } from './BlurEffect.js';
 import { Settings } from '../../core/SettingsManager.js';
-import { getBackgroundGroup } from '../../core/Compat.js';
+import { disableChildLayout, getBackgroundGroup } from '../../core/Compat.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isActorAlive, markActorDisposed } from '../../core/Utils.js';
 
@@ -109,6 +109,9 @@ export class BlurPanel {
         this.blurActor = new Clutter.Actor({ reactive: false, clip_to_allocation: true, visible: false });
         this._clipActor = new Clutter.Actor({ reactive: false, clip_to_allocation: true, visible: true });
         this._clipActor.add_child(this.blurActor);
+        this._layer = new Clutter.Actor({ reactive: false });
+        disableChildLayout(this._layer);
+        this._layer.add_child(this._clipActor);
         this.blurActor.set_position(0, 0);
         this._bgClone.set_position(0, 0);
         this._winClone.set_position(0, 0);
@@ -165,19 +168,19 @@ export class BlurPanel {
     }
 
     _ensureHierarchy() {
-        if (!this.blurActor || !this._clipActor || !this.rootContainer) return false;
+        if (!this.blurActor || !this._layer || !this.rootContainer) return false;
         const parent = this.rootContainer.get_parent();
         if (!parent) return false;
 
-        const current = this._clipActor.get_parent();
+        const current = this._layer.get_parent();
         if (current !== parent) {
-            if (current) current.remove_child(this._clipActor);
-            parent.insert_child_below(this._clipActor, this.rootContainer);
+            if (current) current.remove_child(this._layer);
+            parent.insert_child_below(this._layer, this.rootContainer);
             this._canvasW = 0;
             this._canvasH = 0;
             this._lastKey = '';
-        } else if (this.rootContainer.get_previous_sibling() !== this._clipActor) {
-            parent.set_child_below_sibling(this._clipActor, this.rootContainer);
+        } else if (this.rootContainer.get_previous_sibling() !== this._layer) {
+            parent.set_child_below_sibling(this._layer, this.rootContainer);
         }
         return true;
     }
@@ -256,8 +259,8 @@ export class BlurPanel {
         }
 
         this.hideBlur();
-        const current = this._clipActor.get_parent();
-        if (current) current.remove_child(this._clipActor);
+        const current = this._layer.get_parent();
+        if (current) current.remove_child(this._layer);
     }
 
     hideBlur() {
@@ -386,7 +389,7 @@ export class BlurPanel {
         const areaW = w + pad * 2;
         const areaH = h + pad * 2;
 
-        const parent = this._clipActor.get_parent();
+        const parent = this._layer.get_parent();
         const [, left, top] = parent.transform_stage_point(areaX, areaY);
         const [, clipLeft, clipTop] = parent.transform_stage_point(x, y);
         const [, clipRight, clipBottom] = parent.transform_stage_point(x + w, y + h);
@@ -399,6 +402,7 @@ export class BlurPanel {
         this._canvasH = canvasH;
         const [, right, bottom] = parent.transform_stage_point(areaX + canvasW, areaY + canvasH);
         this.blurActor.set_size(right - left, bottom - top);
+        this._clipActor.allocate_preferred_size(clipLeft, clipTop);
 
         this.blurActor.translation_x = left - clipLeft;
         this.blurActor.translation_y = top - clipTop;
@@ -550,10 +554,11 @@ export class BlurPanel {
                 markActorDisposed(blur);
             }
 
-            if (isActorAlive(this._clipActor)) {
-                this._clipActor.destroy();
-                markActorDisposed(this._clipActor);
+            if (isActorAlive(this._layer)) {
+                this._layer.destroy();
+                markActorDisposed(this._layer);
             }
+            this._layer = null;
             this._clipActor = null;
 
             this._effect = null;

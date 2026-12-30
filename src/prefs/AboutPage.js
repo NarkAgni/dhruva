@@ -64,7 +64,7 @@ function buildAboutHero(prefs, page) {
         margin_bottom: 4
     }));
     heroBox.append(new Gtk.Label({
-        label: `Version ${prefs.metadata['version-name']}  •  GPL-3.0`,
+        label: `${_('Version %s').format(prefs.metadata['version-name'])}  •  GPL-3.0`,
         css_classes: ['dim-label', 'caption']
     }));
 
@@ -166,13 +166,13 @@ function buildAboutDonations(page, window) {
             icon_name: 'edit-copy-symbolic',
             valign: Gtk.Align.CENTER,
             css_classes: ['flat', 'circular'],
-            tooltip_text: `${_('Copy')} ${coin} ${_('address')}`
+            tooltip_text: _('Copy %s address').format(coin)
         });
 
         copyBtn.connect('clicked', () => {
             window.get_display().get_clipboard().set_content(Gdk.ContentProvider.new_for_value(address));
             window.add_toast(new Adw.Toast({
-                title: `${coin} ${_('address copied!')}`,
+                title: _('%s address copied!').format(coin),
                 timeout: 2
             }));
         });
@@ -182,6 +182,6 @@ function buildAboutDonations(page, window) {
     };
 
     addCrypto('Bitcoin (BTC)', 'security-high-symbolic', '1GSHkxfhYjk1Qe4AQSHg3aRN2jg2GQWAcV');
-    addCrypto('Ethereum (ETH)', 'emblem-shared-symbolic', '0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3');
+    addCrypto('Ethereum (ETH)', 'folder-publicshare-symbolic', '0xf43c3f83e53495ea06676c0d9d4fc87ce627ffa3');
     addCrypto('Tether (USDT - TRC20)', 'security-medium-symbolic', 'THnqG9nchLgaf1LzGK3CqdmNpRxw59hs82');
 }

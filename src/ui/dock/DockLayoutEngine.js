@@ -177,6 +177,8 @@ export function updateLayout(dockUI) {
     let dynRightH = 0;
     let dynDeskSpan = 0;
 
+    if (hasStartItems) dockUI.panelIntegrator.leftContainer.set_size(-1, -1);
+
     if (isDynamicPanel && dockUI.panelIntegrator) {
         const leftBox = dockUI.panelIntegrator.leftContainer;
         if (hasStartItems && isActorAlive(leftBox)) {

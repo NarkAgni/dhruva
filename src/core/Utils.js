@@ -340,3 +340,13 @@ export function connectEscape(actor, onEscape, owner) {
         return Clutter.EVENT_STOP;
     }, owner);
 }
+
+export function mergeOrder(previous, current) {
+    const merged = [...current];
+    previous.forEach((name, index) => {
+        if (merged.includes(name)) return;
+        const anchor = previous.slice(0, index).reverse().find(other => merged.includes(other));
+        merged.splice(merged.indexOf(anchor) + 1, 0, name);
+    });
+    return merged;
+}

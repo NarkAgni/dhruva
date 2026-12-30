@@ -214,10 +214,14 @@ export class GridReorder {
         return true;
     }
 
+    clear() {
+        for (const draggable of this._draggables) draggable.disconnectObject(this);
+        this._draggables = [];
+    }
+
     destroy() {
         if (this._monitor) DND.removeDragMonitor(this._monitor);
         this._monitor = null;
-        for (const draggable of this._draggables) draggable.disconnectObject(this);
-        this._draggables = [];
+        this.clear();
     }
 }

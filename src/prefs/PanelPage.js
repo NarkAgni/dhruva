@@ -428,7 +428,7 @@ function isStartMenuOn(settings) {
 export function buildPanelPage(window, settings) {
     const page = new Adw.PreferencesPage({
         title: _('Panel'),
-        icon_name: 'preferences-system-windows-symbolic',
+        icon_name: 'focus-top-bar-symbolic',
     });
 
     const clockSettings = new Gio.Settings({ schema: 'org.gnome.desktop.interface' });

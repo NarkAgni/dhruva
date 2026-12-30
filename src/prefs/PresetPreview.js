@@ -252,6 +252,9 @@ export class PresetPreview {
         const gap = Math.max(2, this._get('icon-spacing') * scale);
         const sizes = this._iconSizes(iconSize);
         const appsWidth = sizes.reduce((sum, size) => sum + size, 0) + gap * (sizes.length - 1);
+        const hasPill = this._get('show-music-pill');
+        const pillWidth = iconSize * 3.2;
+        const contentWidth = appsWidth + (hasPill ? pillWidth + gap * 2 : 0);
         const statusWidth = 90 * scale;
         const sideWidth = 60 * scale;
 
@@ -260,7 +263,7 @@ export class PresetPreview {
         let barY = h - barH;
         let radius = 0;
         if (isDynamic) {
-            barW = Math.min(w - 16, appsWidth + statusWidth + sideWidth + 40 * scale);
+            barW = Math.min(w - 16, contentWidth + statusWidth + sideWidth + 40 * scale);
             const position = this._get('dynamic-panel-position');
             barX = position === 'START' ? 8 : (position === 'END' ? w - barW - 8 : (w - barW) / 2);
             barY = h - barH - 6 * scale;
@@ -295,15 +298,12 @@ export class PresetPreview {
             cr.fill();
         }
 
-        let along = barX + (barW - appsWidth) / 2;
+        const along = barX + (barW - contentWidth) / 2;
         if (this._get('show-grid-button')) {
             const gridCenter = along - gap - iconSize / 2;
             this._paintGrid(cr, gridCenter, centerY, iconSize);
         }
-        if (this._get('show-music-pill')) {
-            const pillW = iconSize * 3.2;
-            this._paintPill(cr, along + appsWidth + gap * 2, centerY - iconSize * 0.46, pillW, iconSize * 0.92);
-        }
+        if (hasPill) this._paintPill(cr, along + appsWidth + gap * 2, centerY - iconSize * 0.46, pillWidth, iconSize * 0.92);
         this._paintIcons(cr, along, centerY, sizes, gap, 'BOTTOM', null);
     }
 }

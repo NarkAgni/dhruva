@@ -90,14 +90,13 @@ function _firstThemeColor(css) {
     return color === 'transparent' || color === TRANSPARENT_FILL ? null : color;
 }
 
-export function resolvePopupBubbleColors(dockUI) {
-    const popupOpacityPct = Settings.contextMenuOpacity;
-    const fallbackAlpha = Math.min(1.0, Math.max(0.0, popupOpacityPct / 100.0));
+export function resolvePopupFill(dockUI, opacityPct) {
+    const fallbackAlpha = Math.min(1.0, Math.max(0.0, opacityPct / 100.0));
+    return _firstThemeColor(resolveTooltipColors(dockUI, Settings.dockTheme, opacityPct).css) || `rgba(24, 24, 31, ${fallbackAlpha})`;
+}
 
-    const fill = Settings.blurEnabled
-        ? TRANSPARENT_FILL
-        : (_firstThemeColor(resolveTooltipColors(dockUI, Settings.dockTheme, popupOpacityPct).css) ||
-           `rgba(24, 24, 31, ${fallbackAlpha})`);
+export function resolvePopupBubbleColors(dockUI) {
+    const fill = Settings.blurEnabled ? TRANSPARENT_FILL : resolvePopupFill(dockUI, Settings.contextMenuOpacity);
 
     return {
         fill,

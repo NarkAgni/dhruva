@@ -27,6 +27,7 @@ import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.j
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
 import { Settings } from '../../core/SettingsManager.js';
+import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
@@ -285,18 +286,19 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 }, thumbContainer));
             }
 
-            const isMaximized = Boolean(win.is_maximized && win.is_maximized());
+            const isMaximized = isWindowMaximized(win);
             const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isMaximized ? 'window-restore-symbolic' : 'window-maximize-symbolic');
             controlsBox.add_child(createWindowControl(maxIcon, '40, 201, 64', () => {
                 Main.activateWindow(win);
                 hideTooltip(dockActor);
                 if (win.minimized) animateRestore(win, btn, Settings.dockPosition || 'BOTTOM');
-                else if (isMaximized && win.unmaximize) win.unmaximize();
-                else if (win.maximize) win.maximize();
+                else toggleWindowMaximized(win);
             }, thumbContainer));
 
-            const handleClose = () => {
-                if (win.delete) win.delete(global.get_current_time());
+            let isLeaving = false;
+            const removeCard = () => {
+                if (isLeaving) return;
+                isLeaving = true;
                 const parentBox = thumbContainer.get_parent();
 
                 thumbContainer.ease({
@@ -312,6 +314,11 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 });
                 if (dockActor._magPeekManager) dockActor._magPeekManager.stopPeek();
             };
+            const handleClose = () => {
+                win.delete(global.get_current_time());
+                removeCard();
+            };
+            win.connectObject('unmanaged', removeCard, thumbContainer);
 
             const closeBtn = createWindowControl('window-close-symbolic', '255, 59, 48', handleClose, thumbContainer);
             controlsBox.add_child(closeBtn);

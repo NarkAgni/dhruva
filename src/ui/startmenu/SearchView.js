@@ -71,7 +71,10 @@ export class SearchView {
     }
 
     setQuery(text) {
-        if (text !== this._query) this._expanded.clear();
+        if (text !== this._query) {
+            this._expanded.clear();
+            this.actor.vadjustment.value = 0;
+        }
         this._query = text;
         this._indexedHits = [];
         this._remoteGroups = [];

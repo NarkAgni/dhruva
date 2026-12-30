@@ -119,7 +119,7 @@ export class EmojiPicker {
     }
 
     async show() {
-        this.folderMenu.menuContainer.hide();
+        this.folderMenu.setConcealed(true);
 
         this.overlay = new St.Widget({
             reactive: true,
@@ -549,9 +549,7 @@ export class EmojiPicker {
                 if (this.folderMenu._emojiPicker === this) {
                     this.folderMenu._emojiPicker = null;
                 }
-                if (isActorAlive(this.folderMenu.menuContainer)) {
-                    this.folderMenu.menuContainer.show();
-                }
+                this.folderMenu.setConcealed(false);
             }
         }
     }

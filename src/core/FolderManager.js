@@ -86,11 +86,12 @@ export default class FolderManager {
         return id;
     }
 
-    addAppToFolder(folderId, appId) {
+    addAppToFolder(folderId, appId, beforeId = undefined) {
         const folder = this._findFolder(folderId);
         if (!folder || folder.apps.includes(appId)) return false;
 
-        folder.apps.push(appId);
+        const index = folder.apps.indexOf(beforeId);
+        folder.apps.splice(index === -1 ? folder.apps.length : index, 0, appId);
 
         const folderKey = `folder:${folderId}`;
         const prevOrder = this.appManager.dockOrder;
@@ -137,7 +138,7 @@ export default class FolderManager {
             this.appManager.saveDockOrder(nextOrder);
         }
 
-        this.appManager.queueRender('full', true);
+        this.appManager.queueRender('incremental', true);
         return true;
     }
 

@@ -95,7 +95,7 @@ export class LyricsClient {
         this._cacheFilePath = lyricsCachePath();
 
         this._cache = new Map();
-        this._loadDiskCache().catch(() => { });
+        this._cacheLoaded = this._loadDiskCache().catch(() => { });
     }
 
     async _loadDiskCache() {
@@ -139,6 +139,7 @@ export class LyricsClient {
     }
 
     async getLyrics(title, artist, durationSec, album = '') {
+        await this._cacheLoaded;
         if (!title || !this._cancellable) return null;
 
         const key = cacheKey(title, artist);

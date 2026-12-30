@@ -3,23 +3,67 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dhruva Dock 3.1\n"
+"Project-Id-Version: Dhruva Dock\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 21:28+0530\n"
-"PO-Revision-Date: 2026-10-05 21:55+0530\n"
+"POT-Creation-Date: 2026-12-29 12:19+0530\n"
+"PO-Revision-Date: 2026-12-29 12:30+0530\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/core/FolderManager.js:111 src/ui/modules/SystemFoldersModule.js:77
-#: src/ui/DragDrop.js:146 src/ui/context-menu/AppContextMenu.js:148
-#: src/ui/context-menu/AppContextMenu.js:212
-#: src/ui/context-menu/AppContextMenu.js:316
-#: src/ui/folder-menu/FolderMenuBuilder.js:517
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/context-menu/AppContextMenu.js:53
+#: src/ui/DragDrop.js:219 src/ui/modules/SystemFoldersModule.js:89
+#: src/ui/startmenu/StartMenuData.js:518
 msgid "New Folder"
 msgstr "Новая папка"
+
+#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
+msgid "Manage tray"
+msgstr "Управление треем"
+
+#: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
+msgid "Tray"
+msgstr "Трей"
+
+#: src/core/panel/TrayMenu.js:226
+msgid "Done"
+msgstr "Готово"
+
+#: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
+msgid "No icons in the tray"
+msgstr "В трее нет значков"
+
+#: src/core/panel/TrayMenu.js:524
+msgid "In tray"
+msgstr "В трее"
+
+#: src/core/panel/TrayMenu.js:528
+msgid "Show on panel"
+msgstr "Показать на панели"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "On panel"
+msgstr "На панели"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "Nothing on the panel"
+msgstr "На панели ничего нет"
+
+#: src/core/panel/TrayMenu.js:533
+msgid "Move to tray"
+msgstr "Переместить в трей"
+
+#: src/core/panel/TrayMenu.js:540
+msgid "Wide applets get their own row in the tray"
+msgstr "Широкие апплеты занимают в трее отдельную строку"
+
+#: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
+#: src/prefs/PanelPage.js:559
+msgid "Reset"
+msgstr "Сбросить"
 
 #: src/prefs/AboutPage.js:29
 msgid "About"
@@ -28,6 +72,11 @@ msgstr "О расширении"
 #: src/prefs/AboutPage.js:62
 msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
 msgstr "Красивая и функциональная док-панель для GNOME Shell"
+
+#: src/prefs/AboutPage.js:67
+#, javascript-format
+msgid "Version %s"
+msgstr "Версия %s"
 
 #: src/prefs/AboutPage.js:78
 msgid "Links"
@@ -42,8 +91,8 @@ msgid "Credits"
 msgstr "Благодарности"
 
 #: src/prefs/AboutPage.js:111
-msgid "Author & Maintainer"
-msgstr "Автор и разработчик"
+msgid "Author &amp; Maintainer"
+msgstr "Автор и сопровождающий"
 
 #: src/prefs/AboutPage.js:116
 msgid "Features"
@@ -52,1780 +101,2205 @@ msgstr "Возможности"
 #: src/prefs/AboutPage.js:117
 msgid ""
 "Per-app running indicators · Hover zoom magnification · Window minimize "
-"effects (Magic Lamp, Snake, Vortex & more) · Icon click animations (Bounce, "
-"Jelly, Heartbeat & 20+ styles) · Intelligent auto-hide with edge pressure "
-"reveal · Chameleon theme (wallpaper colour matching) · Full-width dock mode "
-"· Multi-monitor support · Custom folders, Trash, Desktop button & App Grid · "
-"Workspace isolation · Aero Peek window previews · Lock icons to prevent "
-"accidental reorder"
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with edge"
+" pressure reveal · Chameleon theme (wallpaper colour matching) · Full-width "
+"dock mode · Multi-monitor support · Custom folders, Trash, Desktop button "
+"&amp; App Grid · Workspace isolation · Aero Peek window previews · Lock icons"
+" to prevent accidental reorder"
 msgstr ""
-"Индикаторы для каждого приложения · Увеличение при наведении · Эффекты "
-"сворачивания (Волшебная лампа, Змейка, Черная дыра и др.) · Анимации нажатия "
-"(Подпрыгивание, Желе, Пульс и 20+ стилей) · Умное скрытие с вызовом по "
-"нажатию на край · Тема «Хамелеон» (под цвет обоев) · Полноразмерный режим · "
-"Поддержка нескольких мониторов · Пользовательские папки, Корзина, Кнопка "
-"рабочего стола и Меню приложений · Изоляция рабочих мест · Aero Peek "
-"предпросмотр окон · Закрепление значков"
+"Индикаторы запущенных приложений · Увеличение при наведении · Эффекты "
+"сворачивания окон (волшебная лампа, змейка, чёрная дыра и другие) · Анимация "
+"значков по щелчку (подпрыгивание, желе, пульс и ещё более 20 стилей) · Умное "
+"автоскрытие с появлением при нажатии на край экрана · Тема «Хамелеон» (цвета "
+"под обои) · Режим на всю ширину · Поддержка нескольких мониторов · Свои "
+"папки, корзина, кнопка рабочего стола и сетка приложений · Разделение по "
+"рабочим столам · Предпросмотр окон Aero Peek · Блокировка значков от "
+"случайного перемещения"
 
-#: src/prefs/AboutPage.js:122
+#: src/prefs/AboutPage.js:125
 msgid "Disclaimer"
 msgstr "Отказ от ответственности"
 
-#: src/prefs/AboutPage.js:123
+#: src/prefs/AboutPage.js:126
 msgid "Dhruva Dock is an independent open-source project."
 msgstr "Dhruva Dock — независимый проект с открытым исходным кодом."
 
-#: src/prefs/AboutPage.js:130
+#: src/prefs/AboutPage.js:133
 msgid "Support Development"
 msgstr "Поддержка разработки"
 
-#: src/prefs/AboutPage.js:131
+#: src/prefs/AboutPage.js:134
 msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
-msgstr "Если вам нравится Dhruva, вы можете угостить разработчика кофе или отправить криптовалюту!"
+msgstr ""
+"Если вам нравится Dhruva, вы можете угостить разработчика кофе или отправить "
+"криптовалюту!"
 
-#: src/prefs/AboutPage.js:136
+#: src/prefs/AboutPage.js:139 src/prefs/HeaderBar.js:51
 msgid "Buy Me a Coffee"
 msgstr "Угостить кофе"
 
-#: src/prefs/AboutPage.js:166
-msgid "Copy"
-msgstr "Скопировать"
-
-#: src/prefs/AboutPage.js:166
-msgid "address"
-msgstr "адрес"
-
-#: src/prefs/AboutPage.js:172
-msgid "address copied!"
-msgstr "адрес скопирован!"
-
-#: src/prefs/LayoutPage.js:31
-msgid "Layout"
-msgstr "Макет"
-
-#: src/prefs/LayoutPage.js:37
-msgid "Screen Placement"
-msgstr "Расположение на экране"
-
-#: src/prefs/LayoutPage.js:38
-msgid "Where to place the dock on your display"
-msgstr "Где разместить панель на вашем дисплее"
-
-#: src/prefs/LayoutPage.js:42
-msgid "Screen Edge"
-msgstr "Край экрана"
-
-#: src/prefs/LayoutPage.js:42
-msgid "Which edge to attach to"
-msgstr "К какому краю прикрепить панель"
-
-#: src/prefs/LayoutPage.js:43
-msgid "Left"
-msgstr "Слева"
-
-#: src/prefs/LayoutPage.js:44
-msgid "Bottom"
-msgstr "Снизу"
-
-#: src/prefs/LayoutPage.js:45
-msgid "Top"
-msgstr "Сверху"
-
-#: src/prefs/LayoutPage.js:46
-msgid "Right"
-msgstr "Справа"
-
-#: src/prefs/LayoutPage.js:55
-msgid "Monitor"
-msgstr "Монитор"
-
-#: src/prefs/LayoutPage.js:57
+#: src/prefs/AboutPage.js:169
 #, javascript-format
-msgid "Primary Monitor (%s)"
-msgstr "Основной монитор (%s)"
+msgid "Copy %s address"
+msgstr "Скопировать адрес %s"
 
-#: src/prefs/LayoutPage.js:65
-msgid "Preferred Monitor"
-msgstr "Предпочитаемый монитор"
+#: src/prefs/AboutPage.js:175
+#, javascript-format
+msgid "%s address copied!"
+msgstr "Адрес %s скопирован!"
 
-#: src/prefs/LayoutPage.js:66
-msgid "Choose display for the dock"
-msgstr "Выберите дисплей для панели"
+#: src/prefs/AppearancePage.js:33
+msgid "Custom Color"
+msgstr "Свой цвет"
 
-#: src/prefs/LayoutPage.js:85
-msgid "Show on All Monitors"
-msgstr "Показывать на всех мониторах"
+#: src/prefs/AppearancePage.js:34
+msgid "Wallpaper Color"
+msgstr "Цвет обоев"
 
-#: src/prefs/LayoutPage.js:85
-msgid "Display the dock on every connected screen"
-msgstr "Отображать панель на каждом подключенном экране"
+#: src/prefs/AppearancePage.js:35
+msgid "Carbon"
+msgstr "Углерод"
 
-#: src/prefs/LayoutPage.js:86
-msgid "Isolate Monitors"
-msgstr "Изолировать мониторы"
+#: src/prefs/AppearancePage.js:36
+msgid "Nord"
+msgstr "Норд"
 
-#: src/prefs/LayoutPage.js:86
-msgid "Only show apps running on the current monitor"
-msgstr "Показывать приложения, запущенные на текущем мониторе"
+#: src/prefs/AppearancePage.js:37
+msgid "Catppuccin Mocha"
+msgstr "Каппучино Мокко"
 
-#: src/prefs/LayoutPage.js:92
-msgid "Independent Dock Mode"
-msgstr "Независимый режим панели"
+#: src/prefs/AppearancePage.js:38
+msgid "Gruvbox Dark"
+msgstr "Грувбокс Темный"
 
-#: src/prefs/LayoutPage.js:93
-msgid "Use completely separate pinned apps and custom app launcher"
-msgstr "Использовать независимый набор закрепленных приложений и запуск программ"
+#: src/prefs/AppearancePage.js:39
+msgid "Ash Glass"
+msgstr "Пепельное стекло"
 
-#: src/prefs/LayoutPage.js:99
-msgid "Toggle Shortcut"
-msgstr "Горячая клавиша переключения"
+#: src/prefs/AppearancePage.js:40
+msgid "Dracula"
+msgstr "Дракула"
 
-#: src/prefs/LayoutPage.js:100
-msgid "Keyboard shortcut to switch independent dock mode"
-msgstr "Комбинация клавиш для включения независимого режима"
+#: src/prefs/AppearancePage.js:41
+msgid "Tokyo Night"
+msgstr "Токио Ночь"
 
-#: src/prefs/LayoutPage.js:116 src/prefs/BlurPage.js:343
-#: src/prefs/BlurPage.js:407 src/prefs/ModulesPage.js:354
-#: src/prefs/BehaviorPage.js:83 src/prefs/BehaviorPage.js:114
-msgid "None"
-msgstr "Нет"
+#: src/prefs/AppearancePage.js:42
+msgid "Aurora"
+msgstr "Аврора"
 
-#: src/prefs/LayoutPage.js:130
-msgid "Reset Shortcut"
-msgstr "Сбросить комбинацию клавиш"
+#: src/prefs/AppearancePage.js:43
+msgid "Sunset"
+msgstr "Закат"
 
-#: src/prefs/LayoutPage.js:160
-msgid "Set Shortcut"
-msgstr "Назначить комбинацию"
+#: src/prefs/AppearancePage.js:44
+msgid "Slate Ocean"
+msgstr "Морской сланец"
 
-#: src/prefs/LayoutPage.js:183
-msgid ""
-"Press keys combo (e.g. Super+Alt+I or Ctrl+Alt+D)\n"
-"(Esc to Cancel, Backspace to Clear)"
+#: src/prefs/AppearancePage.js:239
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Your Dock"
+msgstr "Ваша док-панель"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Changes show up here as you make them"
+msgstr "Изменения сразу видны здесь"
+
+#: src/prefs/AppearancePage.js:251 src/prefs/AppearancePage.js:283
+#: src/prefs/BlurPage.js:312 src/prefs/BlurPage.js:357
+msgid "Background"
+msgstr "Фон"
+
+#: src/prefs/AppearancePage.js:253
+msgid "Theme"
+msgstr "Тема"
+
+#: src/prefs/AppearancePage.js:253
+msgid "A ready palette, or your own colours"
+msgstr "Готовая палитра или свои цвета"
+
+#: src/prefs/AppearancePage.js:256
+msgid "Matching your wallpaper"
+msgstr "В цвет обоев"
+
+#: src/prefs/AppearancePage.js:257
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "Цвета док-панели и индикаторов подбираются по текущим обоям"
+
+#: src/prefs/AppearancePage.js:265 src/prefs/AppearancePage.js:314
+#: src/prefs/AppearancePage.js:332 src/prefs/AppearancePage.js:358
+msgid "Colour"
+msgstr "Цвет"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Gradient"
+msgstr "Градиент"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Blend into a second colour"
+msgstr "Плавный переход во второй цвет"
+
+#: src/prefs/AppearancePage.js:267
+msgid "Second Colour"
+msgstr "Второй цвет"
+
+#: src/prefs/AppearancePage.js:268
+msgid "Direction"
+msgstr "Направление"
+
+#: src/prefs/AppearancePage.js:269
+msgid "Vertical"
+msgstr "Вертикальное"
+
+#: src/prefs/AppearancePage.js:270
+msgid "Horizontal"
+msgstr "Горизонтальное"
+
+#: src/prefs/AppearancePage.js:272 src/prefs/AppearancePage.js:359
+msgid "Opacity"
+msgstr "Непрозрачность"
+
+#: src/prefs/AppearancePage.js:272
+msgid "Background opacity of dock and panel"
+msgstr "Непрозрачность фона док-панели и панели"
+
+#: src/prefs/AppearancePage.js:273
+msgid "Menu &amp; Popup Opacity"
+msgstr "Непрозрачность меню и всплывающих окон"
+
+#: src/prefs/AppearancePage.js:274
+msgid "Background opacity of context menus, folders, tray and overflow popups"
 msgstr ""
-"Нажмите сочетание клавиш (например, Super+Alt+I или Ctrl+Alt+D)\n"
-"(Esc — отмена, Backspace — очистить)"
+"Непрозрачность фона контекстных меню, папок, трея и окна с непоместившимися "
+"значками"
 
-#: src/prefs/LayoutPage.js:188
-msgid "Clear Shortcut"
-msgstr "Очистить комбинацию"
+#: src/prefs/AppearancePage.js:285
+msgid "Blur is on"
+msgstr "Размытие включено"
 
-#: src/prefs/LayoutPage.js:267
-msgid "Show Independent Dock in Overview"
-msgstr "Показывать панель в режиме обзора"
+#: src/prefs/AppearancePage.js:286
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr ""
+"Док-панель теперь стеклянная. Её вид настраивается на странице «Размытие»"
 
-#: src/prefs/LayoutPage.js:268
-msgid "Shows dock on the left side during overview"
-msgstr "Отображает панель с левой стороны во время обзора"
+#: src/prefs/AppearancePage.js:290 src/prefs/LayoutPage.js:211
+msgid "Shape"
+msgstr "Форма"
 
-#: src/prefs/LayoutPage.js:273
-msgid "Full Screen Width"
-msgstr "Во всю ширину экрана"
+#: src/prefs/AppearancePage.js:292 src/prefs/PanelPage.js:497
+msgid "Corner Radius"
+msgstr "Радиус углов"
 
-#: src/prefs/LayoutPage.js:273
-msgid "Extend dock edge to edge"
-msgstr "Растянуть панель от края до края"
+#: src/prefs/AppearancePage.js:293
+msgid "Outline"
+msgstr "Контур"
 
-#: src/prefs/LayoutPage.js:275
-msgid "Icon Alignment"
-msgstr "Выравнивание значков"
+#: src/prefs/AppearancePage.js:293
+msgid "Line around the dock, 0 hides it"
+msgstr "Линия вокруг док-панели, 0 скрывает её"
 
-#: src/prefs/LayoutPage.js:275
-msgid "Justification when Full Width is active"
-msgstr "Выравнивание при активном полноширинном режиме"
+#: src/prefs/AppearancePage.js:295
+msgid "Outline Colour"
+msgstr "Цвет контура"
 
-#: src/prefs/LayoutPage.js:276 src/prefs/MusicPillPage.js:57
-#: src/prefs/ModulesPage.js:58 src/prefs/ModulesPage.js:677
-msgid "Start"
-msgstr "В начале"
+#: src/prefs/AppearancePage.js:296
+msgid "Outline Opacity"
+msgstr "Непрозрачность контура"
 
-#: src/prefs/LayoutPage.js:277
-msgid "Center"
-msgstr "По центру"
+#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:231
+msgid "Running Apps"
+msgstr "Запущенные приложения"
 
-#: src/prefs/LayoutPage.js:278 src/prefs/MusicPillPage.js:58
-#: src/prefs/ModulesPage.js:59 src/prefs/ModulesPage.js:678
-msgid "End"
-msgstr "В конце"
+#: src/prefs/AppearancePage.js:306
+msgid "Indicators"
+msgstr "Индикаторы"
 
-#: src/prefs/LayoutPage.js:281
-msgid "Edge Margin"
-msgstr "Отступ от края"
+#: src/prefs/AppearancePage.js:306
+msgid "Marks under apps that are open"
+msgstr "Метки под открытыми приложениями"
 
-#: src/prefs/LayoutPage.js:281
-msgid "Distance from screen edge"
-msgstr "Расстояние от края экрана"
+#: src/prefs/AppearancePage.js:307
+msgid "Style"
+msgstr "Стиль"
 
-#: src/prefs/LayoutPage.js:288
-msgid "Sizing & Spacing"
-msgstr "Размеры и интервалы"
+#: src/prefs/AppearancePage.js:308
+msgid "Dot"
+msgstr "Точка"
 
-#: src/prefs/LayoutPage.js:289
-msgid "Base dimensions for dock and icons"
-msgstr "Базовые размеры панели и значков"
+#: src/prefs/AppearancePage.js:309
+msgid "Dash"
+msgstr "Тире"
 
-#: src/prefs/LayoutPage.js:293
-msgid "Base Icon Size"
-msgstr "Базовый размер значков"
+#: src/prefs/AppearancePage.js:310
+msgid "Line"
+msgstr "Линия"
 
-#: src/prefs/LayoutPage.js:293
-msgid "Normal size of app icons"
-msgstr "Обычный размер значков приложений"
+#: src/prefs/AppearancePage.js:311
+msgid "Square"
+msgstr "Квадрат"
 
-#: src/prefs/LayoutPage.js:299
-msgid "Icon Gap"
-msgstr "Зазор между значками"
-
-#: src/prefs/LayoutPage.js:299
-msgid "Distance between icons"
-msgstr "Расстояние между соседними значками"
-
-#: src/prefs/LayoutPage.js:305
-msgid "Side Padding"
-msgstr "Боковые внутренние отступы"
-
-#: src/prefs/LayoutPage.js:305
-msgid "Extra gap inside dock ends"
-msgstr "Дополнительный отступ внутри краев панели"
-
-#: src/prefs/LayoutPage.js:311
-msgid "Dock Height / Thickness"
-msgstr "Высота / толщина панели"
-
-#: src/prefs/LayoutPage.js:311
-msgid "Extra padding on top/bottom (or left/right)"
-msgstr "Дополнительный отступ сверху/снизу (или слева/справа)"
-
-#: src/prefs/BlurPage.js:37
-msgid "Blur"
-msgstr "Размытие"
-
-#: src/prefs/BlurPage.js:42
-msgid "Blur Material"
-msgstr "Материал размытия"
-
-#: src/prefs/BlurPage.js:43
-msgid "Apply refractive backdrop blur to Dhruva dock, menus and panels"
-msgstr "Применять преломляющее фоновое размытие к панели, меню и виджетам Dhruva"
-
-#: src/prefs/BlurPage.js:48
-msgid "Enable Blur"
-msgstr "Включить размытие"
-
-#: src/prefs/BlurPage.js:49
-msgid "Overrides current theme with clean refractive blur material"
-msgstr "Заменяет текущую тему чистым материалом с эффектом преломления"
-
-#: src/prefs/BlurPage.js:55
-msgid "Blur Mode"
-msgstr "Режим размытия"
-
-#: src/prefs/BlurPage.js:56
-msgid "Choose between live real-time tracking or static performance blur"
-msgstr "Выберите живое отслеживание в реальном времени или статичное производительное размытие"
-
-#: src/prefs/BlurPage.js:66 src/prefs/AppearancePage.js:258
+#: src/prefs/AppearancePage.js:312 src/prefs/BlurPage.js:325
 msgid "Dynamic"
 msgstr "Динамический"
 
-#: src/prefs/BlurPage.js:70
-msgid "Static"
-msgstr "Статический"
+#: src/prefs/AppearancePage.js:315
+msgid "From Icon"
+msgstr "Из значка"
 
-#: src/prefs/BlurPage.js:100
-msgid "Static Background Source"
-msgstr "Источник статического фона"
+#: src/prefs/AppearancePage.js:316 src/prefs/AppearancePage.js:334
+#: src/prefs/BlurPage.js:489 src/prefs/PanelPage.js:56
+msgid "Custom"
+msgstr "Свой вариант"
 
-#: src/prefs/BlurPage.js:101
-msgid "Choose between built-in vector presets or custom photo"
-msgstr "Выберите между встроенными векторными пресетами или своим изображением"
+#: src/prefs/AppearancePage.js:318 src/prefs/AppearancePage.js:336
+msgid "Custom Colour"
+msgstr "Свой цвет"
 
-#: src/prefs/BlurPage.js:111
-msgid "Preset"
-msgstr "Пресет"
+#: src/prefs/AppearancePage.js:319
+msgid "Size"
+msgstr "Размер"
 
-#: src/prefs/BlurPage.js:115
-msgid "Custom Photo"
-msgstr "Свое изображение"
+#: src/prefs/AppearancePage.js:320
+msgid "One per App"
+msgstr "Один на приложение"
 
-#: src/prefs/BlurPage.js:148
-msgid "Static Blur Preset"
-msgstr "Пресет статического размытия"
+#: src/prefs/AppearancePage.js:321
+msgid "Show a single indicator no matter how many windows are open"
+msgstr "Показывать один индикатор независимо от числа открытых окон"
 
-#: src/prefs/BlurPage.js:149
-msgid "Select an abstract background texture for static blur"
-msgstr "Выберите абстрактную текстуру для статического фона"
+#: src/prefs/AppearancePage.js:323 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:536
+msgid "Glow"
+msgstr "Вспышка"
 
-#: src/prefs/BlurPage.js:152
+#: src/prefs/AppearancePage.js:323
+msgid "A soft light around the indicator"
+msgstr "Мягкий свет вокруг индикатора"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Notification Badges"
+msgstr "Значки уведомлений"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Unread counts on app icons"
+msgstr "Число непрочитанных на значках приложений"
+
+#: src/prefs/AppearancePage.js:333
+msgid "Accent"
+msgstr "Акцентный цвет"
+
+#: src/prefs/AppearancePage.js:339
+msgid "Preview Box Opacity"
+msgstr "Непрозрачность окна предпросмотра"
+
+#: src/prefs/AppearancePage.js:340
+msgid "Background of the hover preview and app highlight"
+msgstr "Фон предпросмотра при наведении и подсветки приложений"
+
+#: src/prefs/AppearancePage.js:344
+msgid "Highlight Open Apps"
+msgstr "Подсвечивать открытые приложения"
+
+#: src/prefs/AppearancePage.js:345
+msgid ""
+"Box behind the icons of open apps. Turn off to show it only under the pointer"
+msgstr ""
+"Рамка за значками открытых приложений. Отключите, чтобы показывать её только "
+"под указателем"
+
+#: src/prefs/AppearancePage.js:349
+msgid "Text"
+msgstr "Текст"
+
+#: src/prefs/AppearancePage.js:350
+msgid "Dark Text over Maximized Windows"
+msgstr "Тёмный текст поверх развёрнутых окон"
+
+#: src/prefs/AppearancePage.js:351
+msgid ""
+"The clock and panel text turn dark while the dock covers a maximized window. "
+"Best with a see-through dock"
+msgstr ""
+"Часы и текст панели темнеют, пока док-панель перекрывает развёрнутое окно. "
+"Лучше всего с прозрачной док-панелью"
+
+#: src/prefs/AppearancePage.js:353
+msgid "Separators"
+msgstr "Разделители"
+
+#: src/prefs/AppearancePage.js:355 src/prefs/LayoutPage.js:226
+msgid "Thickness"
+msgstr "Толщина"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Length"
+msgstr "Длина"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Share of the dock height"
+msgstr "Доля от высоты док-панели"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Between Pinned and Running"
+msgstr "Между закреплёнными и запущенными"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Divides your pinned apps from other open apps"
+msgstr "Отделяет закреплённые приложения от других открытых"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Before Modules"
+msgstr "Перед модулями"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Отделяет приложения от часов, меню запуска и папок"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Before Top Bar Items"
+msgstr "Перед элементами верхней панели"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr ""
+"По центру между значками и областью состояния верхней панели в режиме "
+"динамической панели"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Smart"
+msgstr "Умное"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Hides when the active window touches the dock"
+msgstr "Скрывается, когда активное окно касается док-панели"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Dodge Windows"
+msgstr "Уступать окнам"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Hides when any window touches the dock"
+msgstr "Скрывается, когда любое окно касается док-панели"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Maximized"
+msgstr "При развёрнутом окне"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Hides when a window is maximized"
+msgstr "Скрывается, когда окно развёрнуто"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Always"
+msgstr "Всегда"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Остаётся скрытой, пока указатель не достигнет края экрана"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "Never"
+msgstr "Никогда"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "The dock is always visible"
+msgstr "Док-панель всегда видна"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Show"
+msgstr "Показывать"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Появляется у края экрана, как на рабочем столе"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Delayed"
+msgstr "С задержкой"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Needs a longer push at the screen edge"
+msgstr "Нужно дольше прижимать указатель к краю экрана"
+
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
+msgid "Hidden"
+msgstr "Скрыто"
+
+#: src/prefs/BehaviorPage.js:47
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Остаётся скрытой, пока приложение не выйдет из полноэкранного режима"
+
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:136
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:325
+msgid "None"
+msgstr "Нет"
+
+#: src/prefs/BehaviorPage.js:52
+msgid "Bounce"
+msgstr "Подпрыгивание"
+
+#: src/prefs/BehaviorPage.js:53
+msgid "Jump"
+msgstr "Прыжок"
+
+#: src/prefs/BehaviorPage.js:54
+msgid "Heartbeat"
+msgstr "Пульс"
+
+#: src/prefs/BehaviorPage.js:55
+msgid "Spin"
+msgstr "Вращение"
+
+#: src/prefs/BehaviorPage.js:56
+msgid "Flip"
+msgstr "Переворот"
+
+#: src/prefs/BehaviorPage.js:57
+msgid "Squeeze"
+msgstr "Сжатие"
+
+#: src/prefs/BehaviorPage.js:59
+msgid "Shake"
+msgstr "Тряска"
+
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:162
+msgid "Jelly"
+msgstr "Желе"
+
+#: src/prefs/BehaviorPage.js:61
+msgid "Tada"
+msgstr "Та-да"
+
+#: src/prefs/BehaviorPage.js:62
+msgid "Swing"
+msgstr "Раскачивание"
+
+#: src/prefs/BehaviorPage.js:63
+msgid "Dim"
+msgstr "Затемнение"
+
+#: src/prefs/BehaviorPage.js:64
+msgid "Move Up"
+msgstr "Сдвиг вверх"
+
+#: src/prefs/BehaviorPage.js:65
+msgid "Move Down"
+msgstr "Сдвиг вниз"
+
+#: src/prefs/BehaviorPage.js:66
+msgid "Move Left"
+msgstr "Сдвиг влево"
+
+#: src/prefs/BehaviorPage.js:67
+msgid "Move Right"
+msgstr "Сдвиг вправо"
+
+#: src/prefs/BehaviorPage.js:68
+msgid "Enlarge"
+msgstr "Увеличение"
+
+#: src/prefs/BehaviorPage.js:69
+msgid "Shrink"
+msgstr "Уменьшение"
+
+#: src/prefs/BehaviorPage.js:70
+msgid "Roll (Wheel)"
+msgstr "Колесо"
+
+#: src/prefs/BehaviorPage.js:71
+msgid "Squish (Drop)"
+msgstr "Капля"
+
+#: src/prefs/BehaviorPage.js:72
+msgid "Zoom Fade (Ghost)"
+msgstr "Призрак"
+
+#: src/prefs/BehaviorPage.js:73
+msgid "3D Spin (Coin)"
+msgstr "3D-монета"
+
+#: src/prefs/BehaviorPage.js:79
+msgid "Behavior"
+msgstr "Поведение"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "Auto-Hide"
+msgstr "Автоскрытие"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "When the dock steps out of the way"
+msgstr "Когда док-панель уходит с экрана"
+
+#: src/prefs/BehaviorPage.js:93
+msgid "Hide"
+msgstr "Скрывать"
+
+#: src/prefs/BehaviorPage.js:98
+msgid "Stays Visible"
+msgstr "Остаётся видимым"
+
+#: src/prefs/BehaviorPage.js:99
+msgid "Part of the dock left on screen when it hides"
+msgstr "Часть док-панели, остающаяся на экране при скрытии"
+
+#: src/prefs/BehaviorPage.js:102
+msgid "In Fullscreen"
+msgstr "В полноэкранном режиме"
+
+#: src/prefs/BehaviorPage.js:106
+msgid "Fullscreen Edge Push"
+msgstr "Нажатие на край в полноэкранном режиме"
+
+#: src/prefs/BehaviorPage.js:107
+msgid "Never shorter than the normal edge push"
+msgstr "Не короче обычного нажатия на край"
+
+#: src/prefs/BehaviorPage.js:112
+msgid "Games and Hidden Pointers"
+msgstr "Игры и скрытый указатель"
+
+#: src/prefs/BehaviorPage.js:113
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring up"
+" the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"Приложения, скрывающие указатель (большинство игр и видеоплееров), не "
+"вызывают док-панель. Для игр с собственным указателем выберите «Скрыто» в "
+"пункте «В полноэкранном режиме»"
+
+#: src/prefs/BehaviorPage.js:118
+msgid "Auto-Hide Timing"
+msgstr "Время автоскрытия"
+
+#: src/prefs/BehaviorPage.js:120
+msgid "Hide After"
+msgstr "Скрывать через"
+
+#: src/prefs/BehaviorPage.js:121
+msgid "Show After"
+msgstr "Показывать через"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "Edge Push"
+msgstr "Нажатие на край"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "How long to rest the pointer at the edge"
+msgstr "Сколько держать указатель у края"
+
+#: src/prefs/BehaviorPage.js:124
+msgid "Slide Duration"
+msgstr "Длительность выдвижения"
+
+#: src/prefs/BehaviorPage.js:128
+msgid "Animations"
+msgstr "Анимация"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "On Click"
+msgstr "При щелчке"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "How an icon reacts when clicked"
+msgstr "Как значок реагирует на щелчок"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "Minimize"
+msgstr "Сворачивание"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "How windows fly into the dock"
+msgstr "Как окна улетают в док-панель"
+
+#: src/prefs/BehaviorPage.js:131
+msgid "Magic Lamp"
+msgstr "Волшебная лампа"
+
+#: src/prefs/BehaviorPage.js:132
+msgid "Snake"
+msgstr "Змейка"
+
+#: src/prefs/BehaviorPage.js:133
+msgid "Vortex (Black Hole)"
+msgstr "Черная дыра"
+
+#: src/prefs/BehaviorPage.js:134
+msgid "Origami (3D Fold)"
+msgstr "Оригами (3D-складывание)"
+
+#: src/prefs/BehaviorPage.js:135
+msgid "Jelly (Squash & Stretch)"
+msgstr "Желе (Сжатие и растяжение)"
+
+#: src/prefs/BehaviorPage.js:138
+msgid "Minimize Duration"
+msgstr "Длительность сворачивания"
+
+#: src/prefs/BehaviorPage.js:141
+msgid "Minimize into Thumbnails"
+msgstr "Сворачивать в миниатюры"
+
+#: src/prefs/BehaviorPage.js:142
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr "Свёрнутые окна получают в док-панели живую миниатюру рядом с корзиной"
+
+#: src/prefs/BehaviorPage.js:148
+msgid "Hover Animation"
+msgstr "Анимация при наведении"
+
+#: src/prefs/BehaviorPage.js:149
+msgid "Animate the icon background under the pointer"
+msgstr "Анимировать фон значка под указателем"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Hover Zoom"
+msgstr "Увеличение при наведении"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Icons grow as the pointer passes over them"
+msgstr "Значки увеличиваются, когда над ними проходит указатель"
+
+#: src/prefs/BehaviorPage.js:153
+msgid "Magnify on Hover"
+msgstr "Увеличивать при наведении"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "Motion"
+msgstr "Движение"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "The shape of the wave"
+msgstr "Форма волны"
+
+#: src/prefs/BehaviorPage.js:158
+msgid "Fluid"
+msgstr "Плавный"
+
+#: src/prefs/BehaviorPage.js:159
+msgid "Domino"
+msgstr "Домино"
+
+#: src/prefs/BehaviorPage.js:160
+msgid "Cylinder"
+msgstr "Цилиндр"
+
+#: src/prefs/BehaviorPage.js:161
+msgid "Magnetic"
+msgstr "Магнитный"
+
+#: src/prefs/BehaviorPage.js:163
+msgid "Coverflow"
+msgstr "Coverflow"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Largest size an icon reaches"
+msgstr "Наибольший размер значка"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "Smoothness"
+msgstr "Плавность"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "How softly icons follow the pointer"
+msgstr "Насколько мягко значки следуют за указателем"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "Zoom Out"
+msgstr "Возврат к размеру"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "How long icons take to shrink when the pointer leaves"
+msgstr "Как быстро значки уменьшаются, когда указатель уходит"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "Spread"
+msgstr "Охват"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "How many neighbours react"
+msgstr "Сколько соседних значков реагирует"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "Lift"
+msgstr "Подъём"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "How far icons rise towards the pointer"
+msgstr "Насколько значки поднимаются к указателю"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Make Room"
+msgstr "Освобождать место"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Соседние значки раздвигаются для увеличенного"
+
+#: src/prefs/BehaviorPage.js:179
+msgid "Push Strength"
+msgstr "Сила раздвигания"
+
+#: src/prefs/BehaviorPage.js:184
+msgid "Motion Details"
+msgstr "Параметры движения"
+
+#: src/prefs/BehaviorPage.js:187
+msgid "Tilt"
+msgstr "Наклон"
+
+#: src/prefs/BehaviorPage.js:188
+msgid "Curve"
+msgstr "Изгиб"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "Pull"
+msgstr "Притяжение"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "How strongly icons snap to the pointer"
+msgstr "Насколько сильно значки притягиваются к указателю"
+
+#: src/prefs/BehaviorPage.js:191
+msgid "Stretch"
+msgstr "Растяжение"
+
+#: src/prefs/BehaviorPage.js:192
+msgid "Squash"
+msgstr "Сжатие"
+
+#: src/prefs/BehaviorPage.js:193
+msgid "Card Angle"
+msgstr "Угол карточек"
+
+#: src/prefs/BehaviorPage.js:199
+msgid "Window Previews"
+msgstr "Предпросмотр окон"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Preview on Hover"
+msgstr "Предпросмотр при наведении"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Window thumbnails above the icon"
+msgstr "Миниатюры окон над значком"
+
+#: src/prefs/BehaviorPage.js:201
+msgid "Pick Window on Click"
+msgstr "Выбор окна по щелчку"
+
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr ""
+"Щелчок по приложению с несколькими окнами показывает их миниатюры для выбора"
+
+#: src/prefs/BehaviorPage.js:203
+msgid "Cycle Windows on Click"
+msgstr "Переключение окон по щелчку"
+
+#: src/prefs/BehaviorPage.js:204
+msgid ""
+"Clicking the app you are using switches to its next window instead of "
+"minimizing it"
+msgstr ""
+"Щелчок по текущему приложению переключает на его следующее окно, а не "
+"сворачивает его"
+
+#: src/prefs/BehaviorPage.js:206
+msgid "Thumbnail Width"
+msgstr "Ширина миниатюры"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Large Preview"
+msgstr "Крупный предпросмотр"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Share of the screen for the big preview"
+msgstr "Доля экрана для крупного предпросмотра"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Peek"
+msgstr "Быстрый просмотр"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Приглушать остальные окна при наведении на миниатюру"
+
+#: src/prefs/BehaviorPage.js:210
+msgid "Peek Fade"
+msgstr "Затухание при просмотре"
+
+#: src/prefs/BehaviorPage.js:214
+msgid "Mouse &amp; Keyboard"
+msgstr "Мышь и клавиатура"
+
+#: src/prefs/BehaviorPage.js:215 src/ui/context-menu/AppContextMenu.js:339
+#: src/ui/startmenu/SearchView.js:263 src/ui/startmenu/StartMenu.js:348
+msgid "New Window"
+msgstr "Новое окно"
+
+#: src/prefs/BehaviorPage.js:215
+msgid "Open another window of an app"
+msgstr "Открыть ещё одно окно приложения"
+
+#: src/prefs/BehaviorPage.js:216
+msgid "Ctrl + Click"
+msgstr "Ctrl + щелчок"
+
+#: src/prefs/BehaviorPage.js:217 src/prefs/MusicPillPage.js:77
+msgid "Middle Click"
+msgstr "Щелчок средней кнопкой"
+
+#: src/prefs/BehaviorPage.js:218
+msgid "Both"
+msgstr "Оба варианта"
+
+#: src/prefs/BehaviorPage.js:220
+msgid "Right-Click Context Menu"
+msgstr "Контекстное меню по правому щелчку"
+
+#: src/prefs/BehaviorPage.js:221
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"Показывать контекстное меню при щелчке правой кнопкой по значкам док-панели. "
+"У кнопки сетки приложений меню есть всегда"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Scroll on Dock"
+msgstr "Прокрутка на док-панели"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Switch workspaces"
+msgstr "Переключать рабочие столы"
+
+#: src/prefs/BehaviorPage.js:223
+msgid "Wrap Around Workspaces"
+msgstr "Рабочие столы по кругу"
+
+#: src/prefs/BehaviorPage.js:224
+msgid "Scrolling past the last workspace returns to the first"
+msgstr "Прокрутка за последний рабочий стол возвращает к первому"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Scroll on Icon"
+msgstr "Прокрутка на значке"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Cycle through that app’s windows"
+msgstr "Перебирать окна этого приложения"
+
+#: src/prefs/BehaviorPage.js:227
+msgid "Quick Launch"
+msgstr "Быстрый запуск"
+
+#: src/prefs/BehaviorPage.js:228
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 открывает первые девять приложений док-панели. Отключите, чтобы "
+"использовать эти клавиши для комбинаций GNOME"
+
+#: src/prefs/BehaviorPage.js:230
+msgid "Apps on the Dock"
+msgstr "Приложения на док-панели"
+
+#: src/prefs/BehaviorPage.js:231
+msgid "Also show open apps that are not pinned"
+msgstr "Показывать и открытые незакреплённые приложения"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "This Workspace Only"
+msgstr "Только этот рабочий стол"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "Show only apps open on the current workspace"
+msgstr "Показывать только приложения, открытые на текущем рабочем столе"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Lock Order"
+msgstr "Зафиксировать порядок"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Stop icons from being dragged around"
+msgstr "Запретить перетаскивание значков"
+
+#: src/prefs/BlurPage.js:44
 msgid "Abstract Dark"
 msgstr "Темный абстрактный"
 
-#: src/prefs/BlurPage.js:153
+#: src/prefs/BlurPage.js:45
 msgid "Aurora Borealis"
 msgstr "Северное сияние"
 
-#: src/prefs/BlurPage.js:154
+#: src/prefs/BlurPage.js:46
 msgid "Sunset Glow"
 msgstr "Закатное свечение"
 
-#: src/prefs/BlurPage.js:155
+#: src/prefs/BlurPage.js:47
 msgid "Cyberpunk Neon"
 msgstr "Киберпанк неон"
 
-#: src/prefs/BlurPage.js:156
+#: src/prefs/BlurPage.js:48
 msgid "Minimal Slate"
 msgstr "Минималистичный сланец"
 
-#: src/prefs/BlurPage.js:219
-msgid "Adjust Dock Banner Area"
-msgstr "Настроить область баннера панели"
+#: src/prefs/BlurPage.js:52
+msgid "Crystal"
+msgstr "Кристалл"
 
-#: src/prefs/BlurPage.js:233 src/prefs/ModulesPage.js:269
-#: src/prefs/ModulesPage.js:874 src/ui/context-menu/TrashActionsHandler.js:86
-msgid "Cancel"
-msgstr "Отмена"
+#: src/prefs/BlurPage.js:53
+msgid "Frosted"
+msgstr "Матовое"
 
-#: src/prefs/BlurPage.js:234
-msgid "Apply"
-msgstr "Применить"
+#: src/prefs/BlurPage.js:54
+msgid "Vivid"
+msgstr "Яркое"
 
-#: src/prefs/BlurPage.js:247
-msgid "Use the slider to adjust vertical crop position"
-msgstr "Используйте ползунок для вертикальной подгонки положения обрезки"
+#: src/prefs/BlurPage.js:55
+msgid "Midnight"
+msgstr "Полночь"
 
-#: src/prefs/BlurPage.js:296
-msgid "Position:"
-msgstr "Положение:"
+#: src/prefs/BlurPage.js:254
+msgid "Blur off"
+msgstr "Размытие отключено"
 
-#: src/prefs/BlurPage.js:330
-msgid "Custom Static Background"
-msgstr "Свой статический фон"
+#: src/prefs/BlurPage.js:255
+msgid "Static blur"
+msgstr "Статическое размытие"
 
-#: src/prefs/BlurPage.js:331
-msgid "Choose and crop custom image (.png, .jpg, .jpeg, .svg, .webp)"
-msgstr "Выберите и кадрируйте свое изображение (.png, .jpg, .jpeg, .svg, .webp)"
+#: src/prefs/BlurPage.js:255
+msgid "Dynamic blur"
+msgstr "Динамическое размытие"
 
-#: src/prefs/BlurPage.js:350 src/prefs/ModulesPage.js:78
-#: src/prefs/ModulesPage.js:363
-msgid "Browse..."
-msgstr "Обзор..."
+#: src/prefs/BlurPage.js:257 src/prefs/BlurPage.js:316
+msgid "Transparent"
+msgstr "Прозрачный"
 
-#: src/prefs/BlurPage.js:355
-msgid "Select Blur Background Image"
-msgstr "Выберите изображение фона для размытия"
+#: src/prefs/BlurPage.js:258 src/prefs/BlurPage.js:298
+#: src/prefs/BlurPage.js:311
+msgid "Overview"
+msgstr "Обзор"
 
-#: src/prefs/BlurPage.js:358
-msgid "Images (.png, .jpg, .svg, .webp)"
-msgstr "Изображения (.png, .jpg, .svg, .webp)"
+#: src/prefs/BlurPage.js:278 src/prefs/BlurPage.js:526
+msgid "Blur"
+msgstr "Размытие"
 
-#: src/prefs/BlurPage.js:401
-msgid "Clear custom photo"
-msgstr "Очистить свое фото"
+#: src/prefs/BlurPage.js:295
+msgid "Blur Material"
+msgstr "Материал размытия"
+
+#: src/prefs/BlurPage.js:295
+msgid "Preview changes as you adjust the settings"
+msgstr "Изменения видны по мере настройки"
+
+#: src/prefs/BlurPage.js:299
+msgid "Preview the overview appearance"
+msgstr "Показать вид в режиме обзора"
+
+#: src/prefs/BlurPage.js:313
+msgid "Dock appearance while the overview is open"
+msgstr "Вид док-панели при открытом обзоре"
+
+#: src/prefs/BlurPage.js:314
+msgid "All Effects"
+msgstr "Все эффекты"
+
+#: src/prefs/BlurPage.js:315
+msgid "Blur Disabled"
+msgstr "Без размытия"
+
+#: src/prefs/BlurPage.js:320
+msgid "Mode"
+msgstr "Режим"
+
+#: src/prefs/BlurPage.js:325
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Отражает окна и обои за док-панелью в реальном времени"
+
+#: src/prefs/BlurPage.js:326
+msgid "Static"
+msgstr "Статический"
+
+#: src/prefs/BlurPage.js:326
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr ""
+"Один раз размывает неподвижное изображение. Меньше всего нагружает батарею и "
+"видеокарту"
+
+#: src/prefs/BlurPage.js:357
+msgid "The image that static blur is made from"
+msgstr "Изображение, из которого создаётся статическое размытие"
+
+#: src/prefs/BlurPage.js:359 src/prefs/PresetsPage.js:56
+#: src/prefs/PresetsPage.js:60
+msgid "Presets"
+msgstr "Готовые стили"
+
+#: src/prefs/BlurPage.js:360 src/prefs/BlurPage.js:415
+msgid "Your Photo"
+msgstr "Ваше фото"
+
+#: src/prefs/BlurPage.js:425 src/prefs/ModulesPage.js:67
+msgid "Choose…"
+msgstr "Выбрать…"
 
 #: src/prefs/BlurPage.js:430
-msgid "Tint Color"
-msgstr "Цвет оттенка"
+msgid "Remove photo"
+msgstr "Удалить фото"
 
-#: src/prefs/BlurPage.js:431
-msgid "Surface tint accent for blur and background tone"
-msgstr "Цветовой акцент для тонирования фона и размытия"
+#: src/prefs/BlurPage.js:443
+msgid "Pick another image to replace it"
+msgstr "Выберите другое изображение для замены"
 
-#: src/prefs/BlurPage.js:477
-msgid "Blur Intensity"
-msgstr "Интенсивность размытия"
+#: src/prefs/BlurPage.js:444
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Выберите изображение и его полосу, которая будет за док-панелью"
 
-#: src/prefs/BlurPage.js:477
-msgid "Radius diffusion spread"
-msgstr "Радиус рассеивания размытия"
+#: src/prefs/BlurPage.js:458
+msgid "Glass"
+msgstr "Стекло"
 
-#: src/prefs/BlurPage.js:478
+#: src/prefs/BlurPage.js:458
+msgid "Start from a look, then fine-tune"
+msgstr "Начните с готового вида и настройте детали"
+
+#: src/prefs/BlurPage.js:523
+msgid "Tint"
+msgstr "Оттенок"
+
+#: src/prefs/BlurPage.js:523
+msgid "Colour washed over the glass"
+msgstr "Цвет, наложенный на стекло"
+
+#: src/prefs/BlurPage.js:524
+msgid "Tint Strength"
+msgstr "Сила оттенка"
+
+#: src/prefs/BlurPage.js:524
+msgid "How much of the tint shows"
+msgstr "Насколько заметен оттенок"
+
+#: src/prefs/BlurPage.js:526
+msgid "How soft the background becomes"
+msgstr "Насколько мягким становится фон"
+
+#: src/prefs/BlurPage.js:528
 msgid "Vibrancy"
 msgstr "Насыщенность"
 
-#: src/prefs/BlurPage.js:478
-msgid "Saturation behind blur"
-msgstr "Насыщенность элементов под размытием"
+#: src/prefs/BlurPage.js:528
+msgid "Colour saturation seen through the glass"
+msgstr "Насыщенность цветов, видимых сквозь стекло"
 
-#: src/prefs/BlurPage.js:479
+#: src/prefs/BlurPage.js:530
 msgid "Brightness"
 msgstr "Яркость"
 
-#: src/prefs/BlurPage.js:479
-msgid "0.0 dark tone, 1.0 bright tone"
-msgstr "0.0 — темный тон, 1.0 — светлый тон"
+#: src/prefs/BlurPage.js:530
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Левее — темнее стекло, правее — светлее"
 
-#: src/prefs/BlurPage.js:480
-msgid "Tint Opacity"
-msgstr "Непрозрачность тонирования"
+#: src/prefs/BlurPage.js:534
+msgid "Edge Light"
+msgstr "Свет по краю"
 
-#: src/prefs/BlurPage.js:480
-msgid "Color tint blend strength"
-msgstr "Сила смешивания цветового оттенка"
+#: src/prefs/BlurPage.js:534
+msgid "A thin highlight along the rim of the glass"
+msgstr "Тонкий блик по кромке стекла"
 
-#: src/prefs/BlurPage.js:483
-msgid "Optics & Dispersion"
-msgstr "Оптика и дисперсия"
+#: src/prefs/BlurPage.js:536
+msgid "Strength of the rim highlight"
+msgstr "Яркость блика по кромке"
 
-#: src/prefs/BlurPage.js:484
-msgid "Specular light angle and surface outline reflections"
-msgstr "Угол зеркального света и отражения на контуре поверхности"
+#: src/prefs/BlurPage.js:538
+msgid "Light Direction"
+msgstr "Направление света"
 
-#: src/prefs/BlurPage.js:488
-msgid "Border Highlight Glow"
-msgstr "Свечение подсветки рамки"
+#: src/prefs/BlurPage.js:538
+msgid "Where the light falls from"
+msgstr "Откуда падает свет"
 
-#: src/prefs/BlurPage.js:488
-msgid "Edge outline shine reflection"
-msgstr "Блик на контуре границы"
+#: src/prefs/BlurPage.js:573 src/prefs/ModulesPage.js:80
+msgid "Images"
+msgstr "Изображения"
 
-#: src/prefs/BlurPage.js:489
-msgid "Highlight Angle"
-msgstr "Угол подсветки"
+#: src/prefs/BlurPage.js:578
+msgid "Choose a Background Photo"
+msgstr "Выбор фонового фото"
 
-#: src/prefs/BlurPage.js:489
-msgid "Specular light angle in degrees"
-msgstr "Угол зеркального света в градусах"
+#: src/prefs/BlurPage.js:629
+msgid "Choose the Strip Behind the Dock"
+msgstr "Выбор полосы за док-панелью"
 
-#: src/prefs/MusicPillPage.js:28
-msgid "Music Pill"
-msgstr "Музыкальный виджет"
+#: src/prefs/BlurPage.js:633 src/prefs/ModulesPage.js:239
+#: src/prefs/ModulesPage.js:770 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:284
+msgid "Cancel"
+msgstr "Отмена"
 
-#: src/prefs/MusicPillPage.js:34
-msgid "General Settings"
-msgstr "Основные настройки"
+#: src/prefs/BlurPage.js:634
+msgid "Use This"
+msgstr "Использовать"
 
-#: src/prefs/MusicPillPage.js:35
-msgid "Configure live media player widget on the dock"
-msgstr "Настройка виджета активного медиаплеера на панели"
+#: src/prefs/LayoutPage.js:71
+msgid "Primary monitor"
+msgstr "Основной монитор"
 
-#: src/prefs/MusicPillPage.js:43
-msgid "Show Music Pill"
-msgstr "Показывать музыкальный виджет"
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
+msgid "Monitor"
+msgstr "Монитор"
 
-#: src/prefs/MusicPillPage.js:44
-msgid "Display currently playing media and controls"
-msgstr "Отображать текущую композицию и кнопки управления"
+#: src/prefs/LayoutPage.js:79
+msgid "Screen that shows the dock"
+msgstr "Экран, на котором показывается док-панель"
 
-#: src/prefs/MusicPillPage.js:53
-msgid "Pill Placement"
-msgstr "Расположение виджета"
+#: src/prefs/LayoutPage.js:101
+msgid "Set Shortcut"
+msgstr "Назначить комбинацию"
 
-#: src/prefs/MusicPillPage.js:54
-msgid "Position of the pill on dock"
-msgstr "Положение виджета на панели"
+#: src/prefs/LayoutPage.js:119
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Нажмите сочетание клавиш, например Super+Alt+I\n"
+"Esc — отмена, Backspace — очистка"
 
-#: src/prefs/ModulesPage.js:42
+#: src/prefs/LayoutPage.js:154
+msgid "Toggle Shortcut"
+msgstr "Горячая клавиша переключения"
+
+#: src/prefs/LayoutPage.js:155
+msgid "Switch independent mode from the keyboard"
+msgstr "Переключать независимый режим с клавиатуры"
+
+#: src/prefs/LayoutPage.js:162
+msgid "Remove shortcut"
+msgstr "Удалить комбинацию"
+
+#: src/prefs/LayoutPage.js:187
+msgid "Layout"
+msgstr "Макет"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Screen Edge"
+msgstr "Край экрана"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Where the dock lives"
+msgstr "Где располагается док-панель"
+
+#: src/prefs/LayoutPage.js:196
+msgid "Bottom"
+msgstr "Снизу"
+
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
+msgid "Left"
+msgstr "Слева"
+
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
+msgid "Right"
+msgstr "Справа"
+
+#: src/prefs/LayoutPage.js:199
+msgid "Top"
+msgstr "Сверху"
+
+#: src/prefs/LayoutPage.js:202
+msgid "Monitors"
+msgstr "Мониторы"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Every Monitor"
+msgstr "Все мониторы"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Show a dock on each connected screen"
+msgstr "Показывать док-панель на каждом подключённом экране"
+
+#: src/prefs/LayoutPage.js:205
+msgid "Apps per Monitor"
+msgstr "Приложения по мониторам"
+
+#: src/prefs/LayoutPage.js:206
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Каждая док-панель показывает только приложения, открытые на её экране"
+
+#: src/prefs/LayoutPage.js:211
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Плавающая док-панель или полоса вдоль всего края"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Full Width"
+msgstr "На всю ширину"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Stretch the dock from edge to edge"
+msgstr "Растянуть док-панель от края до края"
+
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
+msgid "Icon Alignment"
+msgstr "Выравнивание значков"
+
+#: src/prefs/LayoutPage.js:214
+msgid "Where icons sit along the full-width bar"
+msgstr "Где располагаются значки на полосе во всю ширину"
+
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:146
+#: src/prefs/ModulesPage.js:634 src/prefs/PanelPage.js:450
+#: src/prefs/PanelPage.js:517
+msgid "Start"
+msgstr "В начале"
+
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493 src/prefs/PanelPage.js:518
+msgid "Center"
+msgstr "По центру"
+
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:147
+#: src/prefs/ModulesPage.js:635 src/prefs/PanelPage.js:452
+#: src/prefs/PanelPage.js:519
+msgid "End"
+msgstr "В конце"
+
+#: src/prefs/LayoutPage.js:222
+msgid "Size &amp; Spacing"
+msgstr "Размер и отступы"
+
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:154
+msgid "Icon Size"
+msgstr "Размер значков"
+
+#: src/prefs/LayoutPage.js:225
+msgid "Icon Gap"
+msgstr "Зазор между значками"
+
+#: src/prefs/LayoutPage.js:226
+msgid "Extra room above and below the icons"
+msgstr "Дополнительное место над и под значками"
+
+#: src/prefs/LayoutPage.js:228
+msgid "End Padding"
+msgstr "Отступ по краям"
+
+#: src/prefs/LayoutPage.js:229
+msgid "Room at both ends of the dock"
+msgstr "Место на обоих концах док-панели"
+
+#: src/prefs/LayoutPage.js:230
+msgid "Edge Gap"
+msgstr "Отступ от края"
+
+#: src/prefs/LayoutPage.js:231
+msgid "Distance from the screen edge"
+msgstr "Расстояние до края экрана"
+
+#: src/prefs/LayoutPage.js:235
+msgid "Independent Dock"
+msgstr "Независимая док-панель"
+
+#: src/prefs/LayoutPage.js:236
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr ""
+"Свои закреплённые приложения и меню запуска, отдельно от избранного GNOME"
+
+#: src/prefs/LayoutPage.js:240
+msgid "Show in Overview"
+msgstr "Показывать в обзоре"
+
+#: src/prefs/LayoutPage.js:241
+msgid "Keep the dock on the left side during the overview"
+msgstr "Держать док-панель слева во время обзора"
+
+#: src/prefs/ModulesPage.js:61
+msgid "Your Own Icon"
+msgstr "Свой значок"
+
+#: src/prefs/ModulesPage.js:62
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Квадратное изображение, 256 или 512 пикселей (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:70
+msgid "Back to the default icon"
+msgstr "Вернуть стандартный значок"
+
+#: src/prefs/ModulesPage.js:85
+msgid "Choose a Launcher Icon"
+msgstr "Выбор значка меню запуска"
+
+#: src/prefs/ModulesPage.js:120
 msgid "Modules"
 msgstr "Модули"
 
-#: src/prefs/ModulesPage.js:48
-msgid "Dock Modules"
-msgstr "Модули панели"
+#: src/prefs/ModulesPage.js:137
+msgid "App Launcher"
+msgstr "Меню запуска приложений"
 
-#: src/prefs/ModulesPage.js:49
-msgid "Enable extra shortcuts on your dock"
-msgstr "Включение дополнительных модулей на панели"
+#: src/prefs/ModulesPage.js:137
+msgid "Opens your list of applications"
+msgstr "Открывает список приложений"
 
-#: src/prefs/ModulesPage.js:53
-msgid "Recycle Bin (Trash)"
-msgstr "Корзина"
+#: src/prefs/ModulesPage.js:144 src/prefs/ModulesPage.js:633
+#: src/prefs/PanelPage.js:490 src/prefs/PanelPage.js:515
+msgid "Position"
+msgstr "Положение"
 
-#: src/prefs/ModulesPage.js:53
-msgid "Show a shortcut to the trash folder"
-msgstr "Показывать значок корзины"
+#: src/prefs/ModulesPage.js:145
+msgid "Far Edge"
+msgstr "У самого края"
 
-#: src/prefs/ModulesPage.js:54
-msgid "Show Desktop Button"
-msgstr "Кнопка «Показать рабочий стол»"
+#: src/prefs/ModulesPage.js:156
+msgid "Classic Grid Icon"
+msgstr "Классический значок сетки"
 
-#: src/prefs/ModulesPage.js:54
-msgid "Quickly minimize all windows"
-msgstr "Быстро свернуть все открытые окна"
+#: src/prefs/ModulesPage.js:157
+msgid "Dotted grid instead of the Dhruva logo"
+msgstr "Сетка из точек вместо логотипа Dhruva"
 
-#: src/prefs/ModulesPage.js:55
-msgid "Show Applications Button"
-msgstr "Кнопка меню приложений"
+#: src/prefs/ModulesPage.js:158
+msgid "Grid Icon Colour"
+msgstr "Цвет значка сетки"
 
-#: src/prefs/ModulesPage.js:55
-msgid "App drawer launcher"
-msgstr "Кнопка вызова списка приложений"
+#: src/prefs/ModulesPage.js:164 src/ui/modules/DockModules.js:391
+msgid "Show Desktop"
+msgstr "Показать рабочий стол"
 
-#: src/prefs/ModulesPage.js:56
-msgid "Application Button Position"
-msgstr "Положение кнопки приложений"
+#: src/prefs/ModulesPage.js:164
+msgid "One click hides every window"
+msgstr "Один щелчок скрывает все окна"
 
-#: src/prefs/ModulesPage.js:56
-msgid "Where to place the launcher"
-msgstr "Где расположить кнопку запуска приложений"
+#: src/prefs/ModulesPage.js:170
+msgid "Strip Width"
+msgstr "Ширина полосы"
 
-#: src/prefs/ModulesPage.js:57
-msgid "Left Edge"
-msgstr "Левый край"
+#: src/prefs/ModulesPage.js:170
+msgid "The thin strip at the end of the bar"
+msgstr "Тонкая полоса в конце панели"
 
-#: src/prefs/ModulesPage.js:62
-msgid "App Grid Button Color"
-msgstr "Цвет кнопки меню приложений"
+#: src/prefs/ModulesPage.js:172
+msgid "Strip Colour"
+msgstr "Цвет полосы"
 
-#: src/prefs/ModulesPage.js:64
-msgid "Use Old App Grid Icon"
-msgstr "Классический значок сетки приложений"
+#: src/prefs/ModulesPage.js:173
+msgid "Strip Opacity"
+msgstr "Непрозрачность полосы"
 
-#: src/prefs/ModulesPage.js:64
-msgid "Show default dotted grid icon instead of Dhruva logo"
-msgstr "Отображать стандартный значок с точками вместо логотипа Dhruva"
+#: src/prefs/ModulesPage.js:181
+msgid "Places"
+msgstr "Места"
 
-#: src/prefs/ModulesPage.js:67
-msgid "Custom App Grid Icon"
-msgstr "Свой значок меню приложений"
+#: src/prefs/ModulesPage.js:181
+msgid "Shortcuts that open in your file manager"
+msgstr "Ярлыки, открывающиеся в файловом менеджере"
 
-#: src/prefs/ModulesPage.js:68
-msgid "Size: 256x256 or 512x512 (.png, .svg, .ico)"
-msgstr "Размер: 256x256 или 512x512 (.png, .svg, .ico)"
-
-#: src/prefs/ModulesPage.js:83
-msgid "Select App Custom Grid Icon"
-msgstr "Выберите свой значок меню приложений"
-
-#: src/prefs/ModulesPage.js:86 src/prefs/ModulesPage.js:371
-msgid "Images (.png, .svg, .ico)"
-msgstr "Изображения (.png, .svg, .ico)"
-
-#: src/prefs/ModulesPage.js:133
-msgid "Reset to default icon"
-msgstr "Сбросить на значок по умолчанию"
-
-#: src/prefs/ModulesPage.js:148
-msgid "Custom Icon Scale (%)"
-msgstr "Масштаб своего значка (%)"
-
-#: src/prefs/ModulesPage.js:149
-msgid "Adjust size multiplier (Default: 125)"
-msgstr "Множитель размера (по умолчанию: 125)"
-
-#: src/prefs/ModulesPage.js:182
-msgid "Standard Folders"
-msgstr "Стандартные папки"
-
-#: src/prefs/ModulesPage.js:183
-msgid "Add quick access folders to the dock"
-msgstr "Добавить папки быстрого доступа на панель"
-
-#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:234
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
 #: src/ui/modules/SystemFoldersModule.js:33
 msgid "Home"
 msgstr "Домашняя папка"
 
-#: src/prefs/ModulesPage.js:187
-msgid "Shortcut to Home directory"
-msgstr "Ярлык к домашней папке"
-
-#: src/prefs/ModulesPage.js:188 src/prefs/ModulesPage.js:235
-#: src/ui/modules/SystemFoldersModule.js:45
+#: src/prefs/ModulesPage.js:183 src/prefs/ModulesPage.js:205
+#: src/ui/modules/SystemFoldersModule.js:52
 msgid "Downloads"
 msgstr "Загрузки"
 
-#: src/prefs/ModulesPage.js:188
-msgid "Shortcut to Downloads"
-msgstr "Ярлык к папке загрузок"
-
-#: src/prefs/ModulesPage.js:189 src/prefs/ModulesPage.js:236
-#: src/ui/modules/SystemFoldersModule.js:46
+#: src/prefs/ModulesPage.js:184 src/prefs/ModulesPage.js:206
+#: src/ui/modules/SystemFoldersModule.js:53
 msgid "Documents"
 msgstr "Документы"
 
-#: src/prefs/ModulesPage.js:189
-msgid "Shortcut to Documents"
-msgstr "Ярлык к папке документов"
-
-#: src/prefs/ModulesPage.js:190 src/prefs/ModulesPage.js:237
-#: src/ui/modules/SystemFoldersModule.js:47
+#: src/prefs/ModulesPage.js:185 src/prefs/ModulesPage.js:207
+#: src/ui/modules/SystemFoldersModule.js:54
 msgid "Pictures"
 msgstr "Изображения"
 
-#: src/prefs/ModulesPage.js:190
-msgid "Shortcut to Pictures"
-msgstr "Ярлык к папке изображений"
-
-#: src/prefs/ModulesPage.js:191 src/prefs/ModulesPage.js:238
-#: src/ui/modules/SystemFoldersModule.js:48
+#: src/prefs/ModulesPage.js:186 src/prefs/ModulesPage.js:208
+#: src/ui/modules/SystemFoldersModule.js:55
 msgid "Videos"
 msgstr "Видео"
 
-#: src/prefs/ModulesPage.js:191
-msgid "Shortcut to Videos"
-msgstr "Ярлык к папке видео"
-
-#: src/prefs/ModulesPage.js:192 src/prefs/ModulesPage.js:239
-#: src/ui/modules/SystemFoldersModule.js:49
+#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:209
+#: src/ui/modules/SystemFoldersModule.js:56
 msgid "Music"
 msgstr "Музыка"
 
-#: src/prefs/ModulesPage.js:192
-msgid "Shortcut to Music"
-msgstr "Ярлык к папке музыки"
-
-#: src/prefs/ModulesPage.js:195
-msgid "Show USB & Mounted Drives"
-msgstr "Показывать USB и подключенные диски"
-
-#: src/prefs/ModulesPage.js:196
-msgid "Automatically show connected drives and partitions on the dock"
-msgstr "Автоматически отображать подключенные диски и разделы на панели"
-
-#: src/prefs/ModulesPage.js:216
-msgid "Custom Quick Folders"
-msgstr "Пользовательские папки быстрого доступа"
-
-#: src/prefs/ModulesPage.js:217
-msgid "Add your own directory shortcuts to the dock"
-msgstr "Добавить собственные ярлыки каталогов на панель"
-
-#: src/prefs/ModulesPage.js:233
-msgid "System Folder (Default)"
-msgstr "Системная папка (по умолчанию)"
-
-#: src/prefs/ModulesPage.js:240
-msgid "Public Share"
-msgstr "Общедоступные"
-
-#: src/prefs/ModulesPage.js:241
-msgid "Templates"
-msgstr "Шаблоны"
-
-#: src/prefs/ModulesPage.js:242
-msgid "Desktop"
-msgstr "Рабочий стол"
-
-#: src/prefs/ModulesPage.js:243
-msgid "Projects / Code"
-msgstr "Проекты / Исходный код"
-
-#: src/prefs/ModulesPage.js:244
-msgid "Cloud / Remote"
-msgstr "Облако / Удаленный доступ"
-
-#: src/prefs/ModulesPage.js:254
-msgid "Edit Quick Folder"
-msgstr "Изменить папку"
-
-#: src/prefs/ModulesPage.js:254 src/prefs/ModulesPage.js:628
-msgid "Add Quick Folder"
-msgstr "Добавить папку"
-
-#: src/prefs/ModulesPage.js:255
-msgid "Update"
-msgstr "Обновить"
-
-#: src/prefs/ModulesPage.js:255
-msgid "Add"
-msgstr "Добавить"
-
-#: src/prefs/ModulesPage.js:280
-msgid "Folder Name (e.g. Workspace)"
-msgstr "Имя папки (например, Рабочая)"
-
-#: src/prefs/ModulesPage.js:287
-msgid "Folder Path"
-msgstr "Путь к папке"
-
-#: src/prefs/ModulesPage.js:297
-msgid "Browse folder..."
-msgstr "Выбрать каталог..."
-
-#: src/prefs/ModulesPage.js:302
-msgid "Select Folder"
-msgstr "Выберите папку"
-
-#: src/prefs/ModulesPage.js:325
-msgid "Preset System Icon"
-msgstr "Системный значок"
-
-#: src/prefs/ModulesPage.js:326
-msgid "Custom Image File"
-msgstr "Файл изображения"
-
-#: src/prefs/ModulesPage.js:327
-msgid "Custom Emoji"
-msgstr "Свой эмодзи"
-
-#: src/prefs/ModulesPage.js:331
-msgid "Icon Type"
-msgstr "Тип значка"
-
-#: src/prefs/ModulesPage.js:337
-msgid "Select Preset Icon"
-msgstr "Выберите системный значок"
-
-#: src/prefs/ModulesPage.js:342
-msgid "Select Image File"
-msgstr "Выберите файл изображения"
-
-#: src/prefs/ModulesPage.js:343
-msgid "PNG, SVG, ICO format"
-msgstr "Формат PNG, SVG, ICO"
-
-#: src/prefs/ModulesPage.js:368
-msgid "Select Custom Folder Icon Image"
-msgstr "Выберите изображение значка папки"
-
-#: src/prefs/ModulesPage.js:416
-msgid "Enter Emoji (Only 1 emoji allowed)"
-msgstr "Введите эмодзи (разрешен только 1 символ)"
-
-#: src/prefs/ModulesPage.js:420
-msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
-msgstr "Разрешен только 1 эмодзи. Использование нескольких не поддерживается."
-
-#: src/prefs/ModulesPage.js:507 src/ui/modules/SystemFoldersModule.js:75
-msgid "Custom Folder"
-msgstr "Пользовательская папка"
-
-#: src/prefs/ModulesPage.js:598
-msgid "Edit folder"
-msgstr "Изменить папку"
-
-#: src/prefs/ModulesPage.js:609
-msgid "Remove folder"
-msgstr "Удалить папку"
-
-#: src/prefs/ModulesPage.js:644
-msgid "Clock & Date"
-msgstr "Часы и дата"
-
-#: src/prefs/ModulesPage.js:645
-msgid "Display time on horizontal docks"
-msgstr "Отображение времени на горизонтальной панели"
-
-#: src/prefs/ModulesPage.js:649
-msgid "Show Clock"
-msgstr "Показывать часы"
-
-#: src/prefs/ModulesPage.js:649
-msgid "Hidden automatically on left/right docks"
-msgstr "Автоматически скрываются на боковых панелях"
-
-#: src/prefs/ModulesPage.js:651
-msgid "Use 24-Hour Clock"
-msgstr "24-часовой формат времени"
-
-#: src/prefs/ModulesPage.js:651
-msgid "Display time in 24-hour format"
-msgstr "Отображать время в 24-часовом формате"
-
-#: src/prefs/ModulesPage.js:653
-msgid "Clock Text Size"
-msgstr "Размер шрифта часов"
-
-#: src/prefs/ModulesPage.js:653
-msgid "Adjust font size"
-msgstr "Настроить размер шрифта"
-
-#: src/prefs/ModulesPage.js:682
-msgid "Right Edge"
-msgstr "Правый край"
-
-#: src/prefs/ModulesPage.js:685
-msgid "Clock Position"
-msgstr "Положение часов"
-
-#: src/prefs/ModulesPage.js:685
-msgid "Separate from App Grid"
-msgstr "Отдельно от меню приложений"
-
-#: src/prefs/ModulesPage.js:697
-msgid "Danger Zone"
-msgstr "Опасная зона"
-
-#: src/prefs/ModulesPage.js:698
-msgid "Master controls for your settings"
-msgstr "Основные действия с параметрами"
-
-#: src/prefs/ModulesPage.js:703
-msgid "Backup & Restore"
-msgstr "Резервное копирование и восстановление"
-
-#: src/prefs/ModulesPage.js:704
-msgid ""
-"Import or export your dock layout, themes, custom folders, and pinned apps"
-msgstr "Импорт или экспорт раскладки панели, тем, папок и закрепленных приложений"
-
-#: src/prefs/ModulesPage.js:709
-msgid "Export Configuration"
-msgstr "Экспорт настроек"
-
-#: src/prefs/ModulesPage.js:710
-msgid "Save your current settings and apps to a file"
-msgstr "Сохранить текущие параметры и приложения в файл"
-
-#: src/prefs/ModulesPage.js:715
-msgid "Export"
-msgstr "Экспортировать"
-
-#: src/prefs/ModulesPage.js:723
-msgid "Export Dock Configuration"
-msgstr "Экспортировать настройки панели"
-
-#: src/prefs/ModulesPage.js:769
-msgid "Import Configuration"
-msgstr "Импорт настроек"
-
-#: src/prefs/ModulesPage.js:770
-msgid "Load a previously saved configuration file"
-msgstr "Загрузить ранее сохраненный файл конфигурации"
-
-#: src/prefs/ModulesPage.js:775
-msgid "Import"
-msgstr "Импортировать"
-
-#: src/prefs/ModulesPage.js:782
-msgid "Import Dock Configuration"
-msgstr "Импортировать настройки панели"
-
-#: src/prefs/ModulesPage.js:784
-msgid "JSON Files"
-msgstr "Файлы JSON"
-
-#: src/prefs/ModulesPage.js:845
-msgid "Reset All Settings"
-msgstr "Сбросить все настройки"
-
-#: src/prefs/ModulesPage.js:846
-msgid "Restore all Dhruva Dock settings to their default values"
-msgstr "Вернуть все параметры Dhruva Dock к значениям по умолчанию"
-
-#: src/prefs/ModulesPage.js:851
-msgid "Reset Defaults"
-msgstr "Сбросить по умолчанию"
-
-#: src/prefs/ModulesPage.js:862 src/prefs/ModulesPage.js:869
-msgid "Reset All Settings?"
-msgstr "Сбросить все настройки?"
-
-#: src/prefs/ModulesPage.js:863 src/prefs/ModulesPage.js:870
-msgid ""
-"Are you sure you want to reset all settings to default? This action cannot "
-"be undone."
-msgstr ""
-"Вы уверены, что хотите вернуть все параметры к значениям по умолчанию? Это "
-"действие нельзя отменить."
-
-#: src/prefs/ModulesPage.js:875
-msgid "Reset Settings"
-msgstr "Сбросить настройки"
-
-#: src/prefs/AppearancePage.js:29
-msgid "Appearance"
-msgstr "Внешний вид"
-
-#: src/prefs/AppearancePage.js:35
-msgid "Panel Style"
-msgstr "Стиль панели"
-
-#: src/prefs/AppearancePage.js:36
-msgid "Background colors and borders"
-msgstr "Цвета фона и границы"
-
-#: src/prefs/AppearancePage.js:41 src/prefs/AppearancePage.js:263
-msgid "Custom Color"
-msgstr "Свой цвет"
-
-#: src/prefs/AppearancePage.js:42
-msgid "Wallpaper Color"
-msgstr "Цвет обоев"
-
-#: src/prefs/AppearancePage.js:43
-msgid "Carbon"
-msgstr "Углерод"
-
-#: src/prefs/AppearancePage.js:44
-msgid "Nord"
-msgstr "Норд"
-
-#: src/prefs/AppearancePage.js:45
-msgid "Catppuccin Mocha"
-msgstr "Каппучино Мокко"
-
-#: src/prefs/AppearancePage.js:46
-msgid "Gruvbox Dark"
-msgstr "Грувбокс Темный"
-
-#: src/prefs/AppearancePage.js:47
-msgid "Ash Glass"
-msgstr "Пепельное стекло"
-
-#: src/prefs/AppearancePage.js:48
-msgid "Dracula"
-msgstr "Дракула"
-
-#: src/prefs/AppearancePage.js:49
-msgid "Tokyo Night"
-msgstr "Токио Ночь"
-
-#: src/prefs/AppearancePage.js:50
-msgid "Aurora"
-msgstr "Аврора"
-
-#: src/prefs/AppearancePage.js:51
-msgid "Sunset"
-msgstr "Закат"
-
-#: src/prefs/AppearancePage.js:52
-msgid "Slate Ocean"
-msgstr "Морской сланец"
-
-#: src/prefs/AppearancePage.js:55
-msgid "Dock Theme"
-msgstr "Тема панели"
-
-#: src/prefs/AppearancePage.js:55
-msgid "Choose a preset theme or use custom colors"
-msgstr "Выберите готовую тему или используйте свои цвета"
-
-#: src/prefs/AppearancePage.js:58
-msgid "Chameleon Active"
-msgstr "Режим «Хамелеон» активен"
-
-#: src/prefs/AppearancePage.js:59
-msgid "Dock color & indicator auto-update from your wallpaper"
-msgstr "Цвет панели и индикаторов обновляется автоматически под обои"
-
-#: src/prefs/AppearancePage.js:65
-msgid "Primary Color"
-msgstr "Основной цвет"
-
-#: src/prefs/AppearancePage.js:66
-msgid "Use Gradient"
-msgstr "Использовать градиент"
-
-#: src/prefs/AppearancePage.js:66
-msgid "Blend with a second color"
-msgstr "Плавное смешивание со вторым цветом"
-
-#: src/prefs/AppearancePage.js:67
-msgid "Secondary Color"
-msgstr "Дополнительный цвет"
-
-#: src/prefs/AppearancePage.js:68
-msgid "Gradient Direction"
-msgstr "Направление градиента"
-
-#: src/prefs/AppearancePage.js:68
-msgid "Flow of the gradient"
-msgstr "Направление перетекания цветов"
-
-#: src/prefs/AppearancePage.js:69
-msgid "Vertical"
-msgstr "Вертикальное"
-
-#: src/prefs/AppearancePage.js:70
-msgid "Horizontal"
-msgstr "Горизонтальное"
-
-#: src/prefs/AppearancePage.js:73
-msgid "Background Opacity"
-msgstr "Непрозрачность фона"
-
-#: src/prefs/AppearancePage.js:73 src/prefs/AppearancePage.js:124
-#: src/prefs/AppearancePage.js:147 src/prefs/AppearancePage.js:191
-#: src/prefs/AppearancePage.js:221
-msgid "0 = Invisible, 100 = Solid"
-msgstr "0 — полностью прозрачный, 100 — сплошной"
-
-#: src/prefs/AppearancePage.js:79
-msgid "Hover Box Opacity"
-msgstr "Непрозрачность панели наведения"
-
-#: src/prefs/AppearancePage.js:79
-msgid "App preview box background opacity (0-100)"
-msgstr "Непрозрачность фона всплывающего окна предпросмотра (0-100)"
-
-#: src/prefs/AppearancePage.js:92
-msgid "Border Radius"
-msgstr "Радиус скругления рамки"
-
-#: src/prefs/AppearancePage.js:92
-msgid "Corner roundness"
-msgstr "Степень скругления углов"
-
-#: src/prefs/AppearancePage.js:99
-msgid "Border Outline (Stroke)"
-msgstr "Внешняя рамка (обводка)"
-
-#: src/prefs/AppearancePage.js:100
-msgid "Draw an outer line around the dock"
-msgstr "Рисовать контурную линию вокруг панели"
-
-#: src/prefs/AppearancePage.js:108
-msgid "Show Desktop Button Style"
-msgstr "Стиль кнопки «Показать рабочий стол»"
-
-#: src/prefs/AppearancePage.js:109
-msgid "Customize the right-edge desktop button"
-msgstr "Настройка кнопки рабочего стола на правом краю"
-
-#: src/prefs/AppearancePage.js:118 src/prefs/AppearancePage.js:180
-#: src/prefs/AppearancePage.js:210
-msgid "Thickness"
-msgstr "Толщина"
-
-#: src/prefs/AppearancePage.js:118 src/prefs/AppearancePage.js:180
-#: src/prefs/AppearancePage.js:210
-msgid "Width in pixels"
-msgstr "Ширина в пикселях"
-
-#: src/prefs/AppearancePage.js:124 src/prefs/AppearancePage.js:191
-#: src/prefs/AppearancePage.js:221
-msgid "Opacity"
-msgstr "Непрозрачность"
-
-#: src/prefs/AppearancePage.js:130 src/prefs/AppearancePage.js:190
-#: src/prefs/AppearancePage.js:220
-msgid "Color"
-msgstr "Цвет"
-
-#: src/prefs/AppearancePage.js:139
-msgid "Stroke Width"
-msgstr "Толщина обводки"
-
-#: src/prefs/AppearancePage.js:139
-msgid "Thickness in pixels (0 to disable)"
-msgstr "Толщина в пикселях (0 для отключения)"
-
-#: src/prefs/AppearancePage.js:145
-msgid "Stroke Color"
-msgstr "Цвет обводки"
-
-#: src/prefs/AppearancePage.js:147
-msgid "Stroke Opacity"
-msgstr "Непрозрачность обводки"
-
-#: src/prefs/AppearancePage.js:162
-msgid "Separators"
-msgstr "Разделители"
-
-#: src/prefs/AppearancePage.js:163
-msgid "Divider lines between dock items"
-msgstr "Линии разделения между элементами панели"
-
-#: src/prefs/AppearancePage.js:168
-msgid "Module Separator"
-msgstr "Разделитель модулей"
-
-#: src/prefs/AppearancePage.js:169
-msgid "Divides clock, grid, and system icons"
-msgstr "Отделяет часы, меню программ и системные значки"
-
-#: src/prefs/AppearancePage.js:178
-msgid "Enable Module Separator"
-msgstr "Включить разделитель модулей"
-
-#: src/prefs/AppearancePage.js:178
-msgid "Show a divider for system modules"
-msgstr "Отображать разделитель для системных модулей"
-
-#: src/prefs/AppearancePage.js:185 src/prefs/AppearancePage.js:215
-msgid "Height / Length"
-msgstr "Высота / длина"
-
-#: src/prefs/AppearancePage.js:185 src/prefs/AppearancePage.js:215
-msgid "Percentage of dock size (10-100)"
-msgstr "Процент от размера панели (10-100)"
-
-#: src/prefs/AppearancePage.js:198
-msgid "App Separator"
-msgstr "Разделитель приложений"
-
-#: src/prefs/AppearancePage.js:199
-msgid "Divides pinned apps from running apps"
-msgstr "Отделяет закрепленные приложения от запущенных"
-
-#: src/prefs/AppearancePage.js:208
-msgid "Enable App Separator"
-msgstr "Включить разделитель приложений"
-
-#: src/prefs/AppearancePage.js:208
-msgid "Show a divider between pinned and unpinned apps"
-msgstr "Отображать разделитель между закрепленными и незакрепленными программами"
-
-#: src/prefs/AppearancePage.js:228
-msgid "App Notifications"
-msgstr "Уведомления приложений"
-
-#: src/prefs/AppearancePage.js:229
-msgid "Unread message counters"
-msgstr "Счетчики непрочитанных сообщений"
-
-#: src/prefs/AppearancePage.js:232
-msgid "Show Notification Badges"
-msgstr "Значки уведомлений"
-
-#: src/prefs/AppearancePage.js:232
-msgid "Display unread message counts on app icons"
-msgstr "Отображать число непрочитанных сообщений на значках"
-
-#: src/prefs/AppearancePage.js:235
-msgid "Indicators"
-msgstr "Индикаторы"
-
-#: src/prefs/AppearancePage.js:236
-msgid "Styles for currently active applications"
-msgstr "Стили для активных в данный момент приложений"
-
-#: src/prefs/AppearancePage.js:241
-msgid "Running Indicators"
-msgstr "Индикаторы запущенных приложений"
-
-#: src/prefs/AppearancePage.js:242
-msgid "Settings for the active app dots/lines"
-msgstr "Настройки точек и линий активных приложений"
-
-#: src/prefs/AppearancePage.js:251
-msgid "Show Indicators"
-msgstr "Показывать индикаторы"
-
-#: src/prefs/AppearancePage.js:251
-msgid "Display active marks under icons"
-msgstr "Отображать отметки активности под значками"
-
-#: src/prefs/AppearancePage.js:253
-msgid "Indicator Style"
-msgstr "Стиль индикатора"
-
-#: src/prefs/AppearancePage.js:253
-msgid "Shape of the indicator"
-msgstr "Форма индикатора"
-
-#: src/prefs/AppearancePage.js:254
-msgid "Dot"
-msgstr "Точка"
-
-#: src/prefs/AppearancePage.js:255
-msgid "Dash"
-msgstr "Тире"
-
-#: src/prefs/AppearancePage.js:256
-msgid "Line"
-msgstr "Линия"
-
-#: src/prefs/AppearancePage.js:257
-msgid "Square"
-msgstr "Квадрат"
-
-#: src/prefs/AppearancePage.js:261
-msgid "Color Mode"
-msgstr "Цветовой режим"
-
-#: src/prefs/AppearancePage.js:261
-msgid "Match indicator color with icon or use custom"
-msgstr "Сопоставлять цвет индикатора со значком или выбрать свой"
-
-#: src/prefs/AppearancePage.js:262
-msgid "Match Icon Color"
-msgstr "Под цвет значка"
-
-#: src/prefs/AppearancePage.js:266
-msgid "Indicator Color"
-msgstr "Цвет индикатора"
-
-#: src/prefs/AppearancePage.js:268
-msgid "Indicator Size"
-msgstr "Размер индикатора"
-
-#: src/prefs/AppearancePage.js:268
-msgid "Limit: 2px to 12px"
-msgstr "Ограничение: от 2px до 12px"
-
-#: src/prefs/AppearancePage.js:273
-msgid "Indicator Spacing"
-msgstr "Интервал индикатора"
-
-#: src/prefs/AppearancePage.js:273
-msgid "Gap between icon and indicator"
-msgstr "Расстояние между значком и индикатором"
-
-#: src/prefs/AppearancePage.js:278
-msgid "Indicator Glow"
-msgstr "Свечение индикатора"
-
-#: src/prefs/AppearancePage.js:278
-msgid "Add a shining shadow effect"
-msgstr "Добавить эффект светящейся тени"
-
-#: src/prefs/ResetButtons.js:43
-msgid "Reset to default"
-msgstr "Сбросить по умолчанию"
-
-#: src/prefs/ResetButtons.js:80
-msgid "Reset all in this group"
-msgstr "Сбросить всю группу"
-
-#: src/prefs/BehaviorPage.js:29
-msgid "Behavior"
-msgstr "Поведение"
-
-#: src/prefs/BehaviorPage.js:35
-msgid "Visibility Rules"
-msgstr "Правила видимости"
-
-#: src/prefs/BehaviorPage.js:36
-msgid "Configure dock auto-hide behavior and timings"
-msgstr "Настройка автоматического скрытия и задержек панели"
-
-#: src/prefs/BehaviorPage.js:40
-msgid "Hide Mode"
-msgstr "Режим скрытия"
-
-#: src/prefs/BehaviorPage.js:40
-msgid "Choose when the dock should hide"
-msgstr "Выберите условия, при которых панель скрывается"
-
-#: src/prefs/BehaviorPage.js:41
-msgid "Intelligent (Dodge Active)"
-msgstr "Интеллектуальный (избегать активного окна)"
-
-#: src/prefs/BehaviorPage.js:42
-msgid "Dodge All Windows"
-msgstr "Избегать всех окон"
-
-#: src/prefs/BehaviorPage.js:43
-msgid "Dodge Maximized"
-msgstr "Избегать развернутых окон"
-
-#: src/prefs/BehaviorPage.js:44
-msgid "Always Hide"
-msgstr "Всегда скрывать"
-
-#: src/prefs/BehaviorPage.js:45
-msgid "Never Hide"
-msgstr "Никогда не скрывать"
-
-#: src/prefs/BehaviorPage.js:48
-msgid "Hide Delay"
-msgstr "Задержка скрытия"
-
-#: src/prefs/BehaviorPage.js:48
-msgid "Milliseconds before hiding"
-msgstr "Миллисекунды перед скрытием"
-
-#: src/prefs/BehaviorPage.js:54
-msgid "Unhide Delay"
-msgstr "Задержка появления"
-
-#: src/prefs/BehaviorPage.js:54
-msgid "Milliseconds before showing"
-msgstr "Миллисекунды перед отображением"
-
-#: src/prefs/BehaviorPage.js:60
-msgid "Edge Pressure Delay"
-msgstr "Задержка нажатия на край"
-
-#: src/prefs/BehaviorPage.js:60
-msgid "Hold mouse at screen edge to reveal (ms)"
-msgstr "Удерживать курсор у края экрана для отображения (мс)"
-
-#: src/prefs/BehaviorPage.js:78
-msgid "Animations & Effects"
-msgstr "Анимации и эффекты"
-
-#: src/prefs/BehaviorPage.js:82
-msgid "Icon Click Effect"
-msgstr "Эффект нажатия значка"
-
-#: src/prefs/BehaviorPage.js:82
-msgid "Animation when an app is clicked"
-msgstr "Анимация при клике по значку приложения"
-
-#: src/prefs/BehaviorPage.js:84
-msgid "Bounce"
-msgstr "Подпрыгивание"
-
-#: src/prefs/BehaviorPage.js:85
-msgid "Jump"
-msgstr "Прыжок"
-
-#: src/prefs/BehaviorPage.js:86
-msgid "Heartbeat"
-msgstr "Пульс"
-
-#: src/prefs/BehaviorPage.js:87
-msgid "Spin"
-msgstr "Вращение"
-
-#: src/prefs/BehaviorPage.js:88
-msgid "Flip"
-msgstr "Переворот"
-
-#: src/prefs/BehaviorPage.js:89
-msgid "Squeeze"
-msgstr "Сжатие"
-
-#: src/prefs/BehaviorPage.js:90
-msgid "Glow"
-msgstr "Вспышка"
-
-#: src/prefs/BehaviorPage.js:91
-msgid "Shake"
-msgstr "Тряска"
-
-#: src/prefs/BehaviorPage.js:92 src/prefs/BehaviorPage.js:151
-msgid "Jelly"
-msgstr "Желе"
-
-#: src/prefs/BehaviorPage.js:93
-msgid "Tada"
-msgstr "Та-да"
-
-#: src/prefs/BehaviorPage.js:94
-msgid "Swing"
-msgstr "Раскачивание"
-
-#: src/prefs/BehaviorPage.js:95
-msgid "Dim"
-msgstr "Затемнение"
-
-#: src/prefs/BehaviorPage.js:96
-msgid "Move Up"
-msgstr "Сдвиг вверх"
-
-#: src/prefs/BehaviorPage.js:97
-msgid "Move Down"
-msgstr "Сдвиг вниз"
-
-#: src/prefs/BehaviorPage.js:98
-msgid "Move Left"
-msgstr "Сдвиг влево"
-
-#: src/prefs/BehaviorPage.js:99
-msgid "Move Right"
-msgstr "Сдвиг вправо"
-
-#: src/prefs/BehaviorPage.js:100
-msgid "Enlarge"
-msgstr "Увеличение"
-
-#: src/prefs/BehaviorPage.js:101
-msgid "Shrink"
-msgstr "Уменьшение"
-
-#: src/prefs/BehaviorPage.js:102
-msgid "Roll (Wheel)"
-msgstr "Колесо"
-
-#: src/prefs/BehaviorPage.js:103
-msgid "Squish (Drop)"
-msgstr "Капля"
-
-#: src/prefs/BehaviorPage.js:104
-msgid "Zoom Fade (Ghost)"
-msgstr "Призрак"
-
-#: src/prefs/BehaviorPage.js:105
-msgid "3D Spin (Coin)"
-msgstr "3D-монета"
-
-#: src/prefs/BehaviorPage.js:108
-msgid "Window Minimize Effect"
-msgstr "Эффект сворачивания окон"
-
-#: src/prefs/BehaviorPage.js:108
-msgid "Animation when minimizing or restoring"
-msgstr "Анимация при сворачивании или разворачивании"
-
-#: src/prefs/BehaviorPage.js:109
-msgid "Magic Lamp"
-msgstr "Волшебная лампа"
-
-#: src/prefs/BehaviorPage.js:110
-msgid "Snake"
-msgstr "Змейка"
-
-#: src/prefs/BehaviorPage.js:111
-msgid "Vortex (Black Hole)"
-msgstr "Черная дыра"
-
-#: src/prefs/BehaviorPage.js:112
-msgid "Origami (3D Fold)"
-msgstr "Оригами (3D-складывание)"
-
-#: src/prefs/BehaviorPage.js:113
-msgid "Jelly (Squash & Stretch)"
-msgstr "Желе (Сжатие и растяжение)"
-
-#: src/prefs/BehaviorPage.js:121
-msgid "Dock Animation Duration"
-msgstr "Длительность анимации панели"
-
-#: src/prefs/BehaviorPage.js:122
-msgid "Slide in and slide out duration (ms)"
-msgstr "Длительность появления и скрытия панели (мс)"
-
-#: src/prefs/BehaviorPage.js:132
-msgid "Window Animation Duration"
-msgstr "Длительность анимации окон"
-
-#: src/prefs/BehaviorPage.js:133
-msgid "Window minimize effect speed (ms)"
-msgstr "Скорость эффекта сворачивания окон (мс)"
-
-#: src/prefs/BehaviorPage.js:140
-msgid "Hover Zoom Physics & Motion"
-msgstr "Физика приближения и движения"
-
-#: src/prefs/BehaviorPage.js:144
-msgid "Hover Zoom"
-msgstr "Увеличение при наведении"
-
-#: src/prefs/BehaviorPage.js:144
-msgid "Magnification effect on hover"
-msgstr "Эффект увеличения при наведении курсора"
-
-#: src/prefs/BehaviorPage.js:146
-msgid "Zoom Motion Style"
-msgstr "Стиль движения приближения"
-
-#: src/prefs/BehaviorPage.js:146
-msgid "Physics profile for magnification curve"
-msgstr "Физический профиль для кривой масштабирования"
-
-#: src/prefs/BehaviorPage.js:147
-msgid "Fluid"
-msgstr "Плавный"
-
-#: src/prefs/BehaviorPage.js:148
-msgid "Domino"
-msgstr "Домино"
-
-#: src/prefs/BehaviorPage.js:149
-msgid "Cylinder"
-msgstr "Цилиндр"
-
-#: src/prefs/BehaviorPage.js:150
-msgid "Magnetic"
-msgstr "Магнитный"
-
-#: src/prefs/BehaviorPage.js:152
-msgid "Coverflow"
-msgstr "Coverflow"
-
-#: src/prefs/BehaviorPage.js:155
-msgid "Zoom Factor"
-msgstr "Коэффициент увеличения"
-
-#: src/prefs/BehaviorPage.js:155
-msgid "Maximum size multiplier"
-msgstr "Максимальный множитель размера"
-
-#: src/prefs/BehaviorPage.js:161
-msgid "Animation Smoothness"
-msgstr "Плавность анимации"
-
-#: src/prefs/BehaviorPage.js:161
-msgid "Tracking fluidity"
-msgstr "Плавность отслеживания курсора"
-
-#: src/prefs/BehaviorPage.js:167
-msgid "Influence Spread Radius"
-msgstr "Радиус влияния"
-
-#: src/prefs/BehaviorPage.js:167
-msgid "How far neighbor icons react"
-msgstr "Насколько далеко реагируют соседние значки"
-
-#: src/prefs/BehaviorPage.js:173
-msgid "Icon Elevation (Rise)"
-msgstr "Подъем значков (высота)"
-
-#: src/prefs/BehaviorPage.js:173
-msgid "Distance icons lift towards cursor"
-msgstr "Высота подъема значков по направлению к курсору"
-
-#: src/prefs/BehaviorPage.js:179
-msgid "Dynamic Slot Push"
-msgstr "Динамическое расталкивание"
-
-#: src/prefs/BehaviorPage.js:179
-msgid "Expand adjacent icon slots smoothly"
-msgstr "Плавно расширять слоты соседних значков"
-
-#: src/prefs/BehaviorPage.js:181
-msgid "Slot Spread Strength"
-msgstr "Сила расталкивания слотов"
-
-#: src/prefs/BehaviorPage.js:181
-msgid "Push strength between adjacent icons"
-msgstr "Сила расталкивания между соседними значками"
-
-#: src/prefs/BehaviorPage.js:188
-msgid "Effect Fine Tuning"
-msgstr "Тонкая настройка эффектов"
-
-#: src/prefs/BehaviorPage.js:192
-msgid "Domino Tilt Angle"
-msgstr "Угол наклона домино"
-
-#: src/prefs/BehaviorPage.js:192
-msgid "Cascade tilt angle in degrees"
-msgstr "Угол каскадного наклона в градусах"
-
-#: src/prefs/BehaviorPage.js:198
-msgid "Cylinder Angle"
-msgstr "Угол цилиндра"
-
-#: src/prefs/BehaviorPage.js:198
-msgid "3D rotation arc angle"
-msgstr "Угол дуги трехмерного вращения"
-
-#: src/prefs/BehaviorPage.js:204
-msgid "Magnetic Snap Distance"
-msgstr "Дистанция магнитного притяжения"
-
-#: src/prefs/BehaviorPage.js:204
-msgid "Cursor attraction force in pixels"
-msgstr "Сила притяжения к курсору в пикселях"
-
-#: src/prefs/BehaviorPage.js:210
-msgid "Jelly Stretch Intensity"
-msgstr "Интенсивность растяжения желе"
-
-#: src/prefs/BehaviorPage.js:210
-msgid "How much icons pull/elongate along cursor path"
-msgstr "Степень удлинения значков вдоль траектории курсора"
-
-#: src/prefs/BehaviorPage.js:216
-msgid "Jelly Shrink Intensity"
-msgstr "Интенсивность сжатия желе"
-
-#: src/prefs/BehaviorPage.js:216
-msgid "How much opposite side compresses/squashes"
-msgstr "Степень сжатия противоположной стороны"
-
-#: src/prefs/BehaviorPage.js:222
-msgid "Coverflow Angle"
-msgstr "Угол Coverflow"
-
-#: src/prefs/BehaviorPage.js:222
-msgid "Perspective card angle in degrees"
-msgstr "Угол наклона карточек перспективы в градусах"
-
-#: src/prefs/BehaviorPage.js:261
-msgid "Interaction & Previews"
-msgstr "Взаимодействие и предпросмотр"
-
-#: src/prefs/BehaviorPage.js:265
-msgid "Show App Previews"
-msgstr "Показывать предпросмотр окон"
-
-#: src/prefs/BehaviorPage.js:265
-msgid "Display interactive window thumbnails on hover"
-msgstr "Отображать интерактивные миниатюры окон при наведении"
-
-#: src/prefs/BehaviorPage.js:267
-msgid "Thumbnail Width"
-msgstr "Ширина миниатюры"
-
-#: src/prefs/BehaviorPage.js:267
-msgid "Max width of window thumbnails"
-msgstr "Максимальная ширина миниатюр окон"
-
-#: src/prefs/BehaviorPage.js:273
-msgid "Live Preview Scale (%)"
-msgstr "Масштаб интерактивного предпросмотра (%)"
-
-#: src/prefs/BehaviorPage.js:273
-msgid "Screen percentage for the big center preview"
-msgstr "Процент площади экрана для крупного центрального предпросмотра"
-
-#: src/prefs/BehaviorPage.js:283
-msgid "Window Aero Peek"
-msgstr "Aero Peek для окон"
-
-#: src/prefs/BehaviorPage.js:284
-msgid "Make other windows transparent when hovering thumbnails"
-msgstr "Делать остальные окна прозрачными при наведении на миниатюру"
-
-#: src/prefs/BehaviorPage.js:293
-msgid "Peek Animation Speed"
-msgstr "Скорость анимации Peek"
-
-#: src/prefs/BehaviorPage.js:294
-msgid "Higher = slower animation (ms)"
-msgstr "Больше = медленнее анимация (мс)"
-
-#: src/prefs/BehaviorPage.js:320
-msgid "Multitasking & Utilities"
-msgstr "Многозадачность и утилиты"
-
-#: src/prefs/BehaviorPage.js:324
-msgid "New Window Action"
-msgstr "Действие для нового окна"
-
-#: src/prefs/BehaviorPage.js:324
-msgid "Shortcut to open a new instance of an app"
-msgstr "Комбинация для открытия новой копии приложения"
-
-#: src/prefs/BehaviorPage.js:325
-msgid "Ctrl + Left Click"
-msgstr "Ctrl + Левый клик"
-
-#: src/prefs/BehaviorPage.js:326
-msgid "Middle Mouse Click"
-msgstr "Средняя кнопка мыши"
-
-#: src/prefs/BehaviorPage.js:327
-msgid "Both"
-msgstr "Оба варианта"
-
-#: src/prefs/BehaviorPage.js:330
-msgid "Lock Icons"
-msgstr "Закрепить значки"
-
-#: src/prefs/BehaviorPage.js:330
-msgid "Prevent drag and drop reordering"
-msgstr "Запретить изменение порядка значков перетаскиванием"
-
-#: src/prefs/BehaviorPage.js:331
-msgid "Show Unpinned Apps"
-msgstr "Показывать незакрепленные приложения"
-
-#: src/prefs/BehaviorPage.js:331
-msgid "Display running apps that are not pinned to the dock"
-msgstr "Отображать запущенные программы, не закрепленные на панели"
-
-#: src/prefs/BehaviorPage.js:334
-msgid "Quick launch"
-msgstr "Быстрый запуск"
-
-#: src/prefs/BehaviorPage.js:335
-msgid ""
-"Super + 1–9 targets the first nine dock apps (registered as keyboard "
-"shortcuts). Change under Settings → Keyboard."
-msgstr ""
-"Super + 1–9 открывает первые девять приложений панели (зарегистрировано в "
-"качестве горячих клавиш). Изменить можно в Настройки → Клавиатура."
-
-#: src/prefs/BehaviorPage.js:342
-msgid "Isolate Workspaces"
-msgstr "Изолировать рабочие места"
-
-#: src/prefs/BehaviorPage.js:342
-msgid "Only show apps running on the current workspace"
-msgstr "Показывать только приложения, запущенные на текущем рабочем месте"
-
-#: src/prefs/BehaviorPage.js:343
-msgid "Dock Scroll Action"
-msgstr "Действие прокрутки на панели"
-
-#: src/prefs/BehaviorPage.js:343
-msgid "Scroll on empty dock area to switch workspaces"
-msgstr "Прокрутка колеса мыши по пустому месту панели переключает рабочие места"
-
-#: src/prefs/BehaviorPage.js:344
-msgid "App Scroll Action"
-msgstr "Действие прокрутки по значку"
-
-#: src/prefs/BehaviorPage.js:344
-msgid "Scroll on app icons to cycle through its windows"
-msgstr "Прокрутка по значку программы циклически переключает её окна"
-
-#: src/ui/AppGridUI.js:114
-msgid "All Applications"
-msgstr "Все приложения"
-
-#: src/ui/AppGridUI.js:154
-msgid "Search apps..."
-msgstr "Поиск приложений..."
-
-#: src/ui/modules/ClockModule.js:105
-msgid "Date & Time"
-msgstr "Дата и время"
-
-#: src/ui/modules/AppGridModule.js:292
-#: src/ui/magnifier/MagnifierFrameEngine.js:636
-msgid "Applications"
-msgstr "Приложения"
-
-#: src/ui/modules/TrashModule.js:38
+#: src/prefs/ModulesPage.js:188
+msgid "USB &amp; Other Drives"
+msgstr "USB и другие накопители"
+
+#: src/prefs/ModulesPage.js:188
+msgid "Appear while they are connected"
+msgstr "Видны, пока подключены"
+
+#: src/prefs/ModulesPage.js:189 src/ui/modules/TrashModule.js:55
 msgid "Recycle Bin"
 msgstr "Корзина"
 
-#: src/ui/modules/MusicPill.js:652
-msgid "Unknown Artist"
-msgstr "Неизвестный исполнитель"
+#: src/prefs/ModulesPage.js:191
+msgid "Your Folders"
+msgstr "Ваши папки"
 
-#: src/ui/modules/DockModules.js:402 src/ui/modules/DesktopButtonModule.js:100
-msgid "Show Desktop"
-msgstr "Показать рабочий стол"
+#: src/prefs/ModulesPage.js:191
+msgid "Any folder you like, with its own name and icon"
+msgstr "Любая папка со своим именем и значком"
 
-#: src/ui/magnifier/MagnifierTooltipRenderer.js:275
-#: src/ui/context-menu/WindowThumbnailBuilder.js:59
-msgid "Window"
-msgstr "Окно"
+#: src/prefs/ModulesPage.js:203
+msgid "System Folder (Default)"
+msgstr "Системная папка (по умолчанию)"
 
-#: src/ui/context-menu/AppContextMenu.js:159
+#: src/prefs/ModulesPage.js:210
+msgid "Public Share"
+msgstr "Общедоступные"
+
+#: src/prefs/ModulesPage.js:211
+msgid "Templates"
+msgstr "Шаблоны"
+
+#: src/prefs/ModulesPage.js:212
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+#: src/prefs/ModulesPage.js:213
+msgid "Projects / Code"
+msgstr "Проекты / Исходный код"
+
+#: src/prefs/ModulesPage.js:214
+msgid "Cloud / Remote"
+msgstr "Облако / Удаленный доступ"
+
+#: src/prefs/ModulesPage.js:224
+msgid "Edit Quick Folder"
+msgstr "Изменить папку"
+
+#: src/prefs/ModulesPage.js:224 src/prefs/ModulesPage.js:597
+msgid "Add Quick Folder"
+msgstr "Добавить папку"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Update"
+msgstr "Обновить"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Add"
+msgstr "Добавить"
+
+#: src/prefs/ModulesPage.js:250
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Имя папки (например, Рабочая)"
+
+#: src/prefs/ModulesPage.js:257
+msgid "Folder Path"
+msgstr "Путь к папке"
+
+#: src/prefs/ModulesPage.js:267
+msgid "Browse folder..."
+msgstr "Выбрать каталог..."
+
+#: src/prefs/ModulesPage.js:273
+msgid "Select Folder"
+msgstr "Выберите папку"
+
+#: src/prefs/ModulesPage.js:296
+msgid "Preset System Icon"
+msgstr "Системный значок"
+
+#: src/prefs/ModulesPage.js:297
+msgid "Custom Image File"
+msgstr "Файл изображения"
+
+#: src/prefs/ModulesPage.js:298
+msgid "Custom Emoji"
+msgstr "Свой эмодзи"
+
+#: src/prefs/ModulesPage.js:302
+msgid "Icon Type"
+msgstr "Тип значка"
+
+#: src/prefs/ModulesPage.js:308
+msgid "Select Preset Icon"
+msgstr "Выберите системный значок"
+
+#: src/prefs/ModulesPage.js:313
+msgid "Select Image File"
+msgstr "Выберите файл изображения"
+
+#: src/prefs/ModulesPage.js:314
+msgid "PNG, SVG, ICO format"
+msgstr "Формат PNG, SVG, ICO"
+
+#: src/prefs/ModulesPage.js:334
+msgid "Browse..."
+msgstr "Обзор..."
+
+#: src/prefs/ModulesPage.js:340
+msgid "Select Custom Folder Icon Image"
+msgstr "Выберите изображение значка папки"
+
+#: src/prefs/ModulesPage.js:343
+msgid "Images (.png, .svg, .ico)"
+msgstr "Изображения (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:390
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Введите эмодзи (разрешен только 1 символ)"
+
+#: src/prefs/ModulesPage.js:394
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "Разрешен только 1 эмодзи. Использование нескольких не поддерживается."
+
+#: src/prefs/ModulesPage.js:481 src/ui/modules/SystemFoldersModule.js:87
+msgid "Custom Folder"
+msgstr "Пользовательская папка"
+
+#: src/prefs/ModulesPage.js:567
+msgid "Edit folder"
+msgstr "Изменить папку"
+
+#: src/prefs/ModulesPage.js:578
+msgid "Remove folder"
+msgstr "Удалить папку"
+
+#: src/prefs/ModulesPage.js:612 src/prefs/PanelPage.js:542
+msgid "Clock"
+msgstr "Часы"
+
+#: src/prefs/ModulesPage.js:612
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Дата и время на док-панели. Скрыты, если она сбоку"
+
+#: src/prefs/ModulesPage.js:637 src/prefs/PanelPage.js:283
+msgid "24-Hour Time"
+msgstr "24-часовой формат"
+
+#: src/prefs/ModulesPage.js:638
+msgid "Text Size"
+msgstr "Размер текста"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Backup"
+msgstr "Резервная копия"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Настройки, закреплённые приложения и папки в одном файле"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Export"
+msgstr "Экспортировать"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Save everything to a file"
+msgstr "Сохранить всё в файл"
+
+#: src/prefs/ModulesPage.js:646
+msgid "Export…"
+msgstr "Экспортировать…"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Import"
+msgstr "Импортировать"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Load a file you exported before"
+msgstr "Загрузить ранее экспортированный файл"
+
+#: src/prefs/ModulesPage.js:652
+msgid "Import…"
+msgstr "Импортировать…"
+
+#: src/prefs/ModulesPage.js:659
+msgid "Start Over"
+msgstr "Начать заново"
+
+#: src/prefs/ModulesPage.js:660
+msgid "Put every Dhruva setting back to its default"
+msgstr "Вернуть все настройки Dhruva к значениям по умолчанию"
+
+#: src/prefs/ModulesPage.js:662
+msgid "Reset All…"
+msgstr "Сбросить всё…"
+
+#: src/prefs/ModulesPage.js:673
+msgid "Export Dhruva Settings"
+msgstr "Экспорт настроек Dhruva"
+
+#: src/prefs/ModulesPage.js:716
+msgid "Dhruva settings (JSON)"
+msgstr "Настройки Dhruva (JSON)"
+
+#: src/prefs/ModulesPage.js:721
+msgid "Import Dhruva Settings"
+msgstr "Импорт настроек Dhruva"
+
+#: src/prefs/ModulesPage.js:764
+msgid "Reset Every Setting?"
+msgstr "Сбросить все настройки?"
+
+#: src/prefs/ModulesPage.js:765
+msgid "Dhruva goes back to how it looked on day one. This cannot be undone."
+msgstr ""
+"Dhruva станет такой, какой была в первый день. Это действие нельзя отменить."
+
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:83
+msgid "Nothing"
+msgstr "Ничего"
+
+#: src/prefs/MusicPillPage.js:35
+msgid "Play or Pause"
+msgstr "Воспроизведение или пауза"
+
+#: src/prefs/MusicPillPage.js:36
+msgid "Next Track"
+msgstr "Следующая композиция"
+
+#: src/prefs/MusicPillPage.js:37
+msgid "Previous Track"
+msgstr "Предыдущая композиция"
+
+#: src/prefs/MusicPillPage.js:38
+msgid "Open Big Player"
+msgstr "Открыть большой плеер"
+
+#: src/prefs/MusicPillPage.js:39
+msgid "Show or Hide Player"
+msgstr "Показать или скрыть плеер"
+
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
+msgid "Music Pill"
+msgstr "Музыкальный виджет"
+
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"Текущая музыка на док-панели: обложка, управление и текст песни. Работает со "
+"Spotify, браузерами и другими плеерами"
+
+#: src/prefs/MusicPillPage.js:55
+msgid "Placement"
+msgstr "Размещение"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "Before Apps"
+msgstr "Перед приложениями"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "At the start of the dock"
+msgstr "В начале док-панели"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "After Apps"
+msgstr "После приложений"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "At the end of the dock"
+msgstr "В конце док-панели"
+
+#: src/prefs/MusicPillPage.js:62
+msgid "Look"
+msgstr "Вид"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Track Progress"
+msgstr "Ход воспроизведения"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Where the progress line is drawn"
+msgstr "Где рисуется линия воспроизведения"
+
+#: src/prefs/MusicPillPage.js:64
+msgid "Around the Pill"
+msgstr "Вокруг виджета"
+
+#: src/prefs/MusicPillPage.js:65
+msgid "Around the Artwork"
+msgstr "Вокруг обложки"
+
+#: src/prefs/MusicPillPage.js:68
+msgid "Previous Button"
+msgstr "Кнопка «Назад»"
+
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
+msgid "Appears when hovering the pill"
+msgstr "Появляется при наведении на виджет"
+
+#: src/prefs/MusicPillPage.js:69
+msgid "Next Button"
+msgstr "Кнопка «Вперёд»"
+
+#: src/prefs/MusicPillPage.js:70
+msgid "Live Lyrics"
+msgstr "Текст песни в реальном времени"
+
+#: src/prefs/MusicPillPage.js:70
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"Показывать текст песни на виджете по ходу воспроизведения. Тексты берутся с "
+"lrclib.net"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "Mouse"
+msgstr "Мышь"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "What the pill does when you click or scroll on it"
+msgstr "Что делает виджет при щелчке или прокрутке"
+
+#: src/prefs/MusicPillPage.js:74
+msgid "Click"
+msgstr "Щелчок"
+
+#: src/prefs/MusicPillPage.js:75
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click does"
+" nothing"
+msgstr ""
+"Немного ждёт, чтобы отличить от двойного щелчка, если для двойного задано "
+"действие"
+
+#: src/prefs/MusicPillPage.js:76
+msgid "Double Click"
+msgstr "Двойной щелчок"
+
+#: src/prefs/MusicPillPage.js:78
+msgid "Right Click"
+msgstr "Щелчок правой кнопкой"
+
+#: src/prefs/MusicPillPage.js:79
+msgid "Scroll"
+msgstr "Прокрутка"
+
+#: src/prefs/MusicPillPage.js:80
+msgid "Change Volume"
+msgstr "Менять громкость"
+
+#: src/prefs/MusicPillPage.js:81
+msgid "Seek 5 Seconds"
+msgstr "Перемотка на 5 секунд"
+
+#: src/prefs/MusicPillPage.js:82
+msgid "Next or Previous Track"
+msgstr "Следующая или предыдущая композиция"
+
+#: src/prefs/PanelPage.js:60
+msgid "System Default"
+msgstr "Как в системе"
+
+#: src/prefs/PanelPage.js:327
+msgid "Date Format"
+msgstr "Формат даты"
+
+#: src/prefs/PanelPage.js:328
+msgid "How the date under the clock is written"
+msgstr "Как записывается дата под часами"
+
+#: src/prefs/PanelPage.js:354
+msgid "Search Engine"
+msgstr "Поисковая система"
+
+#: src/prefs/PanelPage.js:355
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Служба для поиска в интернете из меню «Пуск»"
+
+#: src/prefs/PanelPage.js:360
+#, javascript-format
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Свой адрес поиска (%s — текст запроса)"
+
+#: src/prefs/PanelPage.js:430
+msgid "Panel"
+msgstr "Панель"
+
+#: src/prefs/PanelPage.js:438
+msgid "Panel Mode"
+msgstr "Режим панели"
+
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"Переносит верхнюю панель GNOME в док-панель: рабочие столы, трей, быстрые "
+"настройки и часы в одной полосе"
+
+#: src/prefs/PanelPage.js:445
+msgid "Panel Layout"
+msgstr "Макет панели"
+
+#: src/prefs/PanelPage.js:446
+msgid "Workspace Indicator"
+msgstr "Индикатор рабочих столов"
+
+#: src/prefs/PanelPage.js:447
+msgid "Show the workspace pills at the start of the panel"
+msgstr "Показывать метки рабочих столов в начале панели"
+
+#: src/prefs/PanelPage.js:449
+msgid "Where app icons and the start menu button sit"
+msgstr "Где располагаются значки приложений и кнопка меню «Пуск»"
+
+#: src/prefs/PanelPage.js:455
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Динамическая панель (док + панель)"
+
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"Сжать панель по содержимому, как плавающую док-панель, сохранив все апплеты и"
+" элементы управления"
+
+#: src/prefs/PanelPage.js:459
+msgid "Dynamic Panel"
+msgstr "Динамическая панель"
+
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr ""
+"Использовать для панели компактный фон, скруглённые углы и рамку, как у док-"
+"панели"
+
+#: src/prefs/PanelPage.js:466
+msgid "Panel Length"
+msgstr "Длина панели"
+
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0 % — автоматически по содержимому; большие значения задают минимальную длину"
+
+#: src/prefs/PanelPage.js:485
+msgid "Auto"
+msgstr "Авто"
+
+#: src/prefs/PanelPage.js:491
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Размещение динамической панели вдоль края экрана"
+
+#: src/prefs/PanelPage.js:508
+msgid "Start Menu"
+msgstr "Меню «Пуск»"
+
+#: src/prefs/PanelPage.js:508
+msgid "Opens from the App Grid button"
+msgstr "Открывается кнопкой сетки приложений"
+
+#: src/prefs/PanelPage.js:509 src/prefs/PanelPage.js:512
+msgid "Dhruva Start Menu"
+msgstr "Меню «Пуск» Dhruva"
+
+#: src/prefs/PanelPage.js:510 src/prefs/PanelPage.js:513
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"Закреплённые и недавние приложения, файлы, поиск, блокировка и выключение. "
+"Отключите, чтобы открывать сетку приложений GNOME"
+
+#: src/prefs/PanelPage.js:516
+msgid "Where the menu opens along the dock"
+msgstr "Где вдоль док-панели открывается меню"
+
+#: src/prefs/PanelPage.js:521
+msgid "Recent Apps"
+msgstr "Недавние приложения"
+
+#: src/prefs/PanelPage.js:522
+msgid "Show the apps you use most under Pinned"
+msgstr "Показывать самые используемые приложения под закреплёнными"
+
+#: src/prefs/PanelPage.js:523
+msgid "Continue Where You Left Off"
+msgstr "Продолжить с того же места"
+
+#: src/prefs/PanelPage.js:524
+msgid "Show the files you opened recently"
+msgstr "Показывать недавно открытые файлы"
+
+#: src/prefs/PanelPage.js:525
+msgid "Recent Files"
+msgstr "Недавние файлы"
+
+#: src/prefs/PanelPage.js:526
+msgid "How many files Continue where you left off shows"
+msgstr "Сколько файлов показывать в разделе «Продолжить с того же места»"
+
+#: src/prefs/PanelPage.js:527
+msgid "Search Providers"
+msgstr "Поставщики поиска"
+
+#: src/prefs/PanelPage.js:528
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr ""
+"Результаты из таких приложений, как «Символы», «Календарь» и «Калькулятор»"
+
+#: src/prefs/PanelPage.js:529
+msgid "Web Search"
+msgstr "Поиск в интернете"
+
+#: src/prefs/PanelPage.js:530
+msgid "Offer to search the web for what you type"
+msgstr "Предлагать искать введённый текст в интернете"
+
+#: src/prefs/PanelPage.js:542
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr ""
+"Это собственные настройки часов GNOME, поэтому они действуют и на экране "
+"блокировки"
+
+#: src/prefs/PanelPage.js:543
+msgid "Date"
+msgstr "Дата"
+
+#: src/prefs/PanelPage.js:543
+msgid "Second line under the time"
+msgstr "Вторая строка под временем"
+
+#: src/prefs/PanelPage.js:546
+msgid "Seconds"
+msgstr "Секунды"
+
+#: src/prefs/PanelPage.js:551
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Маленькие значки других расширений скрыты за стрелкой. Широкие, например ЦП "
+"или скорость сети, остаются на панели"
+
+#: src/prefs/PanelPage.js:552
+msgid "Show Tray Icons Inline"
+msgstr "Показывать значки трея на панели"
+
+#: src/prefs/PanelPage.js:553
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr "Показывать значки трея прямо на панели, а не прятать их за стрелкой"
+
+#: src/prefs/PanelPage.js:555
+msgid "Tidy Up Tray"
+msgstr "Упорядочить трей"
+
+#: src/prefs/PanelPage.js:556
+msgid "Undo every move and reorder made from the tray"
+msgstr "Отменить все перемещения и изменения порядка, сделанные в трее"
+
+#: src/prefs/PanelPage.js:571
+msgid "Pin an icon to the bar"
+msgstr "Закрепить значок на панели"
+
+#: src/prefs/PanelPage.js:572
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Откройте трей стрелкой, чтобы закрепить значки, изменить порядок или убрать в"
+" него широкие апплеты"
+
+#: src/prefs/PresetData.js:59
+msgid "Fresh Start"
+msgstr "С чистого листа"
+
+#: src/prefs/PresetData.js:60
+msgid "A plain dock with only running dots. Set it up your own way"
+msgstr ""
+"Простая док-панель только с точками запущенных приложений. Настройте её по-"
+"своему"
+
+#: src/prefs/PresetData.js:65
+msgid "GNOME Classic+"
+msgstr "GNOME Classic+"
+
+#: src/prefs/PresetData.js:66
+msgid "Looks like the GNOME dash, with nothing extra"
+msgstr "Выглядит как панель приложений GNOME, без излишеств"
+
+#: src/prefs/PresetData.js:76
+msgid "macOS Dock"
+msgstr "Dock из macOS"
+
+#: src/prefs/PresetData.js:77
+msgid "A light dock that magnifies under the pointer and bounces on click"
+msgstr ""
+"Светлая док-панель, которая увеличивается под указателем и подпрыгивает при "
+"щелчке"
+
+#: src/prefs/PresetData.js:94
+msgid "Windows 11 Taskbar"
+msgstr "Панель задач Windows 11"
+
+#: src/prefs/PresetData.js:95
+msgid "One dark bar with centered apps, start menu, tray and clock"
+msgstr ""
+"Одна тёмная полоса с приложениями по центру, меню «Пуск», треем и часами"
+
+#: src/prefs/PresetData.js:109
+msgid "Classic Taskbar"
+msgstr "Классическая панель задач"
+
+#: src/prefs/PresetData.js:110
+msgid "A solid edge-to-edge bar with apps starting on the left"
+msgstr "Сплошная полоса от края до края с приложениями слева"
+
+#: src/prefs/PresetData.js:124
+msgid "Floating Island"
+msgstr "Плавающий остров"
+
+#: src/prefs/PresetData.js:125
+msgid "A compact panel that floats in the middle above your windows"
+msgstr "Компактная панель, парящая посередине поверх окон"
+
+#: src/prefs/PresetData.js:139
+msgid "Ubuntu Dock"
+msgstr "Док-панель Ubuntu"
+
+#: src/prefs/PresetData.js:140
+msgid "A full-height dock fixed to the left side of the screen"
+msgstr "Док-панель во всю высоту, закреплённая у левого края экрана"
+
+#: src/prefs/PresetData.js:153
+msgid "Minimal"
+msgstr "Минимализм"
+
+#: src/prefs/PresetData.js:154
+msgid "Small icons and nothing else"
+msgstr "Маленькие значки и ничего лишнего"
+
+#: src/prefs/PresetData.js:166
+msgid "Showcase"
+msgstr "Витрина"
+
+#: src/prefs/PresetData.js:167
+msgid "Every effect turned up, with colours from your wallpaper"
+msgstr "Все эффекты на максимум, с цветами ваших обоев"
+
+#: src/prefs/PresetsPage.js:61
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Выберите стиль, чтобы увидеть его здесь, затем примените. Любую настройку "
+"можно изменить и потом"
+
+#: src/prefs/PresetsPage.js:65 src/prefs/PresetsPage.js:100
+msgid "Apply"
+msgstr "Применить"
+
+#: src/prefs/PresetsPage.js:80
+msgid "Styles"
+msgstr "Стили"
+
+#: src/prefs/PresetsPage.js:100
+msgid "Reset to Preset"
+msgstr "Вернуть к готовому стилю"
+
+#: src/prefs/PresetsPage.js:102
+msgid "Not applied yet"
+msgstr "Ещё не применено"
+
+#: src/prefs/PresetsPage.js:103
+#, javascript-format
+msgid "Current style: %s, with your own changes"
+msgstr "Текущий стиль: %s, с вашими изменениями"
+
+#: src/prefs/PresetsPage.js:104
+#, javascript-format
+msgid "Current style: %s"
+msgstr "Текущий стиль: %s"
+
+#: src/prefs/ResetButtons.js:45
+msgid "Reset all in this group"
+msgstr "Сбросить всю группу"
+
+#: src/ui/context-menu/AppContextMenu.js:54
+msgid "Stack"
+msgstr "Стопка"
+
+#: src/ui/context-menu/AppContextMenu.js:192
 msgid "Unpack Stack"
 msgstr "Распаковать стопку"
 
-#: src/ui/context-menu/AppContextMenu.js:166
+#: src/ui/context-menu/AppContextMenu.js:200
 msgid "Close All Apps"
 msgstr "Закрыть все приложения"
 
-#: src/ui/context-menu/AppContextMenu.js:175
+#: src/ui/context-menu/AppContextMenu.js:209
 #, javascript-format
 msgid "Delete %s"
 msgstr "Удалить %s"
 
-#: src/ui/context-menu/AppContextMenu.js:213
+#: src/ui/context-menu/AppContextMenu.js:263
 #, javascript-format
 msgid "Add to %s"
 msgstr "Добавить в %s"
 
-#: src/ui/context-menu/AppContextMenu.js:265
+#: src/ui/context-menu/AppContextMenu.js:321
 #, javascript-format
 msgid "Open %s"
 msgstr "Открыть %s"
 
-#: src/ui/context-menu/AppContextMenu.js:283
-msgid "New Window"
-msgstr "Новое окно"
-
-#: src/ui/context-menu/AppContextMenu.js:305
+#: src/ui/context-menu/AppContextMenu.js:362
 msgid "Unpin from Dhruva"
 msgstr "Открепить от Dhruva"
 
-#: src/ui/context-menu/AppContextMenu.js:305
+#: src/ui/context-menu/AppContextMenu.js:362
 msgid "Pin to Dhruva"
 msgstr "Закрепить в Dhruva"
 
-#: src/ui/context-menu/AppContextMenu.js:316
-msgid "Stack"
-msgstr "Стопка"
-
-#: src/ui/context-menu/AppContextMenu.js:319
+#: src/ui/context-menu/AppContextMenu.js:376
 #, javascript-format
 msgid "Remove from %s"
 msgstr "Убрать из %s"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Close All Windows"
 msgstr "Закрыть все окна"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Close Folder"
 msgstr "Закрыть папку"
 
-#: src/ui/context-menu/AppContextMenu.js:359
+#: src/ui/context-menu/AppContextMenu.js:412
 msgid "Quit"
 msgstr "Завершить"
 
-#: src/ui/context-menu/AppContextMenu.js:373
+#: src/ui/context-menu/AppContextMenu.js:426
 msgid "Dhruva Settings"
 msgstr "Настройки Dhruva"
 
-#: src/ui/context-menu/TrashActionsHandler.js:73
+#: src/ui/context-menu/AppContextMenu.js:449 src/ui/startmenu/StartMenu.js:936
+msgid "Unable to launch app"
+msgstr "Не удалось запустить приложение"
+
+#: src/ui/context-menu/AppContextMenu.js:460 src/ui/startmenu/StartMenu.js:354
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Запустить на встроенной видеокарте"
+
+#: src/ui/context-menu/AppContextMenu.js:461 src/ui/startmenu/StartMenu.js:355
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Запустить на дискретной видеокарте"
+
+#: src/ui/context-menu/TrashActionsHandler.js:74
 msgid "Empty Trash?"
 msgstr "Очистить корзину?"
 
-#: src/ui/context-menu/TrashActionsHandler.js:78
+#: src/ui/context-menu/TrashActionsHandler.js:79
 msgid ""
 "Are you sure you want to permanently delete all items from the Trash?\n"
 "This action cannot be undone."
@@ -1833,35 +2307,390 @@ msgstr ""
 "Вы уверены, что хотите безвозвратно удалить все объекты из корзины?\n"
 "Это действие нельзя отменить."
 
-#: src/ui/context-menu/TrashActionsHandler.js:87
-#: src/ui/context-menu/TrashActionsHandler.js:138
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
 msgid "Empty Trash"
 msgstr "Очистить корзину"
 
-#: src/ui/context-menu/TrashActionsHandler.js:98
+#: src/ui/context-menu/TrashActionsHandler.js:100
 msgid "Checking Trash..."
 msgstr "Проверка корзины..."
 
-#: src/ui/context-menu/TrashActionsHandler.js:148
+#: src/ui/context-menu/TrashActionsHandler.js:127
 msgid "Trash is Empty"
 msgstr "Корзина пуста"
 
-#: src/ui/folder-menu/EmojiPicker.js:111
-msgid "Search emojis..."
-msgstr "Поиск эмодзи..."
+#: src/ui/context-menu/WindowThumbnailBuilder.js:59
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:261
+msgid "Window"
+msgstr "Окно"
 
-#: src/ui/folder-menu/EmojiPicker.js:223
-msgid "Hover an emoji"
-msgstr "Наведите курсор на эмодзи"
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:363
+msgid "Recently used"
+msgstr "Недавно использованные"
 
-#: src/ui/folder-menu/EmojiPicker.js:227
-msgid "Category"
-msgstr "Категория"
+#: src/ui/folder-menu/EmojiPicker.js:53
+msgid "Smileys & Emotion"
+msgstr "Смайлики и эмоции"
 
-#: src/ui/folder-menu/FolderMenuBuilder.js:168
-msgid "Name"
-msgstr "Имя"
+#: src/ui/folder-menu/EmojiPicker.js:54
+msgid "People & Body"
+msgstr "Люди и тело"
 
-#: src/ui/folder-menu/FolderMenuBuilder.js:474
+#: src/ui/folder-menu/EmojiPicker.js:55
+msgid "Animals & Nature"
+msgstr "Животные и природа"
+
+#: src/ui/folder-menu/EmojiPicker.js:56
+msgid "Food & Drink"
+msgstr "Еда и напитки"
+
+#: src/ui/folder-menu/EmojiPicker.js:57
+msgid "Travel & Places"
+msgstr "Путешествия и места"
+
+#: src/ui/folder-menu/EmojiPicker.js:58
+msgid "Activities"
+msgstr "Занятия"
+
+#: src/ui/folder-menu/EmojiPicker.js:59
+msgid "Objects"
+msgstr "Предметы"
+
+#: src/ui/folder-menu/EmojiPicker.js:60
+msgid "Symbols"
+msgstr "Символы"
+
+#: src/ui/folder-menu/EmojiPicker.js:61
+msgid "Flags"
+msgstr "Флаги"
+
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
+msgid "No emojis found"
+msgstr "Эмодзи не найдены"
+
+#: src/ui/folder-menu/EmojiPicker.js:247
+msgid "Search emoji"
+msgstr "Поиск эмодзи"
+
+#: src/ui/folder-menu/EmojiPicker.js:352
+msgid "Pick an emoji to use it often"
+msgstr "Выберите эмодзи, чтобы часто его использовать"
+
+#: src/ui/folder-menu/EmojiPicker.js:377
+msgid "Search results"
+msgstr "Результаты поиска"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:181
+msgid "Rename folder"
+msgstr "Переименовать папку"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:183
+msgid "Background color"
+msgstr "Цвет фона"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:185
+msgid "Letter style"
+msgstr "Стиль буквы"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:187
+msgid "Custom image"
+msgstr "Своё изображение"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:189
+msgid "Emoji icon"
+msgstr "Значок-эмодзи"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:191
+msgid "Reset style"
+msgstr "Сбросить стиль"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:268
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:278
+msgid "Save"
+msgstr "Сохранить"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:489
 msgid "zenity is required for file selection dialogs."
 msgstr "Для диалогов выбора файлов требуется zenity."
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:493
+msgid "Select Custom Folder Icon"
+msgstr "Выбор своего значка папки"
+
+#: src/ui/magnifier/MagnifierFrameEngine.js:886
+#: src/ui/modules/AppGridModule.js:266
+msgid "Applications"
+msgstr "Приложения"
+
+#: src/ui/modules/ClockModule.js:108
+msgid "Date & Time"
+msgstr "Дата и время"
+
+#: src/ui/modules/music/MusicPillPopup.js:231
+msgid "Lyrics"
+msgstr "Текст песни"
+
+#: src/ui/modules/music/MusicPillPopup.js:234
+msgid "Shuffle"
+msgstr "Перемешать"
+
+#: src/ui/modules/music/MusicPillPopup.js:235
+msgid "Repeat"
+msgstr "Повтор"
+
+#: src/ui/modules/music/MusicPillPopup.js:477
+msgid "Show lyrics earlier"
+msgstr "Показывать текст раньше"
+
+#: src/ui/modules/music/MusicPillPopup.js:479
+msgid "Show lyrics later"
+msgstr "Показывать текст позже"
+
+#: src/ui/startmenu/AllAppsView.js:66 src/ui/startmenu/HomeView.js:130
+msgid "All apps"
+msgstr "Все приложения"
+
+#: src/ui/startmenu/AllAppsView.js:67
+msgid "Switch between list and grid"
+msgstr "Переключить список или сетку"
+
+#: src/ui/startmenu/HomeView.js:130
+msgid "Pinned"
+msgstr "Закреплённые"
+
+#: src/ui/startmenu/HomeView.js:180
+#, javascript-format
+msgid "Page %d"
+msgstr "Страница %d"
+
+#: src/ui/startmenu/HomeView.js:317 src/ui/startmenu/SearchView.js:261
+#: src/ui/startmenu/StartMenu.js:347 src/ui/startmenu/StartMenu.js:402
+msgid "Open"
+msgstr "Открыть"
+
+#: src/ui/startmenu/HomeView.js:318 src/ui/startmenu/SearchView.js:266
+#: src/ui/startmenu/StartMenu.js:361
+msgid "Unpin from Start"
+msgstr "Открепить от меню «Пуск»"
+
+#: src/ui/startmenu/HomeView.js:346
+msgid "Recent apps"
+msgstr "Недавние приложения"
+
+#: src/ui/startmenu/HomeView.js:363
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d окно"
+msgstr[1] "%d окна"
+msgstr[2] "%d окон"
+
+#: src/ui/startmenu/HomeView.js:398
+msgid "Continue where you left off"
+msgstr "Продолжить с того же места"
+
+#: src/ui/startmenu/HomeView.js:405
+msgid "Folder"
+msgstr "Папка"
+
+#: src/ui/startmenu/HomeView.js:445 src/ui/startmenu/SearchView.js:186
+#: src/ui/startmenu/SearchView.js:187
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/ui/startmenu/HomeView.js:446
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: src/ui/startmenu/HomeView.js:447
+msgid "Power Off / Log Out"
+msgstr "Выключить / Выйти"
+
+#: src/ui/startmenu/HomeView.js:457
+msgid "Switch User"
+msgstr "Сменить пользователя"
+
+#: src/ui/startmenu/HomeView.js:458
+msgid "Suspend"
+msgstr "Режим ожидания"
+
+#: src/ui/startmenu/HomeView.js:459
+msgid "Hibernate"
+msgstr "Режим гибернации"
+
+#: src/ui/startmenu/HomeView.js:460
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: src/ui/startmenu/HomeView.js:461
+msgid "Power Off"
+msgstr "Выключить"
+
+#: src/ui/startmenu/HomeView.js:462
+msgid "Log Out"
+msgstr "Выйти"
+
+#: src/ui/startmenu/SearchView.js:146
+msgid "Type a command to run"
+msgstr "Введите команду для запуска"
+
+#: src/ui/startmenu/SearchView.js:150
+msgid "Command"
+msgstr "Команда"
+
+#: src/ui/startmenu/SearchView.js:153
+msgid "Run in Terminal · Enter"
+msgstr "Запустить в терминале · Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Запустить в фоне · Ctrl+Enter"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Enter"
+msgstr "Запустить в фоне · Enter"
+
+#: src/ui/startmenu/SearchView.js:177
+msgid "Apps"
+msgstr "Приложения"
+
+#: src/ui/startmenu/SearchView.js:178
+msgid "App"
+msgstr "Приложение"
+
+#: src/ui/startmenu/SearchView.js:181
+msgid "Files"
+msgstr "Файлы"
+
+#: src/ui/startmenu/SearchView.js:198
+#, javascript-format
+msgid "No results for “%s”"
+msgstr "Нет результатов по запросу «%s»"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search %s for “%s”"
+msgstr "Искать в %s «%s»"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "Искать «%s» в интернете"
+
+#: src/ui/startmenu/SearchView.js:210
+#, javascript-format
+msgid "Opens in %s"
+msgstr "Откроется в %s"
+
+#: src/ui/startmenu/SearchView.js:210
+msgid "Opens in your browser"
+msgstr "Откроется в браузере"
+
+#: src/ui/startmenu/SearchView.js:213
+msgid "Web"
+msgstr "Интернет"
+
+#: src/ui/startmenu/SearchView.js:241
+msgid "Calculator"
+msgstr "Калькулятор"
+
+#: src/ui/startmenu/SearchView.js:248
+msgid "Open in Calculator"
+msgstr "Открыть в калькуляторе"
+
+#: src/ui/startmenu/SearchView.js:266 src/ui/startmenu/StartMenu.js:361
+msgid "Pin to Start"
+msgstr "Закрепить в меню «Пуск»"
+
+#: src/ui/startmenu/SearchView.js:278
+msgid "Best match · App"
+msgstr "Лучшее совпадение · Приложение"
+
+#: src/ui/startmenu/SearchView.js:312
+#, javascript-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Показать ещё %d"
+msgstr[1] "Показать ещё %d"
+msgstr[2] "Показать ещё %d"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Pin to Dock"
+msgstr "Закрепить на док-панели"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Unpin from Dock"
+msgstr "Открепить от док-панели"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Pin to Dynamic Panel"
+msgstr "Закрепить на динамической панели"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Unpin from Dynamic Panel"
+msgstr "Открепить от динамической панели"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Pin to Panel"
+msgstr "Закрепить на панели"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Unpin from Panel"
+msgstr "Открепить от панели"
+
+#: src/ui/startmenu/StartMenu.js:403
+msgid "Show in Files"
+msgstr "Показать в «Файлах»"
+
+#: src/ui/startmenu/StartMenu.js:475
+msgid "Rename"
+msgstr "Переименовать"
+
+#: src/ui/startmenu/StartMenu.js:521
+msgid "Remove from Folder"
+msgstr "Убрать из папки"
+
+#: src/ui/startmenu/StartMenu.js:1007
+msgid "Search apps, files and settings"
+msgstr "Поиск приложений, файлов и настроек"
+
+#: src/ui/startmenu/StartMenu.js:1039
+msgid "Back"
+msgstr "Назад"
+
+#: src/ui/startmenu/StartMenuWidgets.js:472
+msgid "Just now"
+msgstr "Только что"
+
+#: src/ui/startmenu/StartMenuWidgets.js:475
+#, javascript-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d мин назад"
+msgstr[1] "%d мин назад"
+msgstr[2] "%d мин назад"
+
+#: src/ui/startmenu/StartMenuWidgets.js:479
+#, javascript-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d час назад"
+msgstr[1] "%d часа назад"
+msgstr[2] "%d часов назад"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+msgid "Yesterday"
+msgstr "Вчера"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+#, javascript-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d день назад"
+msgstr[1] "%d дня назад"
+msgstr[2] "%d дней назад"

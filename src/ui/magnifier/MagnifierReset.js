@@ -31,6 +31,7 @@ import { clearTooltipDelay, hideTooltip } from './MagnifierTooltip.js';
 export function resetMagnification(dockActor, duration = 200, lockEngine = false) {
     if (!isActorAlive(dockActor)) return;
 
+    const isPanelSliding = dockActor._flipAnimating && !dockActor._isZoomActive;
     dockActor._isZoomActive = false;
     dockActor._magNeedsFrames = false;
     dockActor._magMotionPending = false;
@@ -136,7 +137,7 @@ export function resetMagnification(dockActor, duration = 200, lockEngine = false
 
     const isFullBar = isFullBarLayout();
 
-    if (isActorAlive(dockActor.bgActor) && !isFullBar) {
+    if (isActorAlive(dockActor.bgActor) && !isFullBar && !isPanelSliding) {
         dockActor.bgActor.remove_all_transitions();
         dockActor.bgActor.scale_x = 1.0;
         dockActor.bgActor.scale_y = 1.0;

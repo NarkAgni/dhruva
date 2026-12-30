@@ -17,16 +17,19 @@
 */
 
 
+import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
 import { moveWithSlide } from '../../ui/DragDrop.js';
+import { createVirtualPointer, sendVirtualClick } from '../Compat.js';
 import { isActorAlive, getBoxVertical } from '../Utils.js';
 
 
-const LIFT_SCALE = 1.1;
+const LIFT_SCALE = 1.08;
 const LIFT_OPACITY = 220;
-const LIFT_MS = 120;
-const SETTLE_MS = 180;
+const LIFT_MS = 140;
+const SETTLE_MS = 240;
+const SWAP_SLACK_PX = 4;
 
 function isUnder(actor, x, y) {
     const [ax, ay] = actor.get_transformed_position();
@@ -34,17 +37,22 @@ function isUnder(actor, x, y) {
     return x >= ax && x <= ax + aw && y >= ay && y <= ay + ah;
 }
 
-function layoutCenter(box, actor, isVertical) {
+function layoutSpan(box, actor, isVertical) {
     const [bx, by] = box.get_transformed_position();
-    return isVertical ? by + actor.y + actor.height / 2 : bx + actor.x + actor.width / 2;
+    const size = isVertical ? actor.height : actor.width;
+    const start = isVertical ? by + actor.y : bx + actor.x;
+    return { start, size, center: start + size / 2, end: start + size };
 }
 
 export default class AppletReorder {
-    constructor(onReorder, dockUI = null) {
+    constructor(onReorder, dockUI) {
         this._onReorder = onReorder;
         this._dockUI = dockUI;
         this._boxes = new Set();
+        this._press = null;
         this._drag = null;
+        this._virtualPointer = null;
+        this._isReplayingClick = false;
     }
 
     watch(box, isMovable) {
@@ -52,30 +60,85 @@ export default class AppletReorder {
         box.connectObject('captured-event', (_actor, event) => this._onPress(box, event, isMovable), this);
     }
 
+    draggedActor() {
+        return this._drag ? this._drag.item : null;
+    }
+
     _onPress(box, event, isMovable) {
-        if (this._drag || event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== 1)
+        if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY)
             return Clutter.EVENT_PROPAGATE;
-        if ((event.get_state() & Clutter.ModifierType.CONTROL_MASK) === 0) return Clutter.EVENT_PROPAGATE;
+        if (this._isReplayingClick) {
+            this._isReplayingClick = false;
+            return Clutter.EVENT_PROPAGATE;
+        }
+        if (this._press || this._drag) return Clutter.EVENT_PROPAGATE;
 
         const items = box.get_children().filter(child => isMovable(child) && child.visible);
-        if (items.length < 2) return Clutter.EVENT_PROPAGATE;
-
         const [x, y] = event.get_coords();
         const item = items.find(child => isUnder(child, x, y));
-        if (!item) return Clutter.EVENT_PROPAGATE;
+        if (!item || items.length < 2) return Clutter.EVENT_PROPAGATE;
 
-        const isVertical = getBoxVertical(box);
-        this._drag = {
-            box, item, isMovable, isVertical,
-            prop: isVertical ? 'translation_y' : 'translation_x',
-            grab: (isVertical ? y : x) - layoutCenter(box, item, isVertical),
-        };
+        this._press = { box, item, isMovable, x, y };
+        global.stage.connectObject('captured-event', (_stage, stageEvent) => this._onStageEvent(stageEvent), this);
+        return Clutter.EVENT_STOP;
+    }
 
-        if (this._dockUI && this._dockUI.autoHideManager) {
-            this._dockUI.autoHideManager.show();
+    _onStageEvent(event) {
+        switch (event.type()) {
+            case Clutter.EventType.MOTION:
+                this._onMotion(event);
+                return Clutter.EVENT_STOP;
+            case Clutter.EventType.BUTTON_RELEASE:
+                if (event.get_button() === Clutter.BUTTON_PRIMARY) this._onRelease();
+                return Clutter.EVENT_STOP;
+            case Clutter.EventType.BUTTON_PRESS:
+                return Clutter.EVENT_STOP;
+            default:
+                return Clutter.EVENT_PROPAGATE;
         }
+    }
+
+    _onMotion(event) {
+        const [x, y] = event.get_coords();
+        const isHeld = (event.get_state() & Clutter.ModifierType.BUTTON1_MASK) !== 0;
+        if (!isHeld || !isActorAlive(this._press.item)) {
+            this.cancel();
+        } else if (this._drag) {
+            this._follow(x, y);
+        } else if (Math.hypot(x - this._press.x, y - this._press.y) >= St.Settings.get().drag_threshold) {
+            this._lift();
+            this._follow(x, y);
+        }
+    }
+
+    _onRelease() {
+        if (this._drag) {
+            this._drop();
+            this._onReorder();
+            return;
+        }
+        this._stopTracking();
+        if (!this._virtualPointer) this._virtualPointer = createVirtualPointer();
+        this._isReplayingClick = true;
+        sendVirtualClick(this._virtualPointer, Clutter.BUTTON_PRIMARY);
+    }
+
+    _stopTracking() {
+        global.stage.disconnectObject(this);
+        this._press = null;
+    }
+
+    _lift() {
+        const { box, item, isMovable, x, y } = this._press;
+        const isVertical = getBoxVertical(box);
+        const prop = isVertical ? 'translation_y' : 'translation_x';
 
         item.remove_all_transitions();
+        this._drag = {
+            box, item, isMovable, isVertical, prop,
+            grab: (isVertical ? y : x) - layoutSpan(box, item, isVertical).start - item[prop],
+        };
+        this._dockUI.autoHideManager.show();
         item.set_pivot_point(0.5, 0.5);
         item.ease({
             scale_x: LIFT_SCALE,
@@ -84,43 +147,35 @@ export default class AppletReorder {
             duration: LIFT_MS,
             mode: Clutter.AnimationMode.EASE_OUT_QUAD,
         });
-        global.stage.connectObject('captured-event', (_stage, stageEvent) => this._onDragEvent(stageEvent), this);
-        return Clutter.EVENT_STOP;
     }
 
-    _onDragEvent(event) {
-        const type = event.type();
-        if (type === Clutter.EventType.MOTION) {
-            this._follow(event.get_coords());
-            return Clutter.EVENT_STOP;
-        }
-        if (type === Clutter.EventType.BUTTON_RELEASE) {
-            this._finish(true);
-            return Clutter.EVENT_STOP;
-        }
-        if (type === Clutter.EventType.BUTTON_PRESS) return Clutter.EVENT_STOP;
-        return Clutter.EVENT_PROPAGATE;
-    }
-
-    _follow([x, y]) {
+    _follow(x, y) {
         const { box, item, isMovable, isVertical, prop, grab } = this._drag;
-        if (!isActorAlive(box) || !isActorAlive(item)) {
-            this._finish(false);
-            return;
-        }
+        box.get_allocation_box();
 
-        const pointer = (isVertical ? y : x) - grab;
-        const others = box.get_children().filter(child => child !== item && isMovable(child) && child.visible);
-        const slot = others.filter(child => layoutCenter(box, child, isVertical) < pointer).length;
-        if (box.get_children().indexOf(item) !== slot) moveWithSlide(box, item, slot, isVertical);
+        const spanOf = child => layoutSpan(box, child, isVertical);
+        const children = box.get_children();
+        const movable = children.filter(child => isMovable(child) && child.visible);
+        const { size } = spanOf(item);
+        const first = spanOf(movable[0]).start;
+        const last = spanOf(movable[movable.length - 1]).end - size;
+        const start = Math.max(first, Math.min(last, (isVertical ? y : x) - grab));
 
-        item[prop] = pointer - layoutCenter(box, item, isVertical);
+        const from = movable.indexOf(item);
+        const isBefore = child => (movable.indexOf(child) < from
+            ? spanOf(child).center <= start + SWAP_SLACK_PX
+            : spanOf(child).center < start + size - SWAP_SLACK_PX);
+        const slot = movable.filter(child => child !== item && isBefore(child)).length;
+        if (slot !== from) moveWithSlide(box, item, children.indexOf(movable[slot]), isVertical);
+
+        item.remove_transition(isVertical ? 'translation-y' : 'translation-x');
+        item[prop] = start - spanOf(item).start;
     }
 
-    _finish(isDropped) {
-        global.stage.disconnectObject(this);
+    _drop() {
         const { item, prop } = this._drag;
         this._drag = null;
+        this._stopTracking();
 
         if (isActorAlive(item)) {
             item.ease({
@@ -132,14 +187,19 @@ export default class AppletReorder {
                 mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
             });
         }
-        if (isDropped) this._onReorder();
-        if (this._dockUI && this._dockUI.autoHideManager) {
-            this._dockUI.autoHideManager.scheduleCheck(150);
-        }
+        this._dockUI.autoHideManager.scheduleCheck(150);
+    }
+
+    cancel() {
+        if (this._drag) this._drop();
+        else this._stopTracking();
     }
 
     release() {
-        if (this._drag) this._finish(false);
+        this._stopTracking();
+        this._drag = null;
+        this._isReplayingClick = false;
+        this._virtualPointer = null;
         for (const box of this._boxes) {
             if (isActorAlive(box)) box.disconnectObject(this);
         }

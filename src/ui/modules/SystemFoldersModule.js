@@ -30,7 +30,7 @@ export function buildSystemFoldersModule(dockUI, createBtn, toggleAppWindow) {
 
     if (Settings.showHome) {
         const homeDir = GLib.get_home_dir();
-        const btn = createBtn('user-home', _('Home'), (b) => toggleAppWindow(`file://${homeDir}`, homeDir, _('Home'), b), homeDir);
+        const btn = createBtn('user-home', _('Home'), (b) => toggleAppWindow(Gio.File.new_for_path(homeDir).get_uri(), homeDir, _('Home'), b), homeDir);
         btn._modType = 'home';
         if (btn._delegate && btn._delegate.app) btn._delegate.app.get_id = () => 'dhruva-sys-home';
         systemModules.push(btn);

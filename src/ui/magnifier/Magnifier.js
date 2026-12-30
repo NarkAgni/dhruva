@@ -25,7 +25,7 @@ import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { queueMagnifierMotion, cancelMagnifierMotion } from './MagnifierFrameEngine.js';
 import { isActorAlive, getBoxVertical } from '../../core/Utils.js';
 import { isContextMenuOpen, isStartMenuOpen } from './MagnifierState.js';
-import { getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems, syncPanelSidesToBackground } from './MagnifierMath.js';
+import { getDockButtons, isPointerWithinDockBounds, isPointerInIconCorridor, isPointerOnPanelItems } from './MagnifierMath.js';
 import { resetMagnification, teardownMagnification } from './MagnifierReset.js';
 import { hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge } from './MagnifierTooltip.js';
 
@@ -149,7 +149,6 @@ export function setupMagnification(dockActor, settings, dockPositionGetter) {
     }
 
     if (isActorAlive(dockActor.bgActor)) {
-        dockActor.bgActor.connectObject('notify::allocation', () => syncPanelSidesToBackground(dockActor), dockActor);
         if (dockPos === 'BOTTOM') dockActor.bgActor.set_pivot_point(0.5, 1.0);
         else if (dockPos === 'TOP') dockActor.bgActor.set_pivot_point(0.5, 0.0);
         else if (dockPos === 'LEFT') dockActor.bgActor.set_pivot_point(0.0, 0.5);

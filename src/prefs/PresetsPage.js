@@ -81,7 +81,7 @@ export function buildPresetsPage(window, settings) {
     const flow = new Gtk.FlowBox({
         selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
-        min_children_per_line: 2,
+        min_children_per_line: 1,
         max_children_per_line: 4,
         column_spacing: 10,
         row_spacing: 10,

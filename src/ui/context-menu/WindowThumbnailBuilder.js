@@ -23,6 +23,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { Settings } from '../../core/SettingsManager.js';
+import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
 import { createWindowControl } from './ContextMenuItems.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
@@ -85,7 +86,7 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
         }, menu));
     }
 
-    const isMaximized = Boolean(win.is_maximized && win.is_maximized());
+    const isMaximized = isWindowMaximized(win);
     const maxIcon = win.minimized ? 'view-fullscreen-symbolic' : (isMaximized ? 'window-restore-symbolic' : 'window-maximize-symbolic');
     
     controlsBox.add_child(createWindowControl(maxIcon, '40, 201, 64', () => {
@@ -93,13 +94,14 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
         menu.hide();
         win.activate(global.get_current_time());
         if (win.minimized) animateRestore(win, menu.buttonActor, menu.dockUI.dockPosition);
-        else if (isMaximized) win.unmaximize();
-        else win.maximize();
+        else toggleWindowMaximized(win);
         Main.activateWindow(win);
     }, menu));
 
-    const handleClose = () => {
-        win.delete(global.get_current_time());
+    let isLeaving = false;
+    const removeCard = () => {
+        if (isLeaving) return;
+        isLeaving = true;
         const thumbBox = card.get_parent();
         const remaining = thumbBox ? thumbBox.get_children().length - 1 : 0;
 
@@ -130,6 +132,11 @@ function createThumbnailCard(menu, win, customSize, thumbScroll, onWindowClosed)
         if (menu.peekManager) menu.peekManager.stopPeek();
         if (onWindowClosed) onWindowClosed();
     };
+    const handleClose = () => {
+        win.delete(global.get_current_time());
+        removeCard();
+    };
+    win.connectObject('unmanaged', removeCard, card);
 
     controlsBox.add_child(createWindowControl('window-close-symbolic', '255, 59, 48', handleClose, menu));
     const controlsBin = new St.Bin({
