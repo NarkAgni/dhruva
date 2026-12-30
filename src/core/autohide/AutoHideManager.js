@@ -23,7 +23,7 @@ import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive } from '../Utils.js';
-import { getCursorTracker, setUnredirectEnabled } from '../Compat.js';
+import { getCursorTracker, setUnredirectEnabled, queueLayoutRegionsUpdate } from '../Compat.js';
 import { Settings } from '../SettingsManager.js';
 import { EdgeDetection } from './EdgeDetection.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
@@ -234,6 +234,7 @@ export default class AutoHideManager {
         }
 
         const actor = this.dockUI.actor;
+        const wasTranslated = actor.translation_x !== 0 || actor.translation_y !== 0;
         this.edgeDetection.hide();
         this._setUnredirectBlocked(false);
         actor.remove_all_transitions();
@@ -243,6 +244,9 @@ export default class AutoHideManager {
         actor.translation_y = 0;
         actor.opacity = 255;
         actor.show();
+        if (wasTranslated && actor._affectsStruts) {
+            queueLayoutRegionsUpdate();
+        }
     }
 
     setWindowGrabPassThrough(enabled) {
@@ -575,6 +579,10 @@ export default class AutoHideManager {
         this.isAnimating = true;
         animateShow(this.dockUI, () => {
             this.isAnimating = false;
+            if (this._isDockAlive() && this.dockUI.actor._affectsStruts &&
+                this.dockUI.actor.translation_x === 0 && this.dockUI.actor.translation_y === 0) {
+                queueLayoutRegionsUpdate();
+            }
         });
     }
 

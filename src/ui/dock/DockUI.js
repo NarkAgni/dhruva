@@ -53,7 +53,7 @@ import { syncPanelSidesToBackground } from '../magnifier/MagnifierMath.js';
 import { setupWindowEffects, teardownWindowEffects, animateLaunch } from '../effects/WindowEffects.js';
 import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from './LaunchMatcher.js';
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
-import { preloadAppGridIcons } from '../../core/Compat.js';
+import { preloadAppGridIcons, queueLayoutRegionsUpdate } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
 import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged } from './DockRenderer.js';
 
@@ -774,12 +774,17 @@ export default class DockUI {
             !this.isWindowGrabbed &&
             !isSharedEdge;
 
+        let translationReset = false;
         if (shouldAffectStruts && !this.isWindowGrabbed) {
+            translationReset = this.actor.translation_x !== 0 || this.actor.translation_y !== 0;
             this.actor.translation_x = 0;
             this.actor.translation_y = 0;
         }
 
-        if (this.actor._affectsStruts === shouldAffectStruts) return;
+        if (this.actor._affectsStruts === shouldAffectStruts) {
+            if (translationReset) queueLayoutRegionsUpdate();
+            return;
+        }
         this.actor._affectsStruts = shouldAffectStruts;
 
         Main.layoutManager.untrackChrome(this.actor);
@@ -895,6 +900,7 @@ export default class DockUI {
                     this._lastGeometryKey = geometryKey;
                 }
 
+                this.updateStruts();
                 this.updateLayout();
                 if (this.dockManager && !this.isOverviewActive) {
                     this.dockManager.updatePosition();
