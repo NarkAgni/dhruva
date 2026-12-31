@@ -29,6 +29,8 @@ import { traceMenuPath } from '../shared/MenuShape.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
+import { getPaperWMSpaces } from '../../core/PaperWMSpaces.js';
+import { getWindowMonitorIndex } from '../../core/WindowMonitor.js';
 import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
@@ -220,7 +222,8 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         if (windows.length > 0) {
             if (Settings.isolateMonitors && dockActor._dockUI) {
                 const currentMonitorIndex = dockActor._dockUI.monitorManager.getCurrentMonitor().index;
-                windows = windows.filter(w => w && w.get_monitor && w.get_monitor() === currentMonitorIndex);
+                const tilingSpaces = getPaperWMSpaces();
+                windows = windows.filter(w => w && w.get_monitor && getWindowMonitorIndex(w, tilingSpaces) === currentMonitorIndex);
             }
             windows = WorkspaceFilter.filterWindows(windows);
         }
