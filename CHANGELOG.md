@@ -1,3 +1,10 @@
+## [5.3.14] - 31-12-2026
+
+### Fixed
+* **Icons and Folders Moving Back (#188):** Folders could jump to the end of the dock after a login, and an app could lose its place while it was being updated. The dock now keeps the order you set.
+* **Errors in the Log on Older GNOME Versions (#189):** Redrawing the dock filled the log with "No signal connection found" errors. The log stays clean now.
+* **Click Area with Auto-hide on X11 (#190):** The area that takes clicks stayed behind when the dock slid in or out. It now moves together with the dock.
+
 ## [5.3.13] - 29-12-2026
 
 ### Fixed
