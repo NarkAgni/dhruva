@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 
 import { Settings } from './SettingsManager.js';
+import { followFavorites } from './FavoritesOrder.js';
 
 
 const DEFAULT_PINNED_APPS = [
@@ -60,6 +61,8 @@ export default class AppManager {
         this.orderPath = GLib.build_filenamev([this.extConfigDir, 'dhruva-dock-order.json']);
 
         this.favManager = AppFavorites.getAppFavorites();
+        this._knownFavorites = [];
+        this.favManager.connectObject('changed', () => this._onFavoritesChanged(), this);
 
         this._loadState();
         this.settings.connectObject('changed::independent-dock', () => {
@@ -86,6 +89,7 @@ export default class AppManager {
         this.dockOrder = [];
         this._unpinnedOrder = [];
         this._dragPinnedIds = new Set();
+        this._knownFavorites = global.settings.get_strv('favorite-apps');
 
         if (this.isIndependent()) {
             this.loadDockState();
@@ -95,6 +99,18 @@ export default class AppManager {
             this._syncFolderAppsToPinned();
             this._loadDockOrderFile();
         }
+    }
+
+    _onFavoritesChanged() {
+        const previous = this._knownFavorites;
+        this._knownFavorites = global.settings.get_strv('favorite-apps');
+        if (this.isIndependent() || !this._isLoaded) return;
+
+        const folderApps = this.getFolderAppIds();
+        const isStandalone = id => !folderApps.has(id);
+        this.dockOrder = followFavorites(this.dockOrder, previous.filter(isStandalone), this._knownFavorites.filter(isStandalone));
+        this._saveOrder();
+        this.notifyStateChanged();
     }
 
     attachDock(dockUI) {
@@ -500,6 +516,7 @@ export default class AppManager {
             this._cancellable = null;
         }
         this.settings.disconnectObject(this);
+        this.favManager.disconnectObject(this);
         this._docks.clear();
         this._stateListeners.clear();
         this.pinnedApps = [];
