@@ -169,7 +169,7 @@ export function buildBehaviorPage(window, settings) {
         addSliderRow(zoomGroup, settings, 'hover-zoom-out-duration', _('Zoom Out'), _('How long icons take to shrink when the pointer leaves'),
             { lower: 100, upper: 800, step: 20 }, fmt.ms),
         addSliderRow(zoomGroup, settings, 'hover-zoom-radius', _('Spread'), _('How many neighbours react'),
-            { lower: 2, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
+            { lower: 0, upper: 5.5, step: 0.25 }, value => value.toFixed(2)),
         addSliderRow(zoomGroup, settings, 'hover-zoom-rise', _('Lift'), _('How far icons rise towards the pointer'),
             { lower: 0, upper: 45, step: 2 }, fmt.px),
         addSwitchRow(zoomGroup, settings, 'hover-zoom-width', _('Make Room'), _('Neighbours slide apart for the zoomed icon')),
