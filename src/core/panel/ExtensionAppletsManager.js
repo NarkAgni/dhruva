@@ -62,7 +62,8 @@ export default class ExtensionAppletsManager {
 
         this.box = null;
         this.leftBox = null;
-        this._reorder = new AppletReorder(() => this._saveOrder(), this.dockUI);
+        this._reorder = new AppletReorder(() => this._saveOrder(), this.dockUI,
+            actor => this._trayTransfer(actor));
         this._applets = [];
         this._trayMenu = null;
         this._isTrayOpen = false;
@@ -207,6 +208,23 @@ export default class ExtensionAppletsManager {
         this._syncArrowIcon();
     }
 
+    // Allow a single pinned application to be dragged back even without a reorder neighbour.
+    _trayTransfer(actor) {
+        if (!this._arrowButton.get_parent() || actor.get_parent() !== this.box) return null;
+        // The panel also contains system indicators that must never be hidden.
+        const item = this.trayManager.getPanelIndicators().find(entry => entry.actor === actor);
+        if (!item?.isIconLike) return null;
+        return {
+            arrow: this._arrowButton,
+            icon: item.indicator.icon instanceof Clutter.Actor ? item.indicator.icon : actor,
+            open: () => {
+                if (!this._isTrayOpen) this._toggleTray();
+                return this._trayMenu;
+            },
+            unpin: () => this.trayManager.moveToTray(item.name),
+        };
+    }
+
     _toggleTray() {
         if (this._isTrayOpen) {
             this._trayMenu.hide();
@@ -217,6 +235,7 @@ export default class ExtensionAppletsManager {
             dockUI: this.dockUI,
             trayManager: this.trayManager,
             sourceBtn: this._arrowButton,
+            onPanelPress: event => this._reorder.pressFromTray(this.box, this._arrowButton, event),
             onHide: () => this._setTrayOpen(false),
             onGone: () => {
                 this._trayMenu = null;
@@ -315,13 +334,15 @@ export default class ExtensionAppletsManager {
 
         const kept = new Map(this._applets.filter(isWanted).map(applet => [applet.actor, applet]));
         this._applets = wanted.map(item => kept.get(item.actor) || this._adopt(item));
-        for (const zone of [this.leftBox, this.box]) {
-            this._applets.filter(applet => applet.zone === zone).forEach(({ actor }, index) => zone.set_child_at_index(actor, index));
-        }
-
+        // Reserve the outside edge of the tray before placing the movable icons.
         const needsArrow = !this.trayManager.isInline() && this.trayManager.hasTrayContent();
-        if (needsArrow && !this._arrowButton.get_parent()) this.box.add_child(this._arrowButton);
+        if (needsArrow && !this._arrowButton.get_parent()) this.box.insert_child_at_index(this._arrowButton, 0);
         else if (!needsArrow) this._detachArrow();
+        for (const zone of [this.leftBox, this.box]) {
+            const offset = zone === this.box && needsArrow ? 1 : 0;
+            this._applets.filter(applet => applet.zone === zone)
+                .forEach(({ actor }, index) => zone.set_child_at_index(actor, index + offset));
+        }
         this.box.visible = this.box.get_n_children() > 0;
         this.leftBox.visible = this.leftBox.get_n_children() > 0;
         this._snapshot = this.trayManager.snapshot();
