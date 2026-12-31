@@ -24,44 +24,16 @@ msgstr ""
 msgid "New Folder"
 msgstr ""
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr ""
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
-msgstr ""
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
 msgstr ""
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr ""
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr ""
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr ""
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
-msgstr ""
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr ""
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr ""
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
 msgstr ""
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
@@ -2627,3 +2599,71 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr ""
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr ""
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr ""
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr ""
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr ""
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr ""
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr ""
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr ""
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr ""

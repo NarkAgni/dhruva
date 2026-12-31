@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "नया फ़ोल्डर"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "ट्रे प्रबंधित करें"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "ट्रे"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "हो गया"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "ट्रे में कोई आइकन नहीं है"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "ट्रे में"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "पैनल पर दिखाएँ"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "पैनल पर"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "पैनल पर कुछ नहीं है"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "ट्रे में ले जाएँ"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "चौड़े ऐपलेट को ट्रे में अपनी अलग पंक्ति मिलती है"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2667,3 +2639,71 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d दिन पहले"
 msgstr[1] "%d दिन पहले"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "नई"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "निजी"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "पिन करें"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "अनपिन करें"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "सभी बंद करें"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "बंद करें"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "खोलें"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "मिटाएँ"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "नई विंडो बटन"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "थंबनेल के पास का + कार्ड एक और विंडो खोलता है"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "रंग"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "इमोजी"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "चित्र"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "अक्षर"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "खुली हुई"

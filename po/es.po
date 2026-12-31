@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "Carpeta nueva"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "Gestionar bandeja"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "Bandeja"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "Hecho"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "No hay iconos en la bandeja"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "En la bandeja"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "Mostrar en el panel"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "En el panel"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "No hay nada en el panel"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "Mover a la bandeja"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "Las miniaplicaciones anchas ocupan su propia fila en la bandeja"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2696,3 +2668,71 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "hace %d día"
 msgstr[1] "hace %d días"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "Nueva"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "Privada"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "Fijar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "Desfijar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "Cerrar todo"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "Deshacer"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "Eliminar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "Quitar"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "Botón de ventana nueva"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "Una tarjeta + junto a las miniaturas abre otra ventana"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "Color"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "Emoji"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "Imagen"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "Letra"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "Abiertas"
