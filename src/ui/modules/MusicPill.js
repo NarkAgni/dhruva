@@ -31,6 +31,7 @@ import { FrameTicker } from '../../core/FrameTicker.js';
 import { MusicPillPopup } from './music/MusicPillPopup.js';
 import { MusicPillSlider } from './music/MusicPillSlider.js';
 import { TapDetector } from '../shared/Touch.js';
+import { scrollAdjustment } from '../startmenu/StartMenuWidgets.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { MusicPlayerService, monotonicMs } from './music/MusicPlayerService.js';
 import { LyricsClient, USER_AGENT } from './music/LyricsClient.js';
@@ -63,11 +64,32 @@ const COLOR_SAMPLE_PX = 64;
 const MAX_ART_CACHE_FILES = 100;
 const LYRICS_OFFSET_LIMIT_MS = 10000;
 const LYRIC_WHITE_MIX = 0.35;
+const META_WIDTH = 168;
+const LYRIC_HEIGHT = 22;
+const LYRIC_LIFT = 1;
+const PILL_HEIGHT = 44;
+const MAX_PILL_GROWTH = 3;
+const PILL_EDGE_GAP = 2;
+const DEFAULT_DOCK_PADDING = 6;
+const MIN_DOCK_PADDING = 4;
+const RING_GAP = 8;
+const RING_COVER_INSET = 8;
+const PLAIN_COVER_INSET = 4;
+const PLAY_BUTTON_SIZE = 28;
 
 function channelValue({ from, to, start, duration }, now) {
     if (!start) return from;
     const t = Math.min(1, (now - start) / duration);
     return t === 1 ? to : from + (to - from) * (1 - Math.pow(1 - t, 3));
+}
+
+function pillGrowth() {
+    const dockPadding = Math.max(Settings.dockHeight || DEFAULT_DOCK_PADDING, MIN_DOCK_PADDING);
+    return Math.min(MAX_PILL_GROWTH, dockPadding - PILL_EDGE_GAP);
+}
+
+function setMarqueeOffset(scrollBin, offset) {
+    scrollAdjustment(scrollBin.get_parent(), false).value = offset;
 }
 
 async function fileExists(file, cancellable) {
@@ -101,10 +123,10 @@ export const MusicPill = GObject.registerClass(
             this._isHovered = false;
             this._lastArtUrl = null;
             this._artPath = null;
-            this._lastExtractedColors = null;
             this._hasValidTrack = false;
             this._isPlaying = false;
             this._isResizing = false;
+            this._growth = 0;
             this._onConcealed = null;
             this._hoverChannel = { from: 0, to: 0, start: 0, duration: HOVER_MS };
             this._revealChannel = { from: 0, to: 0, start: 0, duration: REVEAL_MS };
@@ -197,6 +219,7 @@ export const MusicPill = GObject.registerClass(
                     'changed::blur-enabled', () => this._updatePillBgAppearance(),
                     'changed::blur-mode', () => this._updatePillBgAppearance(),
                     'changed::music-pill-progress', () => this._applyProgressStyle(),
+                    'changed::dock-height', () => this._applyPillSize(),
                     'changed::music-pill-lyrics', () => this._onLyricsSettingChanged(),
                     this
                 );
@@ -213,11 +236,11 @@ export const MusicPill = GObject.registerClass(
                 reactive: false,
             });
             this.add_child(this._pillBg);
+            this._updatePillBgAppearance();
 
             this._mainBox = new St.BoxLayout({
                 reactive: true,
                 style_class: 'dhruva-music-pill',
-                style: 'background-color: transparent; border: none; box-shadow: none;',
                 y_align: Clutter.ActorAlign.CENTER,
                 x_align: Clutter.ActorAlign.CENTER,
             });
@@ -249,7 +272,6 @@ export const MusicPill = GObject.registerClass(
             this._artWrap.add_child(this._artBin);
             this._artWrap.add_child(this._artRing);
             this._mainBox.add_child(this._artWrap);
-            this._applyProgressStyle();
 
             this._metaViewport = new St.Widget({
                 style_class: 'dhruva-music-meta-box',
@@ -264,21 +286,17 @@ export const MusicPill = GObject.registerClass(
             });
             setBoxVertical(this._infoBox, true);
 
-            const makeMarqueeRow = (styleClass, xAlign, fontDesc, color) => {
-                const viewport = new St.Widget({
-                    clip_to_allocation: true,
-                    layout_manager: new Clutter.FixedLayout(),
+            const makeMarqueeRow = (styleClass, fontDesc, color) => {
+                const viewport = new St.ScrollView({
+                    hscrollbar_policy: St.PolicyType.EXTERNAL,
+                    vscrollbar_policy: St.PolicyType.NEVER,
+                    enable_mouse_scrolling: false,
                     x_expand: true,
                     y_align: Clutter.ActorAlign.CENTER,
-                    x_align: xAlign,
-                });
-
-                const scrollBin = new St.Widget({
-                    layout_manager: new Clutter.BinLayout(),
-                    x_align: Clutter.ActorAlign.START,
-                    y_align: Clutter.ActorAlign.CENTER,
                     reactive: false,
+                    style: '-st-hfade-offset: 14px;',
                 });
+                const scrollBin = new St.BoxLayout({ reactive: false });
 
                 const label = new CrispLabel({
                     font_desc: fontDesc,
@@ -289,15 +307,14 @@ export const MusicPill = GObject.registerClass(
                 });
 
                 scrollBin.add_child(label);
-                viewport.add_child(scrollBin);
+                viewport.set_child(scrollBin);
 
                 return { viewport, scrollBin, label };
             };
 
             const titleRow = makeMarqueeRow(
                 'dhruva-music-title',
-                Clutter.ActorAlign.START,
-                `Sans Bold ${11 * Settings.uiScale}px`,
+                `Sans Bold ${13 * Settings.uiScale}px`,
                 'rgba(255,255,255,1.0)'
             );
             this._titleViewport = titleRow.viewport;
@@ -306,9 +323,8 @@ export const MusicPill = GObject.registerClass(
 
             const artistRow = makeMarqueeRow(
                 'dhruva-music-artist',
-                Clutter.ActorAlign.START,
-                `Sans ${10 * Settings.uiScale}px`,
-                'rgba(255,255,255,0.75)'
+                `Sans ${11.5 * Settings.uiScale}px`,
+                'rgba(255,255,255,0.65)'
             );
             this._artistViewport = artistRow.viewport;
             this._artistScroll = artistRow.scrollBin;
@@ -323,21 +339,21 @@ export const MusicPill = GObject.registerClass(
                 x_expand: true,
                 opacity: 0,
                 visible: false,
-                style: 'spacing: 1px;',
             });
             setBoxVertical(this._lyricsBox, true);
 
             const miniRow = makeMarqueeRow(
                 'dhruva-music-mini-title',
-                Clutter.ActorAlign.CENTER,
-                `Sans Bold ${10.5 * Settings.uiScale}px`,
-                'rgba(255,255,255,1.0)'
+                `Sans Bold ${11 * Settings.uiScale}px`,
+                'rgba(255,255,255,0.65)'
             );
             this._miniViewport = miniRow.viewport;
             this._miniScroll = miniRow.scrollBin;
             this._lyricsHeaderTitle = miniRow.label;
 
-            this._karaokeWidget = new KaraokeLyricsWidget(160 * Settings.uiScale, 24 * Settings.uiScale);
+            this._karaokeWidget = new KaraokeLyricsWidget(META_WIDTH * Settings.uiScale, LYRIC_HEIGHT * Settings.uiScale);
+            this._karaokeWidget.translation_y = -LYRIC_LIFT * Settings.uiScale;
+            this._miniViewport.translation_y = LYRIC_LIFT * Settings.uiScale;
 
             this._lyricsBox.add_child(this._miniViewport);
             this._lyricsBox.add_child(this._karaokeWidget);
@@ -394,6 +410,27 @@ export const MusicPill = GObject.registerClass(
             this._controlsBox.add_child(this._playBtn);
             this._controlsBox.add_child(this._nextBtn);
             this._mainBox.add_child(this._controlsBox);
+            this._applyProgressStyle();
+        }
+
+        vfunc_allocate(box) {
+            const growth = this._growth * Settings.uiScale;
+            box.y1 -= growth;
+            box.y2 += growth;
+            super.vfunc_allocate(box);
+        }
+
+        _applyPillSize() {
+            this._growth = pillGrowth();
+            const height = PILL_HEIGHT + 2 * this._growth;
+            const ring = height - 2 * RING_GAP;
+            const cover = ring - (this._artRing.visible ? RING_COVER_INSET : PLAIN_COVER_INSET);
+            const endPadding = (height - PLAY_BUTTON_SIZE) / 2;
+
+            this._mainBox.style = `background-color: transparent; border: none; box-shadow: none; height: ${height}px; padding: 0 ${endPadding}px 0 ${RING_GAP}px;`;
+            this._artWrap.style = `width: ${ring}px; height: ${ring}px;`;
+            this._artBin.set_size(cover * Settings.uiScale, cover * Settings.uiScale);
+            this.queue_relayout();
         }
 
         _startLyricsSyncLoop() {
@@ -443,6 +480,7 @@ export const MusicPill = GObject.registerClass(
             const style = Settings.musicPillProgress;
             this._slider.visible = style === 'pill';
             this._artRing.visible = style === 'art';
+            this._applyPillSize();
         }
 
         _onScroll(event) {
@@ -566,6 +604,8 @@ export const MusicPill = GObject.registerClass(
                     this._karaokeWidget.setLyricLine(this._lyrics[activeIdx].text, lineDurationMs);
                 }
             }
+
+            if (isActorAlive(this._karaokeWidget)) this._karaokeWidget.setElapsed(positionMs - this._lyrics[activeIdx].time);
         }
 
         _scheduleMarquee(scrollBin, viewport, label) {
@@ -587,7 +627,7 @@ export const MusicPill = GObject.registerClass(
                     || 0;
 
                 if (containerWidth <= 0 || textWidth <= containerWidth) {
-                    scrollBin.translation_x = 0;
+                    setMarqueeOffset(scrollBin, 0);
                     return GLib.SOURCE_REMOVE;
                 }
 
@@ -623,7 +663,7 @@ export const MusicPill = GObject.registerClass(
                     const elapsed = GLib.get_monotonic_time() / 1000 - state.phaseStart;
                     const t = Math.min(1, elapsed / scrollDuration);
                     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-                    scrollBin.translation_x = -overflow * (state.forward ? e : 1 - e);
+                    setMarqueeOffset(scrollBin, overflow * (state.forward ? e : 1 - e));
                     if (t < 1) return true;
 
                     state.forward = !state.forward;
@@ -659,8 +699,7 @@ export const MusicPill = GObject.registerClass(
             scrollBin._marqueeState = null;
 
             if (isActorAlive(scrollBin)) {
-                scrollBin.remove_all_transitions();
-                scrollBin.translation_x = 0;
+                setMarqueeOffset(scrollBin, 0);
             }
         }
 
@@ -1085,28 +1124,7 @@ export const MusicPill = GObject.registerClass(
         _updatePillBgAppearance() {
             if (!this._cancellable || !isActorAlive(this._pillBg)) return;
 
-            const isBlurEnabled = Boolean(Settings.blurEnabled);
-            const colors = this._lastExtractedColors;
-
-            let borderRgba = 'rgba(255, 255, 255, 0.14)';
-            if (colors && colors.accent) {
-                const rgb = colors.accent.match(/\d+/g);
-                if (rgb && rgb.length >= 3) {
-                    borderRgba = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.22)`;
-                }
-            }
-
-            if (isBlurEnabled) {
-                this._pillBg.style = `background-color: transparent; border: 1px solid ${borderRgba}; box-shadow: none;`;
-                return;
-            }
-
-            if (!colors) {
-                this._pillBg.style = '';
-                return;
-            }
-
-            this._pillBg.style = `background-color: ${colors.background}; border: 1px solid ${borderRgba};`;
+            this._pillBg.style = Settings.blurEnabled ? 'background-color: transparent; box-shadow: none;' : '';
         }
 
         async _applyArtStyle(filePath) {
@@ -1126,37 +1144,7 @@ export const MusicPill = GObject.registerClass(
 
             const colors = extractColorsFromPixbuf(pixbuf);
             if (!colors) return;
-            this._lastExtractedColors = colors;
-
             const rgb = colors.accent.match(/\d+/g);
-
-            let iconColor = '#ffffff';
-            if (rgb && rgb.length >= 3) {
-                const r = parseInt(rgb[0], 10);
-                const g = parseInt(rgb[1], 10);
-                const b = parseInt(rgb[2], 10);
-                const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
-                if (lum > 0.60) {
-                    iconColor = '#121212';
-                }
-            }
-
-            this._updatePillBgAppearance();
-
-            if (isActorAlive(this._playBtn)) {
-                this._playBtn.style = `background-color: ${colors.accent}; color: ${iconColor};`;
-            }
-            if (isActorAlive(this._playIcon)) {
-                this._playIcon.style = `color: ${iconColor};`;
-            }
-
-            if (isActorAlive(this._prevBtn)) {
-                this._prevBtn.style = 'color: #ffffff;';
-            }
-            if (isActorAlive(this._nextBtn)) {
-                this._nextBtn.style = 'color: #ffffff;';
-            }
-
             if (rgb && rgb.length >= 3) {
                 const [r, g, b] = rgb.slice(0, 3).map(value => parseInt(value, 10) / 255.0);
                 this._slider.setColor(r, g, b);
@@ -1170,16 +1158,8 @@ export const MusicPill = GObject.registerClass(
             if (!this._cancellable || !isActorAlive(this)) return;
             this._lastArtUrl = null;
             this._artPath = null;
-            this._lastExtractedColors = null;
             if (isActorAlive(this._artBin)) this._artBin.style = '';
             if (isActorAlive(this._artFallbackIcon)) this._artFallbackIcon.visible = true;
-
-            this._updatePillBgAppearance();
-
-            if (isActorAlive(this._playBtn)) this._playBtn.style = '';
-            if (isActorAlive(this._playIcon)) this._playIcon.style = '';
-            if (isActorAlive(this._prevBtn)) this._prevBtn.style = 'color: #ffffff;';
-            if (isActorAlive(this._nextBtn)) this._nextBtn.style = 'color: #ffffff;';
 
             for (const progress of [this._slider, this._artRing]) {
                 progress.setColor(1.0, 1.0, 1.0);

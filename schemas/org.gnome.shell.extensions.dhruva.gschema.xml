@@ -771,7 +771,7 @@
         <choice value='art'/>
         <choice value='none'/>
       </choices>
-      <default>'pill'</default>
+      <default>'art'</default>
       <summary>Music Pill progress</summary>
       <description>Where the track progress is drawn: around the pill, around the artwork, or nowhere.</description>
     </key>

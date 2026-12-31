@@ -255,23 +255,20 @@
 }
 
 .dhruva-music-pill {
-    background-color: rgba(20, 20, 24, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 22px;
-    padding: 4px 8px;
+    background-color: rgba(36, 36, 40, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 25px;
+    padding: 0 8px;
     height: 44px;
 }
 
-.dhruva-music-pill:hover {
-    background-color: rgba(28, 28, 34, 0.98);
-    border-color: rgba(255, 255, 255, 0.28);
+.dhruva-music-pill-container:hover .dhruva-music-pill {
+    background-color: rgba(48, 48, 53, 0.96);
 }
 
 /* Album Art */
 .dhruva-music-art-bin {
     border-radius: 999px;
-    width: 32px;
-    height: 32px;
     background-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -279,7 +276,7 @@
 .dhruva-music-meta-box {
     margin-left: 10px;
     margin-right: 10px;
-    width: 130px;
+    width: 168px;
     padding: 0;
 }
 
@@ -318,8 +315,9 @@
 }
 
 .dhruva-music-btn-play {
-    padding: 5px;
-    background-color: rgba(255, 255, 255, 0.25);
+    padding: 7px;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.2);
     color: #ffffff;
     transition-duration: 150ms;
 }
