@@ -28,6 +28,7 @@ import AppletReorder from './AppletReorder.js';
 import { TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
+import { Settings } from '../SettingsManager.js';
 import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
@@ -293,6 +294,12 @@ export default class ExtensionAppletsManager {
                 if (!this.trayManager.isInline()) return;
                 const size = this.dockUI.settings.get_int('tray-icon-size');
                 if (icon.icon_size !== size) icon.icon_size = size;
+            });
+            // AppIndicator writes a pixmap's width and then height independently of icon-size.
+            state.connect(indicator.icon, 'notify::natural-height', icon => {
+                if (!icon.content || !this.trayManager.isInline()) return;
+                const size = this.dockUI.settings.get_int('tray-icon-size');
+                if (icon.natural_height !== size * Settings.uiScale) state.setSize(icon, size, size);
             });
         }
 
