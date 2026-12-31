@@ -31,6 +31,7 @@ import './LaunchMatcher.test.js';
 import './GpuLaunch.test.js';
 import './Presets.test.js';
 import './DropZone.test.js';
+import './SongTitle.test.js';
 import './FavoritesOrder.test.js';
 import './TrayKey.test.js';
 

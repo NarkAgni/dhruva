@@ -22,6 +22,7 @@ import Soup from 'gi://Soup';
 import GLib from 'gi://GLib';
 
 import { userCacheDir, lyricsCachePath } from '../../../core/DataPaths.js';
+import { findSong, songCandidates, songKey } from './SongTitle.js';
 
 
 Gio._promisify(Gio.File.prototype, 'load_bytes_async', 'load_bytes_finish');
@@ -31,26 +32,10 @@ Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_cont
 export const USER_AGENT = 'Dhruva (https://github.com/NarkAgni/dhruva)';
 
 const MAX_CACHED_SONGS = 300;
-const DURATION_TOLERANCE_S = 3;
 const API_URL = 'https://lrclib.net/api';
 
-const PARENS_RE = /\s*\(.*?\)\s*/g;
-const BRACKETS_RE = /\s*\[.*?\]\s*/g;
-const TITLE_SUFFIX_RE = /\s+-\s+.*$/;
 const LRC_LINE_RE = /\[(\d{2}):(\d{2})(?:[.:](\d{2,3}))?\](.*)/;
 
-
-function cleanTitle(title) {
-    return title.replace(PARENS_RE, ' ').replace(BRACKETS_RE, ' ').replace(TITLE_SUFFIX_RE, '').trim();
-}
-
-function cleanArtist(artist) {
-    return (artist || '').split(',')[0].replace(PARENS_RE, ' ').trim();
-}
-
-function cacheKey(title, artist) {
-    return `${cleanTitle(title).toLowerCase()}::${cleanArtist(artist).toLowerCase()}`;
-}
 
 function parseSynced(lrcText) {
     const lines = [];
@@ -138,32 +123,30 @@ export class LyricsClient {
         return JSON.parse(new TextDecoder().decode(bytes.get_data()));
     }
 
+    async _fetchSong(song, durationSec, album) {
+        let query = `track_name=${encodeURIComponent(song.track)}`;
+        if (song.artist) query += `&artist_name=${encodeURIComponent(song.artist)}`;
+        if (album) query += `&album_name=${encodeURIComponent(album)}`;
+        if (durationSec > 0) query += `&duration=${Math.round(durationSec)}`;
+
+        const exact = entryFrom(await this._fetchJson(`${API_URL}/get?${query}`));
+        if (exact || !this._cancellable) return exact;
+
+        const list = await this._fetchJson(`${API_URL}/search?q=${encodeURIComponent(`${song.artist} ${song.track}`.trim())}`);
+        return Array.isArray(list) ? entryFrom(findSong(list, song, durationSec)) : null;
+    }
+
     async getLyrics(title, artist, durationSec, album = '') {
         await this._cacheLoaded;
         if (!title || !this._cancellable) return null;
 
-        const key = cacheKey(title, artist);
+        const key = songKey(title, artist);
         if (this._cache.has(key)) return this._cache.get(key);
 
-        const trackTitle = cleanTitle(title);
-        const trackArtist = cleanArtist(artist);
-
-        let query = `track_name=${encodeURIComponent(trackTitle)}`;
-        if (trackArtist) query += `&artist_name=${encodeURIComponent(trackArtist)}`;
-        if (album) query += `&album_name=${encodeURIComponent(album)}`;
-        if (durationSec > 0) query += `&duration=${Math.round(durationSec)}`;
-
-        let entry = entryFrom(await this._fetchJson(`${API_URL}/get?${query}`));
-        if (!entry && this._cancellable) {
-            const list = await this._fetchJson(`${API_URL}/search?q=${encodeURIComponent(`${trackArtist} ${trackTitle}`.trim())}`);
-            if (Array.isArray(list)) {
-                const isSameLength = item => durationSec <= 0 || Math.abs(item.duration - durationSec) < DURATION_TOLERANCE_S;
-                const match = list.find(item => item.syncedLyrics && isSameLength(item)) ||
-                    list.find(item => item.syncedLyrics) ||
-                    list.find(item => item.plainLyrics && isSameLength(item)) ||
-                    list.find(item => item.plainLyrics);
-                entry = entryFrom(match);
-            }
+        let entry = null;
+        for (const song of songCandidates(title, artist)) {
+            entry = await this._fetchSong(song, durationSec, album);
+            if (entry || !this._cancellable) break;
         }
 
         if (!this._cancellable || !entry) return null;
@@ -172,7 +155,7 @@ export class LyricsClient {
     }
 
     setOffset(title, artist, offsetMs) {
-        const entry = this._cache.get(cacheKey(title, artist));
+        const entry = this._cache.get(songKey(title, artist));
         if (!entry) return;
         entry.offset = offsetMs;
         this._saveDiskCache();
