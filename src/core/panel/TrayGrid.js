@@ -28,8 +28,6 @@ import { centerOf, createScroller, flyClone, growIn, isSameOrder, moveInOrder, m
 
 
 const COLUMNS = 4;
-const CELL_SIZE = 34;
-const CELL_GAP = 4;
 
 
 export class TrayGrid {
@@ -38,8 +36,6 @@ export class TrayGrid {
         this._slots = slots;
         this._trayManager = trayManager;
         this._onDragFinished = onDragFinished;
-        this._cell = CELL_SIZE * Settings.uiScale;
-        this._pitch = (CELL_SIZE + CELL_GAP) * Settings.uiScale;
 
         this._items = new Map();
         this._order = [];
@@ -82,7 +78,16 @@ export class TrayGrid {
         this.actor.set_height(height);
     }
 
+    // Use the same visible edge-to-edge gap as the panel. Keep hit areas disjoint.
     refresh({ tray }) {
+        const size = this._dockUI.settings.get_int('tray-icon-size');
+        const gap = this._dockUI.settings.get_int('tray-icon-spacing');
+        const padding = Math.min(6, Math.floor(gap / 2));
+        const cell = (size + 2 * padding) * Settings.uiScale;
+        const pitch = (size + gap) * Settings.uiScale;
+        const resized = cell !== this._cell || pitch !== this._pitch;
+        this._cell = cell;
+        this._pitch = pitch;
         const isFirstFill = this._items.size === 0;
         for (const [name, item] of this._items) {
             if (!tray.some(entry => entry.name === name && this._slots.get(name) === item._slotActor)) this._removeItem(name, item);
@@ -95,6 +100,12 @@ export class TrayGrid {
         }
         wide.forEach(({ name }, index) => this._wideList.set_child_at_index(this._items.get(name), index));
 
+        for (const { name } of icons) {
+            const item = this._items.get(name);
+            item.set_size(cell, cell);
+            // A width change can cancel the animation offset even when the local slot moved.
+            if (resized) item._slot = null;
+        }
         this._order = icons.map(({ name }) => name);
         this._arrange(this._order);
         this._grid.visible = icons.length > 0;
@@ -140,7 +151,6 @@ export class TrayGrid {
         this._items.set(entry.name, item);
 
         if (entry.isIconLike) {
-            item.set_size(this._cell, this._cell);
             this._makeMovable(item);
             this._grid.add_child(item);
         } else {
