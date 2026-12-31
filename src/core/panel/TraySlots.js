@@ -23,7 +23,7 @@ import Clutter from 'gi://Clutter';
 import { Settings } from '../SettingsManager.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { visualLeaves } from './TrayManager.js';
-import { NativeActorState } from './NativeActorState.js';
+import { NativeActorState, watchTrayIconSize } from './NativeActorState.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 
 
@@ -38,16 +38,20 @@ function makeTreeInert(state, actor) {
     for (const child of actor.get_children()) makeTreeInert(state, child);
 }
 
-function compactTree(state, actor) {
+// Size the actual pixmap as well as the themed icon so both fit the same grid.
+function compactTree(state, actor, iconSize) {
     state.set(actor, { x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
     if ('icon_size' in actor) {
-        const size = HYBRID_PANEL_CONFIG.TRAY_ICON_SIZE;
+        const size = iconSize ?? HYBRID_PANEL_CONFIG.TRAY_ICON_SIZE;
         state.set(actor, { icon_size: size });
+        if (iconSize) state.setSize(actor, size, size);
         state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px;`);
+    } else if (iconSize && actor.has_style_class_name?.('panel-button')) {
+        state.setStyle(actor, 'padding: 0; margin: 0; min-width: 0; min-height: 0;');
     } else if ('clutter_text' in actor) {
         state.setStyle(actor, `font-size: ${HYBRID_PANEL_CONFIG.TRAY_LABEL_FONT_SIZE}px;`);
     }
-    for (const child of actor.get_children()) compactTree(state, child);
+    for (const child of actor.get_children()) compactTree(state, child, iconSize);
 }
 
 export function createSlot(isIconLike) {
@@ -110,9 +114,16 @@ export class TraySlots {
         }
     }
 
+    // Reuse the slot when the user adjusts the sliders with the popup open.
     adopt(entries) {
+        const size = this._dockUI.settings.get_int('tray-icon-size');
         for (const entry of entries) {
             if (!this._slots.has(entry.name)) this._slots.set(entry.name, this._adopt(entry));
+            const record = this._slots.get(entry.name);
+            if (record.size === size) continue;
+            record.size = size;
+            compactTree(record.state, entry.actor, entry.isIconLike ? size : null);
+            if (entry.isIconLike) record.slot.set_size(size * Settings.uiScale, size * Settings.uiScale);
         }
     }
 
@@ -124,7 +135,7 @@ export class TraySlots {
             state.rememberPlace(actor);
             parent.remove_child(actor);
         }
-        compactTree(state, actor);
+        watchTrayIconSize(state, entry, this._dockUI.settings);
         makeTreeInert(state, actor);
         state.set(actor, { visible: true, opacity: 255 });
         const isHooked = Boolean(menu && menu._boxPointer);

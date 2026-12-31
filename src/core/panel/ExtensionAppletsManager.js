@@ -28,12 +28,11 @@ import AppletReorder from './AppletReorder.js';
 import { TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
-import { Settings } from '../SettingsManager.js';
 import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox, isExtensionDeactivating } from '../Compat.js';
-import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActorState.js';
+import { NativeActorState, panelItemMetrics, stylePanelItem, watchTrayIconSize } from './NativeActorState.js';
 
 
 const CFG = HYBRID_PANEL_CONFIG;
@@ -81,9 +80,13 @@ export default class ExtensionAppletsManager {
         }, this);
 
         const trayHandlers = TRAY_KEYS.flatMap(key => [`changed::${key}`, () => this._syncBeforeRedraw()]);
+        const updateMetrics = () => {
+            this._styleApplets();
+            if (this._isTrayOpen) this._trayMenu.refresh();
+        };
         this.dockUI.settings.connectObject(...trayHandlers,
-            'changed::tray-icon-size', () => this._styleApplets(),
-            'changed::tray-icon-spacing', () => this._styleApplets(), this);
+            'changed::tray-icon-size', updateMetrics,
+            'changed::tray-icon-spacing', updateMetrics, this);
     }
 
     createBox(isVertical) {
@@ -288,20 +291,7 @@ export default class ExtensionAppletsManager {
             y_align: Clutter.ActorAlign.CENTER,
         });
 
-        // AppIndicator resets its icon size after mapping. Enforce the inline size only while adopted.
-        if (item.isIconLike && indicator.icon instanceof St.Icon) {
-            state.connect(indicator.icon, 'notify::icon-size', icon => {
-                if (!this.trayManager.isInline()) return;
-                const size = this.dockUI.settings.get_int('tray-icon-size');
-                if (icon.icon_size !== size) icon.icon_size = size;
-            });
-            // AppIndicator writes a pixmap's width and then height independently of icon-size.
-            state.connect(indicator.icon, 'notify::natural-height', icon => {
-                if (!icon.content || !this.trayManager.isInline()) return;
-                const size = this.dockUI.settings.get_int('tray-icon-size');
-                if (icon.natural_height !== size * Settings.uiScale) state.setSize(icon, size, size);
-            });
-        }
+        watchTrayIconSize(state, item, this.dockUI.settings);
 
         if (indicator.menu) {
             state.connect(indicator.menu, 'open-state-changed', (_menu, isOpen) => {
@@ -326,12 +316,11 @@ export default class ExtensionAppletsManager {
     // Size icons and their live buttons together so resizing keeps the requested gap.
     _styleApplets() {
         if (!isActorAlive(this.box)) return;
-        const isInline = this.trayManager.isInline();
-        const iconSize = isInline ? this.dockUI.settings.get_int('tray-icon-size') : CFG.TRAY_ICON_SIZE;
-        const gap = isInline ? this.dockUI.settings.get_int('tray-icon-spacing') : 4;
+        const iconSize = this.dockUI.settings.get_int('tray-icon-size');
+        const gap = this.dockUI.settings.get_int('tray-icon-spacing');
         // Include up to 1px on each side in the hit area without increasing the visible gap.
-        const padding = isInline ? Math.min(2, gap) : 0;
-        const inlineSpan = isInline ? iconSize + padding : null;
+        const padding = Math.min(2, gap);
+        const traySpan = iconSize + padding;
         const style = `spacing: ${gap - padding}px;`;
         this.box.set_style(style);
         this.leftBox.set_style(style);
@@ -339,7 +328,7 @@ export default class ExtensionAppletsManager {
         const isVertical = this.panelIntegrator._isVertical();
         for (const { state, actor, isIconLike } of this._applets) {
             this._compactTree(state, actor, isIconLike ? iconSize : null);
-            stylePanelItem(state, actor, isIconLike, isVertical, inlineSpan);
+            stylePanelItem(state, actor, isIconLike, isVertical, traySpan);
         }
     }
 

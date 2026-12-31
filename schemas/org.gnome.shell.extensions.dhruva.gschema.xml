@@ -1081,14 +1081,14 @@
       <range min="12" max="32"/>
       <default>18</default>
       <summary>Tray Icon Size</summary>
-      <description>Size in pixels of tray icons shown inline on the panel.</description>
+      <description>Size in pixels of tray icons on the panel and in the tray.</description>
     </key>
 
     <key name="tray-icon-spacing" type="i">
       <range min="0" max="30"/>
       <default>6</default>
       <summary>Tray Icon Spacing</summary>
-      <description>Gap in pixels between adjacent tray icons shown inline on the panel.</description>
+      <description>Gap in pixels between adjacent tray icons on the panel and in the tray.</description>
     </key>
 
     <key name="panel-applet-order" type="as">

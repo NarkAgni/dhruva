@@ -17,6 +17,7 @@
 */
 
 
+import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
 import { Settings } from '../SettingsManager.js';
@@ -127,19 +128,34 @@ function findPanelButton(root) {
     return null;
 }
 
-// A null span preserves the original sizing for pinned icons in collapsed mode.
-export function stylePanelItem(state, root, isIconLike = false, isVertical = false, inlineSpan = null) {
+// AppIndicator updates icon size and pixmap dimensions after mapping in either host.
+// NativeActorState disconnects these handlers before giving an icon back to GNOME.
+export function watchTrayIconSize(state, { indicator, isIconLike }, settings) {
+    if (!isIconLike || !(indicator.icon instanceof St.Icon)) return;
+    state.connect(indicator.icon, 'notify::icon-size', icon => {
+        const size = settings.get_int('tray-icon-size');
+        if (icon.icon_size !== size) icon.icon_size = size;
+    });
+    state.connect(indicator.icon, 'notify::natural-height', icon => {
+        if (!icon.content) return;
+        const size = settings.get_int('tray-icon-size');
+        if (icon.natural_height !== size * Settings.uiScale) state.setSize(icon, size, size);
+    });
+}
+
+// A null span preserves native sizing for non-tray panel items.
+export function stylePanelItem(state, root, isIconLike = false, isVertical = false, traySpan = null) {
     const button = findPanelButton(root);
     if (!button) return;
 
     const { height, radius } = panelItemMetrics();
-    const isInlineIcon = isIconLike && inlineSpan !== null;
-    const span = inlineSpan ?? height;
+    const isTrayIcon = isIconLike && traySpan !== null;
+    const span = traySpan ?? height;
     if (isVertical) {
-        state.setSize(button, -1, isInlineIcon ? span : -1);
-        state.setStyle(button, `min-width: ${height}px; padding: ${isInlineIcon ? '0 4px' : '6px 4px'}; border-radius: ${radius}px;`);
+        state.setSize(button, -1, isTrayIcon ? span : -1);
+        state.setStyle(button, `min-width: ${height}px; padding: ${isTrayIcon ? '0 4px' : '6px 4px'}; border-radius: ${radius}px;`);
     } else {
-        state.setSize(button, isIconLike ? span : -1, isInlineIcon ? Math.max(height, span) : height);
+        state.setSize(button, isIconLike ? span : -1, isTrayIcon ? Math.max(height, span) : height);
         state.setStyle(button, `min-height: ${height}px; padding: ${isIconLike ? '0' : '0 8px'}; border-radius: ${radius}px;`);
     }
 
