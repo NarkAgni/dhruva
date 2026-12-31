@@ -115,10 +115,12 @@ export function createBaseButtonContainer(appBox) {
     return btn;
 }
 
+const CRISP_OVERSAMPLE = 2;
+
 export function attachCrispIcon(btn, icon, restSize, zoomSize) {
     btn._crispIcon = icon;
     btn._crispRestSize = restSize;
-    btn._crispZoomSize = zoomSize;
+    btn._crispZoomSize = zoomSize * CRISP_OVERSAMPLE;
     btn._crispHiRes = false;
 }
 
