@@ -1,3 +1,35 @@
+## [5.4.0] - 31-12-2026
+
+### New
+* **New Window Button (#193):** The window previews end with a "+" card that opens another window of the app. You can turn it off in the settings.
+
+new-window-button.gif
+
+* **Tray:** The tray now shows two areas, the tray and the panel. Drag any applet from one to the other, or straight onto the dock, and change the order the same way. Wide applets such as weather or system monitors can be moved too.
+
+tray.gif
+
+### Improved
+* **Window Previews:** Page dots replace the scroll bar when an app has many windows, and long window titles fade out instead of being cut.
+
+window-previews.gif
+
+* **Right-click Menu:** The actions are now a compact row of icons below the window previews. Hover an icon to read its full name.
+
+right-click-menu.gif
+
+* **Overflow Menu:** Apps that do not fit on the dock are now sorted into Running and Pinned, with larger icons and names on hover.
+
+overflow-menu.gif
+
+* **Folders:** Folder popups have larger icons and the same row of actions as the right-click menu.
+* **Tray Reset:** The reset button moved out of the tray. You can find it in the settings under Panel as Tidy Up Tray.
+* **Translations:** All seven languages cover the new menus.
+
+### Fixed
+* **Crash When an Applet Disappears:** GNOME Shell could crash when an applet on the panel went away, for example when its extension was turned off or updated.
+* **Running Apps in the Overflow Menu:** Apps inside the menu did not show that they were opened or closed until the dock was redrawn.
+
 ## [5.3.14] - 31-12-2026
 
 ### Fixed
