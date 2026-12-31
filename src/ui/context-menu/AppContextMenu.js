@@ -617,7 +617,7 @@ export default class AppContextMenu {
             return GLib.SOURCE_REMOVE;
         };
 
-        this._showDelayId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, 150, setupUI);
+        this._showDelayId = this.timers.addTimeout(GLib.PRIORITY_DEFAULT, 40, setupUI);
     }
 
     hide() {
