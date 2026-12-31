@@ -33,15 +33,15 @@ import { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
 import { attachTrashActions } from './TrashActionsHandler.js';
 import { getAlternateLaunchGpu } from '../../core/GpuLaunch.js';
 import { applyMenuThemeStyle } from '../shared/MenuThemeStyle.js';
+import { ActionBar, iconForAppAction, setTileOpen, shortActionName } from '../shared/ActionBar.js';
 import { setBoxVertical, isActorAlive, connectEscape } from '../../core/Utils.js';
-import { createThumbnailScroll } from './WindowThumbnailBuilder.js';
+import { addThumbnailStrip } from './WindowThumbnailBuilder.js';
 import { resetMagnification } from '../magnifier/MagnifierReset.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
 import { deleteCustomFolderIcon } from '../folder-menu/FolderIconFiles.js';
-import { createIconMenuItem, createMenuItem, addSeparator } from './ContextMenuItems.js';
+import { createMenuItem, addSeparator } from './ContextMenuItems.js';
 
 
-const DEFAULT_PANEL_WIDTH = 280;
 const ARROW_HEIGHT = 12;
 const ARROW_WIDTH = 24;
 
@@ -72,7 +72,6 @@ export default class AppContextMenu {
         this.timers = new TimeoutTracker();
 
         this._isHiding = false;
-        this._dynamicPanelWidth = DEFAULT_PANEL_WIDTH;
         this._previousFocus = global.stage.get_key_focus();
 
         this.actor = new St.Widget({
@@ -176,237 +175,206 @@ export default class AppContextMenu {
     }
 
     _buildMenu() {
-        if (!this.app && this.buttonActor && this.buttonActor._isFolder) {
-            const fData = this.buttonActor._folderData;
-            const folderName = folderDisplayName(fData.name);
-            const titleBox = new St.BoxLayout({
-                x_align: Clutter.ActorAlign.CENTER,
-                y_align: Clutter.ActorAlign.CENTER,
-                style_class: 'context-menu-header-box'
-            });
-            setBoxVertical(titleBox, false);
-            titleBox.add_child(new St.Label({ text: folderName, style_class: 'context-menu-header-title' }));
-            this.panel.add_child(titleBox);
-            addSeparator(this.panel);
-
-            this.panel.add_child(createIconMenuItem(_('Unpack Stack'), () => {
-                fData.apps.forEach(appId => this.dockUI.appManager.addApp(appId));
-                deleteCustomFolderIcon(this.dockUI, fData.icon);
-                this.dockUI.folderManager.deleteFolder(fData.id);
-                this.dockUI.queueRender('incremental');
-                this.hide();
-            }, false, this));
-
-            this.panel.add_child(createIconMenuItem(_('Close All Apps'), () => {
-                fData.apps.forEach(appId => {
-                    const a = this.dockUI.appManager.appSystem.lookup_app(appId);
-                    if (a) a.request_quit();
-                });
-                this.hide();
-            }, false, this));
-
-            addSeparator(this.panel);
-            const deleteLabel = _('Delete %s').format(folderName);
-            this.panel.add_child(createIconMenuItem(deleteLabel, () => {
-                deleteCustomFolderIcon(this.dockUI, fData.icon);
-                this.dockUI.folderManager.deleteFolder(fData.id);
-                this.dockUI.queueRender('incremental');
-                this.hide();
-            }, true, this));
+        if (!this.app) {
+            if (this.buttonActor && this.buttonActor._isFolder) this._buildFolderMenu(this.buttonActor._folderData);
             return;
         }
 
-        if (!this.app) return;
-
-        const titleBox = new St.BoxLayout({
-            x_align: Clutter.ActorAlign.CENTER,
-            y_align: Clutter.ActorAlign.CENTER,
-            style_class: 'context-menu-header-box'
-        });
-        setBoxVertical(titleBox, false);
-        titleBox.add_child(new St.Label({ text: this.app.get_name(), style_class: 'context-menu-header-title' }));
-        this.panel.add_child(titleBox);
-        addSeparator(this.panel);
+        this._addTitle(this.app.get_name());
 
         const windows = this._pickerWindows || filterTaskbarWindows(this.app.get_windows());
-        if (windows.length > 0) {
-            const customSize = Settings.contextMenuSize;
-            this._dynamicPanelWidth = Math.max(200, (windows.length === 1 ? customSize : (customSize * 2) + 12) + 24 + 16);
-            const thumbScroll = createThumbnailScroll(this, this.app, windows, customSize);
-            this.panel.add_child(thumbScroll);
-            if (this._pickerWindows) return;
-            addSeparator(this.panel);
-        } else {
-            this._dynamicPanelWidth = 220;
-        }
+        if (windows.length > 0) addThumbnailStrip(this, this.app, windows, Settings.contextMenuSize);
+        if (this._pickerWindows) return;
 
-        if (this.buttonActor && !this.buttonActor._inFolder && this.dockUI.folderManager && !this.app.is_module) {
-            const folders = this.dockUI.folderManager.getFolders();
-            let addedFolder = false;
+        addSeparator(this.panel);
+        const bar = new ActionBar(this.panel, this.actor);
+        this._addAppActions(bar);
+        this._addPinActions(bar);
+        this._addCloseAction(bar, windows.length);
+        this._addSettingsAction(bar);
+        bar.layout();
+    }
 
-            const nameTotals = new Map();
-            folders.forEach(f => {
-                const base = folderDisplayName(f.name);
-                nameTotals.set(base, (nameTotals.get(base) || 0) + 1);
+    _addTitle(text) {
+        this.panel.add_child(new St.Label({ text, style_class: 'context-menu-header-title', x_align: Clutter.ActorAlign.CENTER }));
+    }
+
+    _buildFolderMenu(folder) {
+        const { appManager, folderManager } = this.dockUI;
+        const folderName = folderDisplayName(folder.name);
+        const removeFolder = () => {
+            deleteCustomFolderIcon(this.dockUI, folder.icon);
+            folderManager.deleteFolder(folder.id);
+            this.dockUI.queueRender('incremental');
+            this.hide();
+        };
+
+        this._addTitle(folderName);
+        addSeparator(this.panel);
+        const bar = new ActionBar(this.panel, this.actor);
+        bar.add(_('Unpack'), _('Unpack Stack'), 'folder-open-symbolic', () => {
+            folder.apps.forEach(appId => appManager.addApp(appId));
+            removeFolder();
+        });
+        bar.add(_('Close All'), _('Close All Apps'), 'window-close-symbolic', () => {
+            folder.apps.forEach(appId => {
+                const app = appManager.appSystem.lookup_app(appId);
+                if (app) app.request_quit();
             });
-            const nameSeen = new Map();
+            this.hide();
+        });
+        bar.add(_('Delete'), _('Delete %s').format(folderName), 'user-trash-symbolic', removeFolder, true);
+        bar.layout();
+    }
 
-            folders.forEach(f => {
-                const baseName = folderDisplayName(f.name);
-                const seenCount = (nameSeen.get(baseName) || 0) + 1;
-                nameSeen.set(baseName, seenCount);
-
-                if (!f.apps.includes(this.app.get_id())) {
-                    const targetFolderName = (nameTotals.get(baseName) > 1)
-                        ? `${baseName} (#${seenCount})`
-                        : baseName;
-                    const addLabel = _('Add to %s').format(targetFolderName);
-                    const folderId = f.id;
-
-                    const btn = createIconMenuItem(addLabel, () => {
-                        const appId = this.app.get_id();
-                        const targetBtn = this.buttonActor;
-
-                        const dockUI = this.dockUI;
-                        const commitAdd = () => {
-                            if (!dockUI.folderManager) return;
-                            dockUI.folderManager.addAppToFolder(folderId, appId);
-                        };
-
-                        if (targetBtn && isActorAlive(targetBtn)) {
-                            targetBtn.remove_all_transitions();
-                            targetBtn.set_pivot_point(0.5, 0.5);
-                            targetBtn.ease({
-                                opacity: 0,
-                                scale_x: 0.1,
-                                scale_y: 0.1,
-                                duration: 150,
-                                mode: Clutter.AnimationMode.EASE_IN_CUBIC,
-                                onStopped: commitAdd
-                            });
-                        } else {
-                            commitAdd();
-                        }
-
-                        this.hide();
-                    }, false, this);
-
-                    btn.set_style('transition-duration: 150ms; border-radius: 6px;');
-                    const label = btn.get_child().get_first_child();
-                    if (label) label.set_style('color: #0fb55e; font-weight: 700;');
-
-                    btn.connectObject('notify::hover', () => {
-                        btn.set_style(btn.hover
-                            ? 'background-color: rgba(15, 181, 94, 0.15); transition-duration: 150ms; border-radius: 6px;'
-                            : 'background-color: transparent; transition-duration: 150ms; border-radius: 6px;');
-                    }, btn);
-
-                    this.panel.add_child(btn);
-                    addedFolder = true;
-                }
-            });
-            if (addedFolder) addSeparator(this.panel);
-        }
-
+    _addAppActions(bar) {
         if (this.app.is_module && this.app.open) {
-            const openModuleLabel = _('Open %s').format(this.app.get_name());
-            this.panel.add_child(createMenuItem(openModuleLabel, () => {
+            bar.add(_('Open'), _('Open %s').format(this.app.get_name()), 'folder-open-symbolic', () => {
                 this.app.open();
                 this.hide();
-            }, false, this));
-            addSeparator(this.panel);
+            });
         }
 
-        if (this.buttonActor._isTrash) {
-            attachTrashActions(this);
+        if (this.buttonActor._isTrash) attachTrashActions(this, bar);
+
+        const hasNewWindow = Boolean(this.app.can_open_new_window) && this.app.can_open_new_window();
+        if (hasNewWindow) {
+            bar.add(_('New'), _('New Window'), 'window-new-symbolic', () => {
+                this.app.open_new_window(-1);
+                this.hide();
+            });
         }
 
         const appInfo = this.app.get_app_info ? this.app.get_app_info() : null;
-        const actions = appInfo ? appInfo.list_actions() : [];
-        let hasNewWindow = false;
+        if (!appInfo) return;
+
         const quietContext = new Gio.AppLaunchContext();
-
-        if (this.app.can_open_new_window && this.app.can_open_new_window()) {
-            this.panel.add_child(createMenuItem(_('New Window'), () => {
-                this.app.open_new_window(-1);
+        appInfo.list_actions().forEach(action => {
+            if (action.toLowerCase().includes('new-window') && hasNewWindow) return;
+            const name = appInfo.get_action_name(action);
+            bar.add(shortActionName(action, name), name, iconForAppAction(action), () => {
+                appInfo.launch_action(action, quietContext);
                 this.hide();
-            }, false, this));
-            hasNewWindow = true;
-        }
-
-        if (actions.length > 0) {
-            actions.forEach(action => {
-                if (action.toLowerCase().includes('new-window') && hasNewWindow) return;
-                this.panel.add_child(createMenuItem(appInfo.get_action_name(action), () => {
-                    appInfo.launch_action(action, quietContext);
-                    this.hide();
-                }, false, this));
             });
-        }
+        });
 
-        if (hasNewWindow || actions.length > 0) addSeparator(this.panel);
+        if (!this.app.is_module) this._addGpuLaunchAction(bar);
+    }
 
-        this._addGpuLaunchItem(appInfo);
-
-        if (!this.app.is_module && this.app.get_id && (!this.buttonActor || !this.buttonActor._inFolder)) {
-            const isPinned = this.appManager.hasApp(this.app);
-            this.panel.add_child(createMenuItem(isPinned ? _('Unpin from Dhruva') : _('Pin to Dhruva'), () => {
-                if (isPinned) this.appManager.removeApp(this.app);
-                else this.appManager.addApp(this.app);
-                this.dockUI.queueRender('incremental');
-                this.hide();
-            }, false, this));
-        }
+    _addPinActions(bar) {
+        if (this.app.is_module || !this.app.get_id) return;
 
         if (this.buttonActor && this.buttonActor._inFolder) {
             const folderId = this.buttonActor._folderId;
             const liveFolder = this.dockUI.folderManager.getFolders().find(f => f.id === folderId);
             const rawName = liveFolder ? liveFolder.name : (this.buttonActor._folderName || 'Stack');
 
-            const removeLabel = _('Remove from %s').format(folderDisplayName(rawName));
-            this.panel.add_child(createIconMenuItem(removeLabel, () => {
-                const appId = this.app.get_id();
-
-                this.dockUI.folderManager.removeAppFromFolder(folderId, appId);
-
+            bar.add(_('Remove'), _('Remove from %s').format(folderDisplayName(rawName)), 'list-remove-symbolic', () => {
+                this.dockUI.folderManager.removeAppFromFolder(folderId, this.app.get_id());
                 this.buttonActor = null;
-
                 this.dockUI.queueRender('incremental');
                 this.hide();
-            }, true, this));
+            });
+            return;
         }
 
-        if (this.app.get_state() === Shell.AppState.RUNNING) {
-            addSeparator(this.panel);
-            this.panel.add_child(createMenuItem(windows.length > 1 ? _('Close All Windows') : (this.app.is_module ? _('Close Folder') : _('Quit')), () => {
-                this._addAppToIgnoreList(this.app);
-                if (this.app.request_quit) this.app.request_quit();
-                if (this.dockUI.actor) this.dockUI.actor._lastIconClickTime = 0;
-                this.dockUI.queueRender('incremental');
-                this.hide();
-            }, true, this));
-        }
+        this._addFolderActions(bar);
 
-        const isAppGrid = (this.app.get_id ? this.app.get_id() : '') === 'dhruva-grid-button';
-        const shouldShowSettings = (this.isCtrlPressed || isAppGrid) && Boolean(this.openPrefsCallback);
-
-        if (shouldShowSettings) {
-            if (!isAppGrid) addSeparator(this.panel);
-            this.panel.add_child(createMenuItem(_('Dhruva Settings'), () => {
-                this.hide();
-                const res = this.openPrefsCallback();
-                if (res && res.catch) {
-                    res.catch(e => console.warn('[Dhruva]', e.message));
-                }
-            }, false, this));
-        }
+        const isPinned = this.appManager.hasApp(this.app);
+        bar.add(isPinned ? _('Unpin') : _('Pin'), isPinned ? _('Unpin from Dhruva') : _('Pin to Dhruva'), 'view-pin-symbolic', () => {
+            if (isPinned) this.appManager.removeApp(this.app);
+            else this.appManager.addApp(this.app);
+            this.dockUI.queueRender('incremental');
+            this.hide();
+        });
     }
 
-    _addGpuLaunchItem(appInfo) {
-        if (!appInfo || this.app.is_module) return;
+    _addFolderActions(bar) {
+        if (!this.buttonActor || !this.dockUI.folderManager) return;
 
+        const targets = this._folderTargets();
+        if (targets.length === 0) return;
+        if (targets.length === 1) {
+            bar.add(_('Folder'), _('Add to %s').format(targets[0].name), 'folder-new-symbolic', () => this._moveToFolder(targets[0].id));
+            return;
+        }
+
+        const list = new St.BoxLayout({ visible: false });
+        setBoxVertical(list, true);
+        addSeparator(list);
+        targets.forEach(({ id, name }) => list.add_child(createMenuItem(_('Add to %s').format(name), () => this._moveToFolder(id))));
+        this.panel.add_child(list);
+
+        const button = bar.add(_('Folder'), _('Folder'), 'folder-new-symbolic', () => {
+            list.visible = !list.visible;
+            setTileOpen(button, list.visible);
+        });
+    }
+
+    _folderTargets() {
+        const folders = this.dockUI.folderManager.getFolders();
+        const totals = new Map();
+        folders.forEach(f => totals.set(folderDisplayName(f.name), (totals.get(folderDisplayName(f.name)) || 0) + 1));
+
+        const seen = new Map();
+        return folders.map(f => {
+            const baseName = folderDisplayName(f.name);
+            const count = (seen.get(baseName) || 0) + 1;
+            seen.set(baseName, count);
+            return { id: f.id, apps: f.apps, name: totals.get(baseName) > 1 ? `${baseName} (#${count})` : baseName };
+        }).filter(f => !f.apps.includes(this.app.get_id()));
+    }
+
+    _moveToFolder(folderId) {
+        const appId = this.app.get_id();
+        const { folderManager } = this.dockUI;
+        const commitAdd = () => folderManager.addAppToFolder(folderId, appId);
+
+        if (isActorAlive(this.buttonActor)) {
+            this.buttonActor.remove_all_transitions();
+            this.buttonActor.set_pivot_point(0.5, 0.5);
+            this.buttonActor.ease({
+                opacity: 0,
+                scale_x: 0.1,
+                scale_y: 0.1,
+                duration: 150,
+                mode: Clutter.AnimationMode.EASE_IN_CUBIC,
+                onStopped: commitAdd
+            });
+        } else {
+            commitAdd();
+        }
+        this.hide();
+    }
+
+    _addCloseAction(bar, windowCount) {
+        if (this.app.get_state() !== Shell.AppState.RUNNING) return;
+
+        let names = this.app.is_module ? [_('Close'), _('Close Folder')] : [_('Quit'), _('Quit')];
+        if (windowCount > 1) names = [_('Close All'), _('Close All Windows')];
+        bar.add(...names, 'window-close-symbolic', () => {
+            this._addAppToIgnoreList(this.app);
+            if (this.app.request_quit) this.app.request_quit();
+            if (this.dockUI.actor) this.dockUI.actor._lastIconClickTime = 0;
+            this.dockUI.queueRender('incremental');
+            this.hide();
+        }, true);
+    }
+
+    _addSettingsAction(bar) {
+        const isAppGrid = Boolean(this.app.get_id) && this.app.get_id() === 'dhruva-grid-button';
+        if (!this.openPrefsCallback || !(this.isCtrlPressed || isAppGrid)) return;
+
+        bar.add(_('Settings'), _('Dhruva Settings'), 'preferences-system-symbolic', () => {
+            this.hide();
+            const res = this.openPrefsCallback();
+            if (res && res.catch) res.catch(e => console.warn('[Dhruva]', e.message));
+        });
+    }
+
+    _addGpuLaunchAction(bar) {
         const getGpu = () => getAlternateLaunchGpu(this.app, global.get_switcheroo_control(), Shell);
-        const item = createMenuItem('', () => {
+        const button = bar.add(_('GPU'), '', 'video-display-symbolic', () => {
             const gpu = getGpu();
             this.hide();
             if (gpu === null) return;
@@ -417,21 +385,23 @@ export default class AppContextMenu {
                 console.warn('[Dhruva] GPU launch failed:', e.message);
                 Main.notifyError(_('Unable to launch app'), e.message);
             }
-        }, false, this);
-        this.panel.add_child(item);
-        addSeparator(this.panel);
-        const separator = this.panel.get_last_child();
+        });
         const sync = () => {
             const gpu = getGpu();
-            item.visible = separator.visible = gpu !== null;
+            button.isListed = gpu !== null;
             if (gpu !== null) {
-                item.get_child().text = gpu === Shell.AppLaunchGpu.DEFAULT
+                button.fullText = gpu === Shell.AppLaunchGpu.DEFAULT
                     ? _('Launch Using Integrated Graphics Card')
                     : _('Launch Using Discrete Graphics Card');
+                button.accessible_name = button.fullText;
             }
         };
-        this.app.connectObject('notify::state', sync, this);
-        global.connectObject('notify::switcheroo-control', sync, this);
+        const resync = () => {
+            sync();
+            bar.layout();
+        };
+        this.app.connectObject('notify::state', resync, this);
+        global.connectObject('notify::switcheroo-control', resync, this);
         sync();
     }
 
@@ -488,8 +458,8 @@ export default class AppContextMenu {
         const [btnW, btnH] = this.buttonActor.get_transformed_size();
         if (Number.isNaN(btnX) || Number.isNaN(btnY) || btnW <= 0 || (btnX === 0 && btnY === 0 && !this.buttonActor.get_parent())) return;
 
-        let [, panelW] = this.menuContainer.get_preferred_width(-1);
-        let [, panelH] = this.menuContainer.get_preferred_height(-1);
+        const [, panelW] = this.panel.get_preferred_width(-1);
+        let [, panelH] = this.panel.get_preferred_height(panelW);
 
         const currentMonData = this.dockUI.monitorManager ? this.dockUI.monitorManager.getCurrentMonitor() : null;
         const monitor = (currentMonData && currentMonData.monitor)
@@ -548,13 +518,12 @@ export default class AppContextMenu {
         else this.bgDrawingArea._arrowCenter = Math.round((btnY + btnH / 2) - posY);
         this.bgDrawingArea.queue_repaint();
 
-        this.panel.ease({ width: panelW, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
-
         if (this._isFirstPosition !== false) {
             this.menuContainer.set_position(posX, posY);
+            this.menuContainer.set_size(panelW, panelH);
             this._isFirstPosition = false;
         } else {
-            this.menuContainer.ease({ x: posX, y: posY, height: panelH, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+            this.menuContainer.ease({ x: posX, y: posY, width: panelW, height: panelH, duration: 100, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
         }
 
         if (this._blurPanel) {
