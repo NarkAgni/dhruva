@@ -1,3 +1,19 @@
+## [5.4.1] - 31-12-2026
+
+### Improved
+* **Music Pill (#130):** A ring around the cover shows how far the song has played, and each line of the lyrics fills with colour as it is sung. The pill has more room inside the same dock height, so Japanese, Hindi and other scripts are no longer cut. If you already used the pill, pick Around the Artwork under Track Progress to get the ring.
+* **Lyrics (#129):** Songs played from video sites now find the right lyrics much more often.
+* **Sharper Icons (#173):** App icons stay sharp while they are zoomed.
+
+### Fixed
+* **Dock Missing After Fullscreen (#185):** The dock could stay hidden after you switched away from a fullscreen window. It comes back now.
+* **Tray Pins Lost After a Restart (#157):** Apps you moved between the tray and the panel went back when the app or the session restarted. They stay where you put them.
+* **Missing Tray Icons (#192, #195):** Some app icons and the keyboard layout indicator did not show up in panel mode.
+* **Favourites Out of Step (#183):** Apps pinned, removed or moved in GNOME now change on the dock right away.
+* **Several Monitors (#134):** Minimize effects go to the dock on the window's own monitor, and each dock lists only the apps open on its monitor.
+* **Minimize Effects with Other Extensions (#127):** Windows stopped short of their icon when another extension also changed the window. They reach it now.
+* **Volume Stuck While Scrolling (#174):** Scrolling on the Music Pill now starts from the real volume of the player.
+
 ## [5.4.0] - 31-12-2026
 
 ### New
