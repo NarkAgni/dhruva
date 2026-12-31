@@ -1071,6 +1071,17 @@
       <description>Order of the icons inside the tray popup.</description>
     </key>
 
+    <key name="tray-fixed-order" type="b">
+      <default>false</default>
+      <summary>Keep tray icons in a fixed order</summary>
+    </key>
+
+    <key name="tray-inline-order" type="as">
+      <default>[]</default>
+      <summary>Saved order of panel and tray application indicators</summary>
+      <description>StatusNotifierItem IDs in panel order, including applications that are not running.</description>
+    </key>
+
     <key name="tray-inline" type="b">
       <default>false</default>
       <summary>Show Tray Icons Inline</summary>

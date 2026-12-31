@@ -25,10 +25,10 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import TrayMenu from './TrayMenu.js';
 import AppletReorder from './AppletReorder.js';
-import { TRAY_KEYS } from './TrayManager.js';
+import { APP_ORDER_KEY, TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
-import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
+import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox, isExtensionDeactivating } from '../Compat.js';
@@ -37,7 +37,6 @@ import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActo
 
 const CFG = HYBRID_PANEL_CONFIG;
 const RESYNC_SETTLE_MS = 120;
-const ORDER_KEY = 'panel-applet-order';
 
 const TRAY_ARROW_ICONS = {
     BOTTOM: ['pan-up-symbolic', 'pan-down-symbolic'],
@@ -80,7 +79,15 @@ export default class ExtensionAppletsManager {
         }, this);
 
         const trayHandlers = TRAY_KEYS.flatMap(key => [`changed::${key}`, () => this._syncBeforeRedraw()]);
-        this.dockUI.settings.connectObject(...trayHandlers, this);
+        // Reordering can change the layout without adding or removing any actors.
+        const orderChanged = () => {
+            this._snapshot = [];
+            this._syncBeforeRedraw();
+        };
+        this.trayManager.onOrderChanged = orderChanged;
+        this.dockUI.settings.connectObject(...trayHandlers,
+            'changed::tray-fixed-order', orderChanged,
+            `changed::${APP_ORDER_KEY}`, orderChanged, this);
     }
 
     createBox(isVertical) {
@@ -231,14 +238,7 @@ export default class ExtensionAppletsManager {
     }
 
     _collectApplets() {
-        const order = this.dockUI.settings.get_strv(ORDER_KEY);
-        const rank = name => {
-            const index = order.indexOf(name);
-            return index === -1 ? order.length : index;
-        };
-        return this.trayManager.getPanelApplets()
-            .filter(item => isActorAlive(item.actor))
-            .sort((a, b) => rank(a.name) - rank(b.name));
+        return this.trayManager.getPanelApplets().filter(item => isActorAlive(item.actor));
     }
 
     _saveOrder() {
@@ -246,8 +246,7 @@ export default class ExtensionAppletsManager {
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
             .map(actor => names.get(actor))
             .filter(Boolean);
-        const { settings } = this.dockUI;
-        settings.set_strv(ORDER_KEY, mergeOrder(settings.get_strv(ORDER_KEY), order));
+        this.trayManager.savePanelOrder(order);
     }
 
     panelItems() {
@@ -447,6 +446,7 @@ export default class ExtensionAppletsManager {
     }
 
     destroy() {
+        this.trayManager.onOrderChanged = null;
         this.restore();
         Main.extensionManager.disconnectObject(this);
         this.dockUI.settings.disconnectObject(this);

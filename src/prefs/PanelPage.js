@@ -19,6 +19,7 @@
 
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
+import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
@@ -40,6 +41,7 @@ const START_MENU_KEYS = ['start-menu', 'start-menu-in-dock', 'independent-dock',
 const DATE_FORMAT_KEY = 'panel-date-format';
 const DEFAULT_DATE_FORMAT = '%d/%m/%Y';
 const WEB_SEARCH_URL_KEY = 'start-menu-web-search-url';
+const APP_ORDER_KEY = 'tray-inline-order';
 
 const WEB_SEARCH_PROVIDERS = () => [
     { name: 'Google', url: 'https://www.google.com/search?q=%s' },
@@ -425,6 +427,80 @@ function isStartMenuOn(settings) {
     return settings.get_boolean('independent-dock') || settings.get_boolean(key);
 }
 
+// Resolve desktop names locally, keeping localized titles and icon paths out of settings.
+function trayAppInfo(id) {
+    const name = id.split('::')[0].replace(/^tray-icon tray app /, '').replace(/^(.+)_\1$/i, '$1');
+    const desktop = Gio.DesktopAppInfo.new(`${name}.desktop`) || Gio.DesktopAppInfo.new(`${name.toLowerCase()}.desktop`);
+    const title = desktop?.get_display_name() || name;
+    // GTK prefers symbolic fallbacks over real app icons in AdwActionRow.
+    const theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default());
+    const themedName = [name, name.toLowerCase()].find(key => theme.has_icon(key));
+    const icon = desktop?.get_icon() || Gio.ThemedIcon.new(themedName || 'application-x-executable-symbolic');
+    return { title: title.charAt(0).toUpperCase() + title.slice(1), icon };
+}
+
+// Use a local row object for drag data so text from other applications cannot enter the list.
+function addTrayOrderRows(group, settings) {
+    addSwitchRow(group, settings, 'tray-fixed-order', _('Keep Tray Icon Order'),
+        _('Remember the order when apps restart. New icons appear at the end.'));
+    const list = new Adw.ExpanderRow({
+        title: _('Tray Icon Order'),
+        subtitle: _('Drag to reorder icons, including apps that are not running.'),
+    });
+    const reset = new Gtk.Button({
+        icon_name: 'edit-undo-symbolic', tooltip_text: _('Restore Default Order'),
+        valign: Gtk.Align.CENTER, css_classes: ['flat', 'circular'],
+    });
+    reset.connect('clicked', () => settings.reset(APP_ORDER_KEY));
+    list.add_suffix(reset);
+    group.add(list);
+    showWhen(list, settings, ['tray-fixed-order'], () => settings.get_boolean('tray-fixed-order'));
+    const rows = [];
+    // Rebuild from the shared setting after a drop, a panel drag, or an app registration.
+    const sync = () => {
+        for (const row of rows) list.remove(row);
+        rows.length = 0;
+        const order = settings.get_strv(APP_ORDER_KEY);
+        reset.set_sensitive(order.length > 0);
+        const move = (from, to) => {
+            if (from < 0 || from === to) return false;
+            const [id] = order.splice(from, 1);
+            order.splice(to, 0, id);
+            return settings.set_strv(APP_ORDER_KEY, order);
+        };
+        order.forEach((id, index) => {
+            const { title, icon } = trayAppInfo(id);
+            const row = new Adw.ActionRow({ title, use_markup: false });
+            row.add_prefix(new Gtk.Image({ icon_name: 'list-drag-handle-symbolic', css_classes: ['dim-label'] }));
+            row.add_prefix(new Gtk.Image({ gicon: icon, pixel_size: 20 }));
+            list.add_row(row);
+            rows.push(row);
+            row.set_cursor_from_name('grab');
+            for (const [step, direction, label] of [[-1, 'up', _('Move Up')], [1, 'down', _('Move Down')]]) {
+                const target = index + step;
+                const button = new Gtk.Button({
+                    icon_name: `go-${direction}-symbolic`, tooltip_text: label,
+                    valign: Gtk.Align.CENTER, css_classes: ['flat', 'circular'],
+                    sensitive: target >= 0 && target < order.length,
+                });
+                button.connect('clicked', () => move(index, target));
+                row.add_suffix(button);
+            }
+            const drag = new Gtk.DragSource({ actions: Gdk.DragAction.MOVE });
+            drag.connect('prepare', (_source, x, y) => {
+                drag.set_icon(Gtk.WidgetPaintable.new(row), x, y);
+                return Gdk.ContentProvider.new_for_value(row);
+            });
+            row.add_controller(drag);
+            const drop = Gtk.DropTarget.new(Adw.ActionRow.$gtype, Gdk.DragAction.MOVE);
+            drop.connect('drop', (_drop, source) => move(rows.indexOf(source), index));
+            row.add_controller(drop);
+        });
+    };
+    onSettingChanged(settings, APP_ORDER_KEY, sync);
+    sync();
+}
+
 export function buildPanelPage(window, settings) {
     const page = new Adw.PreferencesPage({
         title: _('Panel'),
@@ -551,11 +627,12 @@ export function buildPanelPage(window, settings) {
         _('Small icons from other extensions live behind the arrow. Wide ones like CPU or network speed stay on the bar'));
     addSwitchRow(trayGroup, settings, 'tray-inline', _('Show Tray Icons Inline'),
         _('Display tray icons directly on the bar instead of collapsed behind the arrow'));
+    addTrayOrderRows(trayGroup, settings);
     const resetRow = new Adw.ActionRow({
         title: _('Tidy Up Tray'),
         subtitle: _('Undo every move and reorder made from the tray'),
     });
-    const trayKeys = ['tray-panel-indicators', 'tray-wide-indicators', 'tray-order'];
+    const trayKeys = ['tray-panel-indicators', 'tray-wide-indicators', 'tray-order', APP_ORDER_KEY];
     const resetBtn = new Gtk.Button({ label: _('Reset'), valign: Gtk.Align.CENTER });
     const syncReset = () => {
         resetBtn.set_sensitive(trayKeys.some(key => settings.get_strv(key).length > 0));
