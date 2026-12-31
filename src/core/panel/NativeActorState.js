@@ -103,7 +103,7 @@ export class NativeActorState {
             if (current !== parent) {
                 if (current) current.remove_child(actor);
 
-                if (next && next.get_parent() === parent) parent.insert_child_below(actor, next);
+                if (isActorAlive(next) && next.get_parent() === parent) parent.insert_child_below(actor, next);
                 else parent.insert_child_at_index(actor, Math.min(index, parent.get_n_children()));
             }
         }
