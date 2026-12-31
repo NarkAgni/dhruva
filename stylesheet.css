@@ -475,6 +475,7 @@
 .dhruva-tray-panel { spacing: 8px; background-color: transparent; border: none; box-shadow: none; }
 
 /* ==================== Overflow menu ==================== */
+.dhruva-overflow-title { font-size: 8.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.55); padding: 2px 4px 6px 4px; }
 .dhruva-overflow-dots { spacing: 4px; }
 .dhruva-overflow-button {
     border-radius: 12px;

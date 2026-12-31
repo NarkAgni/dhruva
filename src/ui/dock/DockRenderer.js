@@ -623,6 +623,7 @@ export function syncRunningStates(dockUI, force = false) {
             meta.actor._updateRunningState();
         }
     }
+    if (dockUI.overflowMenu) dockUI.overflowMenu.syncStates(desiredState);
 }
 
 export function isDockLayoutUnchanged(dockUI) {
