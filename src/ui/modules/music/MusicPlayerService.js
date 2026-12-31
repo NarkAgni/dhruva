@@ -73,6 +73,7 @@ export const MusicPlayerService = GObject.registerClass({
             this._controlSyncId = 0;
             this._metaFetchId = 0;
             this._metaRetries = 0;
+            this._volumeStep = 0;
             this._players = new Map();
             this._activePlayerBus = null;
             this._pinnedBus = null;
@@ -569,9 +570,32 @@ export const MusicPlayerService = GObject.registerClass({
         }
 
         changeVolume(step) {
-            const current = this._cachedProperty('Volume');
-            const currentVol = current ? current.unpack() : 0.5;
-            this._setPlayerProperty('Volume', new GLib.Variant('d', Math.max(0.0, Math.min(1.0, currentVol + step))));
+            if (!this._playerProxy || !this._cancellable) return;
+            const isReading = this._volumeStep !== 0;
+            this._volumeStep += step;
+            if (isReading) return;
+
+            const busName = this._activePlayerBus;
+            this._playerProxy.call(
+                'org.freedesktop.DBus.Properties.Get',
+                new GLib.Variant('(ss)', [MPRIS_INTERFACE, 'Volume']),
+                Gio.DBusCallFlags.NONE,
+                1000,
+                this._cancellable,
+                (proxy, res) => {
+                    const pendingStep = this._volumeStep;
+                    this._volumeStep = 0;
+                    let volume;
+                    try {
+                        [volume] = proxy.call_finish(res).recursiveUnpack();
+                    } catch (_e) {
+                        const cached = proxy.get_cached_property('Volume');
+                        volume = cached ? cached.unpack() : 0.5;
+                    }
+                    if (this._isStale(busName)) return;
+                    this._setPlayerProperty('Volume', new GLib.Variant('d', Math.max(0.0, Math.min(1.0, volume + pendingStep))));
+                }
+            );
         }
 
         toggleShuffle() {
