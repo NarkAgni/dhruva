@@ -150,6 +150,7 @@ export default class ExtensionAppletsManager {
             this._watchedIndicators.add(indicator);
             indicator.connectObject(
                 'notify::visible', () => this._syncBeforeRedraw(),
+                'notify::accessible-name', () => this._queueResync(),
                 'destroy', () => this._watchedIndicators.delete(indicator),
                 this);
             indicator.container.connectObject(

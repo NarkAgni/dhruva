@@ -89,7 +89,7 @@ export class PanelPreview {
         });
 
         const leaves = visualLeaves(actor);
-        this._leaf = isIconLike && leaves.length === 1 && 'icon_size' in leaves[0] ? leaves[0] : null;
+        this._leaf = isIconLike && leaves.length === 1 && leaves[0].gicon ? leaves[0] : null;
         this._copy = this._leaf ? this._copyIcon(size) : new Clutter.Clone({ source: actor });
         this.actor.add_child(this._copy);
     }

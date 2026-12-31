@@ -20,11 +20,12 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive, mergeOrder } from '../Utils.js';
+import { isTemporaryRole, trayKey } from './TrayKey.js';
 
 
 const SYSTEM_INDICATORS = [
     'activities', 'aggregateMenu', 'quickSettings', 'dateMenu', 'appMenu',
-    'keyboard', 'a11y', 'screenShield', 'dwellClick', 'system', 'power',
+    'a11y', 'screenShield', 'dwellClick', 'system', 'power',
     'volume', 'network', 'bluetooth', 'input-method', 'ibus',
     'tiling-assistant@leleat-on-github',
     'tiling-assistant@ubuntu.com',
@@ -78,7 +79,7 @@ export function visualLeaves(actor, leaves = []) {
     if (!isActorAlive(actor) || !actor.visible) return leaves;
 
     if ('icon_size' in actor) {
-        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon) leaves.push(actor);
+        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon || actor.content) leaves.push(actor);
     } else if ('clutter_text' in actor) {
         if (actor.text && actor.text.trim()) leaves.push(actor);
     } else if ('get_surface_size' in actor || 'source' in actor || actor.content) {
@@ -123,6 +124,7 @@ export default class TrayManager {
             if (span === 0 && !hasText) continue;
             list.push({
                 name,
+                key: trayKey(name, indicator._indicator),
                 actor,
                 indicator,
                 isIconLike: !hasText && span <= MAX_ICON_SPAN,
@@ -152,7 +154,7 @@ export default class TrayManager {
         const tray = [];
         const panel = [];
         for (const item of movable) {
-            const inTray = item.isIconLike ? !pinned.has(item.name) : wide.has(item.name);
+            const inTray = item.isIconLike ? !pinned.has(item.key) : wide.has(item.key);
             if (inTray) tray.push(item);
             else panel.push(item);
         }
@@ -161,11 +163,11 @@ export default class TrayManager {
 
     _sorted(items, key) {
         const order = this._settings.get_strv(key);
-        const rank = name => {
-            const index = order.indexOf(name);
+        const rank = item => {
+            const index = order.indexOf(item.key);
             return index === -1 ? order.length : index;
         };
-        return items.sort((a, b) => rank(a.name) - rank(b.name));
+        return items.sort((a, b) => rank(a) - rank(b));
     }
 
     getTrayIndicators() {
@@ -191,18 +193,24 @@ export default class TrayManager {
         return [...tray.map(item => item.actor), null, ...this.getPanelApplets().map(item => item.actor)];
     }
 
+    _keysOf(names) {
+        const items = new Map(this._liveIndicators().map(item => [item.name, item.key]));
+        return [...new Set(names.map(name => items.get(name) || name))];
+    }
+
     _setChoices(name, toPanel) {
+        const [key] = this._keysOf([name]);
         const pinned = this._choices(PANEL_KEY);
         const wide = this._choices(WIDE_KEY);
         if (toPanel) {
-            pinned.add(name);
-            wide.delete(name);
+            pinned.add(key);
+            wide.delete(key);
         } else {
-            pinned.delete(name);
-            wide.add(name);
+            pinned.delete(key);
+            wide.add(key);
         }
-        this._settings.set_strv(PANEL_KEY, [...pinned]);
-        this._settings.set_strv(WIDE_KEY, [...wide]);
+        this._saveKeys(PANEL_KEY, [...pinned]);
+        this._saveKeys(WIDE_KEY, [...wide]);
     }
 
     savePanelOrder(names) {
@@ -218,6 +226,10 @@ export default class TrayManager {
     }
 
     _saveOrder(key, names) {
-        this._settings.set_strv(key, mergeOrder(this._settings.get_strv(key), names));
+        this._saveKeys(key, mergeOrder(this._settings.get_strv(key), this._keysOf(names)));
+    }
+
+    _saveKeys(key, values) {
+        this._settings.set_strv(key, values.filter(value => !isTemporaryRole(value)));
     }
 }
