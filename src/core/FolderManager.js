@@ -90,11 +90,11 @@ export default class FolderManager {
         const folder = this._findFolder(folderId);
         if (!folder || folder.apps.includes(appId)) return false;
 
+        const prevOrder = this.appManager.getDockOrder();
         const index = folder.apps.indexOf(beforeId);
         folder.apps.splice(index === -1 ? folder.apps.length : index, 0, appId);
 
         const folderKey = `folder:${folderId}`;
-        const prevOrder = this.appManager.dockOrder;
         const nextOrder = prevOrder.filter(key => key !== appId);
         if (!nextOrder.includes(folderKey)) {
             const prevIdx = prevOrder.indexOf(appId);
@@ -113,7 +113,7 @@ export default class FolderManager {
         if (!folder) return false;
 
         const folderKey = `folder:${folderId}`;
-        const currentOrder = [...this.appManager.getDockOrder()];
+        const currentOrder = this.appManager.getDockOrder();
         const folderIdx = currentOrder.indexOf(folderKey);
 
         folder.apps = folder.apps.filter(id => id !== appId);
@@ -160,7 +160,7 @@ export default class FolderManager {
         const appsToRestore = target ? [...target.apps] : [];
 
         const folderKey = `folder:${folderId}`;
-        const prevOrder = [...this.appManager.getDockOrder()];
+        const prevOrder = this.appManager.getDockOrder();
         const folderIdx = prevOrder.indexOf(folderKey);
         const nextOrder = prevOrder.filter(key => key !== folderKey && !appsToRestore.includes(key));
         const insertAt = folderIdx !== -1 ? Math.min(folderIdx, nextOrder.length) : nextOrder.length;
