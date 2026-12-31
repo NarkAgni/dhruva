@@ -1,0 +1,2739 @@
+# Italian translation for Dhruva Dock.
+# Copyright (C) 2026 NarkAgni
+# This file is distributed under the same license as the Dhruva Dock package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Dhruva Dock\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 12:19+0530\n"
+"PO-Revision-Date: 2026-12-31 22:00+0100\n"
+"Last-Translator: Albano Battistella <albanobattistella@gmail.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/core/FolderManager.js:56 src/core/FolderManager.js:59
+#: src/core/FolderManager.js:69 src/ui/context-menu/AppContextMenu.js:53
+#: src/ui/DragDrop.js:219 src/ui/modules/SystemFoldersModule.js:89
+#: src/ui/startmenu/StartMenuData.js:518
+msgid "New Folder"
+msgstr "Nuova cartella"
+
+#: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
+msgid "Tray"
+msgstr "Area di notifica"
+
+#: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
+msgid "No icons in the tray"
+msgstr "Nessuna icona nell’area di notifica"
+
+#: src/core/panel/TrayMenu.js:532
+msgid "On panel"
+msgstr "Sul pannello"
+
+#: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
+#: src/prefs/PanelPage.js:559
+msgid "Reset"
+msgstr "Ripristina"
+
+#: src/prefs/AboutPage.js:29
+msgid "About"
+msgstr "Informazioni"
+
+#: src/prefs/AboutPage.js:62
+msgid "A beautifully crafted, highly customisable dock for GNOME Shell"
+msgstr ""
+"Un dock curato nei dettagli e altamente personalizzabile per GNOME Shell"
+
+#: src/prefs/AboutPage.js:67
+#, javascript-format
+msgid "Version %s"
+msgstr "Versione %s"
+
+#: src/prefs/AboutPage.js:78
+msgid "Links"
+msgstr "Collegamenti"
+
+#: src/prefs/AboutPage.js:101
+msgid "GitHub Repository"
+msgstr "Repository GitHub"
+
+#: src/prefs/AboutPage.js:106
+msgid "Credits"
+msgstr "Riconoscimenti"
+
+#: src/prefs/AboutPage.js:111
+msgid "Author &amp; Maintainer"
+msgstr "Autore e responsabile"
+
+#: src/prefs/AboutPage.js:116
+msgid "Features"
+msgstr "Funzionalità"
+
+#: src/prefs/AboutPage.js:117
+msgid ""
+"Per-app running indicators · Hover zoom magnification · Window minimize "
+"effects (Magic Lamp, Snake, Vortex &amp; more) · Icon click animations "
+"(Bounce, Jelly, Heartbeat &amp; 20+ styles) · Intelligent auto-hide with "
+"edge pressure reveal · Chameleon theme (wallpaper colour matching) · Full-"
+"width dock mode · Multi-monitor support · Custom folders, Trash, Desktop "
+"button &amp; App Grid · Workspace isolation · Aero Peek window previews · "
+"Lock icons to prevent accidental reorder"
+msgstr ""
+"Indicatori per le app in esecuzione · Ingrandimento al passaggio del "
+"puntatore · Effetti di minimizzazione delle finestre (Lampada magica, "
+"Serpente, Vortice e altri) · Animazioni al clic sulle icone (Rimbalzo, "
+"Gelatina, Battito e oltre 20 stili) · Scomparsa automatica intelligente con "
+"richiamo tramite pressione sul bordo · Tema Camaleonte (colori abbinati allo "
+"sfondo) · Dock a tutta larghezza · Supporto multi-monitor · Cartelle "
+"personalizzate, Cestino, pulsante Scrivania e Griglia delle app · Isolamento "
+"degli spazi di lavoro · Anteprime delle finestre in stile Aero Peek · Blocco "
+"delle icone per evitare riordini accidentali"
+
+#: src/prefs/AboutPage.js:125
+msgid "Disclaimer"
+msgstr "Avvertenza"
+
+#: src/prefs/AboutPage.js:126
+msgid "Dhruva Dock is an independent open-source project."
+msgstr "Dhruva Dock è un progetto open source indipendente."
+
+#: src/prefs/AboutPage.js:133
+msgid "Support Development"
+msgstr "Sostieni lo sviluppo"
+
+#: src/prefs/AboutPage.js:134
+msgid "If you enjoy Dhruva, consider buying me a coffee or sending crypto!"
+msgstr "Se ti piace Dhruva, offrimi un caffè o inviami criptovalute!"
+
+#: src/prefs/AboutPage.js:139 src/prefs/HeaderBar.js:51
+msgid "Buy Me a Coffee"
+msgstr "Offrimi un caffè"
+
+#: src/prefs/AboutPage.js:169
+#, javascript-format
+msgid "Copy %s address"
+msgstr "Copia indirizzo %s"
+
+#: src/prefs/AboutPage.js:175
+#, javascript-format
+msgid "%s address copied!"
+msgstr "Indirizzo %s copiato!"
+
+#: src/prefs/AppearancePage.js:33
+msgid "Custom Color"
+msgstr "Colore personalizzato"
+
+#: src/prefs/AppearancePage.js:34
+msgid "Wallpaper Color"
+msgstr "Colore dello sfondo"
+
+#: src/prefs/AppearancePage.js:35
+msgid "Carbon"
+msgstr "Carbonio"
+
+#: src/prefs/AppearancePage.js:36
+msgid "Nord"
+msgstr "Nord"
+
+#: src/prefs/AppearancePage.js:37
+msgid "Catppuccin Mocha"
+msgstr "Catppuccin Mocha"
+
+#: src/prefs/AppearancePage.js:38
+msgid "Gruvbox Dark"
+msgstr "Gruvbox scuro"
+
+#: src/prefs/AppearancePage.js:39
+msgid "Ash Glass"
+msgstr "Vetro cenere"
+
+#: src/prefs/AppearancePage.js:40
+msgid "Dracula"
+msgstr "Dracula"
+
+#: src/prefs/AppearancePage.js:41
+msgid "Tokyo Night"
+msgstr "Tokyo Night"
+
+#: src/prefs/AppearancePage.js:42
+msgid "Aurora"
+msgstr "Aurora"
+
+#: src/prefs/AppearancePage.js:43
+msgid "Sunset"
+msgstr "Tramonto"
+
+#: src/prefs/AppearancePage.js:44
+msgid "Slate Ocean"
+msgstr "Oceano ardesia"
+
+#: src/prefs/AppearancePage.js:239
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Your Dock"
+msgstr "Il tuo dock"
+
+#: src/prefs/AppearancePage.js:248
+msgid "Changes show up here as you make them"
+msgstr "Le modifiche compaiono qui in tempo reale"
+
+#: src/prefs/AppearancePage.js:251 src/prefs/AppearancePage.js:283
+#: src/prefs/BlurPage.js:312 src/prefs/BlurPage.js:357
+msgid "Background"
+msgstr "Sfondo"
+
+#: src/prefs/AppearancePage.js:253
+msgid "Theme"
+msgstr "Tema"
+
+#: src/prefs/AppearancePage.js:253
+msgid "A ready palette, or your own colours"
+msgstr "Una tavolozza pronta o i tuoi colori"
+
+#: src/prefs/AppearancePage.js:256
+msgid "Matching your wallpaper"
+msgstr "Abbinato allo sfondo"
+
+#: src/prefs/AppearancePage.js:257
+msgid "Dock and indicator colours follow the current wallpaper"
+msgstr "I colori del dock e degli indicatori seguono lo sfondo attuale"
+
+#: src/prefs/AppearancePage.js:265 src/prefs/AppearancePage.js:314
+#: src/prefs/AppearancePage.js:332 src/prefs/AppearancePage.js:358
+msgid "Colour"
+msgstr "Colore"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Gradient"
+msgstr "Sfumatura"
+
+#: src/prefs/AppearancePage.js:266
+msgid "Blend into a second colour"
+msgstr "Sfuma verso un secondo colore"
+
+#: src/prefs/AppearancePage.js:267
+msgid "Second Colour"
+msgstr "Secondo colore"
+
+#: src/prefs/AppearancePage.js:268
+msgid "Direction"
+msgstr "Direzione"
+
+#: src/prefs/AppearancePage.js:269
+msgid "Vertical"
+msgstr "Verticale"
+
+#: src/prefs/AppearancePage.js:270
+msgid "Horizontal"
+msgstr "Orizzontale"
+
+#: src/prefs/AppearancePage.js:272 src/prefs/AppearancePage.js:359
+msgid "Opacity"
+msgstr "Opacità"
+
+#: src/prefs/AppearancePage.js:272
+msgid "Background opacity of dock and panel"
+msgstr "Opacità dello sfondo di dock e pannello"
+
+#: src/prefs/AppearancePage.js:273
+msgid "Menu &amp; Popup Opacity"
+msgstr "Opacità di menu e popup"
+
+#: src/prefs/AppearancePage.js:274
+msgid "Background opacity of context menus, folders, tray and overflow popups"
+msgstr ""
+"Opacità dello sfondo di menu contestuali, cartelle, area di notifica e popup "
+"aggiuntivi"
+
+#: src/prefs/AppearancePage.js:285
+msgid "Blur is on"
+msgstr "La sfocatura è attiva"
+
+#: src/prefs/AppearancePage.js:286
+msgid "The dock is made of glass now. Its look is set on the Blur page"
+msgstr ""
+"Ora il dock è di vetro. Il suo aspetto si imposta nella pagina Sfocatura"
+
+#: src/prefs/AppearancePage.js:290 src/prefs/LayoutPage.js:211
+msgid "Shape"
+msgstr "Forma"
+
+#: src/prefs/AppearancePage.js:292 src/prefs/PanelPage.js:497
+msgid "Corner Radius"
+msgstr "Raggio degli angoli"
+
+#: src/prefs/AppearancePage.js:293
+msgid "Outline"
+msgstr "Contorno"
+
+#: src/prefs/AppearancePage.js:293
+msgid "Line around the dock, 0 hides it"
+msgstr "Linea intorno al dock, 0 la nasconde"
+
+#: src/prefs/AppearancePage.js:295
+msgid "Outline Colour"
+msgstr "Colore del contorno"
+
+#: src/prefs/AppearancePage.js:296
+msgid "Outline Opacity"
+msgstr "Opacità del contorno"
+
+#: src/prefs/AppearancePage.js:303 src/prefs/BehaviorPage.js:231
+msgid "Running Apps"
+msgstr "App in esecuzione"
+
+#: src/prefs/AppearancePage.js:306
+msgid "Indicators"
+msgstr "Indicatori"
+
+#: src/prefs/AppearancePage.js:306
+msgid "Marks under apps that are open"
+msgstr "Segni sotto le app aperte"
+
+#: src/prefs/AppearancePage.js:307
+msgid "Style"
+msgstr "Stile"
+
+#: src/prefs/AppearancePage.js:308
+msgid "Dot"
+msgstr "Punto"
+
+#: src/prefs/AppearancePage.js:309
+msgid "Dash"
+msgstr "Trattino"
+
+#: src/prefs/AppearancePage.js:310
+msgid "Line"
+msgstr "Linea"
+
+#: src/prefs/AppearancePage.js:311
+msgid "Square"
+msgstr "Quadrato"
+
+#: src/prefs/AppearancePage.js:312 src/prefs/BlurPage.js:325
+msgid "Dynamic"
+msgstr "Dinamico"
+
+#: src/prefs/AppearancePage.js:315
+msgid "From Icon"
+msgstr "Dall’icona"
+
+#: src/prefs/AppearancePage.js:316 src/prefs/AppearancePage.js:334
+#: src/prefs/BlurPage.js:489 src/prefs/PanelPage.js:56
+msgid "Custom"
+msgstr "Personalizzato"
+
+#: src/prefs/AppearancePage.js:318 src/prefs/AppearancePage.js:336
+msgid "Custom Colour"
+msgstr "Colore personalizzato"
+
+#: src/prefs/AppearancePage.js:319
+msgid "Size"
+msgstr "Dimensione"
+
+#: src/prefs/AppearancePage.js:320
+msgid "One per App"
+msgstr "Uno per app"
+
+#: src/prefs/AppearancePage.js:321
+msgid "Show a single indicator no matter how many windows are open"
+msgstr "Mostra un solo indicatore, a prescindere dal numero di finestre aperte"
+
+#: src/prefs/AppearancePage.js:323 src/prefs/BehaviorPage.js:58
+#: src/prefs/BlurPage.js:536
+msgid "Glow"
+msgstr "Bagliore"
+
+#: src/prefs/AppearancePage.js:323
+msgid "A soft light around the indicator"
+msgstr "Una luce soffusa intorno all’indicatore"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Notification Badges"
+msgstr "Badge di notifica"
+
+#: src/prefs/AppearancePage.js:331
+msgid "Unread counts on app icons"
+msgstr "Numero di elementi non letti sulle icone delle app"
+
+#: src/prefs/AppearancePage.js:333
+msgid "Accent"
+msgstr "Colore in evidenza"
+
+#: src/prefs/AppearancePage.js:339
+msgid "Preview Box Opacity"
+msgstr "Opacità del riquadro di anteprima"
+
+#: src/prefs/AppearancePage.js:340
+msgid "Background of the hover preview and app highlight"
+msgstr "Sfondo dell’anteprima al passaggio e dell’evidenziazione delle app"
+
+#: src/prefs/AppearancePage.js:344
+msgid "Highlight Open Apps"
+msgstr "Evidenzia le app aperte"
+
+#: src/prefs/AppearancePage.js:345
+msgid ""
+"Box behind the icons of open apps. Turn off to show it only under the pointer"
+msgstr ""
+"Riquadro dietro le icone delle app aperte. Disattiva per mostrarlo solo "
+"sotto il puntatore"
+
+#: src/prefs/AppearancePage.js:349
+msgid "Text"
+msgstr "Testo"
+
+#: src/prefs/AppearancePage.js:350
+msgid "Dark Text over Maximized Windows"
+msgstr "Testo scuro sopra finestre massimizzate"
+
+#: src/prefs/AppearancePage.js:351
+msgid ""
+"The clock and panel text turn dark while the dock covers a maximized window. "
+"Best with a see-through dock"
+msgstr ""
+"L’orologio e il testo del pannello diventano scuri quando il dock copre una "
+"finestra massimizzata. Ideale con un dock trasparente"
+
+#: src/prefs/AppearancePage.js:353
+msgid "Separators"
+msgstr "Separatori"
+
+#: src/prefs/AppearancePage.js:355 src/prefs/LayoutPage.js:226
+msgid "Thickness"
+msgstr "Spessore"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Length"
+msgstr "Lunghezza"
+
+#: src/prefs/AppearancePage.js:356
+msgid "Share of the dock height"
+msgstr "Percentuale dell’altezza del dock"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Between Pinned and Running"
+msgstr "Tra app fissate e in esecuzione"
+
+#: src/prefs/AppearancePage.js:362
+msgid "Divides your pinned apps from other open apps"
+msgstr "Separa le app fissate dalle altre app aperte"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Before Modules"
+msgstr "Prima dei moduli"
+
+#: src/prefs/AppearancePage.js:364
+msgid "Divides apps from clock, launcher and folders"
+msgstr "Separa le app da orologio, launcher e cartelle"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Before Top Bar Items"
+msgstr "Prima degli elementi della barra superiore"
+
+#: src/prefs/AppearancePage.js:366
+msgid "Centred between icons and the top bar status area in dynamic panel mode"
+msgstr ""
+"Centrato tra le icone e l’area di stato della barra superiore in modalità "
+"pannello dinamico"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Smart"
+msgstr "Intelligente"
+
+#: src/prefs/BehaviorPage.js:37
+msgid "Hides when the active window touches the dock"
+msgstr "Si nasconde quando la finestra attiva tocca il dock"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Dodge Windows"
+msgstr "Schiva le finestre"
+
+#: src/prefs/BehaviorPage.js:38
+msgid "Hides when any window touches the dock"
+msgstr "Si nasconde quando una finestra qualsiasi tocca il dock"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Maximized"
+msgstr "Massimizzata"
+
+#: src/prefs/BehaviorPage.js:39
+msgid "Hides when a window is maximized"
+msgstr "Si nasconde quando una finestra è massimizzata"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Always"
+msgstr "Sempre"
+
+#: src/prefs/BehaviorPage.js:40
+msgid "Stays hidden until you reach the screen edge"
+msgstr "Resta nascosto finché non raggiungi il bordo dello schermo"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "Never"
+msgstr "Mai"
+
+#: src/prefs/BehaviorPage.js:41
+msgid "The dock is always visible"
+msgstr "Il dock è sempre visibile"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Show"
+msgstr "Mostra"
+
+#: src/prefs/BehaviorPage.js:45
+msgid "Reveals at the screen edge like on the desktop"
+msgstr "Compare al bordo dello schermo come sul desktop"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Delayed"
+msgstr "Ritardato"
+
+#: src/prefs/BehaviorPage.js:46
+msgid "Needs a longer push at the screen edge"
+msgstr "Richiede una pressione più lunga sul bordo dello schermo"
+
+#: src/prefs/BehaviorPage.js:47 src/prefs/MusicPillPage.js:66
+msgid "Hidden"
+msgstr "Nascosto"
+
+#: src/prefs/BehaviorPage.js:47
+msgid "Stays hidden until the app leaves fullscreen"
+msgstr "Resta nascosto finché l’app non esce dallo schermo intero"
+
+#: src/prefs/BehaviorPage.js:51 src/prefs/BehaviorPage.js:136
+#: src/prefs/LayoutPage.js:158 src/prefs/ModulesPage.js:325
+msgid "None"
+msgstr "Nessuno"
+
+#: src/prefs/BehaviorPage.js:52
+msgid "Bounce"
+msgstr "Rimbalzo"
+
+#: src/prefs/BehaviorPage.js:53
+msgid "Jump"
+msgstr "Salto"
+
+#: src/prefs/BehaviorPage.js:54
+msgid "Heartbeat"
+msgstr "Battito cardiaco"
+
+#: src/prefs/BehaviorPage.js:55
+msgid "Spin"
+msgstr "Rotazione"
+
+#: src/prefs/BehaviorPage.js:56
+msgid "Flip"
+msgstr "Capovolgimento"
+
+#: src/prefs/BehaviorPage.js:57
+msgid "Squeeze"
+msgstr "Compressione"
+
+#: src/prefs/BehaviorPage.js:59
+msgid "Shake"
+msgstr "Scossa"
+
+#: src/prefs/BehaviorPage.js:60 src/prefs/BehaviorPage.js:162
+msgid "Jelly"
+msgstr "Gelatina"
+
+#: src/prefs/BehaviorPage.js:61
+msgid "Tada"
+msgstr "Ta-da"
+
+#: src/prefs/BehaviorPage.js:62
+msgid "Swing"
+msgstr "Oscillazione"
+
+#: src/prefs/BehaviorPage.js:63
+msgid "Dim"
+msgstr "Attenuazione"
+
+#: src/prefs/BehaviorPage.js:64
+msgid "Move Up"
+msgstr "Sposta in alto"
+
+#: src/prefs/BehaviorPage.js:65
+msgid "Move Down"
+msgstr "Sposta in basso"
+
+#: src/prefs/BehaviorPage.js:66
+msgid "Move Left"
+msgstr "Sposta a sinistra"
+
+#: src/prefs/BehaviorPage.js:67
+msgid "Move Right"
+msgstr "Sposta a destra"
+
+#: src/prefs/BehaviorPage.js:68
+msgid "Enlarge"
+msgstr "Ingrandisci"
+
+#: src/prefs/BehaviorPage.js:69
+msgid "Shrink"
+msgstr "Rimpicciolisci"
+
+#: src/prefs/BehaviorPage.js:70
+msgid "Roll (Wheel)"
+msgstr "Rotolamento (ruota)"
+
+#: src/prefs/BehaviorPage.js:71
+msgid "Squish (Drop)"
+msgstr "Schiacciamento (goccia)"
+
+#: src/prefs/BehaviorPage.js:72
+msgid "Zoom Fade (Ghost)"
+msgstr "Zoom in dissolvenza (fantasma)"
+
+#: src/prefs/BehaviorPage.js:73
+msgid "3D Spin (Coin)"
+msgstr "Rotazione 3D (moneta)"
+
+#: src/prefs/BehaviorPage.js:79
+msgid "Behavior"
+msgstr "Comportamento"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "Auto-Hide"
+msgstr "Scomparsa automatica"
+
+#: src/prefs/BehaviorPage.js:92
+msgid "When the dock steps out of the way"
+msgstr "Quando il dock si fa da parte"
+
+#: src/prefs/BehaviorPage.js:93
+msgid "Hide"
+msgstr "Nascondi"
+
+#: src/prefs/BehaviorPage.js:98
+msgid "Stays Visible"
+msgstr "Parte visibile"
+
+#: src/prefs/BehaviorPage.js:99
+msgid "Part of the dock left on screen when it hides"
+msgstr "Porzione del dock che resta sullo schermo quando si nasconde"
+
+#: src/prefs/BehaviorPage.js:102
+msgid "In Fullscreen"
+msgstr "A schermo intero"
+
+#: src/prefs/BehaviorPage.js:106
+msgid "Fullscreen Edge Push"
+msgstr "Pressione sul bordo a schermo intero"
+
+#: src/prefs/BehaviorPage.js:107
+msgid "Never shorter than the normal edge push"
+msgstr "Mai inferiore alla normale pressione sul bordo"
+
+#: src/prefs/BehaviorPage.js:112
+msgid "Games and Hidden Pointers"
+msgstr "Giochi e puntatori nascosti"
+
+#: src/prefs/BehaviorPage.js:113
+msgid ""
+"Apps that hide the pointer, like most games and video players, don’t bring "
+"up the dock. For games with their own pointer, choose Hidden under In "
+"Fullscreen"
+msgstr ""
+"Le app che nascondono il puntatore, come molti giochi e lettori video, non "
+"richiamano il dock. Per i giochi con un proprio puntatore, scegli Nascosto "
+"in A schermo intero"
+
+#: src/prefs/BehaviorPage.js:118
+msgid "Auto-Hide Timing"
+msgstr "Tempi di scomparsa automatica"
+
+#: src/prefs/BehaviorPage.js:120
+msgid "Hide After"
+msgstr "Nascondi dopo"
+
+#: src/prefs/BehaviorPage.js:121
+msgid "Show After"
+msgstr "Mostra dopo"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "Edge Push"
+msgstr "Pressione sul bordo"
+
+#: src/prefs/BehaviorPage.js:122
+msgid "How long to rest the pointer at the edge"
+msgstr "Per quanto tempo tenere il puntatore sul bordo"
+
+#: src/prefs/BehaviorPage.js:124
+msgid "Slide Duration"
+msgstr "Durata dello scorrimento"
+
+#: src/prefs/BehaviorPage.js:128
+msgid "Animations"
+msgstr "Animazioni"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "On Click"
+msgstr "Al clic"
+
+#: src/prefs/BehaviorPage.js:129
+msgid "How an icon reacts when clicked"
+msgstr "Come reagisce un’icona al clic"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "Minimize"
+msgstr "Minimizzazione"
+
+#: src/prefs/BehaviorPage.js:130
+msgid "How windows fly into the dock"
+msgstr "Come le finestre rientrano nel dock"
+
+#: src/prefs/BehaviorPage.js:131
+msgid "Magic Lamp"
+msgstr "Lampada magica"
+
+#: src/prefs/BehaviorPage.js:132
+msgid "Snake"
+msgstr "Serpente"
+
+#: src/prefs/BehaviorPage.js:133
+msgid "Vortex (Black Hole)"
+msgstr "Vortice (buco nero)"
+
+#: src/prefs/BehaviorPage.js:134
+msgid "Origami (3D Fold)"
+msgstr "Origami (piega 3D)"
+
+#: src/prefs/BehaviorPage.js:135
+msgid "Jelly (Squash & Stretch)"
+msgstr "Gelatina (schiaccia e allunga)"
+
+#: src/prefs/BehaviorPage.js:138
+msgid "Minimize Duration"
+msgstr "Durata della minimizzazione"
+
+#: src/prefs/BehaviorPage.js:141
+msgid "Minimize into Thumbnails"
+msgstr "Minimizza in miniature"
+
+#: src/prefs/BehaviorPage.js:142
+msgid ""
+"Minimized windows get their own live preview in the dock, next to the Trash"
+msgstr ""
+"Le finestre minimizzate hanno una propria anteprima dal vivo nel dock, "
+"accanto al Cestino"
+
+#: src/prefs/BehaviorPage.js:148
+msgid "Hover Animation"
+msgstr "Animazione al passaggio"
+
+#: src/prefs/BehaviorPage.js:149
+msgid "Animate the icon background under the pointer"
+msgstr "Anima lo sfondo dell’icona sotto il puntatore"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Hover Zoom"
+msgstr "Zoom al passaggio"
+
+#: src/prefs/BehaviorPage.js:152
+msgid "Icons grow as the pointer passes over them"
+msgstr "Le icone si ingrandiscono quando il puntatore vi passa sopra"
+
+#: src/prefs/BehaviorPage.js:153
+msgid "Magnify on Hover"
+msgstr "Ingrandisci al passaggio"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "Motion"
+msgstr "Movimento"
+
+#: src/prefs/BehaviorPage.js:157
+msgid "The shape of the wave"
+msgstr "La forma dell’onda"
+
+#: src/prefs/BehaviorPage.js:158
+msgid "Fluid"
+msgstr "Fluido"
+
+#: src/prefs/BehaviorPage.js:159
+msgid "Domino"
+msgstr "Domino"
+
+#: src/prefs/BehaviorPage.js:160
+msgid "Cylinder"
+msgstr "Cilindro"
+
+#: src/prefs/BehaviorPage.js:161
+msgid "Magnetic"
+msgstr "Magnetico"
+
+#: src/prefs/BehaviorPage.js:163
+msgid "Coverflow"
+msgstr "Coverflow"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/prefs/BehaviorPage.js:165
+msgid "Largest size an icon reaches"
+msgstr "Dimensione massima raggiunta da un’icona"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "Smoothness"
+msgstr "Fluidità"
+
+#: src/prefs/BehaviorPage.js:167
+msgid "How softly icons follow the pointer"
+msgstr "Con quanta morbidezza le icone seguono il puntatore"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "Zoom Out"
+msgstr "Riduzione"
+
+#: src/prefs/BehaviorPage.js:169
+msgid "How long icons take to shrink when the pointer leaves"
+msgstr ""
+"Tempo impiegato dalle icone per rimpicciolirsi quando il puntatore si "
+"allontana"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "Spread"
+msgstr "Estensione"
+
+#: src/prefs/BehaviorPage.js:171
+msgid "How many neighbours react"
+msgstr "Quante icone vicine reagiscono"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "Lift"
+msgstr "Sollevamento"
+
+#: src/prefs/BehaviorPage.js:173
+msgid "How far icons rise towards the pointer"
+msgstr "Quanto le icone si sollevano verso il puntatore"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Make Room"
+msgstr "Fai spazio"
+
+#: src/prefs/BehaviorPage.js:175
+msgid "Neighbours slide apart for the zoomed icon"
+msgstr "Le icone vicine si scostano per quella ingrandita"
+
+#: src/prefs/BehaviorPage.js:179
+msgid "Push Strength"
+msgstr "Forza di spinta"
+
+#: src/prefs/BehaviorPage.js:184
+msgid "Motion Details"
+msgstr "Dettagli del movimento"
+
+#: src/prefs/BehaviorPage.js:187
+msgid "Tilt"
+msgstr "Inclinazione"
+
+#: src/prefs/BehaviorPage.js:188
+msgid "Curve"
+msgstr "Curva"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "Pull"
+msgstr "Attrazione"
+
+#: src/prefs/BehaviorPage.js:189
+msgid "How strongly icons snap to the pointer"
+msgstr "Con quanta forza le icone sono attratte dal puntatore"
+
+#: src/prefs/BehaviorPage.js:191
+msgid "Stretch"
+msgstr "Allungamento"
+
+#: src/prefs/BehaviorPage.js:192
+msgid "Squash"
+msgstr "Schiacciamento"
+
+#: src/prefs/BehaviorPage.js:193
+msgid "Card Angle"
+msgstr "Angolo delle schede"
+
+#: src/prefs/BehaviorPage.js:199
+msgid "Window Previews"
+msgstr "Anteprime delle finestre"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Preview on Hover"
+msgstr "Anteprima al passaggio"
+
+#: src/prefs/BehaviorPage.js:200
+msgid "Window thumbnails above the icon"
+msgstr "Miniature delle finestre sopra l’icona"
+
+#: src/prefs/BehaviorPage.js:201
+msgid "Pick Window on Click"
+msgstr "Scegli la finestra al clic"
+
+#: src/prefs/BehaviorPage.js:202
+msgid ""
+"Clicking an app with several windows shows their previews to choose from"
+msgstr ""
+"Facendo clic su un’app con più finestre, compaiono le anteprime tra cui "
+"scegliere"
+
+#: src/prefs/BehaviorPage.js:203
+msgid "Cycle Windows on Click"
+msgstr "Scorri le finestre al clic"
+
+#: src/prefs/BehaviorPage.js:204
+msgid ""
+"Clicking the app you are using switches to its next window instead of "
+"minimizing it"
+msgstr ""
+"Facendo clic sull’app in uso si passa alla finestra successiva invece di "
+"minimizzarla"
+
+#: src/prefs/BehaviorPage.js:206
+msgid "Thumbnail Width"
+msgstr "Larghezza delle miniature"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Large Preview"
+msgstr "Anteprima grande"
+
+#: src/prefs/BehaviorPage.js:207
+msgid "Share of the screen for the big preview"
+msgstr "Porzione dello schermo per l’anteprima grande"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Peek"
+msgstr "Sbircia"
+
+#: src/prefs/BehaviorPage.js:209
+msgid "Fade other windows while hovering a thumbnail"
+msgstr "Attenua le altre finestre quando passi su una miniatura"
+
+#: src/prefs/BehaviorPage.js:210
+msgid "Peek Fade"
+msgstr "Attenuazione in Sbircia"
+
+#: src/prefs/BehaviorPage.js:214
+msgid "Mouse &amp; Keyboard"
+msgstr "Mouse e tastiera"
+
+#: src/prefs/BehaviorPage.js:215 src/ui/context-menu/AppContextMenu.js:339
+#: src/ui/startmenu/SearchView.js:263 src/ui/startmenu/StartMenu.js:348
+msgid "New Window"
+msgstr "Nuova finestra"
+
+#: src/prefs/BehaviorPage.js:215
+msgid "Open another window of an app"
+msgstr "Apre un’altra finestra di un’app"
+
+#: src/prefs/BehaviorPage.js:216
+msgid "Ctrl + Click"
+msgstr "Ctrl + clic"
+
+#: src/prefs/BehaviorPage.js:217 src/prefs/MusicPillPage.js:77
+msgid "Middle Click"
+msgstr "Clic centrale"
+
+#: src/prefs/BehaviorPage.js:218
+msgid "Both"
+msgstr "Entrambi"
+
+#: src/prefs/BehaviorPage.js:220
+msgid "Right-Click Context Menu"
+msgstr "Menu contestuale con clic destro"
+
+#: src/prefs/BehaviorPage.js:221
+msgid ""
+"Show the context menu when right-clicking dock icons. The App Grid button "
+"always keeps its menu"
+msgstr ""
+"Mostra il menu contestuale con il clic destro sulle icone del dock. Il "
+"pulsante Griglia delle app mantiene sempre il suo menu"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Scroll on Dock"
+msgstr "Scorrimento sul dock"
+
+#: src/prefs/BehaviorPage.js:222
+msgid "Switch workspaces"
+msgstr "Cambia spazio di lavoro"
+
+#: src/prefs/BehaviorPage.js:223
+msgid "Wrap Around Workspaces"
+msgstr "Spazi di lavoro ciclici"
+
+#: src/prefs/BehaviorPage.js:224
+msgid "Scrolling past the last workspace returns to the first"
+msgstr "Scorrendo oltre l’ultimo spazio di lavoro si torna al primo"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Scroll on Icon"
+msgstr "Scorrimento sull’icona"
+
+#: src/prefs/BehaviorPage.js:226
+msgid "Cycle through that app’s windows"
+msgstr "Passa tra le finestre dell’app"
+
+#: src/prefs/BehaviorPage.js:227
+msgid "Quick Launch"
+msgstr "Avvio rapido"
+
+#: src/prefs/BehaviorPage.js:228
+msgid ""
+"Super + 1–9 opens the first nine dock apps. Turn off to use these keys for "
+"GNOME shortcuts"
+msgstr ""
+"Super + 1–9 apre le prime nove app del dock. Disattiva per usare questi "
+"tasti per le scorciatoie di GNOME"
+
+#: src/prefs/BehaviorPage.js:230
+msgid "Apps on the Dock"
+msgstr "App nel dock"
+
+#: src/prefs/BehaviorPage.js:231
+msgid "Also show open apps that are not pinned"
+msgstr "Mostra anche le app aperte non fissate"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "This Workspace Only"
+msgstr "Solo questo spazio di lavoro"
+
+#: src/prefs/BehaviorPage.js:232
+msgid "Show only apps open on the current workspace"
+msgstr "Mostra solo le app aperte nello spazio di lavoro attuale"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Lock Order"
+msgstr "Blocca l’ordine"
+
+#: src/prefs/BehaviorPage.js:233
+msgid "Stop icons from being dragged around"
+msgstr "Impedisce di trascinare le icone"
+
+#: src/prefs/BlurPage.js:44
+msgid "Abstract Dark"
+msgstr "Astratto scuro"
+
+#: src/prefs/BlurPage.js:45
+msgid "Aurora Borealis"
+msgstr "Aurora boreale"
+
+#: src/prefs/BlurPage.js:46
+msgid "Sunset Glow"
+msgstr "Bagliore del tramonto"
+
+#: src/prefs/BlurPage.js:47
+msgid "Cyberpunk Neon"
+msgstr "Neon cyberpunk"
+
+#: src/prefs/BlurPage.js:48
+msgid "Minimal Slate"
+msgstr "Ardesia minimale"
+
+#: src/prefs/BlurPage.js:52
+msgid "Crystal"
+msgstr "Cristallo"
+
+#: src/prefs/BlurPage.js:53
+msgid "Frosted"
+msgstr "Smerigliato"
+
+#: src/prefs/BlurPage.js:54
+msgid "Vivid"
+msgstr "Vivido"
+
+#: src/prefs/BlurPage.js:55
+msgid "Midnight"
+msgstr "Mezzanotte"
+
+#: src/prefs/BlurPage.js:254
+msgid "Blur off"
+msgstr "Sfocatura disattivata"
+
+#: src/prefs/BlurPage.js:255
+msgid "Static blur"
+msgstr "Sfocatura statica"
+
+#: src/prefs/BlurPage.js:255
+msgid "Dynamic blur"
+msgstr "Sfocatura dinamica"
+
+#: src/prefs/BlurPage.js:257 src/prefs/BlurPage.js:316
+msgid "Transparent"
+msgstr "Trasparente"
+
+#: src/prefs/BlurPage.js:258 src/prefs/BlurPage.js:298
+#: src/prefs/BlurPage.js:311
+msgid "Overview"
+msgstr "Panoramica"
+
+#: src/prefs/BlurPage.js:278 src/prefs/BlurPage.js:526
+msgid "Blur"
+msgstr "Sfocatura"
+
+#: src/prefs/BlurPage.js:295
+msgid "Blur Material"
+msgstr "Materiale sfocato"
+
+#: src/prefs/BlurPage.js:295
+msgid "Preview changes as you adjust the settings"
+msgstr "Visualizza le modifiche mentre regoli le impostazioni"
+
+#: src/prefs/BlurPage.js:299
+msgid "Preview the overview appearance"
+msgstr "Anteprima dell’aspetto nella panoramica"
+
+#: src/prefs/BlurPage.js:313
+msgid "Dock appearance while the overview is open"
+msgstr "Aspetto del dock quando la panoramica è aperta"
+
+#: src/prefs/BlurPage.js:314
+msgid "All Effects"
+msgstr "Tutti gli effetti"
+
+#: src/prefs/BlurPage.js:315
+msgid "Blur Disabled"
+msgstr "Sfocatura disattivata"
+
+#: src/prefs/BlurPage.js:320
+msgid "Mode"
+msgstr "Modalità"
+
+#: src/prefs/BlurPage.js:325
+msgid "Follows windows and wallpaper behind the dock in real time"
+msgstr "Segue in tempo reale le finestre e lo sfondo dietro il dock"
+
+#: src/prefs/BlurPage.js:326
+msgid "Static"
+msgstr "Statica"
+
+#: src/prefs/BlurPage.js:326
+msgid "Blurs a fixed image once. Lightest on battery and GPU"
+msgstr "Sfoca un’immagine fissa una sola volta. Consuma meno batteria e GPU"
+
+#: src/prefs/BlurPage.js:357
+msgid "The image that static blur is made from"
+msgstr "L’immagine usata per la sfocatura statica"
+
+#: src/prefs/BlurPage.js:359 src/prefs/PresetsPage.js:56
+#: src/prefs/PresetsPage.js:60
+msgid "Presets"
+msgstr "Preimpostazioni"
+
+#: src/prefs/BlurPage.js:360 src/prefs/BlurPage.js:415
+msgid "Your Photo"
+msgstr "La tua foto"
+
+#: src/prefs/BlurPage.js:425 src/prefs/ModulesPage.js:67
+msgid "Choose…"
+msgstr "Scegli…"
+
+#: src/prefs/BlurPage.js:430
+msgid "Remove photo"
+msgstr "Rimuovi foto"
+
+#: src/prefs/BlurPage.js:443
+msgid "Pick another image to replace it"
+msgstr "Scegli un’altra immagine per sostituirla"
+
+#: src/prefs/BlurPage.js:444
+msgid "Pick an image and choose which strip of it sits behind the dock"
+msgstr "Scegli un’immagine e quale sua fascia mettere dietro il dock"
+
+#: src/prefs/BlurPage.js:458
+msgid "Glass"
+msgstr "Vetro"
+
+#: src/prefs/BlurPage.js:458
+msgid "Start from a look, then fine-tune"
+msgstr "Parti da uno stile, poi perfezionalo"
+
+#: src/prefs/BlurPage.js:523
+msgid "Tint"
+msgstr "Tinta"
+
+#: src/prefs/BlurPage.js:523
+msgid "Colour washed over the glass"
+msgstr "Colore velato sopra il vetro"
+
+#: src/prefs/BlurPage.js:524
+msgid "Tint Strength"
+msgstr "Intensità della tinta"
+
+#: src/prefs/BlurPage.js:524
+msgid "How much of the tint shows"
+msgstr "Quanto si vede la tinta"
+
+#: src/prefs/BlurPage.js:526
+msgid "How soft the background becomes"
+msgstr "Quanto diventa morbido lo sfondo"
+
+#: src/prefs/BlurPage.js:528
+msgid "Vibrancy"
+msgstr "Vivacità"
+
+#: src/prefs/BlurPage.js:528
+msgid "Colour saturation seen through the glass"
+msgstr "Saturazione dei colori visti attraverso il vetro"
+
+#: src/prefs/BlurPage.js:530
+msgid "Brightness"
+msgstr "Luminosità"
+
+#: src/prefs/BlurPage.js:530
+msgid "Darker glass on the left, lighter on the right"
+msgstr "Vetro più scuro a sinistra, più chiaro a destra"
+
+#: src/prefs/BlurPage.js:534
+msgid "Edge Light"
+msgstr "Luce sul bordo"
+
+#: src/prefs/BlurPage.js:534
+msgid "A thin highlight along the rim of the glass"
+msgstr "Un sottile riflesso lungo il bordo del vetro"
+
+#: src/prefs/BlurPage.js:536
+msgid "Strength of the rim highlight"
+msgstr "Intensità del riflesso sul bordo"
+
+#: src/prefs/BlurPage.js:538
+msgid "Light Direction"
+msgstr "Direzione della luce"
+
+#: src/prefs/BlurPage.js:538
+msgid "Where the light falls from"
+msgstr "Da dove proviene la luce"
+
+#: src/prefs/BlurPage.js:573 src/prefs/ModulesPage.js:80
+msgid "Images"
+msgstr "Immagini"
+
+#: src/prefs/BlurPage.js:578
+msgid "Choose a Background Photo"
+msgstr "Scegli una foto di sfondo"
+
+#: src/prefs/BlurPage.js:629
+msgid "Choose the Strip Behind the Dock"
+msgstr "Scegli la fascia dietro il dock"
+
+#: src/prefs/BlurPage.js:633 src/prefs/ModulesPage.js:239
+#: src/prefs/ModulesPage.js:770 src/ui/context-menu/TrashActionsHandler.js:88
+#: src/ui/folder-menu/FolderMenuBuilder.js:284
+msgid "Cancel"
+msgstr "Annulla"
+
+#: src/prefs/BlurPage.js:634
+msgid "Use This"
+msgstr "Usa questa"
+
+#: src/prefs/LayoutPage.js:71
+msgid "Primary monitor"
+msgstr "Monitor principale"
+
+#: src/prefs/LayoutPage.js:74 src/prefs/LayoutPage.js:78
+msgid "Monitor"
+msgstr "Monitor"
+
+#: src/prefs/LayoutPage.js:79
+msgid "Screen that shows the dock"
+msgstr "Schermo su cui appare il dock"
+
+#: src/prefs/LayoutPage.js:101
+msgid "Set Shortcut"
+msgstr "Imposta scorciatoia"
+
+#: src/prefs/LayoutPage.js:119
+msgid ""
+"Press a key combination, e.g. Super+Alt+I\n"
+"Esc cancels, Backspace clears"
+msgstr ""
+"Premi una combinazione di tasti, es. Super+Alt+I\n"
+"Esc annulla, Backspace cancella"
+
+#: src/prefs/LayoutPage.js:154
+msgid "Toggle Shortcut"
+msgstr "Scorciatoia di attivazione"
+
+#: src/prefs/LayoutPage.js:155
+msgid "Switch independent mode from the keyboard"
+msgstr "Attiva o disattiva la modalità indipendente da tastiera"
+
+#: src/prefs/LayoutPage.js:162
+msgid "Remove shortcut"
+msgstr "Rimuovi scorciatoia"
+
+#: src/prefs/LayoutPage.js:187
+msgid "Layout"
+msgstr "Disposizione"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Screen Edge"
+msgstr "Bordo dello schermo"
+
+#: src/prefs/LayoutPage.js:194
+msgid "Where the dock lives"
+msgstr "Dove si trova il dock"
+
+#: src/prefs/LayoutPage.js:196
+msgid "Bottom"
+msgstr "In basso"
+
+#: src/prefs/LayoutPage.js:197 src/prefs/PanelPage.js:492
+msgid "Left"
+msgstr "A sinistra"
+
+#: src/prefs/LayoutPage.js:198 src/prefs/PanelPage.js:494
+msgid "Right"
+msgstr "A destra"
+
+#: src/prefs/LayoutPage.js:199
+msgid "Top"
+msgstr "In alto"
+
+#: src/prefs/LayoutPage.js:202
+msgid "Monitors"
+msgstr "Monitor"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Every Monitor"
+msgstr "Tutti i monitor"
+
+#: src/prefs/LayoutPage.js:203
+msgid "Show a dock on each connected screen"
+msgstr "Mostra un dock su ogni schermo collegato"
+
+#: src/prefs/LayoutPage.js:205
+msgid "Apps per Monitor"
+msgstr "App per monitor"
+
+#: src/prefs/LayoutPage.js:206
+msgid "Each dock shows only the apps open on its own screen"
+msgstr "Ogni dock mostra solo le app aperte sul proprio schermo"
+
+#: src/prefs/LayoutPage.js:211
+msgid "Floating dock or a bar across the whole edge"
+msgstr "Dock fluttuante o barra lungo tutto il bordo"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Full Width"
+msgstr "Tutta larghezza"
+
+#: src/prefs/LayoutPage.js:212
+msgid "Stretch the dock from edge to edge"
+msgstr "Estende il dock da un bordo all’altro"
+
+#: src/prefs/LayoutPage.js:213 src/prefs/PanelPage.js:448
+msgid "Icon Alignment"
+msgstr "Allineamento delle icone"
+
+#: src/prefs/LayoutPage.js:214
+msgid "Where icons sit along the full-width bar"
+msgstr "Posizione delle icone nella barra a tutta larghezza"
+
+#: src/prefs/LayoutPage.js:215 src/prefs/ModulesPage.js:146
+#: src/prefs/ModulesPage.js:634 src/prefs/PanelPage.js:450
+#: src/prefs/PanelPage.js:517
+msgid "Start"
+msgstr "Inizio"
+
+#: src/prefs/LayoutPage.js:216 src/prefs/PanelPage.js:451
+#: src/prefs/PanelPage.js:493 src/prefs/PanelPage.js:518
+msgid "Center"
+msgstr "Centro"
+
+#: src/prefs/LayoutPage.js:217 src/prefs/ModulesPage.js:147
+#: src/prefs/ModulesPage.js:635 src/prefs/PanelPage.js:452
+#: src/prefs/PanelPage.js:519
+msgid "End"
+msgstr "Fine"
+
+#: src/prefs/LayoutPage.js:222
+msgid "Size &amp; Spacing"
+msgstr "Dimensioni e spaziatura"
+
+#: src/prefs/LayoutPage.js:224 src/prefs/ModulesPage.js:154
+msgid "Icon Size"
+msgstr "Dimensione delle icone"
+
+#: src/prefs/LayoutPage.js:225
+msgid "Icon Gap"
+msgstr "Spazio tra le icone"
+
+#: src/prefs/LayoutPage.js:226
+msgid "Extra room above and below the icons"
+msgstr "Spazio aggiuntivo sopra e sotto le icone"
+
+#: src/prefs/LayoutPage.js:228
+msgid "End Padding"
+msgstr "Margine alle estremità"
+
+#: src/prefs/LayoutPage.js:229
+msgid "Room at both ends of the dock"
+msgstr "Spazio alle due estremità del dock"
+
+#: src/prefs/LayoutPage.js:230
+msgid "Edge Gap"
+msgstr "Distanza dal bordo"
+
+#: src/prefs/LayoutPage.js:231
+msgid "Distance from the screen edge"
+msgstr "Distanza dal bordo dello schermo"
+
+#: src/prefs/LayoutPage.js:235
+msgid "Independent Dock"
+msgstr "Dock indipendente"
+
+#: src/prefs/LayoutPage.js:236
+msgid "Its own pinned apps and launcher, separate from GNOME favourites"
+msgstr "App fissate e launcher propri, separati dai preferiti di GNOME"
+
+#: src/prefs/LayoutPage.js:240
+msgid "Show in Overview"
+msgstr "Mostra nella panoramica"
+
+#: src/prefs/LayoutPage.js:241
+msgid "Keep the dock on the left side during the overview"
+msgstr "Mantiene il dock sul lato sinistro nella panoramica"
+
+#: src/prefs/ModulesPage.js:61
+msgid "Your Own Icon"
+msgstr "La tua icona"
+
+#: src/prefs/ModulesPage.js:62
+msgid "Square image, 256 or 512 px (.png, .svg, .ico)"
+msgstr "Immagine quadrata, 256 o 512 px (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:70
+msgid "Back to the default icon"
+msgstr "Torna all’icona predefinita"
+
+#: src/prefs/ModulesPage.js:85
+msgid "Choose a Launcher Icon"
+msgstr "Scegli un’icona per il launcher"
+
+#: src/prefs/ModulesPage.js:120
+msgid "Modules"
+msgstr "Moduli"
+
+#: src/prefs/ModulesPage.js:137
+msgid "App Launcher"
+msgstr "Launcher delle app"
+
+#: src/prefs/ModulesPage.js:137
+msgid "Opens your list of applications"
+msgstr "Apre l’elenco delle applicazioni"
+
+#: src/prefs/ModulesPage.js:144 src/prefs/ModulesPage.js:633
+#: src/prefs/PanelPage.js:490 src/prefs/PanelPage.js:515
+msgid "Position"
+msgstr "Posizione"
+
+#: src/prefs/ModulesPage.js:145
+msgid "Far Edge"
+msgstr "Estremità opposta"
+
+#: src/prefs/ModulesPage.js:156
+msgid "Classic Grid Icon"
+msgstr "Icona a griglia classica"
+
+#: src/prefs/ModulesPage.js:157
+msgid "Dotted grid instead of the Dhruva logo"
+msgstr "Griglia di punti al posto del logo di Dhruva"
+
+#: src/prefs/ModulesPage.js:158
+msgid "Grid Icon Colour"
+msgstr "Colore dell’icona a griglia"
+
+#: src/prefs/ModulesPage.js:164 src/ui/modules/DockModules.js:391
+msgid "Show Desktop"
+msgstr "Mostra scrivania"
+
+#: src/prefs/ModulesPage.js:164
+msgid "One click hides every window"
+msgstr "Un clic nasconde tutte le finestre"
+
+#: src/prefs/ModulesPage.js:170
+msgid "Strip Width"
+msgstr "Larghezza della striscia"
+
+#: src/prefs/ModulesPage.js:170
+msgid "The thin strip at the end of the bar"
+msgstr "La sottile striscia alla fine della barra"
+
+#: src/prefs/ModulesPage.js:172
+msgid "Strip Colour"
+msgstr "Colore della striscia"
+
+#: src/prefs/ModulesPage.js:173
+msgid "Strip Opacity"
+msgstr "Opacità della striscia"
+
+#: src/prefs/ModulesPage.js:181
+msgid "Places"
+msgstr "Risorse"
+
+#: src/prefs/ModulesPage.js:181
+msgid "Shortcuts that open in your file manager"
+msgstr "Collegamenti che si aprono nel gestore file"
+
+#: src/prefs/ModulesPage.js:182 src/prefs/ModulesPage.js:204
+#: src/ui/modules/SystemFoldersModule.js:33
+msgid "Home"
+msgstr "Home"
+
+#: src/prefs/ModulesPage.js:183 src/prefs/ModulesPage.js:205
+#: src/ui/modules/SystemFoldersModule.js:52
+msgid "Downloads"
+msgstr "Scaricati"
+
+#: src/prefs/ModulesPage.js:184 src/prefs/ModulesPage.js:206
+#: src/ui/modules/SystemFoldersModule.js:53
+msgid "Documents"
+msgstr "Documenti"
+
+#: src/prefs/ModulesPage.js:185 src/prefs/ModulesPage.js:207
+#: src/ui/modules/SystemFoldersModule.js:54
+msgid "Pictures"
+msgstr "Immagini"
+
+#: src/prefs/ModulesPage.js:186 src/prefs/ModulesPage.js:208
+#: src/ui/modules/SystemFoldersModule.js:55
+msgid "Videos"
+msgstr "Video"
+
+#: src/prefs/ModulesPage.js:187 src/prefs/ModulesPage.js:209
+#: src/ui/modules/SystemFoldersModule.js:56
+msgid "Music"
+msgstr "Musica"
+
+#: src/prefs/ModulesPage.js:188
+msgid "USB &amp; Other Drives"
+msgstr "Unità USB e altre"
+
+#: src/prefs/ModulesPage.js:188
+msgid "Appear while they are connected"
+msgstr "Compaiono quando sono collegate"
+
+#: src/prefs/ModulesPage.js:189 src/ui/modules/TrashModule.js:55
+msgid "Recycle Bin"
+msgstr "Cestino"
+
+#: src/prefs/ModulesPage.js:191
+msgid "Your Folders"
+msgstr "Le tue cartelle"
+
+#: src/prefs/ModulesPage.js:191
+msgid "Any folder you like, with its own name and icon"
+msgstr "Qualsiasi cartella, con nome e icona propri"
+
+#: src/prefs/ModulesPage.js:203
+msgid "System Folder (Default)"
+msgstr "Cartella di sistema (predefinita)"
+
+#: src/prefs/ModulesPage.js:210
+msgid "Public Share"
+msgstr "Condivisione pubblica"
+
+#: src/prefs/ModulesPage.js:211
+msgid "Templates"
+msgstr "Modelli"
+
+#: src/prefs/ModulesPage.js:212
+msgid "Desktop"
+msgstr "Scrivania"
+
+#: src/prefs/ModulesPage.js:213
+msgid "Projects / Code"
+msgstr "Progetti / Codice"
+
+#: src/prefs/ModulesPage.js:214
+msgid "Cloud / Remote"
+msgstr "Cloud / Remoto"
+
+#: src/prefs/ModulesPage.js:224
+msgid "Edit Quick Folder"
+msgstr "Modifica cartella rapida"
+
+#: src/prefs/ModulesPage.js:224 src/prefs/ModulesPage.js:597
+msgid "Add Quick Folder"
+msgstr "Aggiungi cartella rapida"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Update"
+msgstr "Aggiorna"
+
+#: src/prefs/ModulesPage.js:225
+msgid "Add"
+msgstr "Aggiungi"
+
+#: src/prefs/ModulesPage.js:250
+msgid "Folder Name (e.g. Workspace)"
+msgstr "Nome della cartella (es. Lavoro)"
+
+#: src/prefs/ModulesPage.js:257
+msgid "Folder Path"
+msgstr "Percorso della cartella"
+
+#: src/prefs/ModulesPage.js:267
+msgid "Browse folder..."
+msgstr "Sfoglia cartella..."
+
+#: src/prefs/ModulesPage.js:273
+msgid "Select Folder"
+msgstr "Seleziona cartella"
+
+#: src/prefs/ModulesPage.js:296
+msgid "Preset System Icon"
+msgstr "Icona di sistema predefinita"
+
+#: src/prefs/ModulesPage.js:297
+msgid "Custom Image File"
+msgstr "File immagine personalizzato"
+
+#: src/prefs/ModulesPage.js:298
+msgid "Custom Emoji"
+msgstr "Emoji personalizzata"
+
+#: src/prefs/ModulesPage.js:302
+msgid "Icon Type"
+msgstr "Tipo di icona"
+
+#: src/prefs/ModulesPage.js:308
+msgid "Select Preset Icon"
+msgstr "Seleziona icona predefinita"
+
+#: src/prefs/ModulesPage.js:313
+msgid "Select Image File"
+msgstr "Seleziona file immagine"
+
+#: src/prefs/ModulesPage.js:314
+msgid "PNG, SVG, ICO format"
+msgstr "Formato PNG, SVG, ICO"
+
+#: src/prefs/ModulesPage.js:334
+msgid "Browse..."
+msgstr "Sfoglia..."
+
+#: src/prefs/ModulesPage.js:340
+msgid "Select Custom Folder Icon Image"
+msgstr "Seleziona l’immagine per l’icona della cartella"
+
+#: src/prefs/ModulesPage.js:343
+msgid "Images (.png, .svg, .ico)"
+msgstr "Immagini (.png, .svg, .ico)"
+
+#: src/prefs/ModulesPage.js:390
+msgid "Enter Emoji (Only 1 emoji allowed)"
+msgstr "Inserisci un’emoji (ne è consentita solo una)"
+
+#: src/prefs/ModulesPage.js:394
+msgid "Only 1 emoji is allowed. Multiple emojis are not supported."
+msgstr "È consentita una sola emoji. Più emoji non sono supportate."
+
+#: src/prefs/ModulesPage.js:481 src/ui/modules/SystemFoldersModule.js:87
+msgid "Custom Folder"
+msgstr "Cartella personalizzata"
+
+#: src/prefs/ModulesPage.js:567
+msgid "Edit folder"
+msgstr "Modifica cartella"
+
+#: src/prefs/ModulesPage.js:578
+msgid "Remove folder"
+msgstr "Rimuovi cartella"
+
+#: src/prefs/ModulesPage.js:612 src/prefs/PanelPage.js:542
+msgid "Clock"
+msgstr "Orologio"
+
+#: src/prefs/ModulesPage.js:612
+msgid "Date and time on the dock. Hidden on side docks"
+msgstr "Data e ora nel dock. Nascoste nei dock laterali"
+
+#: src/prefs/ModulesPage.js:637 src/prefs/PanelPage.js:283
+msgid "24-Hour Time"
+msgstr "Formato 24 ore"
+
+#: src/prefs/ModulesPage.js:638
+msgid "Text Size"
+msgstr "Dimensione del testo"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Backup"
+msgstr "Backup"
+
+#: src/prefs/ModulesPage.js:644
+msgid "Your settings, pinned apps and folders in one file"
+msgstr "Impostazioni, app fissate e cartelle in un unico file"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Export"
+msgstr "Esporta"
+
+#: src/prefs/ModulesPage.js:645
+msgid "Save everything to a file"
+msgstr "Salva tutto in un file"
+
+#: src/prefs/ModulesPage.js:646
+msgid "Export…"
+msgstr "Esporta…"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Import"
+msgstr "Importa"
+
+#: src/prefs/ModulesPage.js:651
+msgid "Load a file you exported before"
+msgstr "Carica un file esportato in precedenza"
+
+#: src/prefs/ModulesPage.js:652
+msgid "Import…"
+msgstr "Importa…"
+
+#: src/prefs/ModulesPage.js:659
+msgid "Start Over"
+msgstr "Ricomincia da capo"
+
+#: src/prefs/ModulesPage.js:660
+msgid "Put every Dhruva setting back to its default"
+msgstr "Riporta tutte le impostazioni di Dhruva ai valori predefiniti"
+
+#: src/prefs/ModulesPage.js:662
+msgid "Reset All…"
+msgstr "Ripristina tutto…"
+
+#: src/prefs/ModulesPage.js:673
+msgid "Export Dhruva Settings"
+msgstr "Esporta impostazioni di Dhruva"
+
+#: src/prefs/ModulesPage.js:716
+msgid "Dhruva settings (JSON)"
+msgstr "Impostazioni di Dhruva (JSON)"
+
+#: src/prefs/ModulesPage.js:721
+msgid "Import Dhruva Settings"
+msgstr "Importa impostazioni di Dhruva"
+
+#: src/prefs/ModulesPage.js:764
+msgid "Reset Every Setting?"
+msgstr "Ripristinare tutte le impostazioni?"
+
+#: src/prefs/ModulesPage.js:765
+msgid "Dhruva goes back to how it looked on day one. This cannot be undone."
+msgstr ""
+"Dhruva tornerà com’era il primo giorno. L’operazione non può essere "
+"annullata."
+
+#: src/prefs/MusicPillPage.js:34 src/prefs/MusicPillPage.js:83
+msgid "Nothing"
+msgstr "Niente"
+
+#: src/prefs/MusicPillPage.js:35
+msgid "Play or Pause"
+msgstr "Riproduci o metti in pausa"
+
+#: src/prefs/MusicPillPage.js:36
+msgid "Next Track"
+msgstr "Brano successivo"
+
+#: src/prefs/MusicPillPage.js:37
+msgid "Previous Track"
+msgstr "Brano precedente"
+
+#: src/prefs/MusicPillPage.js:38
+msgid "Open Big Player"
+msgstr "Apri lettore grande"
+
+#: src/prefs/MusicPillPage.js:39
+msgid "Show or Hide Player"
+msgstr "Mostra o nascondi il lettore"
+
+#: src/prefs/MusicPillPage.js:45 src/prefs/MusicPillPage.js:49
+msgid "Music Pill"
+msgstr "Pillola musicale"
+
+#: src/prefs/MusicPillPage.js:50
+msgid ""
+"Now playing on the dock: artwork, controls and live lyrics. Works with "
+"Spotify, browsers and other music players"
+msgstr ""
+"Il brano in riproduzione nel dock: copertina, controlli e testi in tempo "
+"reale. Funziona con Spotify, browser e altri lettori musicali"
+
+#: src/prefs/MusicPillPage.js:55
+msgid "Placement"
+msgstr "Posizionamento"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "Before Apps"
+msgstr "Prima delle app"
+
+#: src/prefs/MusicPillPage.js:57
+msgid "At the start of the dock"
+msgstr "All’inizio del dock"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "After Apps"
+msgstr "Dopo le app"
+
+#: src/prefs/MusicPillPage.js:58
+msgid "At the end of the dock"
+msgstr "Alla fine del dock"
+
+#: src/prefs/MusicPillPage.js:62
+msgid "Look"
+msgstr "Aspetto"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Track Progress"
+msgstr "Avanzamento del brano"
+
+#: src/prefs/MusicPillPage.js:63
+msgid "Where the progress line is drawn"
+msgstr "Dove viene disegnata la linea di avanzamento"
+
+#: src/prefs/MusicPillPage.js:64
+msgid "Around the Pill"
+msgstr "Intorno alla pillola"
+
+#: src/prefs/MusicPillPage.js:65
+msgid "Around the Artwork"
+msgstr "Intorno alla copertina"
+
+#: src/prefs/MusicPillPage.js:68
+msgid "Previous Button"
+msgstr "Pulsante Precedente"
+
+#: src/prefs/MusicPillPage.js:68 src/prefs/MusicPillPage.js:69
+msgid "Appears when hovering the pill"
+msgstr "Compare passando sulla pillola"
+
+#: src/prefs/MusicPillPage.js:69
+msgid "Next Button"
+msgstr "Pulsante Successivo"
+
+#: src/prefs/MusicPillPage.js:70
+msgid "Live Lyrics"
+msgstr "Testi in tempo reale"
+
+#: src/prefs/MusicPillPage.js:70
+msgid ""
+"Show the song’s lyrics on the pill as it plays. Lyrics come from lrclib.net"
+msgstr ""
+"Mostra il testo del brano sulla pillola durante la riproduzione. I testi "
+"provengono da lrclib.net"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "Mouse"
+msgstr "Mouse"
+
+#: src/prefs/MusicPillPage.js:72
+msgid "What the pill does when you click or scroll on it"
+msgstr "Cosa fa la pillola quando fai clic o scorri su di essa"
+
+#: src/prefs/MusicPillPage.js:74
+msgid "Click"
+msgstr "Clic"
+
+#: src/prefs/MusicPillPage.js:75
+msgid ""
+"Waits a moment to tell it apart from a double click, unless Double Click "
+"does nothing"
+msgstr ""
+"Attende un istante per distinguerlo dal doppio clic, a meno che Doppio clic "
+"non sia impostato su Niente"
+
+#: src/prefs/MusicPillPage.js:76
+msgid "Double Click"
+msgstr "Doppio clic"
+
+#: src/prefs/MusicPillPage.js:78
+msgid "Right Click"
+msgstr "Clic destro"
+
+#: src/prefs/MusicPillPage.js:79
+msgid "Scroll"
+msgstr "Scorrimento"
+
+#: src/prefs/MusicPillPage.js:80
+msgid "Change Volume"
+msgstr "Regola il volume"
+
+#: src/prefs/MusicPillPage.js:81
+msgid "Seek 5 Seconds"
+msgstr "Salta di 5 secondi"
+
+#: src/prefs/MusicPillPage.js:82
+msgid "Next or Previous Track"
+msgstr "Brano successivo o precedente"
+
+#: src/prefs/PanelPage.js:60
+msgid "System Default"
+msgstr "Predefinito di sistema"
+
+#: src/prefs/PanelPage.js:327
+msgid "Date Format"
+msgstr "Formato data"
+
+#: src/prefs/PanelPage.js:328
+msgid "How the date under the clock is written"
+msgstr "Come viene scritta la data sotto l’orologio"
+
+#: src/prefs/PanelPage.js:354
+msgid "Search Engine"
+msgstr "Motore di ricerca"
+
+#: src/prefs/PanelPage.js:355
+msgid "Provider used for web searches in the Start Menu"
+msgstr "Servizio usato per le ricerche web nel menu Start"
+
+#: src/prefs/PanelPage.js:360
+#, javascript-format
+msgid "Custom Search Address (%s is the search text)"
+msgstr "Indirizzo di ricerca personalizzato (%s è il testo cercato)"
+
+#: src/prefs/PanelPage.js:430
+msgid "Panel"
+msgstr "Pannello"
+
+#: src/prefs/PanelPage.js:438
+msgid "Panel Mode"
+msgstr "Modalità pannello"
+
+#: src/prefs/PanelPage.js:439
+msgid ""
+"Moves the GNOME top bar into the dock: workspaces, tray, Quick Settings and "
+"the clock in one bar"
+msgstr ""
+"Sposta la barra superiore di GNOME nel dock: spazi di lavoro, area di "
+"notifica, impostazioni rapide e orologio in un’unica barra"
+
+#: src/prefs/PanelPage.js:445
+msgid "Panel Layout"
+msgstr "Disposizione del pannello"
+
+#: src/prefs/PanelPage.js:446
+msgid "Workspace Indicator"
+msgstr "Indicatore degli spazi di lavoro"
+
+#: src/prefs/PanelPage.js:447
+msgid "Show the workspace pills at the start of the panel"
+msgstr ""
+"Mostra gli indicatori a pillola degli spazi di lavoro all’inizio del pannello"
+
+#: src/prefs/PanelPage.js:449
+msgid "Where app icons and the start menu button sit"
+msgstr "Posizione delle icone delle app e del pulsante del menu Start"
+
+#: src/prefs/PanelPage.js:455
+msgid "Dynamic Panel (Dock + Panel)"
+msgstr "Pannello dinamico (dock + pannello)"
+
+#: src/prefs/PanelPage.js:456
+msgid ""
+"Shrink the panel to fit its contents like a floating dock while keeping all "
+"panel applets and controls"
+msgstr ""
+"Riduce il pannello in base al contenuto, come un dock fluttuante, mantenendo "
+"tutti gli applet e i controlli"
+
+#: src/prefs/PanelPage.js:459
+msgid "Dynamic Panel"
+msgstr "Pannello dinamico"
+
+#: src/prefs/PanelPage.js:460
+msgid ""
+"Use dock-style compact background, rounded corners, and borders for the panel"
+msgstr ""
+"Usa per il pannello sfondo compatto, angoli arrotondati e bordi in stile dock"
+
+#: src/prefs/PanelPage.js:466
+msgid "Panel Length"
+msgstr "Lunghezza del pannello"
+
+#: src/prefs/PanelPage.js:467
+msgid ""
+"0% automatically hugs contents; higher values set a custom minimum length"
+msgstr ""
+"0% si adatta automaticamente al contenuto; valori maggiori impostano una "
+"lunghezza minima"
+
+#: src/prefs/PanelPage.js:485
+msgid "Auto"
+msgstr "Automatico"
+
+#: src/prefs/PanelPage.js:491
+msgid "Placement of the dynamic panel along the screen edge"
+msgstr "Posizione del pannello dinamico lungo il bordo dello schermo"
+
+#: src/prefs/PanelPage.js:508
+msgid "Start Menu"
+msgstr "Menu Start"
+
+#: src/prefs/PanelPage.js:508
+msgid "Opens from the App Grid button"
+msgstr "Si apre dal pulsante Griglia delle app"
+
+#: src/prefs/PanelPage.js:509 src/prefs/PanelPage.js:512
+msgid "Dhruva Start Menu"
+msgstr "Menu Start di Dhruva"
+
+#: src/prefs/PanelPage.js:510 src/prefs/PanelPage.js:513
+msgid ""
+"Pinned apps, recent apps and files, search, Lock and Power. Turn off to open "
+"GNOME’s app grid instead"
+msgstr ""
+"App fissate, app e file recenti, ricerca, blocco e spegnimento. Disattiva "
+"per aprire invece la griglia delle app di GNOME"
+
+#: src/prefs/PanelPage.js:516
+msgid "Where the menu opens along the dock"
+msgstr "Punto del dock in cui si apre il menu"
+
+#: src/prefs/PanelPage.js:521
+msgid "Recent Apps"
+msgstr "App recenti"
+
+#: src/prefs/PanelPage.js:522
+msgid "Show the apps you use most under Pinned"
+msgstr "Mostra le app più usate sotto quelle fissate"
+
+#: src/prefs/PanelPage.js:523
+msgid "Continue Where You Left Off"
+msgstr "Riprendi da dove eri rimasto"
+
+#: src/prefs/PanelPage.js:524
+msgid "Show the files you opened recently"
+msgstr "Mostra i file aperti di recente"
+
+#: src/prefs/PanelPage.js:525
+msgid "Recent Files"
+msgstr "File recenti"
+
+#: src/prefs/PanelPage.js:526
+msgid "How many files Continue where you left off shows"
+msgstr "Quanti file mostra Riprendi da dove eri rimasto"
+
+#: src/prefs/PanelPage.js:527
+msgid "Search Providers"
+msgstr "Fornitori di ricerca"
+
+#: src/prefs/PanelPage.js:528
+msgid "Results from apps like Characters, Calendar and Calculator"
+msgstr "Risultati da app come Caratteri, Calendario e Calcolatrice"
+
+#: src/prefs/PanelPage.js:529
+msgid "Web Search"
+msgstr "Ricerca web"
+
+#: src/prefs/PanelPage.js:530
+msgid "Offer to search the web for what you type"
+msgstr "Propone di cercare sul web ciò che digiti"
+
+#: src/prefs/PanelPage.js:542
+msgid "These are GNOME’s own clock settings, so the lock screen follows too"
+msgstr ""
+"Sono le impostazioni dell’orologio di GNOME, quindi valgono anche per la "
+"schermata di blocco"
+
+#: src/prefs/PanelPage.js:543
+msgid "Date"
+msgstr "Data"
+
+#: src/prefs/PanelPage.js:543
+msgid "Second line under the time"
+msgstr "Seconda riga sotto l’ora"
+
+#: src/prefs/PanelPage.js:546
+msgid "Seconds"
+msgstr "Secondi"
+
+#: src/prefs/PanelPage.js:551
+msgid ""
+"Small icons from other extensions live behind the arrow. Wide ones like CPU "
+"or network speed stay on the bar"
+msgstr ""
+"Le piccole icone di altre estensioni si trovano dietro la freccia. Quelle "
+"larghe, come CPU o velocità di rete, restano sulla barra"
+
+#: src/prefs/PanelPage.js:552
+msgid "Show Tray Icons Inline"
+msgstr "Mostra le icone di notifica nella barra"
+
+#: src/prefs/PanelPage.js:553
+msgid ""
+"Display tray icons directly on the bar instead of collapsed behind the arrow"
+msgstr ""
+"Mostra le icone dell’area di notifica direttamente sulla barra anziché "
+"raccolte dietro la freccia"
+
+#: src/prefs/PanelPage.js:555
+msgid "Tidy Up Tray"
+msgstr "Riordina l’area di notifica"
+
+#: src/prefs/PanelPage.js:556
+msgid "Undo every move and reorder made from the tray"
+msgstr ""
+"Annulla tutti gli spostamenti e riordini effettuati dall’area di notifica"
+
+#: src/prefs/PanelPage.js:571
+msgid "Pin an icon to the bar"
+msgstr "Fissa un’icona sulla barra"
+
+#: src/prefs/PanelPage.js:572
+msgid ""
+"Open the tray from the arrow to pin, reorder, or move wide applets into it"
+msgstr ""
+"Apri l’area di notifica dalla freccia per fissare, riordinare o spostarvi "
+"gli applet larghi"
+
+#: src/prefs/PresetData.js:59
+msgid "Fresh Start"
+msgstr "Si parte da zero"
+
+#: src/prefs/PresetData.js:60
+msgid "A plain dock with only running dots. Set it up your own way"
+msgstr ""
+"Un dock semplice con i soli punti di esecuzione. Configuralo a modo tuo"
+
+#: src/prefs/PresetData.js:65
+msgid "GNOME Classic+"
+msgstr "GNOME Classic+"
+
+#: src/prefs/PresetData.js:66
+msgid "Looks like the GNOME dash, with nothing extra"
+msgstr "Come la dash di GNOME, senza fronzoli"
+
+#: src/prefs/PresetData.js:76
+msgid "macOS Dock"
+msgstr "Dock di macOS"
+
+#: src/prefs/PresetData.js:77
+msgid "A light dock that magnifies under the pointer and bounces on click"
+msgstr "Un dock chiaro che ingrandisce sotto il puntatore e rimbalza al clic"
+
+#: src/prefs/PresetData.js:94
+msgid "Windows 11 Taskbar"
+msgstr "Barra di Windows 11"
+
+#: src/prefs/PresetData.js:95
+msgid "One dark bar with centered apps, start menu, tray and clock"
+msgstr ""
+"Un’unica barra scura con app centrate, menu Start, area di notifica e "
+"orologio"
+
+#: src/prefs/PresetData.js:109
+msgid "Classic Taskbar"
+msgstr "Barra delle applicazioni classica"
+
+#: src/prefs/PresetData.js:110
+msgid "A solid edge-to-edge bar with apps starting on the left"
+msgstr ""
+"Una barra piena da un bordo all’altro, con le app a partire da sinistra"
+
+#: src/prefs/PresetData.js:124
+msgid "Floating Island"
+msgstr "Isola fluttuante"
+
+#: src/prefs/PresetData.js:125
+msgid "A compact panel that floats in the middle above your windows"
+msgstr "Un pannello compatto che fluttua al centro sopra le finestre"
+
+#: src/prefs/PresetData.js:139
+msgid "Ubuntu Dock"
+msgstr "Dock di Ubuntu"
+
+#: src/prefs/PresetData.js:140
+msgid "A full-height dock fixed to the left side of the screen"
+msgstr "Un dock a tutta altezza fissato sul lato sinistro dello schermo"
+
+#: src/prefs/PresetData.js:153
+msgid "Minimal"
+msgstr "Minimale"
+
+#: src/prefs/PresetData.js:154
+msgid "Small icons and nothing else"
+msgstr "Icone piccole e nient’altro"
+
+#: src/prefs/PresetData.js:166
+msgid "Showcase"
+msgstr "Vetrina"
+
+#: src/prefs/PresetData.js:167
+msgid "Every effect turned up, with colours from your wallpaper"
+msgstr "Tutti gli effetti al massimo, con i colori del tuo sfondo"
+
+#: src/prefs/PresetsPage.js:61
+msgid ""
+"Choose a style to see it here, then apply it. You can still change any "
+"setting afterwards"
+msgstr ""
+"Scegli uno stile per vederlo qui, poi applicalo. Potrai comunque modificare "
+"ogni impostazione"
+
+#: src/prefs/PresetsPage.js:65 src/prefs/PresetsPage.js:100
+msgid "Apply"
+msgstr "Applica"
+
+#: src/prefs/PresetsPage.js:80
+msgid "Styles"
+msgstr "Stili"
+
+#: src/prefs/PresetsPage.js:100
+msgid "Reset to Preset"
+msgstr "Ripristina lo stile"
+
+#: src/prefs/PresetsPage.js:102
+msgid "Not applied yet"
+msgstr "Non ancora applicato"
+
+#: src/prefs/PresetsPage.js:103
+#, javascript-format
+msgid "Current style: %s, with your own changes"
+msgstr "Stile attuale: %s, con le tue modifiche"
+
+#: src/prefs/PresetsPage.js:104
+#, javascript-format
+msgid "Current style: %s"
+msgstr "Stile attuale: %s"
+
+#: src/prefs/ResetButtons.js:45
+msgid "Reset all in this group"
+msgstr "Ripristina tutto il gruppo"
+
+#: src/ui/context-menu/AppContextMenu.js:54
+msgid "Stack"
+msgstr "Pila"
+
+#: src/ui/context-menu/AppContextMenu.js:192
+msgid "Unpack Stack"
+msgstr "Scomponi la pila"
+
+#: src/ui/context-menu/AppContextMenu.js:200
+msgid "Close All Apps"
+msgstr "Chiudi tutte le app"
+
+#: src/ui/context-menu/AppContextMenu.js:209
+#, javascript-format
+msgid "Delete %s"
+msgstr "Elimina %s"
+
+#: src/ui/context-menu/AppContextMenu.js:263
+#, javascript-format
+msgid "Add to %s"
+msgstr "Aggiungi a %s"
+
+#: src/ui/context-menu/AppContextMenu.js:321
+#, javascript-format
+msgid "Open %s"
+msgstr "Apri %s"
+
+#: src/ui/context-menu/AppContextMenu.js:362
+msgid "Unpin from Dhruva"
+msgstr "Rimuovi da Dhruva"
+
+#: src/ui/context-menu/AppContextMenu.js:362
+msgid "Pin to Dhruva"
+msgstr "Fissa su Dhruva"
+
+#: src/ui/context-menu/AppContextMenu.js:376
+#, javascript-format
+msgid "Remove from %s"
+msgstr "Rimuovi da %s"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Close All Windows"
+msgstr "Chiudi tutte le finestre"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Close Folder"
+msgstr "Chiudi cartella"
+
+#: src/ui/context-menu/AppContextMenu.js:412
+msgid "Quit"
+msgstr "Esci"
+
+#: src/ui/context-menu/AppContextMenu.js:426
+msgid "Dhruva Settings"
+msgstr "Impostazioni di Dhruva"
+
+#: src/ui/context-menu/AppContextMenu.js:449 src/ui/startmenu/StartMenu.js:936
+msgid "Unable to launch app"
+msgstr "Impossibile avviare l’app"
+
+#: src/ui/context-menu/AppContextMenu.js:460 src/ui/startmenu/StartMenu.js:354
+msgid "Launch Using Integrated Graphics Card"
+msgstr "Avvia con la scheda grafica integrata"
+
+#: src/ui/context-menu/AppContextMenu.js:461 src/ui/startmenu/StartMenu.js:355
+msgid "Launch Using Discrete Graphics Card"
+msgstr "Avvia con la scheda grafica dedicata"
+
+#: src/ui/context-menu/TrashActionsHandler.js:74
+msgid "Empty Trash?"
+msgstr "Svuotare il cestino?"
+
+#: src/ui/context-menu/TrashActionsHandler.js:79
+msgid ""
+"Are you sure you want to permanently delete all items from the Trash?\n"
+"This action cannot be undone."
+msgstr ""
+"Eliminare definitivamente tutti gli elementi dal cestino?\n"
+"L’operazione non può essere annullata."
+
+#: src/ui/context-menu/TrashActionsHandler.js:89
+#: src/ui/context-menu/TrashActionsHandler.js:117
+msgid "Empty Trash"
+msgstr "Svuota cestino"
+
+#: src/ui/context-menu/TrashActionsHandler.js:100
+msgid "Checking Trash..."
+msgstr "Controllo del cestino..."
+
+#: src/ui/context-menu/TrashActionsHandler.js:127
+msgid "Trash is Empty"
+msgstr "Il cestino è vuoto"
+
+#: src/ui/context-menu/WindowThumbnailBuilder.js:59
+#: src/ui/dock/MinimizedWindowButton.js:131
+#: src/ui/magnifier/MagnifierTooltipRenderer.js:261
+msgid "Window"
+msgstr "Finestra"
+
+#: src/ui/folder-menu/EmojiPicker.js:52 src/ui/startmenu/HomeView.js:363
+msgid "Recently used"
+msgstr "Usate di recente"
+
+#: src/ui/folder-menu/EmojiPicker.js:53
+msgid "Smileys & Emotion"
+msgstr "Faccine ed emozioni"
+
+#: src/ui/folder-menu/EmojiPicker.js:54
+msgid "People & Body"
+msgstr "Persone e corpo"
+
+#: src/ui/folder-menu/EmojiPicker.js:55
+msgid "Animals & Nature"
+msgstr "Animali e natura"
+
+#: src/ui/folder-menu/EmojiPicker.js:56
+msgid "Food & Drink"
+msgstr "Cibo e bevande"
+
+#: src/ui/folder-menu/EmojiPicker.js:57
+msgid "Travel & Places"
+msgstr "Viaggi e luoghi"
+
+#: src/ui/folder-menu/EmojiPicker.js:58
+msgid "Activities"
+msgstr "Attività"
+
+#: src/ui/folder-menu/EmojiPicker.js:59
+msgid "Objects"
+msgstr "Oggetti"
+
+#: src/ui/folder-menu/EmojiPicker.js:60
+msgid "Symbols"
+msgstr "Simboli"
+
+#: src/ui/folder-menu/EmojiPicker.js:61
+msgid "Flags"
+msgstr "Bandiere"
+
+#: src/ui/folder-menu/EmojiPicker.js:228 src/ui/folder-menu/EmojiPicker.js:377
+msgid "No emojis found"
+msgstr "Nessuna emoji trovata"
+
+#: src/ui/folder-menu/EmojiPicker.js:247
+msgid "Search emoji"
+msgstr "Cerca emoji"
+
+#: src/ui/folder-menu/EmojiPicker.js:352
+msgid "Pick an emoji to use it often"
+msgstr "Scegli un’emoji per usarla spesso"
+
+#: src/ui/folder-menu/EmojiPicker.js:377
+msgid "Search results"
+msgstr "Risultati della ricerca"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:181
+msgid "Rename folder"
+msgstr "Rinomina cartella"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:183
+msgid "Background color"
+msgstr "Colore di sfondo"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:185
+msgid "Letter style"
+msgstr "Stile lettera"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:187
+msgid "Custom image"
+msgstr "Immagine personalizzata"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:189
+msgid "Emoji icon"
+msgstr "Icona emoji"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:191
+msgid "Reset style"
+msgstr "Ripristina stile"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:268
+msgid "Folder name"
+msgstr "Nome della cartella"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:278
+msgid "Save"
+msgstr "Salva"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:489
+msgid "zenity is required for file selection dialogs."
+msgstr "zenity è necessario per le finestre di selezione dei file."
+
+#: src/ui/folder-menu/FolderMenuBuilder.js:493
+msgid "Select Custom Folder Icon"
+msgstr "Seleziona l’icona della cartella"
+
+#: src/ui/magnifier/MagnifierFrameEngine.js:886
+#: src/ui/modules/AppGridModule.js:266
+msgid "Applications"
+msgstr "Applicazioni"
+
+#: src/ui/modules/ClockModule.js:108
+msgid "Date & Time"
+msgstr "Data e ora"
+
+#: src/ui/modules/music/MusicPillPopup.js:231
+msgid "Lyrics"
+msgstr "Testo"
+
+#: src/ui/modules/music/MusicPillPopup.js:234
+msgid "Shuffle"
+msgstr "Casuale"
+
+#: src/ui/modules/music/MusicPillPopup.js:235
+msgid "Repeat"
+msgstr "Ripeti"
+
+#: src/ui/modules/music/MusicPillPopup.js:477
+msgid "Show lyrics earlier"
+msgstr "Anticipa il testo"
+
+#: src/ui/modules/music/MusicPillPopup.js:479
+msgid "Show lyrics later"
+msgstr "Ritarda il testo"
+
+#: src/ui/startmenu/AllAppsView.js:66 src/ui/startmenu/HomeView.js:130
+msgid "All apps"
+msgstr "Tutte le app"
+
+#: src/ui/startmenu/AllAppsView.js:67
+msgid "Switch between list and grid"
+msgstr "Passa da elenco a griglia"
+
+#: src/ui/startmenu/HomeView.js:130
+msgid "Pinned"
+msgstr "Fissate"
+
+#: src/ui/startmenu/HomeView.js:180
+#, javascript-format
+msgid "Page %d"
+msgstr "Pagina %d"
+
+#: src/ui/startmenu/HomeView.js:317 src/ui/startmenu/SearchView.js:261
+#: src/ui/startmenu/StartMenu.js:347 src/ui/startmenu/StartMenu.js:402
+msgid "Open"
+msgstr "Apri"
+
+#: src/ui/startmenu/HomeView.js:318 src/ui/startmenu/SearchView.js:266
+#: src/ui/startmenu/StartMenu.js:361
+msgid "Unpin from Start"
+msgstr "Rimuovi da Start"
+
+#: src/ui/startmenu/HomeView.js:346
+msgid "Recent apps"
+msgstr "App recenti"
+
+#: src/ui/startmenu/HomeView.js:363
+#, javascript-format
+msgid "%d window"
+msgid_plural "%d windows"
+msgstr[0] "%d finestra"
+msgstr[1] "%d finestre"
+
+#: src/ui/startmenu/HomeView.js:398
+msgid "Continue where you left off"
+msgstr "Riprendi da dove eri rimasto"
+
+#: src/ui/startmenu/HomeView.js:405
+msgid "Folder"
+msgstr "Cartella"
+
+#: src/ui/startmenu/HomeView.js:445 src/ui/startmenu/SearchView.js:186
+#: src/ui/startmenu/SearchView.js:187
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/ui/startmenu/HomeView.js:446
+msgid "Lock"
+msgstr "Blocca"
+
+#: src/ui/startmenu/HomeView.js:447
+msgid "Power Off / Log Out"
+msgstr "Spegni / Termina sessione"
+
+#: src/ui/startmenu/HomeView.js:457
+msgid "Switch User"
+msgstr "Cambia utente"
+
+#: src/ui/startmenu/HomeView.js:458
+msgid "Suspend"
+msgstr "Sospendi"
+
+#: src/ui/startmenu/HomeView.js:459
+msgid "Hibernate"
+msgstr "Iberna"
+
+#: src/ui/startmenu/HomeView.js:460
+msgid "Restart"
+msgstr "Riavvia"
+
+#: src/ui/startmenu/HomeView.js:461
+msgid "Power Off"
+msgstr "Spegni"
+
+#: src/ui/startmenu/HomeView.js:462
+msgid "Log Out"
+msgstr "Termina sessione"
+
+#: src/ui/startmenu/SearchView.js:146
+msgid "Type a command to run"
+msgstr "Digita un comando da eseguire"
+
+#: src/ui/startmenu/SearchView.js:150
+msgid "Command"
+msgstr "Comando"
+
+#: src/ui/startmenu/SearchView.js:153
+msgid "Run in Terminal · Enter"
+msgstr "Esegui nel terminale · Invio"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Ctrl+Enter"
+msgstr "Esegui in background · Ctrl+Invio"
+
+#: src/ui/startmenu/SearchView.js:160
+msgid "Run in Background · Enter"
+msgstr "Esegui in background · Invio"
+
+#: src/ui/startmenu/SearchView.js:177
+msgid "Apps"
+msgstr "App"
+
+#: src/ui/startmenu/SearchView.js:178
+msgid "App"
+msgstr "App"
+
+#: src/ui/startmenu/SearchView.js:181
+msgid "Files"
+msgstr "File"
+
+#: src/ui/startmenu/SearchView.js:198
+#, javascript-format
+msgid "No results for “%s”"
+msgstr "Nessun risultato per “%s”"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search %s for “%s”"
+msgstr "Cerca su %s “%s”"
+
+#: src/ui/startmenu/SearchView.js:209
+#, javascript-format
+msgid "Search the web for “%s”"
+msgstr "Cerca sul web “%s”"
+
+#: src/ui/startmenu/SearchView.js:210
+#, javascript-format
+msgid "Opens in %s"
+msgstr "Si apre in %s"
+
+#: src/ui/startmenu/SearchView.js:210
+msgid "Opens in your browser"
+msgstr "Si apre nel browser"
+
+#: src/ui/startmenu/SearchView.js:213
+msgid "Web"
+msgstr "Web"
+
+#: src/ui/startmenu/SearchView.js:241
+msgid "Calculator"
+msgstr "Calcolatrice"
+
+#: src/ui/startmenu/SearchView.js:248
+msgid "Open in Calculator"
+msgstr "Apri nella Calcolatrice"
+
+#: src/ui/startmenu/SearchView.js:266 src/ui/startmenu/StartMenu.js:361
+msgid "Pin to Start"
+msgstr "Aggiungi a Start"
+
+#: src/ui/startmenu/SearchView.js:278
+msgid "Best match · App"
+msgstr "Corrispondenza migliore · App"
+
+#: src/ui/startmenu/SearchView.js:312
+#, javascript-format
+msgid "Show %d more"
+msgid_plural "Show %d more"
+msgstr[0] "Mostra %d altro"
+msgstr[1] "Mostra altri %d"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Pin to Dock"
+msgstr "Fissa sul dock"
+
+#: src/ui/startmenu/StartMenu.js:395
+msgid "Unpin from Dock"
+msgstr "Rimuovi dal dock"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Pin to Dynamic Panel"
+msgstr "Fissa sul pannello dinamico"
+
+#: src/ui/startmenu/StartMenu.js:396
+msgid "Unpin from Dynamic Panel"
+msgstr "Rimuovi dal pannello dinamico"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Pin to Panel"
+msgstr "Fissa sul pannello"
+
+#: src/ui/startmenu/StartMenu.js:397
+msgid "Unpin from Panel"
+msgstr "Rimuovi dal pannello"
+
+#: src/ui/startmenu/StartMenu.js:403
+msgid "Show in Files"
+msgstr "Mostra in File"
+
+#: src/ui/startmenu/StartMenu.js:475
+msgid "Rename"
+msgstr "Rinomina"
+
+#: src/ui/startmenu/StartMenu.js:521
+msgid "Remove from Folder"
+msgstr "Rimuovi dalla cartella"
+
+#: src/ui/startmenu/StartMenu.js:1007
+msgid "Search apps, files and settings"
+msgstr "Cerca app, file e impostazioni"
+
+#: src/ui/startmenu/StartMenu.js:1039
+msgid "Back"
+msgstr "Indietro"
+
+#: src/ui/startmenu/StartMenuWidgets.js:472
+msgid "Just now"
+msgstr "Proprio ora"
+
+#: src/ui/startmenu/StartMenuWidgets.js:475
+#, javascript-format
+msgid "%d min ago"
+msgid_plural "%d min ago"
+msgstr[0] "%d min fa"
+msgstr[1] "%d min fa"
+
+#: src/ui/startmenu/StartMenuWidgets.js:479
+#, javascript-format
+msgid "%d hour ago"
+msgid_plural "%d hours ago"
+msgstr[0] "%d ora fa"
+msgstr[1] "%d ore fa"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+msgid "Yesterday"
+msgstr "Ieri"
+
+#: src/ui/startmenu/StartMenuWidgets.js:482
+#, javascript-format
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] "%d giorno fa"
+msgstr[1] "%d giorni fa"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "Nuovo"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "Privata"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "Fissa"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "Rimuovi"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "Chiudi tutto"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "Chiudi"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "Scomponi"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "Elimina"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "Pulsante Nuova finestra"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "Una scheda + accanto alle miniature apre un’altra finestra"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "Colore"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "Emoji"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "Immagine"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "Lettera"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "In esecuzione"
