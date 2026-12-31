@@ -145,6 +145,7 @@ const KEYS = {
     hoverZoomJellySquish: [DOUBLE, 'hover-zoom-jelly-squish'],
     hoverZoomCoverflowAngle: [INT, 'hover-zoom-coverflow-angle'],
     showAppsPreview: [BOOLEAN, 'show-apps-preview'],
+    showNewWindowCard: [BOOLEAN, 'show-new-window-card'],
     contextMenuSize: [INT, 'context-menu-size'],
     bigPreviewSize: [INT, 'big-preview-size'],
     peekEffect: [BOOLEAN, 'peek-effect'],

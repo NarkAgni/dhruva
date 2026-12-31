@@ -22,10 +22,10 @@ import GLib from 'gi://GLib';
 import cairo from 'gi://cairo';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
 import { traceMenuPath } from '../shared/MenuShape.js';
+import { PagedStrip, addPreviewRow, createCardTitle } from '../shared/PagedStrip.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isWindowMaximized, toggleWindowMaximized } from '../../core/Compat.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
@@ -43,6 +43,8 @@ const ARROW_HEIGHT = 12;
 const ARROW_WIDTH = 24;
 const CORNER_RADIUS = 18;
 const MIN_ARROW_PADDING = 18;
+const CARD_SPACING = 12;
+const CARD_BORDER = 1;
 
 function parseRgba(str) {
     const m = (str || '').match(/[\d.]+/g);
@@ -227,9 +229,8 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
     }
 
     if (windows.length > 0) {
-        const thumbBox = new St.BoxLayout({ style: 'spacing: 12px; margin-top: 10px;' });
-        setBoxVertical(thumbBox, false);
         const customSize = Settings.contextMenuSize || 200;
+        const strip = new PagedStrip({ maxWidth: (customSize * 2.5) + 20, spacing: CARD_SPACING, color: tFg });
 
         windows.forEach(win => {
             const thumbContainer = new St.Widget({ layout_manager: new Clutter.BinLayout(), reactive: true });
@@ -241,13 +242,13 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 style: 'border-radius: 8px; background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); transition-duration: 150ms;'
             });
 
+            let thumbW = customSize;
             const compPrivate = win.get_compositor_private();
             if (compPrivate) {
                 const clone = new Clutter.Clone({ source: compPrivate, reactive: false });
                 const rect = win.get_frame_rect();
                 const w = Math.max(1, rect.width || 1);
                 const h = Math.max(1, rect.height || 1);
-                let thumbW = customSize;
                 let thumbH = (h / w) * thumbW;
                 if (thumbH > customSize * 0.8) {
                     thumbH = customSize * 0.8;
@@ -259,17 +260,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 thumbBtn.set_size(customSize * Settings.uiScale, customSize * 0.6 * Settings.uiScale);
             }
 
-            let winTitleText = win.get_title() || _('Window');
-            if (winTitleText.length > 20) winTitleText = `${winTitleText.substring(0, 18)}...`;
-            const winTitleLbl = new St.Label({ text: winTitleText, style_class: 'context-menu-thumb-title', reactive: false });
-            const labelBin = new St.Bin({
-                child: winTitleLbl,
-                x_align: Clutter.ActorAlign.FILL,
-                y_align: Clutter.ActorAlign.END,
-                x_expand: true,
-                y_expand: true,
-                style_class: 'context-menu-thumb-title-bin'
-            });
+            const winTitleLbl = createCardTitle(win);
 
             const controlsBox = new St.BoxLayout({
                 opacity: 0,
@@ -332,7 +323,7 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             });
 
             thumbContainer.add_child(thumbBtn);
-            thumbContainer.add_child(labelBin);
+            thumbContainer.add_child(winTitleLbl);
             thumbContainer.add_child(controlsBin);
 
             thumbContainer.connectObject('enter-event', () => {
@@ -367,47 +358,10 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
                 return Clutter.EVENT_PROPAGATE;
             }, thumbBtn);
 
-            thumbBox.add_child(thumbContainer);
+            strip.addCard(thumbContainer, thumbW + (CARD_BORDER * 2));
         });
 
-        if (windows.length > 2) {
-            const scroll = new St.ScrollView({
-                vscrollbar_policy: St.PolicyType.NEVER,
-                hscrollbar_policy: St.PolicyType.AUTOMATIC,
-                enable_mouse_scrolling: true,
-                style: `max-width: ${(customSize * 2.5) + 20}px;`
-            });
-            scroll.connectObject('scroll-event', (_actor, event) => {
-                let dx = 0;
-                let dy = 0;
-                const dir = event.get_scroll_direction();
-                if (dir === Clutter.ScrollDirection.SMOOTH) [dx, dy] = event.get_scroll_delta();
-                else if (dir === Clutter.ScrollDirection.UP) dy = -1;
-                else if (dir === Clutter.ScrollDirection.DOWN) dy = 1;
-                else if (dir === Clutter.ScrollDirection.LEFT) dx = -1;
-                else if (dir === Clutter.ScrollDirection.RIGHT) dx = 1;
-                if (Math.abs(dy) > Math.abs(dx) && dy !== 0) {
-                    dx = dy;
-                    dy = 0;
-                }
-                if (dx !== 0) {
-                    const adj = scroll.get_hadjustment ? scroll.get_hadjustment() : scroll.get_hscroll_bar().get_adjustment();
-                    if (adj) {
-                        const step = dir === Clutter.ScrollDirection.SMOOTH ? dx * 40 : dx * 50;
-                        const newVal = adj.get_value() + step;
-                        const min = adj.get_lower();
-                        const max = adj.get_upper() - adj.get_page_size();
-                        adj.set_value(Math.max(min, Math.min(newVal, max)));
-                        return Clutter.EVENT_STOP;
-                    }
-                }
-                return Clutter.EVENT_PROPAGATE;
-            }, scroll);
-            scroll.add_child(thumbBox);
-            dockActor._magTooltipBox.add_child(scroll);
-        } else {
-            dockActor._magTooltipBox.add_child(thumbBox);
-        }
+        addPreviewRow(dockActor._magTooltipBox, strip, btn._delegate.app, tFg, () => hideTooltip(dockActor));
     }
 
     dockActor._lastTooltipState = null;

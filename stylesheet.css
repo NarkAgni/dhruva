@@ -371,6 +371,46 @@
     color: #ffffff;
 }
 
+/* Window Previews */
+.dhruva-preview-row {
+    spacing: 12px;
+    margin-top: 10px;
+}
+
+.dhruva-new-window-card {
+    width: 50px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.05);
+    transition-duration: 150ms;
+}
+
+.dhruva-new-window-card:hover,
+.dhruva-new-window-card:focus {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dhruva-new-window-card:active { background-color: rgba(255, 255, 255, 0.24); }
+
+.dhruva-new-window-icon { icon-size: 20px; }
+
+.dhruva-card-title {
+    margin: 1px;
+    padding: 20px 9px 6px;
+    border-radius: 0 0 7px 7px;
+    font-size: 9pt;
+    text-align: left;
+    color: #ffffff;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 0, 0, 0);
+    background-gradient-end: rgba(0, 0, 0, 0.88);
+}
+
+.dhruva-page-dots { margin-top: 5px; }
+
+.dhruva-page-dot { padding: 4px 3px; }
+
 /* ================= Tray popup ==================== */
 .dhruva-tray-header { spacing: 8px; }
 .dhruva-tray-title { font-size: 9pt; font-weight: bold; color: rgba(255, 255, 255, 0.85); }
