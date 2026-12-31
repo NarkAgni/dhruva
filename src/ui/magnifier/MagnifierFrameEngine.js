@@ -38,7 +38,7 @@ import { TOOLTIP_GAP, hideTooltip, isInsideTooltip, isPointerInDockTooltipBridge
 
 const FLIP_DURATION = 300;
 const GAP_EASE_MS = 70;
-const TOOLTIP_DELAY_MS = 600;
+const TOOLTIP_DELAY_MS = 250;
 const MIN_ARROW_PADDING = 18;
 const HOVER_EDGE_PX = 8;
 const STAGE_EDGE_MARGIN = 8;
@@ -1017,7 +1017,7 @@ export function applyRealtimeFrame(dockActor, cx, cy, isVertical, settings, now 
                 dockActor._magTooltip.remove_all_transitions();
                 dockActor._magTooltip.ease({
                     opacity: 255,
-                    duration: 220,
+                    duration: 100,
                     mode: Clutter.AnimationMode.EASE_OUT_QUAD
                 });
                 resumeTooltipTracking(dockActor);
