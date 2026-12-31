@@ -120,6 +120,14 @@ export function queueLayoutRegionsUpdate() {
     Main.layoutManager._queueUpdateRegions();
 }
 
+export function keepInputRegionSynced(actor, owner) {
+    if (!Meta.is_wayland_compositor || Meta.is_wayland_compositor()) return;
+    const sync = () => {
+        if (!actor._affectsStruts) queueLayoutRegionsUpdate();
+    };
+    actor.connectObject('notify::translation-x', sync, 'notify::translation-y', sync, owner);
+}
+
 export function getBackgroundGroup(excludedActor = null) {
     const overviewGroup = Main.layoutManager.overviewGroup;
     if (overviewGroup && overviewGroup.visible &&
