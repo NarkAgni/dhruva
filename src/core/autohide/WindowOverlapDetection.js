@@ -45,7 +45,7 @@ function getDockMonitorIndex(dockUI) {
     return monitorResult ? monitorResult.index : 0;
 }
 
-export function getVisibleMonitorWindows(dockUI) {
+function getVisibleMonitorWindows(dockUI) {
     const activeWs = global.workspace_manager.get_active_workspace();
     if (!activeWs) return [];
 
