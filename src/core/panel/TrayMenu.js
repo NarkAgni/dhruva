@@ -25,6 +25,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { TrayGrid } from './TrayGrid.js';
+import { Settings } from '../SettingsManager.js';
+import { centerOf, isNearActor } from '../../ui/shared/GridMotion.js';
 import { TraySlots } from './TraySlots.js';
 import { BlurPanel } from '../../ui/blur/BlurPanel.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
@@ -47,10 +49,11 @@ const VIEW_FADE_MS = 180;
 
 
 export default class TrayMenu {
-    constructor({ dockUI, trayManager, sourceBtn, onHide, onGone }) {
+    constructor({ dockUI, trayManager, sourceBtn, onPanelPress, onHide, onGone }) {
         this.dockUI = dockUI;
         this.trayManager = trayManager;
         this.sourceBtn = sourceBtn;
+        this._onPanelPress = onPanelPress;
         this.onHide = onHide;
         this.onGone = onGone;
 
@@ -109,8 +112,58 @@ export default class TrayMenu {
         this._syncGeometry();
     }
 
+    // Put the pin in the gap at the tip of the bubble without moving any grid slots.
+    _showPin(x, y) {
+        const arrow = this.sourceBtn;
+        const { x: cx, y: cy } = centerOf(arrow);
+        const scale = Settings.uiScale;
+        const side = this._dockPos;
+        const [left, top] = this.menuContainer.get_transformed_position();
+        const [width, height] = this.menuContainer.get_transformed_size();
+        const half = 16 * scale;
+        // Anchor to the bubble tip, since the panel itself can slide during a drag.
+        let px = cx, py = cy;
+        if (side === 'BOTTOM') py = top + height;
+        if (side === 'TOP') py = top;
+        if (side === 'LEFT') px = left;
+        if (side === 'RIGHT') px = left + width;
+        this._pin.set_size(2 * half, 2 * half);
+        this._pin.set_position(Math.round(px - half), Math.round(py - half));
+        this._pin.show();
+        const active = isNearActor(this._pin, x, y, 4 * scale) ||
+            isNearActor(arrow.get_parent(), x, y, 4 * scale);
+        if (active) this._pin.add_style_pseudo_class('active');
+        else this._pin.remove_style_pseudo_class('active');
+        return active;
+    }
+
+    // A clone lets the pointer cross the panel clip without reparenting the live indicator.
+    previewReturn(icon, x, y) {
+        if (!this._returnIcon) {
+            const [width, height] = icon.get_transformed_size();
+            this._returnIcon = new Clutter.Clone({ source: icon, width, height, reactive: false });
+            this.overlay.add_child(this._returnIcon);
+        }
+        this._returnIcon.set_position(x - this._returnIcon.width / 2, y - this._returnIcon.height / 2);
+        const over = isNearActor(this.sourceBtn, x, y, 0) || isNearActor(this.menuContainer, x, y, 0);
+        if (over) this.panel.add_style_pseudo_class('drop');
+        else this.panel.remove_style_pseudo_class('drop');
+        return over;
+    }
+
+    // Clear the drag preview on drop, cancellation and menu dismissal.
+    endReturn() {
+        if (!this._returnIcon) return;
+        this._returnIcon.destroy();
+        this._returnIcon = null;
+        this.panel.remove_style_pseudo_class('drop');
+    }
+
     _buildOverlay() {
         this.overlay = new St.Widget({ style_class: 'context-menu-overlay', reactive: true, x_expand: true, y_expand: true });
+        // The full-screen overlay also covers pinned icons while the grid is open.
+        this.overlay.connectObject('button-press-event', (_actor, event) =>
+            this._isManaging ? Clutter.EVENT_PROPAGATE : this._onPanelPress(event), this);
         this.overlay.connectObject('button-release-event', (_actor, event) => {
             if (event.get_button() === Clutter.BUTTON_PRIMARY) this.hide();
             return Clutter.EVENT_STOP;
@@ -139,6 +192,15 @@ export default class TrayMenu {
         };
         this.menuContainer.add_child(this.panel);
         this.overlay.add_child(this.menuContainer);
+        this._pin = new St.Icon({
+            icon_name: 'view-pin-symbolic', icon_size: 18, visible: false,
+            style_class: 'dhruva-tray-drop-pin', accessible_name: _('Show on panel'),
+        });
+        this.overlay.add_child(this._pin);
+        // Only the active tray drag may claim a drop on the transparent overlay.
+        this.overlay._delegate = {
+            acceptDrop: source => Boolean(source?.isTrayItem && this._view.isPinDrop?.()),
+        };
     }
 
     _addBlur() {
@@ -162,6 +224,8 @@ export default class TrayMenu {
             dockUI: this.dockUI,
             slots: this._slots,
             trayManager: this.trayManager,
+            showPin: (x, y) => this._showPin(x, y),
+            hidePin: () => this._pin.hide(),
             onDragFinished: () => this.refresh(),
         };
         this._view = this._isManaging ? new TrayManageView(context) : new TrayGrid(context);
@@ -213,6 +277,8 @@ export default class TrayMenu {
         if (!this._isOpen) return;
         this._isOpen = false;
         this._frameWatcher.destroy();
+        this.endReturn();
+        this.overlay._delegate = null;
         this.overlay.reactive = false;
         this.panel._delegate = null;
 

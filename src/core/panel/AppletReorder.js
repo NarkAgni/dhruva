@@ -45,8 +45,9 @@ function layoutSpan(box, actor, isVertical) {
 }
 
 export default class AppletReorder {
-    constructor(onReorder, dockUI) {
+    constructor(onReorder, dockUI, trayTransfer) {
         this._onReorder = onReorder;
+        this._trayTransfer = trayTransfer;
         this._dockUI = dockUI;
         this._boxes = new Set();
         this._press = null;
@@ -64,7 +65,12 @@ export default class AppletReorder {
         return this._drag ? this._drag.item : null;
     }
 
-    _onPress(box, event, isMovable) {
+    // Reuse the bar gesture when the menu overlay covers a pinned application.
+    pressFromTray(box, arrow, event) {
+        return this._onPress(box, event, child => child !== arrow, true);
+    }
+
+    _onPress(box, event, isMovable, fromTray = false) {
         if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_PRIMARY)
             return Clutter.EVENT_PROPAGATE;
         if (this._isReplayingClick) {
@@ -76,9 +82,12 @@ export default class AppletReorder {
         const items = box.get_children().filter(child => isMovable(child) && child.visible);
         const [x, y] = event.get_coords();
         const item = items.find(child => isUnder(child, x, y));
-        if (!item || items.length < 2) return Clutter.EVENT_PROPAGATE;
+        if (!item) return Clutter.EVENT_PROPAGATE;
+        const transfer = this._trayTransfer(item);
+        if (!transfer && (fromTray || items.length < 2)) return Clutter.EVENT_PROPAGATE;
 
-        this._press = { box, item, isMovable, x, y };
+        this._press = { box, item, isMovable, x, y, transfer, fromTray };
+        // A separate grab on the box would bypass this stage handler on button release.
         global.stage.connectObject('captured-event', (_stage, stageEvent) => this._onStageEvent(stageEvent), this);
         return Clutter.EVENT_STOP;
     }
@@ -89,9 +98,13 @@ export default class AppletReorder {
                 this._onMotion(event);
                 return Clutter.EVENT_STOP;
             case Clutter.EventType.BUTTON_RELEASE:
-                if (event.get_button() === Clutter.BUTTON_PRIMARY) this._onRelease();
+                if (event.get_button() === Clutter.BUTTON_PRIMARY) this._onRelease(event);
                 return Clutter.EVENT_STOP;
             case Clutter.EventType.BUTTON_PRESS:
+                return Clutter.EVENT_STOP;
+            case Clutter.EventType.KEY_PRESS:
+                if (event.get_key_symbol() !== Clutter.KEY_Escape) return Clutter.EVENT_PROPAGATE;
+                this.cancel();
                 return Clutter.EVENT_STOP;
             default:
                 return Clutter.EVENT_PROPAGATE;
@@ -111,13 +124,27 @@ export default class AppletReorder {
         }
     }
 
-    _onRelease() {
+    // Only an explicit drop over the arrow or the popup changes pinning.
+    _onRelease(event) {
         if (this._drag) {
-            this._drop();
-            this._onReorder();
+            const { menu, transfer } = this._drag;
+            if (menu) {
+                const accepted = menu === this._dockUI.activeTrayMenu &&
+                    menu.previewReturn(transfer.icon, ...event.get_coords());
+                this._drop(true);
+                if (accepted) transfer.unpin();
+            } else {
+                this._drop();
+                this._onReorder();
+            }
             return;
         }
+        const { fromTray } = this._press;
         this._stopTracking();
+        if (fromTray) {
+            this._dockUI.activeTrayMenu?.hide();
+            return;
+        }
         if (!this._virtualPointer) this._virtualPointer = createVirtualPointer();
         this._isReplayingClick = true;
         sendVirtualClick(this._virtualPointer, Clutter.BUTTON_PRIMARY);
@@ -129,13 +156,14 @@ export default class AppletReorder {
     }
 
     _lift() {
-        const { box, item, isMovable, x, y } = this._press;
+        const { box, item, isMovable, x, y, transfer } = this._press;
         const isVertical = getBoxVertical(box);
         const prop = isVertical ? 'translation_y' : 'translation_x';
 
         item.remove_all_transitions();
         this._drag = {
-            box, item, isMovable, isVertical, prop,
+            box, item, isMovable, isVertical, prop, transfer,
+            originalIndex: box.get_children().indexOf(item),
             grab: (isVertical ? y : x) - layoutSpan(box, item, isVertical).start - item[prop],
         };
         this._dockUI.autoHideManager.show();
@@ -149,8 +177,33 @@ export default class AppletReorder {
         });
     }
 
+    // Open the tray when a pin crosses the arrow or leaves the panel toward the desktop.
+    _previewReturn(x, y) {
+        const drag = this._drag;
+        const { box, item, transfer } = drag;
+        const [left, top] = box.get_transformed_position();
+        const [width, height] = box.get_transformed_size();
+        const outside = drag.isVertical ? x < left || x > left + width : y < top || y > top + height;
+        if (!outside && !isUnder(transfer.arrow, x, y)) {
+            if (drag.menu) {
+                drag.menu.endReturn();
+                drag.menu = null;
+                item.opacity = LIFT_OPACITY;
+            }
+            return false;
+        }
+        if (!drag.menu) {
+            drag.menu = transfer.open();
+            item.remove_transition('opacity');
+            item.opacity = 80;
+        }
+        drag.menu.previewReturn(transfer.icon, x, y);
+        return true;
+    }
+
     _follow(x, y) {
         const { box, item, isMovable, isVertical, prop, grab } = this._drag;
+        if (this._drag.transfer && this._previewReturn(x, y)) return;
         box.get_allocation_box();
 
         const spanOf = child => layoutSpan(box, child, isVertical);
@@ -172,12 +225,20 @@ export default class AppletReorder {
         item[prop] = start - spanOf(item).start;
     }
 
-    _drop() {
-        const { item, prop } = this._drag;
+    // Roll back any in-bar preview before moving the real icon between containers.
+    _drop(restore = false) {
+        const { item, box, prop, menu, originalIndex } = this._drag;
         this._drag = null;
         this._stopTracking();
+        menu?.endReturn();
 
-        if (isActorAlive(item)) {
+        if (isActorAlive(item) && restore) {
+            if (item.get_parent() === box) box.set_child_at_index(item, originalIndex);
+            item.remove_all_transitions();
+            item[prop] = 0;
+            item.set_scale(1, 1);
+            item.opacity = 255;
+        } else if (isActorAlive(item)) {
             item.ease({
                 [prop]: 0,
                 scale_x: 1,
@@ -191,12 +252,12 @@ export default class AppletReorder {
     }
 
     cancel() {
-        if (this._drag) this._drop();
+        if (this._drag) this._drop(true);
         else this._stopTracking();
     }
 
     release() {
-        this._stopTracking();
+        this.cancel();
         this._drag = null;
         this._isReplayingClick = false;
         this._virtualPointer = null;

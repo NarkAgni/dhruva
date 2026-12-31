@@ -33,11 +33,13 @@ const CELL_GAP = 4;
 
 
 export class TrayGrid {
-    constructor({ dockUI, slots, trayManager, onDragFinished }) {
+    constructor({ dockUI, slots, trayManager, showPin, hidePin, onDragFinished }) {
         this._dockUI = dockUI;
         this._slots = slots;
         this._trayManager = trayManager;
         this._onDragFinished = onDragFinished;
+        this._showPin = showPin;
+        this._hidePin = hidePin;
         this._cell = CELL_SIZE * Settings.uiScale;
         this._pitch = (CELL_SIZE + CELL_GAP) * Settings.uiScale;
 
@@ -186,7 +188,7 @@ export class TrayGrid {
         item._draggable.connectObject(
             'drag-begin', () => this._beginDrag(item),
             'drag-cancelled', () => this._finishDrag(),
-            'drag-end', () => this._finishDrag(),
+            'drag-end', (_source, _time, accepted) => this._finishDrag(accepted),
             this
         );
     }
@@ -209,10 +211,11 @@ export class TrayGrid {
     }
 
     _beginDrag(item) {
-        this._drag = { item, name: item._entryName, order: this._order, isReleased: false, releasedAt: null };
+        this._drag = { item, name: item._entryName, order: this._order, pin: false, releasedAt: null };
         item.remove_transition('opacity');
         item.opacity = 0;
         this._setDockHeld(true);
+        this._showPin(...global.get_pointer());
     }
 
     _indexAt(x, y) {
@@ -233,36 +236,49 @@ export class TrayGrid {
     _onDragMotion({ x, y }) {
         if (this._drag) {
             const { name, order } = this._drag;
-            const next = this._isOverGrid(x, y) ? moveInOrder(this._order, name, this._indexAt(x, y)) : this._order;
+            const pin = this._showPin(x, y);
+            const next = !pin && this._isOverGrid(x, y) ? moveInOrder(this._order, name, this._indexAt(x, y)) : this._order;
             if (!isSameOrder(next, order)) {
                 this._drag.order = next;
                 this._arrange(next);
             }
+            if (pin) return DND.DragMotionResult.MOVE_DROP;
         }
         return DND.DragMotionResult.CONTINUE;
     }
 
-    _onDragDrop({ dropActor }) {
+    // The monitor runs before acceptDrop. Let GNOME finish its grab before moving the actor.
+    isPinDrop() {
+        return Boolean(this._drag?.pin);
+    }
+
+    _onDragDrop({ dropActor, clutterEvent }) {
         if (this._drag) {
-            this._drag.isReleased = true;
+            this._drag.pin = this._showPin(...clutterEvent.get_coords());
             this._drag.releasedAt = centerOf(dropActor);
         }
         return DND.DragDropResult.CONTINUE;
     }
 
-    _finishDrag() {
+    _finishDrag(accepted = false) {
         const drag = this._drag;
         if (!drag) return;
         this._drag = null;
         this._setDockHeld(false);
+        this._hidePin();
 
-        const { item, isReleased, order, releasedAt } = drag;
+        const { item, order, releasedAt } = drag;
+        if (accepted && drag.pin) {
+            item.opacity = 255;
+            this._trayManager.moveToPanel(drag.name);
+            return;
+        }
         const dragActor = item._draggable._dragActor;
         const isDragActorAlive = isActorAlive(dragActor);
         const landsFrom = releasedAt || centerOf(isDragActorAlive ? dragActor : item);
         if (isDragActorAlive) dragActor.opacity = 0;
 
-        if (isReleased && !isSameOrder(order, this._order)) this._trayManager.saveTrayOrder(order);
+        if (accepted && !isSameOrder(order, this._order)) this._trayManager.saveTrayOrder(order);
         this._onDragFinished();
         if (this._items.get(drag.name) === item) this._land(item, landsFrom);
     }
@@ -280,7 +296,10 @@ export class TrayGrid {
 
     destroy() {
         DND.removeDragMonitor(this._monitor);
-        if (this._drag) this._setDockHeld(false);
+        if (this._drag) {
+            this._hidePin();
+            this._setDockHeld(false);
+        }
         this._drag = null;
         this._flights.forEach(clone => clone.remove_all_transitions());
         this._items.forEach(item => {

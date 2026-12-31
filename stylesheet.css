@@ -399,6 +399,20 @@
 }
 .dhruva-tray-pill:hover { background-color: rgba(255, 255, 255, 0.16); }
 
+.dhruva-tray-drop-pin {
+    color: white;
+    background-color: rgba(36, 36, 40, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9px;
+    padding: 6px;
+    transition-duration: 100ms;
+}
+.dhruva-tray-drop-pin:active { background-color: #1c71d8; border-color: #99c1f1; }
+.dhruva-tray-panel:drop .dhruva-tray-content {
+    background-color: rgba(53, 132, 228, 0.22);
+    border-radius: 10px;
+}
+
 .dhruva-tray-wide-list { spacing: 4px; }
 .dhruva-tray-wide-pill {
     height: 30px;
