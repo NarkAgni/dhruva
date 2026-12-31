@@ -22,18 +22,19 @@ import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 
+import { HoverHint } from '../shared/HoverHint.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { getIndicatorProps } from '../dock/DockRenderer.js';
 import { dropAppId, dropDelegate } from './FolderMenuStyle.js';
 import { createIndicatorBox } from '../dock/DockButtonBase.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
-import { centerOf, createScroller, flyClone, gridIndexAt, growIn, isNearActor, isSameOrder, moveInOrder, moveToSlot, scrollAtEdge, setScrollFade, shrinkOut } from '../shared/GridMotion.js';
+import {
+    NAME_DELAY_MS, POPUP_COLUMNS, centerOf, createScroller, flyClone, gridIndexAt, growIn, isNearActor, isSameOrder,
+    moveInOrder, moveToSlot, popupCellMetrics, scrollAtEdge, setScrollFade, shrinkOut
+} from '../shared/GridMotion.js';
 
 
-const COLUMNS = 5;
-const CELL_PADDING = 12;
-const CELL_GAP = 8;
 const MENU_MARGIN = 20;
 
 const CELL_IDLE = 'border-radius: 10px; background-color: transparent; transition-duration: 120ms;';
@@ -45,9 +46,10 @@ export class FolderGrid {
         this._menu = folderMenu;
         this._dockUI = folderMenu.dockUI;
         this._appSystem = this._dockUI.appManager.appSystem;
-        this._iconSize = Settings.iconSize;
-        this._cell = this._iconSize + CELL_PADDING * Settings.uiScale;
-        this._pitch = this._cell + CELL_GAP * Settings.uiScale;
+        const { icon, cell, gap } = popupCellMetrics();
+        this._iconSize = icon;
+        this._cell = cell;
+        this._pitch = cell + gap;
         this._maxHeight = Infinity;
 
         this._items = new Map();
@@ -56,8 +58,8 @@ export class FolderGrid {
         this._drag = null;
         this._preview = null;
         this._incoming = null;
-        this._width = 0;
 
+        this._hint = new HoverHint(folderMenu.actor, NAME_DELAY_MS);
         this._grid = new St.Widget({ layout_manager: new Clutter.FixedLayout() });
         const viewport = new St.BoxLayout({ x_align: Clutter.ActorAlign.CENTER });
         setBoxVertical(viewport, true);
@@ -73,6 +75,10 @@ export class FolderGrid {
 
         this._appSystem.connectObject('app-state-changed', () => this._syncIndicators(), this);
         this.refresh();
+    }
+
+    get cellWidth() {
+        return this._cell;
     }
 
     setMaxHeight(maxHeight) {
@@ -133,28 +139,23 @@ export class FolderGrid {
     }
 
     _slot(index) {
-        return { x: (index % COLUMNS) * this._pitch, y: Math.floor(index / COLUMNS) * this._pitch };
+        return { x: (index % POPUP_COLUMNS) * this._pitch, y: Math.floor(index / POPUP_COLUMNS) * this._pitch };
     }
 
     _resize(count) {
-        const columns = Math.max(1, Math.min(count, COLUMNS));
-        const rows = Math.max(1, Math.ceil(count / COLUMNS));
-        const width = columns * this._pitch - (this._pitch - this._cell);
+        const rows = Math.max(1, Math.ceil(count / POPUP_COLUMNS));
+        const width = POPUP_COLUMNS * this._pitch - (this._pitch - this._cell);
         const height = rows * this._pitch - (this._pitch - this._cell);
 
         this._grid.set_size(width, height);
         setScrollFade(this.actor, height > this._maxHeight);
         this.actor.set_height(Math.max(this._cell, Math.min(height, this._maxHeight)));
-
-        const shift = this._width === 0 ? 0 : (width - this._width) / 2;
-        this._width = width;
-        return shift;
     }
 
     _arrange(order, count) {
-        const shift = this._resize(count);
+        this._resize(count);
         order.forEach((appId, index) => {
-            if (appId !== null) moveToSlot(this._items.get(appId), this._slot(index), shift);
+            if (appId !== null) moveToSlot(this._items.get(appId), this._slot(index));
         });
     }
 
@@ -214,7 +215,7 @@ export class FolderGrid {
         };
 
         btn.connectObject(
-            'notify::hover', () => btn.set_style(btn.hover && !this._drag ? CELL_HOVER : CELL_IDLE),
+            'notify::hover', () => this._onHover(btn, app),
             'clicked', () => {
                 app.activate();
                 this._menu.hide();
@@ -280,10 +281,18 @@ export class FolderGrid {
     }
 
     _indexAt(x, y, count) {
-        return gridIndexAt(this._grid, x, y, this._pitch, this._pitch, COLUMNS, count);
+        return gridIndexAt(this._grid, x, y, this._pitch, this._pitch, POPUP_COLUMNS, count);
+    }
+
+    _onHover(btn, app) {
+        const isActive = btn.hover && !this._drag;
+        btn.set_style(isActive ? CELL_HOVER : CELL_IDLE);
+        if (isActive) this._hint.schedule(btn, app.get_name());
+        else this._hint.hide();
     }
 
     _beginDrag(btn) {
+        this._hint.hide();
         this._drag = { btn, appId: btn._appId, order: this._order, isInside: true, isReleased: false };
         btn.remove_transition('opacity');
         btn.opacity = 0;
@@ -382,6 +391,7 @@ export class FolderGrid {
     }
 
     destroy() {
+        this._hint.destroy();
         DND.removeDragMonitor(this._monitor);
         this._appSystem.disconnectObject(this);
         this._flights.forEach(clone => clone.remove_all_transitions());

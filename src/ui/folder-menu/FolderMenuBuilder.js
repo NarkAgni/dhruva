@@ -32,16 +32,17 @@ import { FolderGrid } from './FolderGrid.js';
 import { EmojiPicker } from './EmojiPicker.js';
 import { CrispLabel } from '../modules/music/CrispLabel.js';
 import { setBoxVertical } from '../../core/Utils.js';
+import { addSeparator } from '../context-menu/ContextMenuItems.js';
+import { POPUP_COLUMNS } from '../shared/GridMotion.js';
+import { ActionBar, setTileOpen } from '../shared/ActionBar.js';
 import { iconConfigDir, setFolderIcon, pickIconImage } from './FolderIconFiles.js';
 
 
 const EMOJI_TEXTURE_DIM = 256;
-const HINT_FADE_MS = 120;
 const SECTION_FADE_MS = 160;
 const SLIDER_SAVE_DELAY_MS = 150;
 
 const HEADER_ICON_SIZE = 16;
-const HEADER_BUTTON_SIZE = 28;
 const SWATCH_SIZE = 22;
 
 const DEFAULT_PLATE_COLOR = 'rgba(255, 255, 255, 0.65)';
@@ -83,14 +84,6 @@ function symbolicIcon(iconName) {
     });
 }
 
-function headerButtonStyle(isHovered, isActive) {
-    let alpha = 0.08;
-    if (isActive) alpha = 0.28;
-    else if (isHovered) alpha = 0.20;
-    return `width: ${HEADER_BUTTON_SIZE}px; height: ${HEADER_BUTTON_SIZE}px; padding: 0; border-radius: 8px; ` +
-        `background-color: rgba(255,255,255,${alpha}); transition-duration: 150ms;`;
-}
-
 function swatchStyle(color, isSelected) {
     const ring = isSelected ? '2px solid rgba(255,255,255,0.95)' : '1px solid rgba(255,255,255,0.18)';
     return `width: ${SWATCH_SIZE}px; height: ${SWATCH_SIZE}px; border-radius: ${SWATCH_SIZE / 2}px; ` +
@@ -127,11 +120,23 @@ export class FolderMenuBuilder {
 
     buildMenu() {
         this.panel.add_child(this._buildHeader());
-        this._buildSections();
-        this._updateHeaderState();
-
         this.grid = new FolderGrid(this.folderMenu);
         this.panel.add_child(this.grid.actor);
+        this._buildSections();
+        addSeparator(this.panel);
+        this._buildActions();
+        this._syncActions();
+    }
+
+    _buildActions() {
+        const bar = new ActionBar(this.panel, this.folderMenu.actor, { columns: POPUP_COLUMNS + 1, tileWidth: this.grid.cellWidth });
+        bar.add(_('Rename'), _('Rename folder'), 'document-edit-symbolic', () => this._beginRename());
+        this._plateTile = bar.add(_('Color'), _('Background color'), 'color-select-symbolic', () => this._toggleSection(this._plateSection));
+        this._resetTile = bar.add(_('Reset'), _('Reset style'), 'edit-undo-symbolic', () => this._resetStyle());
+        bar.add(_('Emoji'), _('Emoji icon'), 'face-smile-symbolic', () => this._pickEmojiIcon());
+        bar.add(_('Image'), _('Custom image'), 'insert-image-symbolic', () => this._pickImageIcon());
+        this._letterTile = bar.add(_('Letter'), _('Letter style'), 'folder-symbolic', () => this._openLetterStyle());
+        bar.layout();
     }
 
     refresh() {
@@ -144,8 +149,8 @@ export class FolderMenuBuilder {
         this._sections = [];
         this._plateSection = this._buildPlateSection();
         this._letterSection = this._buildLetterSection();
-        this.panel.insert_child_at_index(this._plateSection, 1);
-        this.panel.insert_child_at_index(this._letterSection, 2);
+        this.panel.insert_child_at_index(this._plateSection, 2);
+        this.panel.insert_child_at_index(this._letterSection, 3);
     }
 
     _clearSections() {
@@ -164,7 +169,7 @@ export class FolderMenuBuilder {
     _buildHeader() {
         const header = new St.BoxLayout({
             x_align: Clutter.ActorAlign.CENTER,
-            style: 'margin-bottom: 12px; spacing: 6px;'
+            style: 'margin-bottom: 8px;'
         });
         setBoxVertical(header, true);
 
@@ -174,97 +179,31 @@ export class FolderMenuBuilder {
             style: 'min-height: 32px;'
         });
 
-        this._displayRow = new St.BoxLayout({ x_align: Clutter.ActorAlign.CENTER, style: 'spacing: 6px;' });
-        setBoxVertical(this._displayRow, false);
-
         this._nameLabel = new CrispLabel({
             font_desc: 'Sans Bold 12',
             color: '#ffffff',
-            y_align: Clutter.ActorAlign.CENTER,
-            style: 'margin-right: 4px;'
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER
         });
         this._nameLabel.text = this.folderData.name;
 
-        this._renameBtn = this._makeHeaderButton(symbolicIcon('document-edit-symbolic'), _('Rename folder'),
-            () => this._beginRename());
-        this._plateBtn = this._makeHeaderButton(symbolicIcon('color-select-symbolic'), _('Background color'),
-            () => this._toggleSection(this._plateSection));
-        this._letterBtn = this._makeHeaderButton(symbolicIcon('folder-symbolic'), _('Letter style'),
-            () => this._openLetterStyle());
-        this._imageBtn = this._makeHeaderButton(symbolicIcon('insert-image-symbolic'), _('Custom image'),
-            () => this._pickImageIcon());
-        this._emojiBtn = this._makeHeaderButton(symbolicIcon('face-smile-symbolic'), _('Emoji icon'),
-            () => this._pickEmojiIcon());
-        this._resetBtn = this._makeHeaderButton(symbolicIcon('edit-undo-symbolic'), _('Reset style'),
-            () => this._resetStyle());
-
-        [this._nameLabel, this._renameBtn, this._plateBtn, this._letterBtn, this._imageBtn, this._emojiBtn, this._resetBtn]
-            .forEach(child => this._displayRow.add_child(child));
-
-        titleStack.add_child(this._displayRow);
+        titleStack.add_child(this._nameLabel);
         titleStack.add_child(this._buildRenameRow());
 
-        this._hintLabel = new CrispLabel({
-            font_desc: 'Sans 9',
-            color: 'rgba(255,255,255,0.88)',
-            align: 'center',
-            x_align: Clutter.ActorAlign.CENTER,
-            opacity: 0
-        });
-
         header.add_child(titleStack);
-        header.add_child(this._hintLabel);
         return header;
     }
 
-    _makeHeaderButton(child, hint, onClick) {
-        const btn = new St.Button({
-            child,
-            style: headerButtonStyle(false, false),
-            y_align: Clutter.ActorAlign.CENTER,
-            reactive: true,
-            accessible_name: hint
-        });
-        btn._isActive = false;
-
-        btn.connectObject(
-            'notify::hover', () => {
-                btn.set_style(headerButtonStyle(btn.hover, btn._isActive));
-                this._showHint(btn.hover ? hint : '');
-            },
-            'clicked', onClick,
-            this
-        );
-        return btn;
-    }
-
-    _setHeaderActive(btn, isActive) {
-        btn._isActive = isActive;
-        btn.set_style(headerButtonStyle(btn.hover, isActive));
-    }
-
-    _showHint(text) {
-        if (text) this._hintLabel.text = text;
-        this._hintLabel.remove_transition('opacity');
-        this._hintLabel.ease({
-            opacity: text ? 255 : 0,
-            duration: HINT_FADE_MS,
-            mode: Clutter.AnimationMode.EASE_OUT_QUAD
-        });
-    }
-
-    _updateHeaderState() {
+    _syncActions() {
         const icon = this.folderData.icon || 'folder';
-        const isLetterStyle = icon === 'system-folder';
-        const isCustomMedia = icon.startsWith('/') || icon.startsWith('file://');
-        const hasCustomPlate = (this.folderData.plateColor && this.folderData.plateColor !== DEFAULT_PLATE_COLOR) ||
-            (this.folderData.plateOpacity !== undefined && this.folderData.plateOpacity !== DEFAULT_PLATE_OPACITY);
+        const isPlateHidden = icon === 'system-folder' || icon.startsWith('/') || icon.startsWith('file://');
+        const { plateColor = DEFAULT_PLATE_COLOR, plateOpacity = DEFAULT_PLATE_OPACITY } = this.folderData;
 
-        this._plateBtn.visible = !isLetterStyle && !isCustomMedia;
-        this._resetBtn.visible = isLetterStyle || isCustomMedia || hasCustomPlate;
-
-        this._setHeaderActive(this._plateBtn, this._plateSection.visible);
-        this._setHeaderActive(this._letterBtn, isLetterStyle || this._letterSection.visible);
+        this._plateTile.visible = !isPlateHidden;
+        this._resetTile.visible = isPlateHidden;
+        this._plateResetBtn.visible = plateColor !== DEFAULT_PLATE_COLOR || plateOpacity !== DEFAULT_PLATE_OPACITY;
+        setTileOpen(this._plateTile, this._plateSection.visible);
+        setTileOpen(this._letterTile, this._letterSection.visible);
     }
 
     _buildRenameRow() {
@@ -286,7 +225,7 @@ export class FolderMenuBuilder {
         });
         this._cancelBtn = new St.Button({
             child: symbolicIcon('window-close-symbolic'),
-            style: headerButtonStyle(false, false),
+            style: 'background-color: rgba(255,255,255,0.08); border-radius: 8px; padding: 6px;',
             y_align: Clutter.ActorAlign.CENTER,
             accessible_name: _('Cancel')
         });
@@ -312,16 +251,15 @@ export class FolderMenuBuilder {
 
     _beginRename() {
         this._nameEntry.text = this.folderData.name;
-        this._displayRow.visible = false;
+        this._nameLabel.visible = false;
         this._renameRow.visible = true;
-        this._showHint('');
         this._nameEntry.grab_key_focus();
         this._nameEntry.clutter_text.set_selection(0, -1);
     }
 
     _endRename() {
         this._renameRow.visible = false;
-        this._displayRow.visible = true;
+        this._nameLabel.visible = true;
         global.stage.set_key_focus(this.folderMenu.actor);
     }
 
@@ -338,7 +276,7 @@ export class FolderMenuBuilder {
     _makeSection() {
         const section = new St.BoxLayout({
             x_align: Clutter.ActorAlign.CENTER,
-            style: 'margin: 2px 0 14px 0; spacing: 10px;',
+            style: 'margin: 12px 0 4px 0; spacing: 10px;',
             visible: false
         });
         setBoxVertical(section, true);
@@ -349,10 +287,8 @@ export class FolderMenuBuilder {
     _toggleSection(section) {
         const willOpen = !section.visible;
         this._sections.forEach(other => { other.visible = false; });
-
-        this.grid.actor.visible = !willOpen;
-        this._fadeIn(willOpen ? section : this.grid.actor);
-        this._updateHeaderState();
+        if (willOpen) this._fadeIn(section);
+        this._syncActions();
     }
 
     _buildSwatchRow(colors, selectedColor, onPick) {
@@ -402,6 +338,15 @@ export class FolderMenuBuilder {
             this.folderData.plateOpacity = Math.round(Math.max(MIN_PLATE_OPACITY, value) * 255);
             this._saveStyleSoon();
         }));
+        this._plateResetBtn = new St.Button({
+            child: symbolicIcon('edit-undo-symbolic'),
+            style_class: 'dhruva-folder-reset',
+            y_align: Clutter.ActorAlign.CENTER,
+            accessible_name: _('Reset style')
+        });
+        this._plateResetBtn.connectObject('clicked', () => this._resetStyle(), this);
+        this._sectionControls.push(this._plateResetBtn);
+        sliderRow.add_child(this._plateResetBtn);
         section.add_child(sliderRow);
 
         return section;
@@ -444,7 +389,7 @@ export class FolderMenuBuilder {
         }
         this.folderMenu.saveFolderState();
         if (fullRender) this.dockUI.queueRender('full', true);
-        if (this.folderMenu.actor) this._updateHeaderState();
+        if (this.folderMenu.actor) this._syncActions();
     }
 
     savePending() {
@@ -465,7 +410,7 @@ export class FolderMenuBuilder {
 
     _setFolderIcon(icon) {
         setFolderIcon(this.dockUI, this.folderData.id, icon);
-        this._updateHeaderState();
+        this._syncActions();
     }
 
     _openLetterStyle() {
@@ -486,7 +431,6 @@ export class FolderMenuBuilder {
         }
         this._clearSections();
         this._buildSections();
-        if (!this.grid.actor.visible) this._fadeIn(this.grid.actor);
         this._setFolderIcon('folder');
     }
 
@@ -543,7 +487,5 @@ export class FolderMenuBuilder {
         this._connectedWidgets = [];
         this._sectionControls = [];
         this._nameEntry.clutter_text.disconnectObject(this);
-        [this._renameBtn, this._plateBtn, this._letterBtn, this._imageBtn, this._emojiBtn, this._resetBtn]
-            .forEach(btn => btn.disconnectObject(this));
     }
 }
