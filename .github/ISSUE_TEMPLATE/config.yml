@@ -1,0 +1,13 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Suggest a feature or idea
+    url: https://github.com/narkagni/dhruva/discussions/new?category=ideas
+    about: New options, styling ideas and "it would be nice if" requests are collected as Ideas discussions, then promoted to issues when accepted.
+  - name: Ask a question, or get help setting it up
+    url: https://github.com/narkagni/dhruva/discussions/new?category=q-a
+    about: >-
+      "How do I..." posts and configuration trouble belong here.
+      Open an issue only when something is actually doing the wrong thing.
+  - name: Show your setup
+    url: https://github.com/narkagni/dhruva/discussions/categories/show-and-tell
+    about: Screenshots of your dock and praise both go to Show and tell, not the issue tracker.

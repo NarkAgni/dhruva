@@ -1,0 +1,257 @@
+name: Bug report
+description: The dock looks wrong, behaves wrong, or stopped working.
+title: "Bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Nobody can open your computer, so this report is the only place the problem can be seen. Answer what you know.
+        The starred fields are the ones that decide whether the report can be worked on, or has to be closed because
+        nobody can make the problem happen.
+
+
+        Before filing:
+
+
+        - Search [open](https://github.com/narkagni/dhruva/issues?q=is%3Aissue+is%3Aopen) and
+          [closed](https://github.com/narkagni/dhruva/issues?q=is%3Aissue+is%3Aclosed) issues. Repeats get closed, so this saves you the wait.
+        - Update Dhruva first. A problem on an older version is often already fixed.
+        - One problem per issue.
+        - Feature requests and setup questions belong in
+          [Discussions](https://github.com/narkagni/dhruva/discussions/categories/ideas) and will be moved or closed.
+
+
+        Tip: a good title says *where* and *when*, not just *what*. "Running indicator disappears while zooming an icon"
+        beats "indicator broken".
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What is wrong
+      description: One or two sentences. Describe what you see.
+      placeholder: While an icon is zooming, the small mark under the running app disappears.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part is affected
+      description: Select every page or feature involved. These names match the Dhruva settings window.
+      multiple: true
+      options:
+        - Presets
+        - Layout (position, size, edge gap, full width, independent dock)
+        - Panel (hybrid panel, dynamic panel, tray, clock, applets, workspace indicator)
+        - Appearance (theme, colours, gradients, borders, notification badges)
+        - Blur (material, intensity, wallpaper colour, background photo)
+        - Behavior (auto-hide, click actions, window previews, peek, minimize effects)
+        - Modules (app grid button, clock, recycle bin, folders, drives, desktop)
+        - Music Pill (player, album art, synced lyrics)
+        - Start menu (pinned apps, folders, recent, search, calculator)
+        - Hover zoom
+        - Running indicators
+        - Animations and click effects
+        - App folders
+        - Multiple monitors
+        - Keyboard shortcuts
+        - The settings window itself
+        - Install or update
+        - Translations or wrong text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >-
+        Number the actions, starting from opening the settings. "It happens randomly" cannot be worked on;
+        "it happens the first time I do X after Y" can. Name the settings you changed, as they read in the settings window.
+      placeholder: |-
+        1. Open the Dhruva settings, go to Panel, turn on Panel Mode.
+        2. Press the Print key and start a screen recording.
+        3. Look at the bar.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs. actual
+      description: |-
+        Write both halves:
+        * Expected: what should have happened, and what you compared it against (normal GNOME, another dock, an older version).
+        * Actual: what happens instead.
+      placeholder: |-
+        Expected: the recording mark stays reachable in the tray, as it does in the normal top bar.
+        Actual: the mark disappears while recording, and there is no way to stop the recording from the panel.
+    validations:
+      required: true
+  - type: dropdown
+    id: when
+    attributes:
+      label: When did it start
+      description: This turns a search into a comparison between two releases.
+      options:
+        - It has always done this
+        - After a Dhruva update
+        - After a GNOME update
+        - After I changed one particular Dhruva setting
+        - After installing another extension
+        - Only sometimes, I cannot pin it down
+        - I do not know
+  - type: input
+    id: last-working-version
+    attributes:
+      label: Last version that worked
+      description: Only if you happen to know it. It narrows the search to one release.
+      placeholder: "5.2.0"
+  - type: dropdown
+    id: fresh-profile
+    attributes:
+      label: Does it still happen on untouched settings
+      description: >-
+        Open the Dhruva settings, go to Presets, apply **Minimal**, or put the individual setting back with its Reset
+        button, then log out and back in and try again. This tells apart "my saved settings" from "the extension itself",
+        and it is the fastest way to make a vague report useful. Do not reset if you cannot rebuild your look: save it
+        first from Modules, with **Export**.
+      options:
+        - Yes, it still happens on a fresh setup
+        - No, it only happens with my own settings
+        - Not tested yet
+        - Cannot test (say why at the end)
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: >-
+        ## Your setup
+
+
+        Most Dhruva problems depend on the GNOME version, the graphics card and the screens in use, so these answers
+        often matter more than the description. Guess on the optional ones rather than leaving them blank. Everything
+        here is readable inside Settings, nothing needs a terminal.
+  - type: input
+    id: dhruva-version
+    attributes:
+      label: Dhruva version
+      description: >-
+        Open the Dhruva settings and look at the **About** page: it shows "Version" followed by a number.
+      placeholder: "5.2.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: gnome-version
+    attributes:
+      label: GNOME version
+      description: >-
+        In Settings, open **About** and read the number next to GNOME. Dhruva works on 45 to 51, and the desktop behaves
+        differently on each one.
+      options:
+        - "45"
+        - "46"
+        - "47"
+        - "48"
+        - "49"
+        - "50"
+        - "51"
+        - Older than 45
+    validations:
+      required: true
+  - type: dropdown
+    id: install-source
+    attributes:
+      label: How Dhruva was installed
+      description: Releases on extensions.gnome.org appear later than on GitHub, so this decides whether it is already fixed.
+      options:
+        - From extensions.gnome.org
+        - From GitHub, installed by hand
+        - From my system's software manager
+        - Something else (say at the end)
+  - type: input
+    id: distro
+    attributes:
+      label: Which system you run it on
+      description: The name under Settings, About. Packaged versions differ between systems.
+      placeholder: "Fedora 44, Ubuntu 26.04, Arch, Bluefin-DX, NixOS 25.05"
+  - type: dropdown
+    id: session
+    attributes:
+      label: Windowing system
+      description: >-
+        Shown as **Windowing System** on the About page in Settings. Leave it on Not sure if your system does not list it.
+      options:
+        - Wayland
+        - X11
+        - Not sure
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      description: >-
+        Blur, the window previews and the animations are drawn by the graphics card, so its name is the first thing asked
+        about anything that looks wrong on screen. Settings, About lists it under **Graphics**.
+      placeholder: "Intel Iris Xe, AMD Radeon 780M, NVIDIA RTX 3060"
+  - type: dropdown
+    id: monitors
+    attributes:
+      label: Screens
+      description: The dock is placed on each screen separately, and some of it only runs when there is more than one.
+      options:
+        - One screen
+        - Two or more, same size
+        - Two or more, different sizes
+        - Laptop screen plus an external monitor
+  - type: input
+    id: scaling
+    attributes:
+      label: Screen scaling
+      description: >-
+        In Display settings this is the **Scaling Factor**. Sizes and window positions shift with it, which is a known
+        cause of "a few pixels off" reports. Give the number and say if it is a fraction such as 125%.
+      placeholder: "100%, or 125% on the laptop screen and 100% on the monitor"
+  - type: markdown
+    attributes:
+      value: >-
+        ## Extra detail
+
+
+        Anything you attach here shortens the thread, usually to no questions at all.
+  - type: upload
+    id: config-file
+    attributes:
+      label: Your saved Dhruva settings
+      description: >-
+        Open the Dhruva settings, go to Modules, press **Export**, and drop the saved file here.
+        This is the single most useful thing to attach: it lets your exact setup be loaded on another machine instead
+        of being rebuilt through several replies. It holds folder paths and pinned apps, nothing private.
+      accept: ".json"
+  - type: textarea
+    id: config-paste
+    attributes:
+      label: Or paste the saved settings here
+      description: Use this only if you cannot attach the file. If it is long, keep the parts that look related.
+      render: json
+  - type: upload
+    id: media
+    attributes:
+      label: Picture or short recording
+      description: >-
+        For anything you can see, a short recording says more than a paragraph. Press the Print key and choose Record.
+        Keep it to a few seconds and note in the steps where the problem shows up in it.
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.mov"
+  - type: textarea
+    id: other-extensions
+    attributes:
+      label: Other GNOME extensions switched on
+      description: |-
+        The Extensions app lists what is turned on. Dhruva takes over the dock and, in Panel mode, the top bar, so another
+        extension doing the same thing is a common cause. It is worth switching the others off and trying again first.
+      placeholder: |-
+        Blur my Shell
+        Burn My Windows
+        AppIndicator support
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Ways you got around it, what you already tried, why you think it is Dhruva and not GNOME. Leave empty if nothing to add.
