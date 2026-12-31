@@ -420,59 +420,20 @@
 }
 
 /* ================= Tray popup ==================== */
-.dhruva-tray-header { spacing: 8px; }
-.dhruva-tray-title { font-size: 9pt; font-weight: bold; color: rgba(255, 255, 255, 0.85); }
-
-.dhruva-tray-button {
-    padding: 6px;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(255, 255, 255, 0.08);
-    transition-duration: 150ms;
-}
-.dhruva-tray-button:hover { background-color: rgba(255, 255, 255, 0.18); }
-.dhruva-tray-text-button { padding: 4px 12px; font-size: 9pt; color: rgba(255, 255, 255, 0.75); }
-.dhruva-tray-text-button.primary { color: #ffffff; font-weight: bold; }
-
-.dhruva-tray-grid,
-.dhruva-tray-grid-row { spacing: 4px; }
-
-.dhruva-tray-pill {
-    width: 30px;
-    height: 30px;
-    padding: 2px;
-    border-radius: 8px;
+.dhruva-tray-cell {
+    border-radius: 14px;
     background-color: transparent;
-    transition-duration: 150ms;
+    color: #ffffff;
+    transition-duration: 130ms;
 }
-.dhruva-tray-pill:hover { background-color: rgba(255, 255, 255, 0.16); }
-
-.dhruva-tray-wide-list { spacing: 4px; }
-.dhruva-tray-wide-pill {
-    height: 30px;
-    padding: 2px 8px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.06);
-    transition-duration: 150ms;
-}
-.dhruva-tray-wide-pill:hover { background-color: rgba(255, 255, 255, 0.16); }
-
-.dhruva-tray-section { spacing: 2px; min-width: 180px; }
-.dhruva-tray-section-title { font-size: 7.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.5); padding: 2px 4px; }
-.dhruva-tray-row {
-    spacing: 10px;
-    padding: 4px 6px;
-    border-radius: 10px;
-    background-color: transparent;
-    transition-duration: 120ms;
-}
-.dhruva-tray-row:hover { background-color: rgba(255, 255, 255, 0.08); }
-
-.dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 8.25pt; padding: 6px 4px; }
-.dhruva-tray-footer { spacing: 8px; margin-top: 2px; }
-.dhruva-tray-note { font-size: 7.5pt; color: rgba(255, 255, 255, 0.45); }
-.dhruva-tray-content { spacing: 8px; }
-.dhruva-tray-panel { spacing: 8px; background-color: transparent; border: none; box-shadow: none; }
+.dhruva-tray-cell.on-panel { background-color: rgba(255, 255, 255, 0.045); }
+.dhruva-tray-cell.wide { background-color: rgba(255, 255, 255, 0.07); }
+.dhruva-tray-cell:hover { background-color: rgba(255, 255, 255, 0.15); }
+.dhruva-tray-ghost { border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.05); }
+.dhruva-tray-dot { border-radius: 99px; background-color: rgba(255, 255, 255, 0.2); }
+.dhruva-tray-line { height: 1px; background-color: rgba(255, 255, 255, 0.09); }
+.dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 9pt; }
+.dhruva-tray-panel { background-color: transparent; border: none; box-shadow: none; }
 
 /* ==================== Overflow menu ==================== */
 .dhruva-overflow-title { font-size: 8.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.55); padding: 2px 4px 6px 4px; }

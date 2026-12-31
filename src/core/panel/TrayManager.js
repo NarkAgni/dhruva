@@ -43,7 +43,9 @@ const PANEL_KEY = 'tray-panel-indicators';
 const WIDE_KEY = 'tray-wide-indicators';
 const ORDER_KEY = 'tray-order';
 
-export const TRAY_KEYS = [PANEL_KEY, WIDE_KEY, ORDER_KEY];
+const PANEL_ORDER_KEY = 'panel-applet-order';
+
+export const TRAY_KEYS = [PANEL_KEY, WIDE_KEY, ORDER_KEY, PANEL_ORDER_KEY];
 
 const INLINE_KEY = 'tray-inline';
 const MAX_ICON_SPAN = 1.5;
@@ -157,22 +159,26 @@ export default class TrayManager {
         return { tray, panel, fixed };
     }
 
-    getTrayIndicators() {
-        const order = this._settings.get_strv(ORDER_KEY);
+    _sorted(items, key) {
+        const order = this._settings.get_strv(key);
         const rank = name => {
             const index = order.indexOf(name);
             return index === -1 ? order.length : index;
         };
-        return this._partition().tray.sort((a, b) => rank(a.name) - rank(b.name));
+        return items.sort((a, b) => rank(a.name) - rank(b.name));
+    }
+
+    getTrayIndicators() {
+        return this._sorted(this._partition().tray, ORDER_KEY);
     }
 
     getPanelIndicators() {
-        return this._partition().panel;
+        return this._sorted(this._partition().panel, PANEL_ORDER_KEY);
     }
 
     getPanelApplets() {
         const { panel, fixed } = this._partition();
-        return [...panel, ...fixed];
+        return this._sorted([...panel, ...fixed], PANEL_ORDER_KEY);
     }
 
     hasTrayContent() {
@@ -181,8 +187,8 @@ export default class TrayManager {
     }
 
     snapshot() {
-        const { tray, panel, fixed } = this._partition();
-        return [...tray.map(item => item.actor), null, ...[...panel, ...fixed].map(item => item.actor)];
+        const { tray } = this._partition();
+        return [...tray.map(item => item.actor), null, ...this.getPanelApplets().map(item => item.actor)];
     }
 
     _setChoices(name, toPanel) {
@@ -199,21 +205,19 @@ export default class TrayManager {
         this._settings.set_strv(WIDE_KEY, [...wide]);
     }
 
-    moveToPanel(name) {
-        this._setChoices(name, true);
+    savePanelOrder(names) {
+        this._saveOrder(PANEL_ORDER_KEY, names);
     }
 
-    moveToTray(name) {
-        this._setChoices(name, false);
+    saveShelves({ tray, panel }, name) {
+        this._saveOrder(ORDER_KEY, tray);
+        this._saveOrder(PANEL_ORDER_KEY, panel);
+        const isOnPanel = panel.includes(name);
+        const wasOnPanel = this._partition().panel.some(item => item.name === name);
+        if (isOnPanel !== wasOnPanel) this._setChoices(name, isOnPanel);
     }
 
-    resetToDefaults() {
-        this._settings.set_strv(PANEL_KEY, []);
-        this._settings.set_strv(WIDE_KEY, []);
-        this._settings.set_strv(ORDER_KEY, []);
-    }
-
-    saveTrayOrder(names) {
-        this._settings.set_strv(ORDER_KEY, mergeOrder(this._settings.get_strv(ORDER_KEY), names));
+    _saveOrder(key, names) {
+        this._settings.set_strv(key, mergeOrder(this._settings.get_strv(key), names));
     }
 }
