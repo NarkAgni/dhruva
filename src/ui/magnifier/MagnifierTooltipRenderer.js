@@ -33,6 +33,7 @@ import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
 import { createWindowControl } from '../context-menu/ContextMenuItems.js';
+import { focusStyle } from '../dock/FocusStyle.js';
 import { compareWindowOrder } from '../dock/WindowOrder.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
@@ -327,11 +328,12 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             });
 
             thumbContainer.add_child(thumbBtn);
-            if (dotStyle) {
+            if (dotStyle && Settings.focusPreviewEnabled) {
                 // Shade the live clone without intercepting clicks or tinting the
                 // title and window controls. Hover and keyboard focus are separate.
                 const shade = new St.Widget({
                     style_class: 'dhruva-preview-focus',
+                    style: focusStyle(Settings, 8, true),
                     reactive: false,
                     x_expand: true,
                     y_expand: true,
