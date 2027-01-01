@@ -264,7 +264,8 @@ export class FolderGrid {
             getIndicatorProps(this._dockUI, app),
             count,
             this._iconSize,
-            windows.includes(global.display.get_focus_window())
+            windows.includes(global.display.get_focus_window()),
+            windows
         );
         indicator.y_align = Clutter.ActorAlign.END;
         return indicator;

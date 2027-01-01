@@ -30,6 +30,7 @@ import { StartMenu } from '../startmenu/StartMenu.js';
 import DockManager from '../../core/DockManager.js';
 import { updateLayout } from './DockLayoutEngine.js';
 import ScrollManager from '../../core/ScrollManager.js';
+import { FOCUS_KEYS } from './FocusStyle.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout, isStartMenuEnabled } from '../../core/LayoutMode.js';
 import { FileDragFocus } from '../FileDragFocus.js';
@@ -87,11 +88,12 @@ const BLUR_SETTING_KEYS = [
 ];
 
 const WATCHED_SETTINGS = [
+    ...FOCUS_KEYS,
     'icon-size', 'show-running-indicators', 'hover-zoom', 'hover-zoom-factor',
     'lock-icons', 'show-apps-preview', 'click-effect', 'show-clock', 'use-24h-clock',
     'clock-position', 'clock-font-size', 'show-desktop-button', 'context-menu-size',
     'big-preview-size', 'minimize-effect', 'minimized-thumbnails', 'stroke-width', 'indicator-style', 'indicator-color',
-    'indicator-size', 'indicator-single', 'highlight-running-apps', 'indicator-glow', 'isolate-workspaces',
+    'indicator-size', 'indicator-single', 'indicator-glow', 'isolate-workspaces',
     'isolate-monitors', 'show-notification-badges', 'notification-badge-color-mode', 'notification-badge-color', 'show-app-separator', 'separator-width',
     'show-module-separator', 'separator-height', 'dock-padding', 'dock-height', 'tooltip-opacity',
     'separator-color', 'separator-opacity', 'running-separator-width', 'running-separator-height',

@@ -33,6 +33,8 @@ import { StageFrameWatcher } from '../../core/FrameTicker.js';
 import { TimeoutTracker } from '../../core/TimeoutTracker.js';
 import { isPointerWithinDockBounds } from './MagnifierMath.js';
 import { createWindowControl } from '../context-menu/ContextMenuItems.js';
+import { focusStyle } from '../dock/FocusStyle.js';
+import { compareWindowOrder } from '../dock/WindowOrder.js';
 import { resolveTooltipColors } from '../dock/DockThemeResolver.js';
 import { animateMinimize, animateRestore } from '../effects/WindowEffects.js';
 import { isActorAlive, setBoxVertical, getBoxVertical, hexToRgba } from '../../core/Utils.js';
@@ -232,6 +234,9 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
         const customSize = Settings.contextMenuSize || 200;
         const strip = new PagedStrip({ maxWidth: (customSize * 2.5) + 20, spacing: CARD_SPACING, color: tFg });
 
+        const dotStyle = (Settings.indicatorStyle || 'dot') === 'dot';
+        if (dotStyle) windows.sort(compareWindowOrder);
+
         windows.forEach(win => {
             const thumbContainer = new St.Widget({ layout_manager: new Clutter.BinLayout(), reactive: true });
             const thumbBtn = new St.Button({
@@ -323,6 +328,23 @@ export function populateTooltipContent(dockActor, btn, appName, settings) {
             });
 
             thumbContainer.add_child(thumbBtn);
+            if (dotStyle && Settings.focusPreviewEnabled) {
+                // Shade the live clone without intercepting clicks or tinting the
+                // title and window controls. Hover and keyboard focus are separate.
+                const shade = new St.Widget({
+                    style_class: 'dhruva-preview-focus',
+                    style: focusStyle(Settings, 8, true),
+                    reactive: false,
+                    x_expand: true,
+                    y_expand: true,
+                });
+                thumbContainer.add_child(shade);
+                const syncFocus = () => {
+                    shade.visible = win === global.display.get_focus_window();
+                };
+                global.display.connectObject('notify::focus-window', syncFocus, shade);
+                syncFocus();
+            }
             thumbContainer.add_child(winTitleLbl);
             thumbContainer.add_child(controlsBin);
 

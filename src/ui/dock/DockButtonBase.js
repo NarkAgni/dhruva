@@ -20,13 +20,14 @@
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
+import { focusStyle, HOVER_BG_SCALE } from './FocusStyle.js';
+import { focusedDotIndex } from './WindowOrder.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
 
 
 const DEFAULT_HOVER_DURATION_MS = 200;
 const INDICATOR_EASE_MS = 160;
-const HOVER_BG_SCALE = 1.12;
 const HOVER_BG_GROWTH = 4;
 const INDICATOR_SIZE_RE = /width:\s*\d+px;\s*height:\s*\d+px;\s*/i;
 
@@ -39,7 +40,14 @@ export function setHoverBgExpanded(hoverBg, isExpanded) {
     const growth = HOVER_BG_GROWTH * Settings.uiScale;
     const scale = isExpanded ? HOVER_BG_SCALE * (hoverBg.width + growth) / hoverBg.width : HOVER_BG_SCALE;
     const duration = Settings.hoverAnimation ? DEFAULT_HOVER_DURATION_MS : 0;
-    hoverBg.ease({ scale_x: scale, scale_y: scale, duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+    // Grow along the dock only, leaving the space reserved for dots clear.
+    const dots = Settings.showRunningIndicators && Settings.indicatorStyle === 'dot';
+    const vertical = Settings.dockPosition === 'LEFT' || Settings.dockPosition === 'RIGHT';
+    hoverBg.ease({
+        scale_x: dots && vertical ? HOVER_BG_SCALE : scale,
+        scale_y: dots && !vertical ? HOVER_BG_SCALE : scale,
+        duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+    });
 }
 
 export function scaleHoverBg(hoverBg) {
@@ -66,8 +74,32 @@ function getPreviewBoxBaseAlpha() {
 }
 
 function restingBoxColor(indProps, isIndicatorActive) {
-    if (!isIndicatorActive || Settings.hoverZoom || !Settings.highlightRunningApps) return 'transparent';
-    return previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
+    if (!isIndicatorActive || !Settings.highlightRunningApps) return 'transparent';
+    if ((Settings.indicatorStyle || 'dot') === 'dot')
+        return previewBoxColor('#ffffff', Settings.inactiveAppOpacity / 100);
+    if (Settings.hoverZoom) return 'transparent';
+    return previewBoxColor(indProps?.indColor, getPreviewBoxBaseAlpha());
+}
+
+// Both focus changes and pointer events can arrive while a preview is open.
+// Keep focus visible until the active window changes, even during hover zoom.
+function syncButtonBackground(btn, radius) {
+    const bg = btn._hoverBg;
+    if (btn._hasFocusTile) {
+        bg.add_style_class_name('dhruva-app-focus');
+        bg.set_style(focusStyle(Settings, radius));
+        return;
+    }
+
+    bg.remove_style_class_name('dhruva-app-focus');
+    let color = btn._baseBg;
+    if (btn.hover && !Settings.hoverZoom) {
+        const alpha = getPreviewBoxBaseAlpha();
+        color = btn._hasRunningIndicator
+            ? previewBoxColor(btn._indProps?.indColor, alpha * 1.8)
+            : previewBoxColor('#ffffff', alpha * 0.72);
+    }
+    bg.set_style(hoverBgStyle(color, radius));
 }
 
 export function stripIndicatorSize(style) {
@@ -151,8 +183,12 @@ export function counterScaleIndicator(indicator, dockPosition, scaleX, scaleY) {
     setEdgePivot(indicator, dockPosition);
     indicator.scale_x = baseX * antiX;
     indicator.scale_y = baseY * antiY;
-    indicator.translation_x = (indicator._baseTx || 0) * antiX;
-    indicator.translation_y = (indicator._baseTy || 0) * antiY;
+    // Only the tile overhang grows with zoom. Keep the dots and gap fixed.
+    const tx = indicator._baseTx || 0;
+    const ty = indicator._baseTy || 0;
+    const overhang = indicator._tileOverhang || 0;
+    indicator.translation_x = tx * antiX + Math.sign(tx) * overhang * (1 - antiX);
+    indicator.translation_y = ty * antiY + Math.sign(ty) * overhang * (1 - antiY);
 }
 
 export function counterScaleButtonIndicators(btn, dockPosition) {
@@ -164,7 +200,7 @@ export function counterScaleButtonIndicators(btn, dockPosition) {
     }
 }
 
-export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, iconSize, isFocused = false) {
+export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count, iconSize, isFocused = false, windows = []) {
     let dotX = Clutter.ActorAlign.CENTER;
     let dotY = Clutter.ActorAlign.CENTER;
     if (dockPosition === 'BOTTOM') dotY = Clutter.ActorAlign.END;
@@ -186,8 +222,20 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     }
 
     const dotSize = isVerticalDock ? dh : dw;
-    const maxDots = Math.max(1, Math.floor((iconSize + 4) / (dotSize + 4)));
+    let spacing = 4;
+    const maxDots = Math.max(1, Math.floor((iconSize + spacing) / (dotSize + spacing)));
     const numDots = Settings.indicatorSingle ? 1 : Math.max(1, Math.min(count, maxDots));
+
+    let focusedIndex = -1;
+    let pillLength = dotSize;
+    if (indStyle === 'dot' && isFocused) {
+        focusedIndex = focusedDotIndex(windows, global.display.get_focus_window(), numDots);
+
+        const target = Math.round(dotSize * Settings.focusedDotStretch);
+        const others = numDots - 1;
+        if (target + others * (dotSize + spacing) > iconSize) spacing = 2;
+        pillLength = Math.min(target, iconSize - others * (dotSize + spacing));
+    }
 
     const dotBox = new St.BoxLayout({
         x_align: dotX,
@@ -202,14 +250,17 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     setEdgePivot(dotBox, dockPosition);
     dotBox._baseTx = indProps.tx;
     dotBox._baseTy = indProps.ty;
+    dotBox._tileOverhang = indProps.tileOverhang;
     dotBox.translation_x = indProps.tx;
     dotBox.translation_y = indProps.ty;
-    dotBox.set_style('spacing: 4px;');
+    dotBox.set_style(`spacing: ${spacing}px;`);
 
     const cleanStyle = stripIndicatorSize(indProps.style);
     for (let i = 0; i < numDots; i++) {
         const dot = new St.Widget({ reactive: false });
-        dot.set_size(dw, dh);
+        const focused = i === focusedIndex;
+        dot.set_size(focused && !isVerticalDock ? pillLength : dw,
+            focused && isVerticalDock ? pillLength : dh);
         dot.set_style(cleanStyle);
         dotBox.add_child(dot);
     }
@@ -250,18 +301,7 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
 
         if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, btn.hover);
 
-        const activeIndProps = btn._indProps || indProps;
-        const curRadius = getHoverBgRadius(iconSize);
-
-        if (btn.hover) {
-            const baseAlpha = getPreviewBoxBaseAlpha();
-            const activeColor = btn._hasRunningIndicator
-                ? previewBoxColor(activeIndProps ? activeIndProps.indColor : '#ffffff', baseAlpha * 1.8)
-                : previewBoxColor('#ffffff', baseAlpha * 0.72);
-            hoverBg.set_style(hoverBgStyle(activeColor, curRadius));
-        } else {
-            hoverBg.set_style(hoverBgStyle(btn._baseBg, curRadius));
-        }
+        syncButtonBackground(btn, getHoverBgRadius(iconSize));
     }, btn);
 }
 
@@ -275,6 +315,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     const indStyle = Settings.indicatorStyle || 'dot';
 
     btn._hasRunningIndicator = isIndicatorActive;
+    btn._hasFocusTile = isIndicatorActive && isFocused && indStyle === 'dot' && Settings.highlightRunningApps;
     btn._indProps = indProps;
 
     const appBox = btn._appBox || btn.get_child();
@@ -293,7 +334,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
 
         if (isIndicatorActive) {
             const count = (indStyle === 'line' || indStyle === 'windows') ? 1 : Math.max(1, windows.length);
-            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused);
+            const dotBox = createIndicatorBox(dockUI.dockPosition, isVerticalDock, indProps, count, iconSize, isFocused, windows);
             appBox.add_child(dotBox);
             btn._indicatorActor = dotBox;
         }
@@ -305,9 +346,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     if (btn._hoverBg && isActorAlive(btn._hoverBg)) {
         const curRadius = getHoverBgRadius(iconSize);
 
-        if (!btn.hover) {
-            btn._hoverBg.set_style(hoverBgStyle(baseBg, curRadius));
-        }
+        syncButtonBackground(btn, curRadius);
         if (!hoverZoom) setHoverBgExpanded(btn._hoverBg, btn.hover && Settings.hoverAnimation);
     }
 };

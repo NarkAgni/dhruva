@@ -206,6 +206,45 @@
       <description>The clock and panel text turn dark while the dock covers a maximized window. Meant for a see-through or blurred dock.</description>
     </key>
 
+    <key name="focus-preview-enabled" type="b">
+      <default>true</default>
+      <summary>Highlight the focused window preview</summary>
+    </key>
+
+    <key name="focus-color" type="s">
+      <default>'#88a4ff'</default>
+      <summary>Focused app and preview fill colour</summary>
+    </key>
+
+    <key name="focus-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>26</default>
+      <summary>Focus fill opacity</summary>
+    </key>
+
+    <key name="focus-outline-color" type="s">
+      <default>'#a4bdff'</default>
+      <summary>Focus outline colour</summary>
+    </key>
+
+    <key name="focus-outline-width" type="i">
+      <range min="0" max="3"/>
+      <default>0</default>
+      <summary>Focus outline width on the dock</summary>
+    </key>
+
+    <key name="inactive-app-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>8</default>
+      <summary>Inactive app background opacity</summary>
+    </key>
+
+    <key name="focused-dot-stretch" type="d">
+      <range min="1" max="4"/>
+      <default>2.5</default>
+      <summary>Focused dot length multiplier</summary>
+    </key>
+
     <key name="indicator-glow" type="b">
       <default>false</default>
       <summary>Indicator Glow</summary>

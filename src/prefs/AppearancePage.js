@@ -22,6 +22,7 @@ import Gtk from 'gi://Gtk';
 import cairo from 'gi://cairo';
 import { gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
+import { FOCUS_KEYS } from '../ui/dock/FocusStyle.js';
 import { onSettingChanged } from './SettingsSignals.js';
 import {
     fmt, addGroup, addGroupReset, showWhen, addSwitchRow, addSliderRow, addComboRow, addSegmentedRow,
@@ -144,6 +145,24 @@ class DockPreview {
         let x = startX;
 
         MOCK_ICON_COLORS.forEach(([r, g, b], index) => {
+            if (RUNNING_ICONS.includes(index) && s.get_boolean('show-running-indicators') &&
+                s.get_boolean('highlight-running-apps') && s.get_string('indicator-style') === 'dot') {
+                const focused = index === 0;
+                const fill = focused ? parseColor(s.get_string('focus-color')) : { red: 1, green: 1, blue: 1 };
+                const alpha = this._num(focused ? 'focus-opacity' : 'inactive-app-opacity') / 100;
+                roundedRect(cr, x - 4, y - 4, size + 8, size + 8, 7);
+                cr.setSourceRGBA(fill.red, fill.green, fill.blue, alpha);
+                cr.fillPreserve();
+                const width = this._num('focus-outline-width');
+                if (focused && width > 0) {
+                    const line = parseColor(s.get_string('focus-outline-color'));
+                    cr.setSourceRGBA(line.red, line.green, line.blue, 0.92);
+                    cr.setLineWidth(width);
+                    cr.stroke();
+                } else {
+                    cr.newPath();
+                }
+            }
             roundedRect(cr, x, y, size, size, 8);
             cr.setSourceRGB(r, g, b);
             cr.fill();
@@ -188,7 +207,8 @@ class DockPreview {
         let w = size;
         let h = size;
         let r = size / 2;
-        if (style === 'dash') w = size * 2.5;
+        if (style === 'dot' && isFocused) w = Math.min(32, Math.round(size * this._num('focused-dot-stretch')));
+        else if (style === 'dash') w = size * 2.5;
         else if (style === 'line') {
             w = 22;
             h = Math.max(2, size / 2);
@@ -343,8 +363,33 @@ export function buildAppearancePage(window, settings) {
 
     const highlightRow = addSwitchRow(indicatorGroup, settings, 'highlight-running-apps', _('Highlight Open Apps'),
         _('Box behind the icons of open apps. Turn off to show it only under the pointer'));
-    showWhen(highlightRow, settings, ['hover-zoom', 'show-running-indicators'],
-        () => !settings.get_boolean('hover-zoom') && settings.get_boolean('show-running-indicators'));
+    showWhen(highlightRow, settings, ['hover-zoom', 'show-running-indicators', 'indicator-style'],
+        () => settings.get_boolean('show-running-indicators') && !settings.get_boolean('hover-zoom') &&
+            settings.get_string('indicator-style') !== 'dot');
+
+    const focusGroup = addGroup(page, _('Window Focus'),
+        _('In Dot style, the active app and its window preview share a highlight.'));
+    addGroupReset(focusGroup, settings, FOCUS_KEYS);
+    showWhen(focusGroup, settings, ['indicator-style'], () => settings.get_string('indicator-style') === 'dot');
+    const showApps = () => settings.get_boolean('show-running-indicators');
+    const appRow = addSwitchRow(focusGroup, settings, 'highlight-running-apps', _('Highlight Open Apps'));
+    showWhen(appRow, settings, ['show-running-indicators'], showApps);
+    addSwitchRow(focusGroup, settings, 'focus-preview-enabled', _('Highlight Focused Preview'),
+        _('Applies when app previews are enabled'));
+    addColorRow(focusGroup, settings, 'focus-color', _('Highlight Colour'));
+    addSliderRow(focusGroup, settings, 'focus-opacity', _('Focused App Opacity'), _('Shared by the active app and its preview'),
+        { lower: 0, upper: 100, step: 1 }, fmt.percent);
+    addSliderRow(focusGroup, settings, 'focus-outline-width', _('Optional Outline'),
+        _('Keep at zero for a borderless highlight'), { lower: 0, upper: 3, step: 1 }, fmt.px);
+    const outlineRow = addColorRow(focusGroup, settings, 'focus-outline-color', _('Outline Colour'));
+    showWhen(outlineRow, settings, ['focus-outline-width'], () => settings.get_int('focus-outline-width') > 0);
+    const inactiveRow = addSliderRow(focusGroup, settings, 'inactive-app-opacity', _('Inactive App Opacity'),
+        _('Background behind other open apps'), { lower: 0, upper: 100, step: 1 }, fmt.percent);
+    showWhen(inactiveRow, settings, ['show-running-indicators', 'highlight-running-apps'],
+        () => showApps() && settings.get_boolean('highlight-running-apps'));
+    const stretchRow = addSliderRow(focusGroup, settings, 'focused-dot-stretch', _('Focused Dot Length'),
+        _('Use 1× to keep the dot round'), { lower: 1, upper: 4, step: 0.1 }, fmt.times);
+    showWhen(stretchRow, settings, ['show-running-indicators'], showApps);
 
     const textGroup = addGroup(page, _('Text'));
     addSwitchRow(textGroup, settings, 'dark-text-over-windows', _('Dark Text over Maximized Windows'),
@@ -370,7 +415,7 @@ export function buildAppearancePage(window, settings) {
 
     const previewKeys = [
         'blur-enabled', 'full-width', 'hybrid-panel-mode', 'dynamic-panel', 'dock-theme', ...BACKGROUND_KEYS, ...SHAPE_KEYS,
-        ...INDICATOR_KEYS, ...BADGE_KEYS, 'show-running-indicators', 'show-notification-badges',
+        ...INDICATOR_KEYS, ...FOCUS_KEYS, ...BADGE_KEYS, 'show-running-indicators', 'show-notification-badges',
         'show-app-separator', 'running-separator-width', 'running-separator-height', 'running-separator-color',
         'running-separator-opacity', 'show-module-separator', 'separator-width', 'separator-height',
         'separator-color', 'separator-opacity', 'show-panel-separator', 'panel-separator-width',
