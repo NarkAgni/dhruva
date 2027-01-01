@@ -377,10 +377,10 @@ export function buildAppearancePage(window, settings) {
     addSwitchRow(focusGroup, settings, 'focus-preview-enabled', _('Highlight Focused Preview'),
         _('Applies when app previews are enabled'));
     addColorRow(focusGroup, settings, 'focus-color', _('Highlight Colour'));
-    addSliderRow(focusGroup, settings, 'focus-opacity', _('Highlight Opacity'), null,
+    addSliderRow(focusGroup, settings, 'focus-opacity', _('Focused App Opacity'), _('Shared by the active app and its preview'),
         { lower: 0, upper: 100, step: 1 }, fmt.percent);
-    addSliderRow(focusGroup, settings, 'focus-outline-width', _('Outline Width'),
-        _('Set to zero to hide both outlines'), { lower: 0, upper: 3, step: 1 }, fmt.px);
+    addSliderRow(focusGroup, settings, 'focus-outline-width', _('Optional Outline'),
+        _('Keep at zero for a borderless highlight'), { lower: 0, upper: 3, step: 1 }, fmt.px);
     const outlineRow = addColorRow(focusGroup, settings, 'focus-outline-color', _('Outline Colour'));
     showWhen(outlineRow, settings, ['focus-outline-width'], () => settings.get_int('focus-outline-width') > 0);
     const inactiveRow = addSliderRow(focusGroup, settings, 'inactive-app-opacity', _('Inactive App Opacity'),

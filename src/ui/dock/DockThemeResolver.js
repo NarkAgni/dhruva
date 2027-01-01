@@ -20,6 +20,7 @@
 import Gio from 'gi://Gio';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import { dockDotLayout, dotPadding } from './FocusStyle.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { isFullBarLayout } from '../../core/LayoutMode.js';
 import { hexToRgba, isActorAlive } from '../../core/Utils.js';
@@ -168,9 +169,14 @@ export function applyDynamicStyles(dockUI) {
     const safeSidePad = isFullWidth ? sidePad : Math.max(sidePad, Math.ceil(radius * 0.45));
     const safeHeightPad = Math.max(heightPad, 4);
 
-    const boxPad = isFullWidth
+    let boxPad = isFullWidth
         ? (isVertical ? `4px ${safeHeightPad}px` : `${safeHeightPad}px 4px`)
         : (isVertical ? `${safeSidePad}px ${safeHeightPad}px` : `${safeHeightPad}px ${safeSidePad}px`);
+
+    if (Settings.showRunningIndicators && Settings.indicatorStyle === 'dot') {
+        const layout = dockDotLayout(Settings, safeHeightPad);
+        boxPad = dotPadding(dockUI.dockPosition, isFullWidth ? 4 : safeSidePad, layout);
+    }
 
     const gap = Settings.iconSpacing;
     dockUI.boxActor.set_style(`background-color: transparent; padding: ${boxPad}; spacing: ${gap}px;`);

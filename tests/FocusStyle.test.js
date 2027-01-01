@@ -18,7 +18,7 @@
 
 
 import { test, assertEqual, assertTrue } from './lib/assert.js';
-import { focusStyle, FOCUS_KEYS } from '../src/ui/dock/FocusStyle.js';
+import { dotLayout, dotPadding, focusStyle, FOCUS_KEYS } from '../src/ui/dock/FocusStyle.js';
 import { readSchemaKeys } from './lib/fakes.js';
 
 
@@ -48,4 +48,27 @@ test('focus appearance: zero width and opacity disable both highlights', () => {
     assertEqual(focusStyle(clear, 8), focusStyle(clear, 8, true));
     assertTrue(focusStyle(clear, 8).includes('border: 0px'));
     assertTrue(focusStyle(clear, 8).includes('rgba(51, 204, 153, 0)'));
+});
+
+test('dot row clears the tile and fits at compact and large sizes', () => {
+    for (const icon of [16, 32, 36, 40, 64, 96]) {
+        for (const size of [2, 4, 8, 12]) {
+            for (const padding of [4, 6, 10, 18]) {
+                const { offset, overhang, outer, inner } = dotLayout(icon, size, padding);
+                assertTrue(offset - size - overhang >= 1.5);
+                assertTrue(outer - offset >= 2);
+                assertTrue(inner > overhang);
+                assertTrue(inner + outer >= 2 * padding);
+            }
+        }
+    }
+});
+
+test('dot padding follows the active edge without changing normal dock thickness', () => {
+    const layout = dotLayout(36, 4, 10);
+    assertEqual(layout.inner + layout.outer, 20);
+    assertEqual(dotPadding('TOP', 5, layout), '13px 5px 7px');
+    assertEqual(dotPadding('BOTTOM', 5, layout), '7px 5px 13px');
+    assertEqual(dotPadding('LEFT', 5, layout), '5px 7px 5px 13px');
+    assertEqual(dotPadding('RIGHT', 5, layout), '5px 13px 5px 7px');
 });

@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 
 import { MusicPill } from '../modules/MusicPill.js';
 import { updateLayout } from './DockLayoutEngine.js';
+import { dockDotLayout } from './FocusStyle.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { buildModules } from '../modules/DockModules.js';
 import WorkspaceFilter, { filterTaskbarWindows } from '../../core/WorkspaceFilter.js';
@@ -138,7 +139,8 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
         dh = isVert ? len : thick;
     }
 
-    const offset = Math.max(1, safeHeightPad - 4) * Settings.uiScale;
+    const dots = indStyle === 'dot' ? dockDotLayout(Settings, safeHeightPad) : null;
+    const offset = dots?.offset ?? Math.max(1, safeHeightPad - 4) * Settings.uiScale;
     let tx = 0;
     let ty = 0;
     if (dockUI.dockPosition === 'BOTTOM') ty = offset;
@@ -149,7 +151,7 @@ export function getIndicatorProps(dockUI, appOrIcon = null) {
     const shadowStr = indGlow ? `box-shadow: 0px 0px 8px ${indColor}CC;` : '';
     const style = `width: ${dw}px; height: ${dh}px; background-color: ${indColor}; border-radius: ${br}; ${shadowStr}`;
 
-    return { dw, dh, style, tx, ty, iconTx: 0, iconTy: 0, indColor };
+    return { dw, dh, style, tx, ty, tileOverhang: dots?.overhang, iconTx: 0, iconTy: 0, indColor };
 }
 
 function extractActorId(c) {

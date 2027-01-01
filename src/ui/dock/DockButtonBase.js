@@ -20,7 +20,7 @@
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
-import { focusStyle } from './FocusStyle.js';
+import { focusStyle, HOVER_BG_SCALE } from './FocusStyle.js';
 import { focusedDotIndex } from './WindowOrder.js';
 import { Settings } from '../../core/SettingsManager.js';
 import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
@@ -28,7 +28,6 @@ import { hexToRgba, setBoxVertical, isActorAlive } from '../../core/Utils.js';
 
 const DEFAULT_HOVER_DURATION_MS = 200;
 const INDICATOR_EASE_MS = 160;
-const HOVER_BG_SCALE = 1.12;
 const HOVER_BG_GROWTH = 4;
 const INDICATOR_SIZE_RE = /width:\s*\d+px;\s*height:\s*\d+px;\s*/i;
 
@@ -41,7 +40,14 @@ export function setHoverBgExpanded(hoverBg, isExpanded) {
     const growth = HOVER_BG_GROWTH * Settings.uiScale;
     const scale = isExpanded ? HOVER_BG_SCALE * (hoverBg.width + growth) / hoverBg.width : HOVER_BG_SCALE;
     const duration = Settings.hoverAnimation ? DEFAULT_HOVER_DURATION_MS : 0;
-    hoverBg.ease({ scale_x: scale, scale_y: scale, duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
+    // Grow along the dock only, leaving the space reserved for dots clear.
+    const dots = Settings.showRunningIndicators && Settings.indicatorStyle === 'dot';
+    const vertical = Settings.dockPosition === 'LEFT' || Settings.dockPosition === 'RIGHT';
+    hoverBg.ease({
+        scale_x: dots && vertical ? HOVER_BG_SCALE : scale,
+        scale_y: dots && !vertical ? HOVER_BG_SCALE : scale,
+        duration, mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
+    });
 }
 
 export function scaleHoverBg(hoverBg) {
@@ -177,8 +183,12 @@ export function counterScaleIndicator(indicator, dockPosition, scaleX, scaleY) {
     setEdgePivot(indicator, dockPosition);
     indicator.scale_x = baseX * antiX;
     indicator.scale_y = baseY * antiY;
-    indicator.translation_x = (indicator._baseTx || 0) * antiX;
-    indicator.translation_y = (indicator._baseTy || 0) * antiY;
+    // Only the tile overhang grows with zoom. Keep the dots and gap fixed.
+    const tx = indicator._baseTx || 0;
+    const ty = indicator._baseTy || 0;
+    const overhang = indicator._tileOverhang || 0;
+    indicator.translation_x = tx * antiX + Math.sign(tx) * overhang * (1 - antiX);
+    indicator.translation_y = ty * antiY + Math.sign(ty) * overhang * (1 - antiY);
 }
 
 export function counterScaleButtonIndicators(btn, dockPosition) {
@@ -240,6 +250,7 @@ export function createIndicatorBox(dockPosition, isVerticalDock, indProps, count
     setEdgePivot(dotBox, dockPosition);
     dotBox._baseTx = indProps.tx;
     dotBox._baseTy = indProps.ty;
+    dotBox._tileOverhang = indProps.tileOverhang;
     dotBox.translation_x = indProps.tx;
     dotBox.translation_y = indProps.ty;
     dotBox.set_style(`spacing: ${spacing}px;`);

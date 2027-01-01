@@ -218,7 +218,7 @@
 
     <key name="focus-opacity" type="i">
       <range min="0" max="100"/>
-      <default>14</default>
+      <default>26</default>
       <summary>Focus fill opacity</summary>
     </key>
 
@@ -229,7 +229,7 @@
 
     <key name="focus-outline-width" type="i">
       <range min="0" max="3"/>
-      <default>1</default>
+      <default>0</default>
       <summary>Focus outline width on the dock</summary>
     </key>
 
