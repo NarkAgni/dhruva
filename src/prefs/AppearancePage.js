@@ -343,8 +343,9 @@ export function buildAppearancePage(window, settings) {
 
     const highlightRow = addSwitchRow(indicatorGroup, settings, 'highlight-running-apps', _('Highlight Open Apps'),
         _('Box behind the icons of open apps. Turn off to show it only under the pointer'));
-    showWhen(highlightRow, settings, ['hover-zoom', 'show-running-indicators'],
-        () => !settings.get_boolean('hover-zoom') && settings.get_boolean('show-running-indicators'));
+    showWhen(highlightRow, settings, ['hover-zoom', 'show-running-indicators', 'indicator-style'],
+        () => settings.get_boolean('show-running-indicators') &&
+            (!settings.get_boolean('hover-zoom') || settings.get_string('indicator-style') === 'dot'));
 
     const textGroup = addGroup(page, _('Text'));
     addSwitchRow(textGroup, settings, 'dark-text-over-windows', _('Dark Text over Maximized Windows'),

@@ -67,8 +67,32 @@ function getPreviewBoxBaseAlpha() {
 }
 
 function restingBoxColor(indProps, isIndicatorActive) {
-    if (!isIndicatorActive || Settings.hoverZoom || !Settings.highlightRunningApps) return 'transparent';
-    return previewBoxColor(indProps ? indProps.indColor : '#ffffff', getPreviewBoxBaseAlpha());
+    if (!isIndicatorActive || !Settings.highlightRunningApps) return 'transparent';
+    if ((Settings.indicatorStyle || 'dot') === 'dot')
+        return previewBoxColor('#ffffff', getPreviewBoxBaseAlpha() * 0.4);
+    if (Settings.hoverZoom) return 'transparent';
+    return previewBoxColor(indProps?.indColor, getPreviewBoxBaseAlpha());
+}
+
+// Both focus changes and pointer events can arrive while a preview is open.
+// Keep focus visible until the active window changes, even during hover zoom.
+function syncButtonBackground(btn, radius) {
+    const bg = btn._hoverBg;
+    if (btn._hasFocusTile) {
+        bg.add_style_class_name('dhruva-app-focus');
+        bg.set_style(`border-radius: ${radius}px;`);
+        return;
+    }
+
+    bg.remove_style_class_name('dhruva-app-focus');
+    let color = btn._baseBg;
+    if (btn.hover && !Settings.hoverZoom) {
+        const alpha = getPreviewBoxBaseAlpha();
+        color = btn._hasRunningIndicator
+            ? previewBoxColor(btn._indProps?.indColor, alpha * 1.8)
+            : previewBoxColor('#ffffff', alpha * 0.72);
+    }
+    bg.set_style(hoverBgStyle(color, radius));
 }
 
 export function stripIndicatorSize(style) {
@@ -265,18 +289,7 @@ export function attachHoverBackground(dockUI, btn, appBox, isIndicatorActive, in
 
         if (Settings.hoverAnimation) setHoverBgExpanded(hoverBg, btn.hover);
 
-        const activeIndProps = btn._indProps || indProps;
-        const curRadius = getHoverBgRadius(iconSize);
-
-        if (btn.hover) {
-            const baseAlpha = getPreviewBoxBaseAlpha();
-            const activeColor = btn._hasRunningIndicator
-                ? previewBoxColor(activeIndProps ? activeIndProps.indColor : '#ffffff', baseAlpha * 1.8)
-                : previewBoxColor('#ffffff', baseAlpha * 0.72);
-            hoverBg.set_style(hoverBgStyle(activeColor, curRadius));
-        } else {
-            hoverBg.set_style(hoverBgStyle(btn._baseBg, curRadius));
-        }
+        syncButtonBackground(btn, getHoverBgRadius(iconSize));
     }, btn);
 }
 
@@ -290,6 +303,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     const indStyle = Settings.indicatorStyle || 'dot';
 
     btn._hasRunningIndicator = isIndicatorActive;
+    btn._hasFocusTile = isIndicatorActive && isFocused && indStyle === 'dot' && Settings.highlightRunningApps;
     btn._indProps = indProps;
 
     const appBox = btn._appBox || btn.get_child();
@@ -320,9 +334,7 @@ attachHoverBackground.updateState = function (btn, isRunning, windows = [], indP
     if (btn._hoverBg && isActorAlive(btn._hoverBg)) {
         const curRadius = getHoverBgRadius(iconSize);
 
-        if (!btn.hover) {
-            btn._hoverBg.set_style(hoverBgStyle(baseBg, curRadius));
-        }
+        syncButtonBackground(btn, curRadius);
         if (!hoverZoom) setHoverBgExpanded(btn._hoverBg, btn.hover && Settings.hoverAnimation);
     }
 };
