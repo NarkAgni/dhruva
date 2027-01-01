@@ -28,7 +28,7 @@ import AppletReorder from './AppletReorder.js';
 import { TRAY_KEYS } from './TrayManager.js';
 import { TimeoutTracker } from '../TimeoutTracker.js';
 import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
-import { isActorAlive, mergeOrder, setBoxVertical } from '../Utils.js';
+import { isActorAlive, setBoxVertical } from '../Utils.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 import { capturePanelScene } from '../../ui/dock/PanelTransitions.js';
 import { CHILD_ADDED_SIGNAL, CHILD_REMOVED_SIGNAL, getPanelBoxes, getPanelLeftBox, isExtensionDeactivating } from '../Compat.js';
@@ -37,7 +37,6 @@ import { NativeActorState, panelItemMetrics, stylePanelItem } from './NativeActo
 
 const CFG = HYBRID_PANEL_CONFIG;
 const RESYNC_SETTLE_MS = 120;
-const ORDER_KEY = 'panel-applet-order';
 
 const TRAY_ARROW_ICONS = {
     BOTTOM: ['pan-up-symbolic', 'pan-down-symbolic'],
@@ -151,6 +150,7 @@ export default class ExtensionAppletsManager {
             this._watchedIndicators.add(indicator);
             indicator.connectObject(
                 'notify::visible', () => this._syncBeforeRedraw(),
+                'notify::accessible-name', () => this._queueResync(),
                 'destroy', () => this._watchedIndicators.delete(indicator),
                 this);
             indicator.container.connectObject(
@@ -217,6 +217,7 @@ export default class ExtensionAppletsManager {
             dockUI: this.dockUI,
             trayManager: this.trayManager,
             sourceBtn: this._arrowButton,
+            onRearranged: () => this.panelIntegrator.refreshApplets(),
             onHide: () => this._setTrayOpen(false),
             onGone: () => {
                 this._trayMenu = null;
@@ -231,14 +232,7 @@ export default class ExtensionAppletsManager {
     }
 
     _collectApplets() {
-        const order = this.dockUI.settings.get_strv(ORDER_KEY);
-        const rank = name => {
-            const index = order.indexOf(name);
-            return index === -1 ? order.length : index;
-        };
-        return this.trayManager.getPanelApplets()
-            .filter(item => isActorAlive(item.actor))
-            .sort((a, b) => rank(a.name) - rank(b.name));
+        return this.trayManager.getPanelApplets().filter(item => isActorAlive(item.actor));
     }
 
     _saveOrder() {
@@ -246,8 +240,8 @@ export default class ExtensionAppletsManager {
         const order = [...this.leftBox.get_children(), ...this.box.get_children()]
             .map(actor => names.get(actor))
             .filter(Boolean);
-        const { settings } = this.dockUI;
-        settings.set_strv(ORDER_KEY, mergeOrder(settings.get_strv(ORDER_KEY), order));
+        this.trayManager.savePanelOrder(order);
+        this._snapshot = this.trayManager.snapshot();
     }
 
     panelItems() {

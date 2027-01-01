@@ -112,9 +112,7 @@ export function saveDockLayout(dockUI, visibleKeys, entityId) {
     const keys = mergeHiddenKeys(manager.getDockOrder(), visibleKeys, entityId);
     manager.saveDockOrder(keys);
 
-    const current = Settings.independentDock
-        ? (manager.pinnedApps || [])
-        : manager.favManager.getFavorites().map(app => app.get_id());
+    const current = manager.getPinnedIds();
 
     const appIds = keys.filter(key => !key.startsWith('folder:'));
     const order = appIds.filter(id => current.includes(id) || id === entityId);

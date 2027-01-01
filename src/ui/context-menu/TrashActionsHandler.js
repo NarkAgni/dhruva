@@ -25,11 +25,11 @@ import Clutter from 'gi://Clutter';
 import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
-import { addSeparator } from './ContextMenuItems.js';
 import { setBoxVertical, isActorAlive } from '../../core/Utils.js';
 
 
 const TRASH_BATCH_SIZE = 10;
+const DISABLED_OPACITY = 100;
 
 function emptyTrashAsync(cancellable = null) {
     const trashRoot = Gio.File.new_for_uri('trash:///');
@@ -90,20 +90,13 @@ function confirmEmptyTrash() {
     dialog.open();
 }
 
-export function attachTrashActions(contextMenu) {
-    const emptyBtn = new St.Button({
-        reactive: false,
-        x_expand: true,
-        style_class: 'context-menu-action-btn'
+export function attachTrashActions(contextMenu, bar) {
+    const emptyBtn = bar.add(_('Empty Trash'), _('Checking Trash...'), 'user-trash-symbolic', () => {
+        contextMenu.hide();
+        confirmEmptyTrash();
     });
-    const label = new St.Label({
-        text: _('Checking Trash...'),
-        style_class: 'context-menu-action-label',
-        style: 'color: rgba(255,255,255,0.4);'
-    });
-    emptyBtn.set_child(label);
-    contextMenu.panel.add_child(emptyBtn);
-    addSeparator(contextMenu.panel);
+    emptyBtn.reactive = false;
+    emptyBtn.opacity = DISABLED_OPACITY;
 
     const cancellable = new Gio.Cancellable();
     emptyBtn.connectObject('destroy', () => cancellable.cancel(), emptyBtn);
@@ -111,22 +104,12 @@ export function attachTrashActions(contextMenu) {
     const showState = hasItems => {
         if (!isActorAlive(emptyBtn)) return;
 
-        if (hasItems) {
-            emptyBtn.reactive = true;
-            emptyBtn.style_class = 'context-menu-action-btn-destructive';
-            label.set_text(_('Empty Trash'));
-            label.style_class = 'context-menu-action-label-destructive';
-            label.set_style('');
-            emptyBtn.connectObject('clicked', () => {
-                contextMenu.hide();
-                confirmEmptyTrash();
-            }, emptyBtn);
-        } else {
-            emptyBtn.reactive = false;
-            emptyBtn.set_opacity(100);
-            label.set_text(_('Trash is Empty'));
-            label.set_style('color: rgba(255,255,255,0.25);');
-        }
+        emptyBtn.fullText = hasItems ? _('Empty Trash') : _('Trash is Empty');
+        emptyBtn.accessible_name = emptyBtn.fullText;
+        if (!hasItems) return;
+        emptyBtn.reactive = true;
+        emptyBtn.opacity = 255;
+        emptyBtn.add_style_class_name('destructive');
     };
 
     const trashFile = Gio.File.new_for_uri('trash:///');

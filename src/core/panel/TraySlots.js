@@ -18,18 +18,22 @@
 
 
 import St from 'gi://St';
+import GObject from 'gi://GObject';
 import Clutter from 'gi://Clutter';
 
+import { isActorAlive } from '../Utils.js';
 import { Settings } from '../SettingsManager.js';
-import { HYBRID_PANEL_CONFIG } from '../PanelConfig.js';
 import { visualLeaves } from './TrayManager.js';
+import { TRAY_CELL, TRAY_COLUMNS, TRAY_GAP } from './TrayLayout.js';
 import { NativeActorState } from './NativeActorState.js';
 import { hookPopupGap, unhookPopupGap } from './PopupGap.js';
 
 
-const WIDE_ITEM_MAX_WIDTH = 240;
-
-export const CONTENT_INSET = 6;
+const ICON_SIZE = 24;
+const WIDE_ICON_SIZE = 18;
+const LABEL_SIZE = 13;
+const CONTENT_INSET = 9;
+const WIDE_CONTENT_WIDTH = TRAY_COLUMNS * (TRAY_CELL + TRAY_GAP) - TRAY_GAP - 2 * CONTENT_INSET;
 
 const ARROW_SIDES = { BOTTOM: St.Side.BOTTOM, TOP: St.Side.TOP, LEFT: St.Side.LEFT, RIGHT: St.Side.RIGHT };
 
@@ -38,58 +42,99 @@ function makeTreeInert(state, actor) {
     for (const child of actor.get_children()) makeTreeInert(state, child);
 }
 
-function compactTree(state, actor) {
+function compactTree(state, actor, iconSize) {
     state.set(actor, { x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
     if ('icon_size' in actor) {
-        const size = HYBRID_PANEL_CONFIG.TRAY_ICON_SIZE;
-        state.set(actor, { icon_size: size });
-        state.setStyle(actor, `icon-size: ${size}px; width: ${size}px; height: ${size}px;`);
+        state.set(actor, { icon_size: iconSize });
+        state.setStyle(actor, `icon-size: ${iconSize}px; width: ${iconSize}px; height: ${iconSize}px;`);
     } else if ('clutter_text' in actor) {
-        state.setStyle(actor, `font-size: ${HYBRID_PANEL_CONFIG.TRAY_LABEL_FONT_SIZE}px;`);
+        state.setStyle(actor, `font-size: ${LABEL_SIZE}px; margin-left: 4px;`);
     }
-    for (const child of actor.get_children()) compactTree(state, child);
+    for (const child of actor.get_children()) compactTree(state, child, iconSize);
 }
 
-export function createSlot(isIconLike) {
-    const size = HYBRID_PANEL_CONFIG.TRAY_BUTTON_SIZE * Settings.uiScale;
-    const slot = new St.Widget({ layout_manager: new Clutter.BinLayout(), height: size });
+function createSlot(isIconLike) {
+    const size = TRAY_CELL * Settings.uiScale;
+    const slot = new St.Widget({
+        layout_manager: new Clutter.BinLayout(),
+        height: size,
+        x_align: Clutter.ActorAlign.CENTER,
+        y_align: Clutter.ActorAlign.CENTER,
+    });
     if (isIconLike) {
         slot.width = size;
     } else {
         slot.clip_to_allocation = true;
-        slot.style = `max-width: ${WIDE_ITEM_MAX_WIDTH}px;`;
+        slot.style = `max-width: ${WIDE_CONTENT_WIDTH}px;`;
     }
     return slot;
 }
 
-export function createPreview(source) {
-    const slot = new St.Widget({
-        layout_manager: new Clutter.FixedLayout(),
-        clip_to_allocation: true,
-        height: HYBRID_PANEL_CONFIG.TRAY_BUTTON_SIZE * Settings.uiScale,
-    });
-    slot.add_child(new Clutter.Clone({ source }));
-    return slot;
+export function slotWidth(slot) {
+    const [, natural] = slot.get_preferred_width(-1);
+    return natural + 2 * CONTENT_INSET * Settings.uiScale;
 }
 
-export function fitPreview(slot) {
-    const clone = slot.get_first_child();
-    const { source } = clone;
-    const [sourceX] = source.get_transformed_position();
-    const spans = visualLeaves(source).map(leaf => {
-        const start = leaf.get_transformed_position()[0] - sourceX;
-        return [start, start + leaf.get_transformed_size()[0]];
-    });
-    if (spans.length === 0 || spans.flat().some(edge => !Number.isFinite(edge))) return;
+export class PanelPreview {
+    constructor({ actor, isIconLike }) {
+        this._source = actor;
+        const size = TRAY_CELL * Settings.uiScale;
+        this.actor = new St.Widget({
+            layout_manager: new Clutter.FixedLayout(),
+            clip_to_allocation: true,
+            width: size,
+            height: size,
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
 
-    const inset = CONTENT_INSET * Settings.uiScale;
-    const start = Math.min(...spans.map(([left]) => left));
-    const end = Math.max(...spans.map(([, right]) => right));
-    const width = Math.min(Math.round(end - start + inset * 2), WIDE_ITEM_MAX_WIDTH * Settings.uiScale);
-    const x = Math.round(inset - start);
-    const y = Math.round((slot.height - source.height) / 2);
-    if (slot.width !== width) slot.width = width;
-    if (clone.x !== x || clone.y !== y) clone.set_position(x, y);
+        const leaves = visualLeaves(actor);
+        this._leaf = isIconLike && leaves.length === 1 && leaves[0].gicon ? leaves[0] : null;
+        this._copy = this._leaf ? this._copyIcon(size) : new Clutter.Clone({ source: actor });
+        this.actor.add_child(this._copy);
+    }
+
+    _copyIcon(size) {
+        const icon = new St.Icon({ icon_size: ICON_SIZE, opacity: this._leaf.opacity });
+        this._leaf.bind_property('gicon', icon, 'gicon', GObject.BindingFlags.SYNC_CREATE);
+        const offset = Math.round((size - ICON_SIZE * Settings.uiScale) / 2);
+        icon.set_position(offset, offset);
+        return icon;
+    }
+
+    get width() {
+        return this.actor.width + 2 * CONTENT_INSET * Settings.uiScale;
+    }
+
+    sync() {
+        if (!isActorAlive(this._source) || !this._source.get_stage()) return;
+        if (this._leaf) this._syncColor();
+        else this._fit();
+    }
+
+    _syncColor() {
+        if (!isActorAlive(this._leaf) || !this._leaf.get_stage()) return;
+        const { red, green, blue, alpha } = this._leaf.get_theme_node().get_foreground_color();
+        const style = `color: rgba(${red}, ${green}, ${blue}, ${alpha / 255});`;
+        if (this._copy.style !== style) this._copy.style = style;
+    }
+
+    _fit() {
+        const [sourceX] = this._source.get_transformed_position();
+        const spans = visualLeaves(this._source).map(leaf => {
+            const start = leaf.get_transformed_position()[0] - sourceX;
+            return [start, start + leaf.get_transformed_size()[0]];
+        });
+        if (spans.length === 0 || spans.flat().some(edge => !Number.isFinite(edge))) return;
+
+        const start = Math.min(...spans.map(([left]) => left));
+        const end = Math.max(...spans.map(([, right]) => right));
+        const width = Math.min(Math.round(end - start), WIDE_CONTENT_WIDTH * Settings.uiScale);
+        const x = Math.round(-start);
+        const y = Math.round((this.actor.height - this._source.height) / 2);
+        if (this.actor.width !== width) this.actor.width = width;
+        if (this._copy.x !== x || this._copy.y !== y) this._copy.set_position(x, y);
+    }
 }
 
 export class TraySlots {
@@ -124,7 +169,7 @@ export class TraySlots {
             state.rememberPlace(actor);
             parent.remove_child(actor);
         }
-        compactTree(state, actor);
+        compactTree(state, actor, isIconLike ? ICON_SIZE : WIDE_ICON_SIZE);
         makeTreeInert(state, actor);
         state.set(actor, { visible: true, opacity: 255 });
         const isHooked = Boolean(menu && menu._boxPointer);

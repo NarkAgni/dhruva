@@ -12,10 +12,6 @@
     border-radius: 18px;
 }
 
-.context-menu-header-box {
-    margin-bottom: 8px;
-}
-
 .context-menu-header-title {
     color: rgba(255, 255, 255, 0.95);
     font-weight: bold;
@@ -23,17 +19,9 @@
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-.context-menu-thumb-scroll {
-    margin-bottom: 8px;
-    border-radius: 8px;
-}
-
-.context-menu-thumb-box {
-    padding: 4px;
-}
-
 .context-menu-thumb-btn {
     border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     background-color: rgba(255, 255, 255, 0.05);
     transition-duration: 150ms;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -50,19 +38,6 @@
     background-color: rgba(136, 164, 255, 0.14);
     border: 2px solid rgba(164, 189, 255, 0.92);
     border-radius: 8px;
-}
-
-.context-menu-thumb-title {
-    font-size: 9.75pt;
-    color: rgba(255, 255, 255, 0.92);
-    background-color: rgba(25, 25, 28, 0.95);
-    border-radius: 0 0 8px 8px;
-    padding: 6px;
-    text-align: center;
-}
-
-.context-menu-thumb-title-bin {
-    padding: 0;
 }
 
 .context-menu-controls-box {
@@ -97,28 +72,42 @@
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-.context-menu-action-btn-destructive {
-    border-radius: 8px;
-    padding: 6px 12px;
-    transition-duration: 100ms;
-    background-color: transparent;
-}
-
-.context-menu-action-btn-destructive:hover,
-.context-menu-action-btn-destructive:focus {
-    background-color: rgba(192, 10, 0, 0.25);
-}
-
 .context-menu-action-label {
     color: rgba(255, 255, 255, 0.85);
     font-size: 10.5pt;
     font-weight: normal;
 }
 
-.context-menu-action-label-destructive {
-    color: #ff483f;
-    font-size: 10.5pt;
-    font-weight: bold;
+.dhruva-action-bar { spacing: 4px; }
+
+.dhruva-action-bar-row { spacing: 4px; }
+
+.dhruva-action-tile {
+    width: 78px;
+    padding: 8px 3px;
+    border-radius: 11px;
+    color: rgba(255, 255, 255, 0.88);
+    transition-duration: 100ms;
+}
+
+.dhruva-action-tile:hover,
+.dhruva-action-tile:focus,
+.dhruva-action-tile.open { background-color: rgba(255, 255, 255, 0.1); }
+
+.dhruva-action-tile:active { background-color: rgba(255, 255, 255, 0.18); }
+
+.dhruva-action-tile.destructive { color: #ff6b63; }
+
+.dhruva-action-tile.destructive:hover,
+.dhruva-action-tile.destructive:focus { background-color: rgba(224, 27, 36, 0.24); }
+
+.dhruva-action-tile-content { spacing: 6px; }
+
+.dhruva-action-tile-icon { icon-size: 19px; }
+
+.dhruva-action-tile-label {
+    font-size: 8.5pt;
+    text-align: center;
 }
 
 .context-menu-checkbox-box {
@@ -136,11 +125,70 @@
     background-color: #0a84ff;
 }
 
+.dhruva-folder-reset {
+    padding: 5px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition-duration: 120ms;
+}
+
+.dhruva-folder-reset:hover,
+.dhruva-folder-reset:focus { background-color: rgba(255, 255, 255, 0.22); }
+
+.dhruva-hover-hint {
+    font-size: 9pt;
+    color: #ffffff;
+    background-color: rgba(48, 48, 54, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 4px 9px;
+}
+
 .context-menu-separator-line {
     margin: 4px 0;
     background-color: rgba(255, 255, 255, 0.06);
     height: 1px;
 }
+
+/* Window Previews */
+.dhruva-preview-row {
+    spacing: 12px;
+    margin-top: 10px;
+}
+
+.dhruva-new-window-card {
+    width: 50px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.05);
+    transition-duration: 150ms;
+}
+
+.dhruva-new-window-card:hover,
+.dhruva-new-window-card:focus {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dhruva-new-window-card:active { background-color: rgba(255, 255, 255, 0.24); }
+
+.dhruva-new-window-icon { icon-size: 20px; }
+
+.dhruva-card-title {
+    margin: 1px;
+    padding: 20px 9px 6px;
+    border-radius: 0 0 7px 7px;
+    font-size: 9pt;
+    text-align: left;
+    color: #ffffff;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 0, 0, 0);
+    background-gradient-end: rgba(0, 0, 0, 0.88);
+}
+
+.dhruva-page-dots { margin-top: 5px; }
+
+.dhruva-page-dot { padding: 4px 3px; }
 
 /* Dock Elements */
 .dock-clock-label {
@@ -213,23 +261,20 @@
 }
 
 .dhruva-music-pill {
-    background-color: rgba(20, 20, 24, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 22px;
-    padding: 4px 8px;
+    background-color: rgba(36, 36, 40, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 25px;
+    padding: 0 8px;
     height: 44px;
 }
 
-.dhruva-music-pill:hover {
-    background-color: rgba(28, 28, 34, 0.98);
-    border-color: rgba(255, 255, 255, 0.28);
+.dhruva-music-pill-container:hover .dhruva-music-pill {
+    background-color: rgba(48, 48, 53, 0.96);
 }
 
 /* Album Art */
 .dhruva-music-art-bin {
     border-radius: 999px;
-    width: 32px;
-    height: 32px;
     background-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -237,7 +282,7 @@
 .dhruva-music-meta-box {
     margin-left: 10px;
     margin-right: 10px;
-    width: 130px;
+    width: 168px;
     padding: 0;
 }
 
@@ -276,8 +321,9 @@
 }
 
 .dhruva-music-btn-play {
-    padding: 5px;
-    background-color: rgba(255, 255, 255, 0.25);
+    padding: 7px;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.2);
     color: #ffffff;
     transition-duration: 150ms;
 }
@@ -378,61 +424,23 @@
 }
 
 /* ================= Tray popup ==================== */
-.dhruva-tray-header { spacing: 8px; }
-.dhruva-tray-title { font-size: 9pt; font-weight: bold; color: rgba(255, 255, 255, 0.85); }
-
-.dhruva-tray-button {
-    padding: 6px;
-    border-radius: 8px;
-    color: rgba(255, 255, 255, 0.9);
-    background-color: rgba(255, 255, 255, 0.08);
-    transition-duration: 150ms;
-}
-.dhruva-tray-button:hover { background-color: rgba(255, 255, 255, 0.18); }
-.dhruva-tray-text-button { padding: 4px 12px; font-size: 9pt; color: rgba(255, 255, 255, 0.75); }
-.dhruva-tray-text-button.primary { color: #ffffff; font-weight: bold; }
-
-.dhruva-tray-grid,
-.dhruva-tray-grid-row { spacing: 4px; }
-
-.dhruva-tray-pill {
-    width: 30px;
-    height: 30px;
-    padding: 2px;
-    border-radius: 8px;
+.dhruva-tray-cell {
+    border-radius: 14px;
     background-color: transparent;
-    transition-duration: 150ms;
+    color: #ffffff;
+    transition-duration: 130ms;
 }
-.dhruva-tray-pill:hover { background-color: rgba(255, 255, 255, 0.16); }
-
-.dhruva-tray-wide-list { spacing: 4px; }
-.dhruva-tray-wide-pill {
-    height: 30px;
-    padding: 2px 8px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.06);
-    transition-duration: 150ms;
-}
-.dhruva-tray-wide-pill:hover { background-color: rgba(255, 255, 255, 0.16); }
-
-.dhruva-tray-section { spacing: 2px; min-width: 180px; }
-.dhruva-tray-section-title { font-size: 7.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.5); padding: 2px 4px; }
-.dhruva-tray-row {
-    spacing: 10px;
-    padding: 4px 6px;
-    border-radius: 10px;
-    background-color: transparent;
-    transition-duration: 120ms;
-}
-.dhruva-tray-row:hover { background-color: rgba(255, 255, 255, 0.08); }
-
-.dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 8.25pt; padding: 6px 4px; }
-.dhruva-tray-footer { spacing: 8px; margin-top: 2px; }
-.dhruva-tray-note { font-size: 7.5pt; color: rgba(255, 255, 255, 0.45); }
-.dhruva-tray-content { spacing: 8px; }
-.dhruva-tray-panel { spacing: 8px; background-color: transparent; border: none; box-shadow: none; }
+.dhruva-tray-cell.on-panel { background-color: rgba(255, 255, 255, 0.045); }
+.dhruva-tray-cell.wide { background-color: rgba(255, 255, 255, 0.07); }
+.dhruva-tray-cell:hover { background-color: rgba(255, 255, 255, 0.15); }
+.dhruva-tray-ghost { border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.05); }
+.dhruva-tray-dot { border-radius: 99px; background-color: rgba(255, 255, 255, 0.2); }
+.dhruva-tray-line { height: 1px; background-color: rgba(255, 255, 255, 0.09); }
+.dhruva-tray-empty { color: rgba(255, 255, 255, 0.45); font-size: 9pt; }
+.dhruva-tray-panel { background-color: transparent; border: none; box-shadow: none; }
 
 /* ==================== Overflow menu ==================== */
+.dhruva-overflow-title { font-size: 8.5pt; font-weight: bold; color: rgba(255, 255, 255, 0.55); padding: 2px 4px 6px 4px; }
 .dhruva-overflow-dots { spacing: 4px; }
 .dhruva-overflow-button {
     border-radius: 12px;

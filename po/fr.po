@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "Nouveau dossier"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "Gérer la zone de notification"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "Zone de notification"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "Terminé"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "Aucune icône dans la zone de notification"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "Dans la zone de notification"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "Afficher dans le panneau"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "Dans le panneau"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "Rien dans le panneau"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "Déplacer vers la zone de notification"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "Les applets larges ont leur propre ligne dans la zone de notification"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2704,3 +2676,71 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "il y a %d jour"
 msgstr[1] "il y a %d jours"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "Nouvelle"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "Privée"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "Épingler"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "Désépingler"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "Tout fermer"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "Fermer"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "Dégrouper"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "Retirer"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "Bouton de nouvelle fenêtre"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "Une carte + à côté des miniatures ouvre une autre fenêtre"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "Couleur"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "Émoji"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "Image"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "Lettre"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "Ouvertes"

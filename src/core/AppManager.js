@@ -23,6 +23,7 @@ import Shell from 'gi://Shell';
 import * as AppFavorites from 'resource:///org/gnome/shell/ui/appFavorites.js';
 
 import { Settings } from './SettingsManager.js';
+import { followFavorites } from './FavoritesOrder.js';
 
 
 const DEFAULT_PINNED_APPS = [
@@ -32,6 +33,10 @@ const DEFAULT_PINNED_APPS = [
     'org.gnome.Calculator.desktop',
     'org.gnome.TextEditor.desktop'
 ];
+
+function isIOError(error, code) {
+    return Boolean(error.matches) && error.matches(Gio.IOErrorEnum, code);
+}
 
 export default class AppManager {
     constructor(uuid, settings) {
@@ -46,7 +51,8 @@ export default class AppManager {
         this._unpinnedOrder = [];
         this._dragPinnedIds = new Set();
         this._isLoaded = false;
-        this._cancellable = new Gio.Cancellable();
+        this._cancellable = null;
+        this._writes = new Map();
         this._docks = new Set();
         this._stateListeners = new Set();
 
@@ -55,6 +61,8 @@ export default class AppManager {
         this.orderPath = GLib.build_filenamev([this.extConfigDir, 'dhruva-dock-order.json']);
 
         this.favManager = AppFavorites.getAppFavorites();
+        this._knownFavorites = [];
+        this.favManager.connectObject('changed', () => this._onFavoritesChanged(), this);
 
         this._loadState();
         this.settings.connectObject('changed::independent-dock', () => {
@@ -75,9 +83,13 @@ export default class AppManager {
     }
 
     _loadState() {
+        if (this._cancellable) this._cancellable.cancel();
+        this._cancellable = new Gio.Cancellable();
+        this._isLoaded = false;
         this.dockOrder = [];
         this._unpinnedOrder = [];
         this._dragPinnedIds = new Set();
+        this._knownFavorites = global.settings.get_strv('favorite-apps');
 
         if (this.isIndependent()) {
             this.loadDockState();
@@ -87,6 +99,18 @@ export default class AppManager {
             this._syncFolderAppsToPinned();
             this._loadDockOrderFile();
         }
+    }
+
+    _onFavoritesChanged() {
+        const previous = this._knownFavorites;
+        this._knownFavorites = global.settings.get_strv('favorite-apps');
+        if (this.isIndependent() || !this._isLoaded) return;
+
+        const folderApps = this.getFolderAppIds();
+        const isStandalone = id => !folderApps.has(id);
+        this.dockOrder = followFavorites(this.dockOrder, previous.filter(isStandalone), this._knownFavorites.filter(isStandalone));
+        this._saveOrder();
+        this.notifyStateChanged();
     }
 
     attachDock(dockUI) {
@@ -154,10 +178,12 @@ export default class AppManager {
         if (!isSame) shellSettings.set_strv('favorite-apps', nextFavs);
     }
 
+    getPinnedIds() {
+        return this.isIndependent() ? [...this.pinnedApps] : global.settings.get_strv('favorite-apps');
+    }
+
     getCurrentPinnedList() {
-        const ids = this.isIndependent()
-            ? [...this.pinnedApps]
-            : this.favManager.getFavorites().map(app => app.get_id());
+        const ids = this.getPinnedIds();
 
         this.getFolderAppIds().forEach(id => {
             if (!ids.includes(id)) ids.push(id);
@@ -178,38 +204,49 @@ export default class AppManager {
                 const [success, contents] = obj.load_contents_finish(res);
                 if (success && contents) {
                     const parsed = JSON.parse(new TextDecoder('utf-8').decode(contents));
-                    if (Array.isArray(parsed)) {
-                        this.dockOrder = parsed;
-                        this.notifyStateChanged();
-                    }
+                    if (Array.isArray(parsed)) this.dockOrder = parsed;
                 }
             } catch (e) {
-                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) &&
-                    !e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                if (isIOError(e, Gio.IOErrorEnum.CANCELLED)) return;
+                if (!isIOError(e, Gio.IOErrorEnum.NOT_FOUND)) {
                     console.error(`[Dhruva] Failed to read dock order JSON: ${e.message}`);
                 }
             }
+            this._isLoaded = true;
+            this.notifyStateChanged();
         });
     }
 
     _writeJson(path, data) {
-        if (!this._cancellable) return;
+        if (!this._isLoaded) return;
+        const text = JSON.stringify(data, null, 2);
+        const isWriting = this._writes.has(path);
+        this._writes.set(path, isWriting ? text : null);
+        if (!isWriting) this._startWrite(path, text);
+    }
+
+    _startWrite(path, text) {
         GLib.mkdir_with_parents(this.extConfigDir, 0o755);
 
-        const bytes = new GLib.Bytes(new TextEncoder().encode(JSON.stringify(data, null, 2)));
         Gio.File.new_for_path(path).replace_contents_bytes_async(
-            bytes,
+            new GLib.Bytes(new TextEncoder().encode(text)),
             null,
             false,
             Gio.FileCreateFlags.REPLACE_DESTINATION,
-            this._cancellable,
+            null,
             (obj, res) => {
                 try {
                     obj.replace_contents_finish(res);
                 } catch (e) {
-                    if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
-                        console.error(`[Dhruva] Failed to write ${path}: ${e.message}`);
-                    }
+                    console.error(`[Dhruva] Failed to write ${path}: ${e.message}`);
+                }
+
+                const next = this._writes.get(path);
+                if (next === null) {
+                    this._writes.delete(path);
+                } else {
+                    this._writes.set(path, null);
+                    this._startWrite(path, next);
                 }
             }
         );
@@ -241,24 +278,24 @@ export default class AppManager {
                         this.independentFolders = Array.isArray(parsed.folders) ? parsed.folders : [];
                     }
 
+                    this._isLoaded = true;
                     this._normalizeFolderIcons();
                     this._syncFolderAppsToPinned();
-                    this._isLoaded = true;
                     loaded = true;
                 }
             } catch (e) {
-                if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) return;
-                if (!e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
+                if (isIOError(e, Gio.IOErrorEnum.CANCELLED)) return;
+                if (!isIOError(e, Gio.IOErrorEnum.NOT_FOUND)) {
                     console.error(`[Dhruva] Failed to read dock state JSON: ${e.message}`);
                 }
             }
 
-            if (!loaded && !this._isLoaded) {
+            if (!loaded) {
+                this._isLoaded = true;
                 this.pinnedApps = [...DEFAULT_PINNED_APPS];
                 this.dockOrder = [...this.pinnedApps];
                 this.independentFolders = [];
                 this.saveDockState();
-                this._isLoaded = true;
             }
 
             this.notifyStateChanged();
@@ -290,10 +327,8 @@ export default class AppManager {
         const folderApps = this.getFolderAppIds();
         const currentPinned = this.getCurrentPinnedList().filter(id => !folderApps.has(id));
         const currentFolderKeys = this.getFolders().map(f => `folder:${f.id}`);
-        const existingOrder = [...this.dockOrder];
-
         const finalOrder = [];
-        existingOrder.forEach(key => {
+        this.dockOrder.forEach(key => {
             if (finalOrder.includes(key)) return;
             if (key.startsWith('folder:') ? currentFolderKeys.includes(key) : currentPinned.includes(key)) {
                 finalOrder.push(key);
@@ -304,12 +339,7 @@ export default class AppManager {
             if (!finalOrder.includes(key)) finalOrder.push(key);
         });
 
-        const orderChanged = existingOrder.length !== finalOrder.length ||
-            existingOrder.some((k, idx) => k !== finalOrder[idx]);
-
-        this.dockOrder = finalOrder;
-        if (orderChanged) this._saveOrder();
-        return this.dockOrder;
+        return finalOrder;
     }
 
     saveDockOrder(newOrderArray = null) {
@@ -486,6 +516,7 @@ export default class AppManager {
             this._cancellable = null;
         }
         this.settings.disconnectObject(this);
+        this.favManager.disconnectObject(this);
         this._docks.clear();
         this._stateListeners.clear();
         this.pinnedApps = [];

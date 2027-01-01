@@ -20,48 +20,17 @@
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
-import { setBoxVertical } from '../../core/Utils.js';
-
 
 const CONTROL_BTN_SIZE = 20;
 
-export function createIconMenuItem(text, onClick, isDestructive = false, bindObject = null) {
+export function createMenuItem(text, onClick) {
     const btn = new St.Button({
         reactive: true,
         x_expand: true,
-        style_class: isDestructive ? 'context-menu-action-btn-destructive' : 'context-menu-action-btn'
+        style_class: 'context-menu-action-btn',
+        child: new St.Label({ text, style_class: 'context-menu-action-label' })
     });
-
-    const box = new St.BoxLayout({
-        style: 'spacing: 12px;',
-        y_align: Clutter.ActorAlign.CENTER
-    });
-    setBoxVertical(box, false);
-
-    box.add_child(new St.Label({
-        text,
-        style_class: isDestructive ? 'context-menu-action-label-destructive' : 'context-menu-action-label',
-        y_align: Clutter.ActorAlign.CENTER
-    }));
-
-    btn.set_child(box);
-    if (onClick) btn.connectObject('clicked', onClick, bindObject || btn);
-    return btn;
-}
-
-export function createMenuItem(text, onClick, isDestructive = false, bindObject = null) {
-    const btn = new St.Button({
-        reactive: true,
-        x_expand: true,
-        style_class: isDestructive ? 'context-menu-action-btn-destructive' : 'context-menu-action-btn'
-    });
-
-    btn.set_child(new St.Label({
-        text,
-        style_class: isDestructive ? 'context-menu-action-label-destructive' : 'context-menu-action-label'
-    }));
-
-    if (onClick) btn.connectObject('clicked', onClick, bindObject || btn);
+    btn.connectObject('clicked', onClick, btn);
     return btn;
 }
 

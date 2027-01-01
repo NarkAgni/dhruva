@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "新建文件夹"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "管理托盘"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "托盘"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "完成"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "托盘中没有图标"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "在托盘中"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "在面板上显示"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "在面板上"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "面板上没有内容"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "移到托盘"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "较宽的小程序在托盘中单独占一行"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2625,3 +2597,71 @@ msgstr "昨天"
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "%d 天前"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "新建"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "隐私"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "固定"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "取消固定"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "全部关闭"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "关闭"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "拆分"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "删除"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "移除"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "新建窗口按钮"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "缩略图旁的 + 卡片可打开另一个窗口"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "颜色"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "表情"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "图片"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "字母"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "正在运行"

@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "Новая папка"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "Управление треем"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "Трей"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "Готово"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "В трее нет значков"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "В трее"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "Показать на панели"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "На панели"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "На панели ничего нет"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "Переместить в трей"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "Широкие апплеты занимают в трее отдельную строку"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2694,3 +2666,71 @@ msgid_plural "%d days ago"
 msgstr[0] "%d день назад"
 msgstr[1] "%d дня назад"
 msgstr[2] "%d дней назад"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "Новое"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "Приватное"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "Закрепить"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "Открепить"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "Закрыть все"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "Разобрать"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "Удалить"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "Убрать"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "Кнопка нового окна"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "Карточка + рядом с миниатюрами открывает ещё одно окно"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "Цвет"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "Картинка"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "Буква"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "Открытые"

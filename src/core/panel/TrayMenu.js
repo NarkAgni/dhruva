@@ -22,7 +22,6 @@ import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { TrayGrid } from './TrayGrid.js';
 import { TraySlots } from './TraySlots.js';
@@ -34,28 +33,26 @@ import { paintMenuBubble } from '../../ui/shared/MenuShape.js';
 import { connectTouchDismiss } from '../../ui/shared/Touch.js';
 import { connectEscape, isActorAlive, setBoxVertical } from '../Utils.js';
 import { resolvePopupBubbleColors } from '../../ui/dock/DockThemeResolver.js';
-import { TrayManageView, createIconButton, createTextButton } from './TrayManageView.js';
 
 
-const BUBBLE_RADIUS = 16;
+const BUBBLE_RADIUS = 20;
 const BUBBLE_ARROW_HEIGHT = 12;
 const BUBBLE_ARROW_WIDTH = 22;
 const BLUR_BASE_PAD = 2;
-const PANEL_PAD_X = 12;
-const PANEL_PAD_Y = 10;
-const VIEW_FADE_MS = 180;
+const PANEL_PAD_X = 14;
+const PANEL_PAD_Y = 14;
 
 
 export default class TrayMenu {
-    constructor({ dockUI, trayManager, sourceBtn, onHide, onGone }) {
+    constructor({ dockUI, trayManager, sourceBtn, onRearranged, onHide, onGone }) {
         this.dockUI = dockUI;
         this.trayManager = trayManager;
         this.sourceBtn = sourceBtn;
+        this.onRearranged = onRearranged;
         this.onHide = onHide;
         this.onGone = onGone;
 
         this._isOpen = false;
-        this._isManaging = false;
         this._view = null;
         this._trayBlur = null;
     }
@@ -133,7 +130,7 @@ export default class TrayMenu {
         this.panel = new St.BoxLayout({ reactive: true, style_class: 'dhruva-tray-panel', style: `padding: ${this._panelPadding()};` });
         setBoxVertical(this.panel, true);
         this.panel.connectObject('button-release-event', () => Clutter.EVENT_STOP, this);
-        this.panel._delegate = {
+        this.overlay._delegate = {
             handleDragOver: source => (source.isTrayItem ? DND.DragMotionResult.MOVE_DROP : DND.DragMotionResult.CONTINUE),
             acceptDrop: source => Boolean(source.isTrayItem),
         };
@@ -155,42 +152,17 @@ export default class TrayMenu {
     }
 
     _showView() {
-        if (this._view) this._view.destroy();
-        this.panel.destroy_all_children();
-
-        const context = {
+        this._view = new TrayGrid({
             dockUI: this.dockUI,
             slots: this._slots,
             trayManager: this.trayManager,
-            onDragFinished: () => this.refresh(),
-        };
-        this._view = this._isManaging ? new TrayManageView(context) : new TrayGrid(context);
-        this.panel.add_child(this._buildHeader());
+            layer: this.overlay,
+            onDragCancelled: () => this.refresh(),
+            onRearranged: this.onRearranged,
+            onPanelItemClicked: () => this.hide(),
+        });
         this.panel.add_child(this._view.actor);
         this.refresh();
-    }
-
-    _buildHeader() {
-        const header = new St.BoxLayout({ style_class: 'dhruva-tray-header', x_expand: true });
-        header.add_child(new St.Label({
-            text: this._isManaging ? _('Manage tray') : _('Tray'),
-            style_class: 'dhruva-tray-title',
-            x_expand: true,
-            y_align: Clutter.ActorAlign.CENTER,
-        }));
-
-        const toggle = this._isManaging ? createTextButton(_('Done'), 'primary') : createIconButton('document-edit-symbolic', _('Manage tray'));
-        toggle.connectObject('clicked', () => this._toggleManaging(), this);
-        header.add_child(toggle);
-        return header;
-    }
-
-    _toggleManaging() {
-        if (this._view.isDragging()) return;
-        this._isManaging = !this._isManaging;
-        this._showView();
-        this._view.actor.opacity = 0;
-        this._view.actor.ease({ opacity: 255, duration: VIEW_FADE_MS, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
     }
 
     _syncGeometry() {
@@ -205,7 +177,7 @@ export default class TrayMenu {
         const anchor = isVertical
             ? { x: dockX, y: btnY, width: dockW, height: btnH }
             : { x: btnX, y: dockY, width: btnW, height: dockH };
-        if (this._isManaging) this._view.sync();
+        this._view.sync();
         this._bubble.sync(this._dockPos, anchor, this._view);
     }
 
@@ -214,7 +186,7 @@ export default class TrayMenu {
         this._isOpen = false;
         this._frameWatcher.destroy();
         this.overlay.reactive = false;
-        this.panel._delegate = null;
+        this.overlay._delegate = null;
 
         if (this.dockUI.activeTrayMenu === this) this.dockUI.activeTrayMenu = null;
         if (this.dockUI.autoHideManager) this.dockUI.autoHideManager.scheduleCheck(100);

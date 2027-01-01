@@ -64,11 +64,12 @@ export const MusicPillSlider = GObject.registerClass(
 
             cr.setLineWidth(this._strokeWidth);
             cr.setLineCap(1);
-            cr.setSourceRGBA(r, g, b, 0.22);
+            cr.setSourceRGBA(1.0, 1.0, 1.0, 0.16);
             cr.arc(w / 2.0, h / 2.0, radius, 0, 2 * Math.PI);
             cr.stroke();
+            if (this._progressRatio <= 0.0) return;
 
-            cr.setSourceRGBA(r, g, b, 0.9);
+            cr.setSourceRGBA(r, g, b, 1.0);
             cr.arc(w / 2.0, h / 2.0, radius, start, start + 2 * Math.PI * this._progressRatio);
             cr.stroke();
         }
@@ -87,13 +88,13 @@ export const MusicPillSlider = GObject.registerClass(
             cr.paint();
             cr.setOperator(2);
 
-            if (this._progressRatio <= 0.0) {
+            if (this._isCircle) {
+                this._paintCircle(cr, w, h);
                 cr.$dispose();
                 return;
             }
 
-            if (this._isCircle) {
-                this._paintCircle(cr, w, h);
+            if (this._progressRatio <= 0.0) {
                 cr.$dispose();
                 return;
             }

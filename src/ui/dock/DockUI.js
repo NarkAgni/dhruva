@@ -53,7 +53,7 @@ import { syncPanelSidesToBackground } from '../magnifier/MagnifierMath.js';
 import { setupWindowEffects, teardownWindowEffects, animateLaunch } from '../effects/WindowEffects.js';
 import { getWindowIdentity, pruneExpiredLaunches, claimLaunchForWindow } from './LaunchMatcher.js';
 import { counterScaleButtonIndicators } from './DockButtonBase.js';
-import { preloadAppGridIcons } from '../../core/Compat.js';
+import { keepInputRegionSynced, preloadAppGridIcons } from '../../core/Compat.js';
 import { debounce, setBoxVertical, isActorAlive, captureActorRect, clearIconColorCache } from '../../core/Utils.js';
 import { renderDock, getIndicatorProps, syncOverflowWithPanel, syncRunningStates, cleanupDockRenderer, isDockLayoutUnchanged } from './DockRenderer.js';
 
@@ -244,6 +244,7 @@ export default class DockUI {
         this.actor.bgActor = this.bgActor;
         this.actor.boxActor = this.boxActor;
         this.bgActor.connectObject('notify::allocation', () => syncPanelSidesToBackground(this.actor), this);
+        keepInputRegionSynced(this.actor, this);
 
         if (this.panelIntegrator) {
             if (this.panelIntegrator.leftContainer) {

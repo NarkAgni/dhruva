@@ -20,45 +20,17 @@ msgstr ""
 msgid "New Folder"
 msgstr "Nova pasta"
 
-#: src/core/panel/TrayMenu.js:219 src/core/panel/TrayMenu.js:228
-msgid "Manage tray"
-msgstr "Gerenciar bandeja"
-
 #: src/core/panel/TrayMenu.js:219 src/prefs/PanelPage.js:550
 msgid "Tray"
 msgstr "Bandeja"
-
-#: src/core/panel/TrayMenu.js:226
-msgid "Done"
-msgstr "Concluído"
 
 #: src/core/panel/TrayMenu.js:354 src/core/panel/TrayMenu.js:524
 msgid "No icons in the tray"
 msgstr "Nenhum ícone na bandeja"
 
-#: src/core/panel/TrayMenu.js:524
-msgid "In tray"
-msgstr "Na bandeja"
-
-#: src/core/panel/TrayMenu.js:528
-msgid "Show on panel"
-msgstr "Mostrar no painel"
-
 #: src/core/panel/TrayMenu.js:532
 msgid "On panel"
 msgstr "No painel"
-
-#: src/core/panel/TrayMenu.js:532
-msgid "Nothing on the panel"
-msgstr "Nada no painel"
-
-#: src/core/panel/TrayMenu.js:533
-msgid "Move to tray"
-msgstr "Mover para a bandeja"
-
-#: src/core/panel/TrayMenu.js:540
-msgid "Wide applets get their own row in the tray"
-msgstr "Miniaplicativos largos ficam em uma linha própria na bandeja"
 
 #: src/core/panel/TrayMenu.js:545 src/prefs/ModulesPage.js:771
 #: src/prefs/PanelPage.js:559
@@ -2688,3 +2660,71 @@ msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "há %d dia"
 msgstr[1] "há %d dias"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "New"
+msgstr "Nova"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Private"
+msgstr "Privada"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Pin"
+msgstr "Fixar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpin"
+msgstr "Desafixar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close All"
+msgstr "Fechar tudo"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Close"
+msgstr "Fechar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "GPU"
+msgstr "GPU"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Unpack"
+msgstr "Desagrupar"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Delete"
+msgstr "Excluir"
+
+#: src/ui/context-menu/AppContextMenu.js
+msgid "Remove"
+msgstr "Remover"
+
+#: src/prefs/BehaviorPage.js
+msgid "New Window Button"
+msgstr "Botão de nova janela"
+
+#: src/prefs/BehaviorPage.js
+msgid "A + card next to the thumbnails opens another window"
+msgstr "Um cartão + ao lado das miniaturas abre outra janela"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Color"
+msgstr "Cor"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Emoji"
+msgstr "Emoji"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Image"
+msgstr "Imagem"
+
+#: src/ui/folder-menu/FolderMenuBuilder.js
+msgid "Letter"
+msgstr "Letra"
+
+#: src/ui/dock/DockOverflowMenu.js
+msgid "Running"
+msgstr "Abertos"

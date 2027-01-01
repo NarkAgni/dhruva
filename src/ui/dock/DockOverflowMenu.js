@@ -24,8 +24,10 @@ import Shell from 'gi://Shell';
 import cairo from 'gi://cairo';
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import { BlurPanel } from '../blur/BlurPanel.js';
+import { HoverHint } from '../shared/HoverHint.js';
 import { getIndicatorProps } from './DockRenderer.js';
 import { connectTouchDismiss } from '../shared/Touch.js';
 import { Settings } from '../../core/SettingsManager.js';
@@ -34,11 +36,13 @@ import { createIndicatorBox } from './DockButtonBase.js';
 import { createWindowThumbnail } from './MinimizedWindowButton.js';
 import { animateRestore } from '../effects/WindowEffects.js';
 import { createPlateIcon, createCrispBundledIcon, getZoomRenderSize } from './DockItemBuilder.js';
+import { addSeparator } from '../context-menu/ContextMenuItems.js';
 import AppContextMenu from '../context-menu/AppContextMenu.js';
 import { HYBRID_PANEL_CONFIG } from '../../core/PanelConfig.js';
 import { resolvePopupBubbleColors } from './DockThemeResolver.js';
 import { isActorAlive, setBoxVertical } from '../../core/Utils.js';
 import { setMagnifierPauseState } from '../magnifier/MagnifierState.js';
+import { NAME_DELAY_MS, POPUP_COLUMNS, createScroller, popupCellMetrics, setScrollFade } from '../shared/GridMotion.js';
 
 
 export const OVERFLOW_BUTTON_KEY = 'dhruva-overflow-button';
@@ -48,12 +52,14 @@ const BLUR_BASE_PAD = 2;
 const DOTS_ICON_FILE = 'overflow-dots-symbolic.svg';
 const DOTS_FALLBACK_ICON = 'view-more-horizontal-symbolic';
 const DOTS_COLOR = 'rgba(255, 255, 255, 0.92)';
-const ITEM_SPACING = 6;
 const PANEL_PADDING = 12;
 const SCREEN_EDGE_MARGIN = 10;
 const MAGNIFIER_PAUSE_KEY = 'overflow-menu';
 
 
+function stateOf({ key, isRunning, isFocused, windowCount }) {
+    return [key, isRunning, isFocused, windowCount].join();
+}
 
 function isVerticalPosition(dockPos) {
     return dockPos === 'LEFT' || dockPos === 'RIGHT';
@@ -103,9 +109,15 @@ export class DockOverflowMenu {
         return `${Settings.iconSize}|${this._dockUI.dockPosition}|${Settings.hoverZoom}|${Settings.hoverZoomFactor}`;
     }
 
+    syncStates(states) {
+        const byKey = new Map(states.map(item => [item.key, item]));
+        this.setItems(this._items.map(item => byKey.get(item.key) || item));
+    }
+
     setItems(items) {
+        const isUnchanged = items.map(stateOf).join('|') === this._items.map(stateOf).join('|');
         this._items = items;
-        if (!this._isOpen) return;
+        if (!this._isOpen || isUnchanged) return;
 
         if (this._items.length === 0) {
             this.close();
@@ -160,6 +172,7 @@ export class DockOverflowMenu {
         if (this._isOpen) {
             this._isOpen = false;
 
+            this._hint.hide();
             this._unwatchAnchor();
             setMagnifierPauseState(this._dockUI.actor, MAGNIFIER_PAUSE_KEY, false);
             this.button.checked = false;
@@ -205,6 +218,7 @@ export class DockOverflowMenu {
                     this._dockUI.autoHideManager.scheduleCheck(100);
                 }
             }
+            this._hint.destroy();
             this._container.remove_all_transitions();
             this._detachPopup();
             if (this._bubble) this._bubble.disconnectObject(this);
@@ -316,8 +330,13 @@ export class DockOverflowMenu {
             });
         }, this);
 
-        this._grid = new St.BoxLayout({ style: `spacing: ${ITEM_SPACING}px;` });
+        this._sections = new St.BoxLayout();
+        setBoxVertical(this._sections, true);
+        this._scroller = createScroller(this._sections);
+        this._grid = new St.BoxLayout();
         setBoxVertical(this._grid, true);
+        this._grid.add_child(this._scroller);
+        this._hint = new HoverHint(this._overlay, NAME_DELAY_MS);
 
         this._container.add_child(this._bubble);
         this._container.add_child(this._grid);
@@ -331,7 +350,7 @@ export class DockOverflowMenu {
         }
         this._overlay.hide();
         if (this._overlay.get_parent()) Main.layoutManager.removeChrome(this._overlay);
-        this._grid.destroy_all_children();
+        this._sections.destroy_all_children();
     }
 
     _gridPadding() {
@@ -355,7 +374,7 @@ export class DockOverflowMenu {
             this._blur.destroy();
             this._blur = null;
         }
-        this._grid.set_style(`spacing: ${ITEM_SPACING}px; padding: ${this._gridPadding()};`);
+        this._grid.set_style(`padding: ${this._gridPadding()};`);
 
         if (this._dockUI.settings.get_boolean('blur-enabled')) {
             this._blur = new BlurPanel(
@@ -372,24 +391,35 @@ export class DockOverflowMenu {
     }
 
     _populateGrid() {
-        this._grid.destroy_all_children();
+        this._hint.hide();
+        this._sections.destroy_all_children();
 
-        let row = null;
-        this._items.forEach((item, index) => {
-            if (index % CFG.OVERFLOW_COLUMNS === 0) {
-                row = new St.BoxLayout({ style: `spacing: ${ITEM_SPACING}px;` });
-                setBoxVertical(row, false);
-                this._grid.add_child(row);
-            }
-            row.add_child(this._buildItem(item));
+        const isActive = item => item.type === 'minimized' || item.isRunning;
+        const running = this._items.filter(isActive);
+        const pinned = this._items.filter(item => !isActive(item));
+
+        if (running.length > 0) this._addSection(_('Running'), running);
+        if (running.length > 0 && pinned.length > 0) addSeparator(this._sections);
+        if (pinned.length > 0) this._addSection(_('Pinned'), pinned);
+    }
+
+    _addSection(title, items) {
+        this._sections.add_child(new St.Label({ text: title, style_class: 'dhruva-overflow-title' }));
+
+        const { cell, gap } = popupCellMetrics();
+        const layout = new Clutter.GridLayout({ row_spacing: gap, column_spacing: gap });
+        const grid = new St.Widget({ layout_manager: layout, width: POPUP_COLUMNS * (cell + gap) - gap });
+        items.forEach((item, index) => {
+            layout.attach(this._buildItem(item), index % POPUP_COLUMNS, Math.floor(index / POPUP_COLUMNS), 1, 1);
         });
+        this._sections.add_child(grid);
     }
 
     _buildItem(item) {
         const isMinimized = item.type === 'minimized';
         const app = isMinimized ? Shell.WindowTracker.get_default().get_window_app(item.entity) : item.entity;
-        const iconSize = Settings.iconSize;
-        const slotSize = iconSize + CFG.OVERFLOW_ITEM_PADDING;
+        const { icon: iconSize, cell: slotSize } = popupCellMetrics();
+        const name = isMinimized ? item.entity.get_title() || _('Window') : app.get_name();
 
         const iconStack = new St.Widget({
             layout_manager: new Clutter.BinLayout(),
@@ -422,9 +452,14 @@ export class DockOverflowMenu {
             reactive: true,
             can_focus: false,
             track_hover: true,
+            accessible_name: name,
         });
         itemBtn._inPopup = true;
         itemBtn.connectObject(
+            'notify::hover', () => {
+                if (itemBtn.hover) this._hint.schedule(itemBtn, name);
+                else this._hint.hide();
+            },
             'clicked', () => {
                 if (isMinimized) animateRestore(item.entity, this.button, this._dockUI.dockPosition);
                 else app.activate();
@@ -442,6 +477,7 @@ export class DockOverflowMenu {
     }
 
     _openContextMenu(app, anchor) {
+        this._hint.hide();
         const contextMenu = new AppContextMenu(this._dockUI, app, anchor);
         const menuActor = contextMenu.actor;
 
@@ -505,10 +541,27 @@ export class DockOverflowMenu {
         }
     }
 
+    _monitorArea() {
+        const { monitor } = this._dockUI.monitorManager.getCurrentMonitor();
+        return monitor || { x: 0, y: 0, width: global.stage.width, height: global.stage.height };
+    }
+
+    _fitHeight() {
+        const [, natural] = this._sections.get_preferred_height(-1);
+        const [, dockHeight] = this._dockUI.bgActor.get_transformed_size();
+        const { height } = this._monitorArea();
+        const dockSpan = isVerticalPosition(this._dockUI.dockPosition) ? 0 : dockHeight + CFG.POPUP_DOCK_GAP * Settings.uiScale;
+        const chrome = (2 * PANEL_PADDING + CFG.OVERFLOW_ARROW_HEIGHT) * Settings.uiScale;
+        const available = Math.floor(height - dockSpan - chrome - 3 * SCREEN_EDGE_MARGIN);
+        setScrollFade(this._scroller, natural > available);
+        this._scroller.set_height(Math.min(natural, available));
+    }
+
     _reposition() {
         if (!this._isOpen) return;
 
         const dockPos = this._dockUI.dockPosition;
+        this._fitHeight();
         const [, popupW] = this._container.get_preferred_width(-1);
         const [, popupH] = this._container.get_preferred_height(-1);
         const [btnX, btnY] = this.button.get_transformed_position();
@@ -539,10 +592,7 @@ export class DockOverflowMenu {
                 break;
         }
 
-        const currentMon = this._dockUI.monitorManager.getCurrentMonitor();
-        const mon = currentMon && currentMon.monitor
-            ? currentMon.monitor
-            : { x: 0, y: 0, width: global.stage.width, height: global.stage.height };
+        const mon = this._monitorArea();
         x = Math.max(mon.x + SCREEN_EDGE_MARGIN, Math.min(x, mon.x + mon.width - popupW - SCREEN_EDGE_MARGIN));
         y = Math.max(mon.y + SCREEN_EDGE_MARGIN, Math.min(y, mon.y + mon.height - popupH - SCREEN_EDGE_MARGIN));
 

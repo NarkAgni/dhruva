@@ -45,7 +45,6 @@ let _pendingActor = null;
 let _pendingButton = null;
 let _pendingDockPos = null;
 let _settings = null;
-let _dockUI = null;
 const _docks = [];
 const WM_SIGNAL_OWNER = {};
 
@@ -69,13 +68,23 @@ export function minimizeOrder(win) {
     return _minimizeStamps.get(win.get_compositor_private()) || 0;
 }
 
-function _findThumbnailButton(win) {
-    for (const dock of _docks) {
+function _docksNearestFirst(win) {
+    const monitorIndex = win ? win.get_monitor() : -1;
+    const distance = dock => dock.monitorManager.getCurrentMonitor().index === monitorIndex ? 0 : 1;
+    return [..._docks].sort((a, b) => distance(a) - distance(b));
+}
+
+function _findDockButton(win, matches) {
+    for (const dock of _docksNearestFirst(win)) {
         if (!isActorAlive(dock.boxActor)) continue;
-        const btn = dock.boxActor.get_children().find(child => child._minimizedWindow === win);
+        const btn = dock.boxActor.get_children().find(matches);
         if (btn) return btn;
     }
     return null;
+}
+
+function _findThumbnailButton(win) {
+    return _findDockButton(win, btn => btn._minimizedWindow === win);
 }
 
 function _renderThumbnailDocks() {
@@ -111,10 +120,10 @@ function _findDockButtonForWindow(win) {
     if (!app) return null;
 
     const appId = app.get_id();
-    return _dockUI.boxActor.get_children().find(btn => {
+    return _findDockButton(win, btn => {
         const delegate = btn._delegate;
         return delegate && delegate.app && 'get_id' in delegate.app && delegate.app.get_id() === appId;
-    }) || null;
+    });
 }
 
 function _getIconRect(btn, win) {
@@ -133,7 +142,7 @@ function _createIconTracker(btn, win) {
     let isThumbnail = Boolean(btn._minimizedWindow);
     let lastRect = null;
     return () => {
-        if ((!isActorAlive(source) || !source.get_stage()) && _dockUI) {
+        if (!isActorAlive(source) || !source.get_stage()) {
             if (isThumbnail && !win.minimized && lastRect) return lastRect;
             source = _findDockButtonForWindow(win);
             isThumbnail = Boolean(source && source._minimizedWindow);
@@ -155,11 +164,18 @@ function _beginAnimation(actor, finish) {
     actor.opacity = 255;
 }
 
+function _makeOutermost(actor, effect) {
+    const others = actor.get_effects().filter(other => other !== effect);
+    others.forEach(other => actor.remove_effect(other));
+    others.forEach(other => actor.add_effect(other));
+}
+
 function _startEffect(actor, effect, tracker) {
     _beginAnimation(actor, () => effect.destroy());
     if (effect.isRestore) actor.show();
     effect.setIconTracker(tracker);
     actor.add_effect_with_name(EFFECT_NAME, effect);
+    _makeOutermost(actor, effect);
 }
 
 function _getEffectDuration() {
@@ -255,12 +271,12 @@ function _resolveEffectTarget(actor) {
     const win = actor.meta_window;
     const isPending = actor === _pendingActor;
     const pendingButton = isPending ? _pendingButton : null;
-    const dockPos = isPending ? _pendingDockPos : (_dockUI && _dockUI.dockPosition);
+    const dockPos = isPending ? _pendingDockPos : _docks[0].dockPosition;
 
     _releasePending(actor);
 
     const thumbnail = win ? _findThumbnailButton(win) : null;
-    const btn = thumbnail || pendingButton || (_dockUI && _dockUI.boxActor && win ? _findDockButtonForWindow(win) : null);
+    const btn = thumbnail || pendingButton || (win ? _findDockButtonForWindow(win) : null);
     if (!btn) return null;
 
     const tracker = _createIconTracker(btn, win);
@@ -286,9 +302,9 @@ function _patchWm() {
     setWindowAnimationFilter(function (actor, types) {
         if (actor === _pendingActor || _animations.has(actor)) return false;
 
-        if (_getEffectType() !== 'none' && actor.meta_window && _dockUI && _dockUI.pendingLaunches.length > 0) {
+        if (_getEffectType() !== 'none' && actor.meta_window && _docks.some(dock => dock.pendingLaunches.length > 0)) {
             const identity = getWindowIdentity(actor.meta_window, Shell.WindowTracker.get_default());
-            if (hasPendingLaunchFor(_dockUI.pendingLaunches, identity)) return false;
+            if (_docks.some(dock => hasPendingLaunchFor(dock.pendingLaunches, identity))) return false;
         }
 
         return _origShouldAnimate.call(this, actor, types);
@@ -377,7 +393,6 @@ export function setupWindowEffects(settings, dockUI) {
     if (_docks.length > 1) return;
 
     _settings = settings;
-    _dockUI = dockUI;
 
     if (!_effectTimers) {
         _effectTimers = new TimeoutTracker();
@@ -447,9 +462,7 @@ export function setupWindowEffects(settings, dockUI) {
 export function teardownWindowEffects(dockUI) {
     const idx = _docks.indexOf(dockUI);
     if (idx !== -1) _docks.splice(idx, 1);
-    if (_docks.length > 0) {
-        if (_dockUI === dockUI) _dockUI = _docks[0];
-    } else {
+    if (_docks.length === 0) {
         global.window_manager.disconnectObject(WM_SIGNAL_OWNER);
         [..._animations.keys()].forEach(_endAnimation);
         _clearEffectIdles();
@@ -461,7 +474,6 @@ export function teardownWindowEffects(dockUI) {
         _pendingButton = null;
         _pendingDockPos = null;
         _settings = null;
-        _dockUI = null;
 
         _unpatchWm();
     }

@@ -37,6 +37,10 @@ function isVerticalDock(dockUI) {
     return dockUI.dockPosition === 'LEFT' || dockUI.dockPosition === 'RIGHT';
 }
 
+function isFiniteRect(rect) {
+    return Object.values(rect).every(Number.isFinite);
+}
+
 function rectWithin(actor, root) {
     const { x1, y1, x2, y2 } = actor.allocation;
     const rect = { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
@@ -63,6 +67,7 @@ function describeLeaf(leaf, root) {
 
     const color = `color: ${node.get_foreground_color().to_string()};`;
     const rect = rectWithin(leaf, root);
+    if (!isFiniteRect(rect)) return null;
     if ('icon_size' in leaf) {
         const icon = leaf.gicon ? leaf.gicon.to_string() : null;
         return icon ? { ...rect, icon, size: leaf.icon_size, style: color } : null;
@@ -97,7 +102,7 @@ export function capturePanelScene(dockUI, withParts = false) {
     for (const item of dockUI.panelIntegrator.panelItems()) {
         const { key, actor, side } = item;
         const rect = panelRect(dockUI, actor, side);
-        if (!Object.values(rect).every(Number.isFinite)) return null;
+        if (!isFiniteRect(rect)) return null;
         rect.x += actor.translation_x;
         rect.y += actor.translation_y;
         const parts = withParts && item.content ? describeParts(item) : [];

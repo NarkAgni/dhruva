@@ -259,7 +259,7 @@ function _computeDesiredState(dockUI) {
         };
 
         if (dockUI.appManager.hasApp(app)) pinnedItemsMap.set(appId, appItem);
-        else unpinnedItems.push(appItem);
+        else if (!isIsolated || activeWindows.length > 0) unpinnedItems.push(appItem);
     }
 
     for (let i = 0; i < folders.length; i++) {
@@ -625,6 +625,7 @@ export function syncRunningStates(dockUI, force = false) {
             meta.actor._updateRunningState();
         }
     }
+    if (dockUI.overflowMenu) dockUI.overflowMenu.syncStates(desiredState);
 }
 
 export function isDockLayoutUnchanged(dockUI) {

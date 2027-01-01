@@ -409,17 +409,11 @@ export function setupDragAndDrop(btn, app, dockUI) {
             draggable._dragActor.destroy();
         }
         finishDrag();
-        if (!isActorAlive(btn)) draggable.disconnectObject(dockUI);
     };
 
-    draggable.connectObject(
-        'drag-begin', onDragBegin,
-        'drag-cancelled', onDragCancelled,
-        'drag-end', onDragEnd,
-        dockUI);
-    btn.connectObject('destroy', () => {
-        if (dragFinished) draggable.disconnectObject(dockUI);
-    }, btn);
+    draggable.connect('drag-begin', onDragBegin);
+    draggable.connect('drag-cancelled', onDragCancelled);
+    draggable.connect('drag-end', onDragEnd);
 
     function finishDrag() {
         if (dragFinished) return;

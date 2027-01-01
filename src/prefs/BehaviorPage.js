@@ -198,6 +198,7 @@ export function buildBehaviorPage(window, settings) {
 
     const previewGroup = addGroup(page, _('Window Previews'));
     addSwitchRow(previewGroup, settings, 'show-apps-preview', _('Preview on Hover'), _('Window thumbnails above the icon'));
+    addSwitchRow(previewGroup, settings, 'show-new-window-card', _('New Window Button'), _('A + card next to the thumbnails opens another window'));
     addSwitchRow(previewGroup, settings, 'click-window-picker', _('Pick Window on Click'),
         _('Clicking an app with several windows shows their previews to choose from'));
     const cycleRow = addSwitchRow(previewGroup, settings, 'click-cycle-windows', _('Cycle Windows on Click'),

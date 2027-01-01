@@ -32,6 +32,20 @@ const SMALL_SCALE = 0.3;
 const SCROLL_FADE = 24;
 const SCROLL_EDGE = 28;
 const SCROLL_STEP = 14;
+const CELL_PADDING = 12;
+const CELL_GAP = 4;
+const MIN_CELL_SIZE = 62;
+const MIN_ICON_SIZE = 42;
+
+export const POPUP_COLUMNS = 5;
+export const NAME_DELAY_MS = 200;
+
+
+export function popupCellMetrics() {
+    const scale = Settings.uiScale;
+    const icon = Math.max(Settings.iconSize, MIN_ICON_SIZE * scale);
+    return { icon, cell: Math.max(icon + CELL_PADDING * scale, MIN_CELL_SIZE * scale), gap: CELL_GAP * scale };
+}
 
 
 export function isSameOrder(a, b) {
@@ -103,7 +117,7 @@ export function slideFrom(actor, dx, dy) {
     actor.ease({ translation_x: 0, translation_y: 0, duration: MOVE_MS, mode: Clutter.AnimationMode.EASE_OUT_CUBIC });
 }
 
-export function moveToSlot(actor, slot, shift) {
+export function moveToSlot(actor, slot, shift = 0) {
     const from = actor._slot;
     actor._slot = slot;
     if (!from) {

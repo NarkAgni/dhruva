@@ -1,3 +1,58 @@
+## [5.4.1] - 31-12-2026
+
+### Improved
+* **Music Pill (#130):** A ring around the cover shows how far the song has played, and each line of the lyrics fills with colour as it is sung. The pill has more room inside the same dock height, so Japanese, Hindi and other scripts are no longer cut. If you already used the pill, pick Around the Artwork under Track Progress to get the ring.
+* **Lyrics (#129):** Songs played from video sites now find the right lyrics much more often.
+* **Sharper Icons (#173):** App icons stay sharp while they are zoomed.
+
+### Fixed
+* **Dock Missing After Fullscreen (#185):** The dock could stay hidden after you switched away from a fullscreen window. It comes back now.
+* **Tray Pins Lost After a Restart (#157):** Apps you moved between the tray and the panel went back when the app or the session restarted. They stay where you put them.
+* **Missing Tray Icons (#192, #195):** Some app icons and the keyboard layout indicator did not show up in panel mode.
+* **Favourites Out of Step (#183):** Apps pinned, removed or moved in GNOME now change on the dock right away.
+* **Several Monitors (#134):** Minimize effects go to the dock on the window's own monitor, and each dock lists only the apps open on its monitor.
+* **Minimize Effects with Other Extensions (#127):** Windows stopped short of their icon when another extension also changed the window. They reach it now.
+* **Volume Stuck While Scrolling (#174):** Scrolling on the Music Pill now starts from the real volume of the player.
+
+## [5.4.0] - 31-12-2026
+
+### New
+* **New Window Button (#193):** The window previews end with a "+" card that opens another window of the app. You can turn it off in the settings.
+
+new-window-button.gif
+
+* **Tray:** The tray now shows two areas, the tray and the panel. Drag any applet from one to the other, or straight onto the dock, and change the order the same way. Wide applets such as weather or system monitors can be moved too.
+
+tray.gif
+
+### Improved
+* **Window Previews:** Page dots replace the scroll bar when an app has many windows, and long window titles fade out instead of being cut.
+
+window-previews.gif
+
+* **Right-click Menu:** The actions are now a compact row of icons below the window previews. Hover an icon to read its full name.
+
+right-click-menu.gif
+
+* **Overflow Menu:** Apps that do not fit on the dock are now sorted into Running and Pinned, with larger icons and names on hover.
+
+overflow-menu.gif
+
+* **Folders:** Folder popups have larger icons and the same row of actions as the right-click menu.
+* **Tray Reset:** The reset button moved out of the tray. You can find it in the settings under Panel as Tidy Up Tray.
+* **Translations:** All seven languages cover the new menus.
+
+### Fixed
+* **Crash When an Applet Disappears:** GNOME Shell could crash when an applet on the panel went away, for example when its extension was turned off or updated.
+* **Running Apps in the Overflow Menu:** Apps inside the menu did not show that they were opened or closed until the dock was redrawn.
+
+## [5.3.14] - 31-12-2026
+
+### Fixed
+* **Icons and Folders Moving Back (#188):** Folders could jump to the end of the dock after a login, and an app could lose its place while it was being updated. The dock now keeps the order you set.
+* **Errors in the Log on Older GNOME Versions (#189):** Redrawing the dock filled the log with "No signal connection found" errors. The log stays clean now.
+* **Click Area with Auto-hide on X11 (#190):** The area that takes clicks stayed behind when the dock slid in or out. It now moves together with the dock.
+
 ## [5.3.13] - 29-12-2026
 
 ### Fixed

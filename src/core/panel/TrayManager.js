@@ -20,11 +20,12 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import { isActorAlive, mergeOrder } from '../Utils.js';
+import { isTemporaryRole, trayKey } from './TrayKey.js';
 
 
 const SYSTEM_INDICATORS = [
     'activities', 'aggregateMenu', 'quickSettings', 'dateMenu', 'appMenu',
-    'keyboard', 'a11y', 'screenShield', 'dwellClick', 'system', 'power',
+    'a11y', 'screenShield', 'dwellClick', 'system', 'power',
     'volume', 'network', 'bluetooth', 'input-method', 'ibus',
     'tiling-assistant@leleat-on-github',
     'tiling-assistant@ubuntu.com',
@@ -43,7 +44,9 @@ const PANEL_KEY = 'tray-panel-indicators';
 const WIDE_KEY = 'tray-wide-indicators';
 const ORDER_KEY = 'tray-order';
 
-export const TRAY_KEYS = [PANEL_KEY, WIDE_KEY, ORDER_KEY];
+const PANEL_ORDER_KEY = 'panel-applet-order';
+
+export const TRAY_KEYS = [PANEL_KEY, WIDE_KEY, ORDER_KEY, PANEL_ORDER_KEY];
 
 const INLINE_KEY = 'tray-inline';
 const MAX_ICON_SPAN = 1.5;
@@ -76,7 +79,7 @@ export function visualLeaves(actor, leaves = []) {
     if (!isActorAlive(actor) || !actor.visible) return leaves;
 
     if ('icon_size' in actor) {
-        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon) leaves.push(actor);
+        if ((actor.icon_name && actor.icon_name.trim()) || actor.gicon || actor.content) leaves.push(actor);
     } else if ('clutter_text' in actor) {
         if (actor.text && actor.text.trim()) leaves.push(actor);
     } else if ('get_surface_size' in actor || 'source' in actor || actor.content) {
@@ -121,6 +124,7 @@ export default class TrayManager {
             if (span === 0 && !hasText) continue;
             list.push({
                 name,
+                key: trayKey(name, indicator._indicator),
                 actor,
                 indicator,
                 isIconLike: !hasText && span <= MAX_ICON_SPAN,
@@ -150,29 +154,33 @@ export default class TrayManager {
         const tray = [];
         const panel = [];
         for (const item of movable) {
-            const inTray = item.isIconLike ? !pinned.has(item.name) : wide.has(item.name);
+            const inTray = item.isIconLike ? !pinned.has(item.key) : wide.has(item.key);
             if (inTray) tray.push(item);
             else panel.push(item);
         }
         return { tray, panel, fixed };
     }
 
-    getTrayIndicators() {
-        const order = this._settings.get_strv(ORDER_KEY);
-        const rank = name => {
-            const index = order.indexOf(name);
+    _sorted(items, key) {
+        const order = this._settings.get_strv(key);
+        const rank = item => {
+            const index = order.indexOf(item.key);
             return index === -1 ? order.length : index;
         };
-        return this._partition().tray.sort((a, b) => rank(a.name) - rank(b.name));
+        return items.sort((a, b) => rank(a) - rank(b));
+    }
+
+    getTrayIndicators() {
+        return this._sorted(this._partition().tray, ORDER_KEY);
     }
 
     getPanelIndicators() {
-        return this._partition().panel;
+        return this._sorted(this._partition().panel, PANEL_ORDER_KEY);
     }
 
     getPanelApplets() {
         const { panel, fixed } = this._partition();
-        return [...panel, ...fixed];
+        return this._sorted([...panel, ...fixed], PANEL_ORDER_KEY);
     }
 
     hasTrayContent() {
@@ -181,39 +189,47 @@ export default class TrayManager {
     }
 
     snapshot() {
-        const { tray, panel, fixed } = this._partition();
-        return [...tray.map(item => item.actor), null, ...[...panel, ...fixed].map(item => item.actor)];
+        const { tray } = this._partition();
+        return [...tray.map(item => item.actor), null, ...this.getPanelApplets().map(item => item.actor)];
+    }
+
+    _keysOf(names) {
+        const items = new Map(this._liveIndicators().map(item => [item.name, item.key]));
+        return [...new Set(names.map(name => items.get(name) || name))];
     }
 
     _setChoices(name, toPanel) {
+        const [key] = this._keysOf([name]);
         const pinned = this._choices(PANEL_KEY);
         const wide = this._choices(WIDE_KEY);
         if (toPanel) {
-            pinned.add(name);
-            wide.delete(name);
+            pinned.add(key);
+            wide.delete(key);
         } else {
-            pinned.delete(name);
-            wide.add(name);
+            pinned.delete(key);
+            wide.add(key);
         }
-        this._settings.set_strv(PANEL_KEY, [...pinned]);
-        this._settings.set_strv(WIDE_KEY, [...wide]);
+        this._saveKeys(PANEL_KEY, [...pinned]);
+        this._saveKeys(WIDE_KEY, [...wide]);
     }
 
-    moveToPanel(name) {
-        this._setChoices(name, true);
+    savePanelOrder(names) {
+        this._saveOrder(PANEL_ORDER_KEY, names);
     }
 
-    moveToTray(name) {
-        this._setChoices(name, false);
+    saveShelves({ tray, panel }, name) {
+        this._saveOrder(ORDER_KEY, tray);
+        this._saveOrder(PANEL_ORDER_KEY, panel);
+        const isOnPanel = panel.includes(name);
+        const wasOnPanel = this._partition().panel.some(item => item.name === name);
+        if (isOnPanel !== wasOnPanel) this._setChoices(name, isOnPanel);
     }
 
-    resetToDefaults() {
-        this._settings.set_strv(PANEL_KEY, []);
-        this._settings.set_strv(WIDE_KEY, []);
-        this._settings.set_strv(ORDER_KEY, []);
+    _saveOrder(key, names) {
+        this._saveKeys(key, mergeOrder(this._settings.get_strv(key), this._keysOf(names)));
     }
 
-    saveTrayOrder(names) {
-        this._settings.set_strv(ORDER_KEY, mergeOrder(this._settings.get_strv(ORDER_KEY), names));
+    _saveKeys(key, values) {
+        this._settings.set_strv(key, values.filter(value => !isTemporaryRole(value)));
     }
 }

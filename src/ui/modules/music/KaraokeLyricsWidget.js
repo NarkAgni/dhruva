@@ -17,6 +17,7 @@
 */
 
 
+import cairo from 'cairo';
 import St from 'gi://St';
 import Pango from 'gi://Pango';
 import Clutter from 'gi://Clutter';
@@ -28,9 +29,15 @@ import { Settings } from '../../../core/SettingsManager.js';
 const SLIDE_DURATION_MS = 220;
 const INITIAL_HEAD_PAUSE_MS = 300;
 const MIN_LINE_MS = 800;
-const LYRIC_FONT_PX = 17;
+const LYRIC_FONT_PX = 15;
 const CAP_HEIGHT_RATIO = 0.72;
-const FALLBACK_FONT = 'Sans Bold 17px';
+const UNSUNG_ALPHA = 0.45;
+const SWEEP_EDGE_PX = 10;
+const FADE_PX = 14;
+const SINGING_RATIO = 0.85;
+const MIN_SINGING_MS = 1500;
+const MS_PER_CHAR = 110;
+const FALLBACK_FONT = 'Sans Bold 15px';
 
 export const KaraokeLyricsWidget = GObject.registerClass({
     GTypeName: 'DhruvaKaraokeLyricsWidget',
@@ -53,6 +60,8 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         this._slideProgress = 1.0;
         this._slideActive = false;
         this._remainingLineMs = 0;
+        this._singingMs = MIN_SINGING_MS;
+        this._sweepPx = 0;
 
         this._marqueeOffset = 0;
         this._marqueeOverflow = 0;
@@ -132,11 +141,20 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         }
 
         this._remainingLineMs = Math.max(MIN_LINE_MS, durationMs - SLIDE_DURATION_MS);
+        this._singingMs = Math.min(durationMs * SINGING_RATIO, Math.max(MIN_SINGING_MS, this._currentText.length * MS_PER_CHAR));
+        this._sweepPx = 0;
         this._slideProgress = 0.0;
         this._slideActive = true;
         this._slideTimeline.stop();
         this._slideTimeline.rewind();
         this._slideTimeline.start();
+    }
+
+    setElapsed(elapsedMs) {
+        const sweepPx = Math.round(this._measuredCurrentW * Math.max(0, Math.min(1, elapsedMs / this._singingMs)));
+        if (sweepPx === this._sweepPx) return;
+        this._sweepPx = sweepPx;
+        this.queue_repaint();
     }
 
     _onSlideFrame() {
@@ -196,24 +214,55 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         cr.setOperator(0);
         cr.paint();
         cr.setOperator(2);
+        cr.pushGroup();
 
         const slideOffset = Math.round(h * this._slideProgress);
 
         if (this._slideActive && this._previousText) {
-            this._drawTextLine(cr, this._previousText, h, 0, -slideOffset, 1.0 - this._slideProgress);
+            this._drawTextLine(cr, this._previousText, h, 0, -slideOffset, 1.0 - this._slideProgress, Infinity);
         }
 
         if (this._currentText) {
             const yOffset = this._slideActive ? (h - slideOffset) : 0;
             const xOffset = this._slideActive ? 0 : this._marqueeOffset;
             const opacity = this._slideActive ? this._slideProgress : 1.0;
-            this._drawTextLine(cr, this._currentText, h, xOffset, yOffset, opacity);
+            this._drawTextLine(cr, this._currentText, h, xOffset, yOffset, opacity, this._sweepPx);
         }
+
+        cr.popGroupToSource();
+        cr.mask(this._fadeMask(w));
 
         cr.$dispose();
     }
 
-    _drawTextLine(cr, text, h, xOffset, yOffset, opacity) {
+    _fadeMask(w) {
+        const fade = FADE_PX * Settings.uiScale / w;
+        const mask = new cairo.LinearGradient(0, 0, w, 0);
+        mask.addColorStopRGBA(0, 0, 0, 0, this._marqueeOffset < 0 ? 0 : 1);
+        mask.addColorStopRGBA(fade, 0, 0, 0, 1);
+        mask.addColorStopRGBA(1 - fade, 0, 0, 0, 1);
+        mask.addColorStopRGBA(1, 0, 0, 0, this._measuredCurrentW > w ? 0 : 1);
+        return mask;
+    }
+
+    _setLineSource(cr, text, xOffset, opacity, sweepPx) {
+        const { r, g, b } = this._color;
+        const isRtl = Pango.find_base_dir(text, -1) === Pango.Direction.RTL;
+        const isFinished = sweepPx >= this._measuredCurrentW;
+        if (isFinished) {
+            cr.setSourceRGBA(r, g, b, opacity);
+            return;
+        }
+
+        const edge = SWEEP_EDGE_PX * Settings.uiScale;
+        const from = isRtl ? xOffset + this._measuredCurrentW - sweepPx : xOffset + sweepPx;
+        const sweep = new cairo.LinearGradient(from, 0, from + (isRtl ? -edge : edge), 0);
+        sweep.addColorStopRGBA(0, r, g, b, opacity);
+        sweep.addColorStopRGBA(1, 1.0, 1.0, 1.0, opacity * UNSUNG_ALPHA);
+        cr.setSource(sweep);
+    }
+
+    _drawTextLine(cr, text, h, xOffset, yOffset, opacity, sweepPx) {
         const layout = PangoCairo.create_layout(cr);
         layout.set_font_description(this._font());
         layout.set_text(text, -1);
@@ -222,8 +271,7 @@ export const KaraokeLyricsWidget = GObject.registerClass({
         const baseline = layout.get_baseline() / Pango.SCALE;
         const yPos = Math.round((h + LYRIC_FONT_PX * Settings.uiScale * CAP_HEIGHT_RATIO) / 2 - baseline) + yOffset;
 
-        const { r, g, b } = this._color;
-        cr.setSourceRGBA(r, g, b, Math.max(0.0, Math.min(1.0, opacity)));
+        this._setLineSource(cr, text, xOffset, Math.max(0.0, Math.min(1.0, opacity)), sweepPx);
         cr.moveTo(xOffset, yPos);
         PangoCairo.show_layout(cr, layout);
     }
